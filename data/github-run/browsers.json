@@ -1,0 +1,423 @@
+{
+ "machine": "Linux 7.0.0-1018-aws x86_64",
+ "results": [
+  {
+   "id": "chromium.bigint-bits",
+   "version": "161.0.8219.4",
+   "source": "playwright",
+   "max": 1073741760,
+   "over": {
+    "kind": "error",
+    "detail": "RangeError: Maximum BigInt size exceeded"
+   },
+   "calls": 52,
+   "seconds": 1.1,
+   "measured_on": "2026-12-22"
+  },
+  {
+   "id": "chromium.call-depth",
+   "version": "161.0.8219.4",
+   "source": "playwright",
+   "max": 18298,
+   "over": {
+    "kind": "error",
+    "detail": "RangeError: Maximum call stack size exceeded"
+   },
+   "measured_on": "2026-12-22"
+  },
+  {
+   "id": "chromium.canvas-height",
+   "version": "161.0.8219.4",
+   "source": "playwright",
+   "max": 65535,
+   "over": {
+    "kind": "silent",
+    "detail": "no error: the canvas stays blank"
+   },
+   "calls": 38,
+   "seconds": 0.0,
+   "measured_on": "2026-12-22"
+  },
+  {
+   "id": "chromium.canvas-square-side",
+   "version": "161.0.8219.4",
+   "source": "playwright",
+   "max": 16384,
+   "over": {
+    "kind": "silent",
+    "detail": "no error: the canvas stays blank"
+   },
+   "calls": 20,
+   "seconds": 0.0,
+   "measured_on": "2026-12-22"
+  },
+  {
+   "id": "chromium.canvas-width",
+   "version": "161.0.8219.4",
+   "source": "playwright",
+   "max": 65535,
+   "over": {
+    "kind": "silent",
+    "detail": "no error: the canvas stays blank"
+   },
+   "calls": 38,
+   "seconds": 0.0,
+   "measured_on": "2026-12-22"
+  },
+  {
+   "id": "chromium.connections-per-host",
+   "version": "161.0.8219.4",
+   "source": "playwright",
+   "max": 6,
+   "over": {
+    "kind": "timeout",
+    "detail": "no error: further requests wait in a queue"
+   },
+   "measured_on": "2026-12-22"
+  },
+  {
+   "id": "chromium.cookie-lifetime-days",
+   "version": "161.0.8219.4",
+   "source": "playwright",
+   "max": 400,
+   "over": {
+    "kind": "silent",
+    "detail": "no error: it was shortened to 400 days"
+   },
+   "calls": 24,
+   "seconds": 2.8,
+   "measured_on": "2026-12-22"
+  },
+  {
+   "id": "chromium.cookie-path-length",
+   "version": "161.0.8219.4",
+   "source": "playwright",
+   "max": 1024,
+   "over": {
+    "kind": "silent",
+    "detail": "no error: the path was ignored, so the cookie went to the whole site"
+   },
+   "calls": 27,
+   "seconds": 3.1,
+   "measured_on": "2026-12-22"
+  },
+  {
+   "id": "chromium.cookie-size",
+   "version": "161.0.8219.4",
+   "source": "playwright",
+   "max": 4096,
+   "over": {
+    "kind": "silent",
+    "detail": "no error: the cookie was not saved"
+   },
+   "calls": 31,
+   "seconds": 0.2,
+   "measured_on": "2026-12-22"
+  },
+  {
+   "id": "chromium.cookies-per-site",
+   "version": "161.0.8219.4",
+   "source": "playwright",
+   "max": 180,
+   "over": {
+    "kind": "silent",
+    "detail": "no error: only 150 of 181 cookies were kept"
+   },
+   "calls": 22,
+   "seconds": 7.0,
+   "measured_on": "2026-12-22"
+  },
+  {
+   "id": "chromium.element-height-px",
+   "version": "161.0.8219.4",
+   "source": "playwright",
+   "max": 33554428,
+   "over": {
+    "kind": "silent",
+    "detail": "no error: anything taller is drawn at this height"
+   },
+   "measured_on": "2026-12-22"
+  },
+  {
+   "id": "chromium.fetch-keepalive-body-size",
+   "version": "161.0.8219.4",
+   "source": "playwright",
+   "max": 65536,
+   "over": {
+    "kind": "error",
+    "detail": "TypeError: Failed to fetch"
+   },
+   "calls": 40,
+   "seconds": 0.1,
+   "measured_on": "2026-12-22"
+  },
+  {
+   "id": "chromium.fetch-redirects",
+   "version": "161.0.8219.4",
+   "source": "playwright",
+   "max": 20,
+   "over": {
+    "kind": "error",
+    "detail": "TypeError: Failed to fetch"
+   },
+   "calls": 16,
+   "seconds": 0.1,
+   "measured_on": "2026-12-22"
+  },
+  {
+   "id": "chromium.fetch-request-header-size",
+   "version": "161.0.8219.4",
+   "source": "playwright",
+   "max": null,
+   "tested_to": 33554432,
+   "calls": 26,
+   "seconds": 2.1,
+   "measured_on": "2026-12-22"
+  },
+  {
+   "id": "chromium.fetch-response-header-size",
+   "version": "161.0.8219.4",
+   "source": "playwright",
+   "max": 262039,
+   "over": {
+    "kind": "error",
+    "detail": "TypeError: Failed to fetch"
+   },
+   "calls": 42,
+   "seconds": 0.2,
+   "measured_on": "2026-12-22"
+  },
+  {
+   "id": "chromium.fetch-url-length",
+   "version": "161.0.8219.4",
+   "source": "playwright",
+   "max": 2097152,
+   "over": {
+    "kind": "error",
+    "detail": "TypeError: Failed to fetch"
+   },
+   "calls": 43,
+   "seconds": 3.0,
+   "measured_on": "2026-12-22"
+  },
+  {
+   "id": "chromium.get-random-values-bytes",
+   "version": "161.0.8219.4",
+   "source": "playwright",
+   "max": 65536,
+   "over": {
+    "kind": "error",
+    "detail": "QuotaExceededError: Failed to execute 'getRandomValues' on 'Crypto': The ArrayBufferView's byte length (65537) exceeds the number of bytes of entropy available via this API (65536)."
+   },
+   "calls": 40,
+   "seconds": 0.0,
+   "measured_on": "2026-12-22"
+  },
+  {
+   "id": "chromium.history-entries",
+   "version": "161.0.8219.4",
+   "source": "playwright",
+   "max": 50,
+   "over": {
+    "kind": "silent",
+    "detail": "no error: the oldest entry is forgotten"
+   },
+   "measured_on": "2026-12-22"
+  },
+  {
+   "id": "chromium.html-nesting-depth",
+   "version": "161.0.8219.4",
+   "source": "playwright",
+   "max": 512,
+   "over": {
+    "kind": "silent",
+    "detail": "no error: only 512 levels were nested, the rest became siblings"
+   },
+   "calls": 26,
+   "seconds": 0.1,
+   "measured_on": "2026-12-22"
+  },
+  {
+   "id": "chromium.iframes-per-page",
+   "version": "161.0.8219.4",
+   "source": "playwright",
+   "max": 1000,
+   "over": {
+    "kind": "silent",
+    "detail": "no error: the iframe has no window"
+   },
+   "measured_on": "2026-12-22"
+  },
+  {
+   "id": "chromium.json-parse-nesting",
+   "version": "161.0.8219.4",
+   "source": "playwright",
+   "max": null,
+   "tested_to": 4194304,
+   "calls": 23,
+   "seconds": 0.8,
+   "measured_on": "2026-12-22"
+  },
+  {
+   "id": "chromium.localstorage-characters",
+   "version": "161.0.8219.4",
+   "source": "playwright",
+   "max": 5242880,
+   "over": {
+    "kind": "error",
+    "detail": "QuotaExceededError: Failed to execute 'setItem' on 'Storage': Setting the value of 'k' exceeded the quota."
+   },
+   "calls": 51,
+   "seconds": 0.3,
+   "measured_on": "2026-12-22"
+  },
+  {
+   "id": "chromium.map-entries",
+   "version": "161.0.8219.4",
+   "source": "playwright",
+   "max": 16777216,
+   "over": {
+    "kind": "error",
+    "detail": "RangeError: Map maximum size exceeded"
+   },
+   "measured_on": "2026-12-22"
+  },
+  {
+   "id": "chromium.page-redirects",
+   "version": "161.0.8219.4",
+   "source": "playwright",
+   "max": 19,
+   "over": {
+    "kind": "error",
+    "detail": "Page.goto: net::ERR_TOO_MANY_REDIRECTS"
+   },
+   "calls": 16,
+   "seconds": 1.2,
+   "measured_on": "2026-12-22"
+  },
+  {
+   "id": "chromium.page-url-length",
+   "version": "161.0.8219.4",
+   "source": "playwright",
+   "max": 2097152,
+   "over": {
+    "kind": "error",
+    "detail": "Page.goto: net::ERR_ABORTED"
+   },
+   "calls": 43,
+   "seconds": 23.2,
+   "measured_on": "2026-12-22"
+  },
+  {
+   "id": "chromium.pushstate-calls-in-a-burst",
+   "version": "161.0.8219.4",
+   "source": "playwright",
+   "max": 200,
+   "over": {
+    "kind": "silent",
+    "detail": "no error in the script: the call does nothing"
+   },
+   "measured_on": "2026-12-22"
+  },
+  {
+   "id": "chromium.resource-timing-entries",
+   "version": "161.0.8219.4",
+   "source": "playwright",
+   "max": 250,
+   "over": {
+    "kind": "silent",
+    "detail": "no error: later requests are not recorded"
+   },
+   "measured_on": "2026-12-22"
+  },
+  {
+   "id": "chromium.send-beacon-size",
+   "version": "161.0.8219.4",
+   "source": "playwright",
+   "max": 65536,
+   "over": {
+    "kind": "error",
+    "detail": "sendBeacon() returns false and sends nothing"
+   },
+   "calls": 40,
+   "seconds": 0.2,
+   "measured_on": "2026-12-22"
+  },
+  {
+   "id": "chromium.sessionstorage-characters",
+   "version": "161.0.8219.4",
+   "source": "playwright",
+   "max": 5242880,
+   "over": {
+    "kind": "error",
+    "detail": "QuotaExceededError: Failed to execute 'setItem' on 'Storage': Setting the value of 'k' exceeded the quota."
+   },
+   "calls": 51,
+   "seconds": 0.3,
+   "measured_on": "2026-12-22"
+  },
+  {
+   "id": "chromium.settimeout-delay-ms",
+   "version": "161.0.8219.4",
+   "source": "playwright",
+   "max": 2147483647,
+   "over": {
+    "kind": "silent",
+    "detail": "no error: it fires immediately"
+   },
+   "calls": 52,
+   "seconds": 3.2,
+   "measured_on": "2026-12-22"
+  },
+  {
+   "id": "chromium.spread-arguments",
+   "version": "161.0.8219.4",
+   "source": "playwright",
+   "max": 124535,
+   "over": {
+    "kind": "error",
+    "detail": "RangeError: Maximum call stack size exceeded"
+   },
+   "calls": 40,
+   "seconds": 0.0,
+   "measured_on": "2026-12-22"
+  },
+  {
+   "id": "chromium.string-length",
+   "version": "161.0.8219.4",
+   "source": "playwright",
+   "max": 536870888,
+   "over": {
+    "kind": "error",
+    "detail": "RangeError: Invalid string length"
+   },
+   "calls": 44,
+   "seconds": 0.0,
+   "measured_on": "2026-12-22"
+  },
+  {
+   "id": "chromium.websockets-per-host",
+   "version": "161.0.8219.4",
+   "source": "playwright",
+   "max": 255,
+   "over": {
+    "kind": "error",
+    "detail": "945 of 1200 sockets failed to open"
+   },
+   "measured_on": "2026-12-22"
+  },
+  {
+   "id": "chromium.z-index",
+   "version": "161.0.8219.4",
+   "source": "playwright",
+   "max": 2147483647,
+   "over": {
+    "kind": "silent",
+    "detail": "no error: it becomes 2147483647"
+   },
+   "calls": 48,
+   "seconds": 0.1,
+   "measured_on": "2026-12-22"
+  }
+ ]
+}

@@ -5,9 +5,9 @@
   "website": "https://navjotsingh-ca.github.io/real-limits",
   "source": "https://github.com/NavjotSingh-ca/real-limits",
   "license": "CC0-1.0 (data), MIT (code)",
-  "measured_on": "2026-12-21",
+  "measured_on": "2026-12-22",
   "limits": 777,
-  "measurements": 997,
+  "measurements": 1062,
   "programs": 112,
   "how_to_read": "max is the largest value that worked in the version named. The next larger whole value failed; what_happens says how. max null means nothing failed up to tested_to. silent true means there was no error, so data is lost or changed without warning. fix was tested: it made tested_with work."
  },
@@ -35,12 +35,22 @@
    "title": "Largest cookie",
    "counts": "Characters in the name and value together, without the = sign.",
    "unit": "characters",
-   "version": "158.0.8127.107",
+   "version": "161.0.8219.4",
    "max": 4096,
    "silent": true,
    "what_happens": "No error. The cookie was not saved.",
    "changed_between_versions": false,
    "results": [
+    {
+     "version": "161.0.8219.4",
+     "source": "Playwright build",
+     "max": 4096,
+     "past_it": {
+      "kind": "silent",
+      "what_happens": "No error. The cookie was not saved."
+     },
+     "measured_on": "2026-12-22"
+    },
     {
      "version": "158.0.8127.107",
      "source": "Playwright build",
@@ -54,7 +64,7 @@
    ],
    "search_words": "cookie size limit 4096 4kb cookie not saved",
    "url": "https://navjotsingh-ca.github.io/real-limits/chromium/#cookie-size",
-   "summary": "Chromium 158.0.8127.107: largest cookie: 4,096 characters. Past that: No error. The cookie was not saved."
+   "summary": "Chromium 161.0.8219.4: largest cookie: 4,096 characters. Past that: No error. The cookie was not saved."
   },
   {
    "id": "chromium.cookie-path-length",
@@ -65,12 +75,22 @@
    "title": "Longest cookie attribute",
    "counts": "Characters in the Path attribute.",
    "unit": "characters",
-   "version": "158.0.8127.107",
+   "version": "161.0.8219.4",
    "max": 1024,
    "silent": true,
    "what_happens": "No error. The path was ignored, so the cookie went to the whole site.",
    "changed_between_versions": false,
    "results": [
+    {
+     "version": "161.0.8219.4",
+     "source": "Playwright build",
+     "max": 1024,
+     "past_it": {
+      "kind": "silent",
+      "what_happens": "No error. The path was ignored, so the cookie went to the whole site."
+     },
+     "measured_on": "2026-12-22"
+    },
     {
      "version": "158.0.8127.107",
      "source": "Playwright build",
@@ -84,7 +104,7 @@
    ],
    "search_words": "cookie attribute limit 1024",
    "url": "https://navjotsingh-ca.github.io/real-limits/chromium/#cookie-path-length",
-   "summary": "Chromium 158.0.8127.107: longest cookie attribute: 1,024 characters. Past that: No error. The path was ignored, so the cookie went to the whole site."
+   "summary": "Chromium 161.0.8219.4: longest cookie attribute: 1,024 characters. Past that: No error. The path was ignored, so the cookie went to the whole site."
   },
   {
    "id": "chromium.cookies-per-site",
@@ -95,13 +115,23 @@
    "title": "Cookies per site",
    "counts": "Cookies one site can keep at the same time.",
    "unit": "cookies",
-   "version": "158.0.8127.107",
+   "version": "161.0.8219.4",
    "max": 180,
    "silent": true,
    "what_happens": "No error. Only 150 of 181 cookies were kept.",
    "note": "Cookie number 181 makes the browser throw away the oldest ones until 150 are left. A login cookie can be among them.",
    "changed_between_versions": false,
    "results": [
+    {
+     "version": "161.0.8219.4",
+     "source": "Playwright build",
+     "max": 180,
+     "past_it": {
+      "kind": "silent",
+      "what_happens": "No error. Only 150 of 181 cookies were kept."
+     },
+     "measured_on": "2026-12-22"
+    },
     {
      "version": "158.0.8127.107",
      "source": "Playwright build",
@@ -129,7 +159,7 @@
    ],
    "search_words": "max cookies per domain cookies disappear logged out",
    "url": "https://navjotsingh-ca.github.io/real-limits/chromium/#cookies-per-site",
-   "summary": "Chromium 158.0.8127.107: cookies per site: 180 cookies. Past that: No error. Only 150 of 181 cookies were kept."
+   "summary": "Chromium 161.0.8219.4: cookies per site: 180 cookies. Past that: No error. Only 150 of 181 cookies were kept."
   },
   {
    "id": "chromium.cookie-lifetime-days",
@@ -140,12 +170,22 @@
    "title": "Longest cookie lifetime",
    "counts": "Days set with Max-Age.",
    "unit": "days",
-   "version": "158.0.8127.107",
+   "version": "161.0.8219.4",
    "max": 400,
    "silent": true,
    "what_happens": "No error. It was shortened to 400 days.",
    "changed_between_versions": false,
    "results": [
+    {
+     "version": "161.0.8219.4",
+     "source": "Playwright build",
+     "max": 400,
+     "past_it": {
+      "kind": "silent",
+      "what_happens": "No error. It was shortened to 400 days."
+     },
+     "measured_on": "2026-12-22"
+    },
     {
      "version": "158.0.8127.107",
      "source": "Playwright build",
@@ -159,7 +199,7 @@
    ],
    "search_words": "cookie expires max-age 400 days",
    "url": "https://navjotsingh-ca.github.io/real-limits/chromium/#cookie-lifetime-days",
-   "summary": "Chromium 158.0.8127.107: longest cookie lifetime: 400 days. Past that: No error. It was shortened to 400 days."
+   "summary": "Chromium 161.0.8219.4: longest cookie lifetime: 400 days. Past that: No error. It was shortened to 400 days."
   },
   {
    "id": "chromium.localstorage-characters",
@@ -170,13 +210,23 @@
    "title": "localStorage size",
    "counts": "Characters in all keys and values of one site together.",
    "unit": "characters",
-   "version": "158.0.8127.107",
+   "version": "161.0.8219.4",
    "max": 5242880,
    "silent": false,
    "what_happens": "QuotaExceededError: Failed to execute 'setItem' on 'Storage': Setting the value of 'k' exceeded the quota.",
    "note": "Counted in characters, not bytes. That is 5 MB of English text by one count and 10 MB in memory by another, which is why guides disagree.",
    "changed_between_versions": false,
    "results": [
+    {
+     "version": "161.0.8219.4",
+     "source": "Playwright build",
+     "max": 5242880,
+     "past_it": {
+      "kind": "error",
+      "what_happens": "QuotaExceededError: Failed to execute 'setItem' on 'Storage': Setting the value of 'k' exceeded the quota."
+     },
+     "measured_on": "2026-12-22"
+    },
     {
      "version": "158.0.8127.107",
      "source": "Playwright build",
@@ -190,7 +240,7 @@
    ],
    "search_words": "localstorage quota exceeded 5mb 10mb limit QuotaExceededError setItem",
    "url": "https://navjotsingh-ca.github.io/real-limits/chromium/#localstorage-characters",
-   "summary": "Chromium 158.0.8127.107: localStorage size: 5,242,880 characters (5 MB). Past that: QuotaExceededError: Failed to execute 'setItem' on 'Storage': Setting the value of 'k' exceeded the quota."
+   "summary": "Chromium 161.0.8219.4: localStorage size: 5,242,880 characters (5 MB). Past that: QuotaExceededError: Failed to execute 'setItem' on 'Storage': Setting the value of 'k' exceeded the quota."
   },
   {
    "id": "chromium.sessionstorage-characters",
@@ -201,12 +251,22 @@
    "title": "sessionStorage size",
    "counts": "Characters in all keys and values together.",
    "unit": "characters",
-   "version": "158.0.8127.107",
+   "version": "161.0.8219.4",
    "max": 5242880,
    "silent": false,
    "what_happens": "QuotaExceededError: Failed to execute 'setItem' on 'Storage': Setting the value of 'k' exceeded the quota.",
    "changed_between_versions": false,
    "results": [
+    {
+     "version": "161.0.8219.4",
+     "source": "Playwright build",
+     "max": 5242880,
+     "past_it": {
+      "kind": "error",
+      "what_happens": "QuotaExceededError: Failed to execute 'setItem' on 'Storage': Setting the value of 'k' exceeded the quota."
+     },
+     "measured_on": "2026-12-22"
+    },
     {
      "version": "158.0.8127.107",
      "source": "Playwright build",
@@ -220,7 +280,7 @@
    ],
    "search_words": "sessionstorage quota exceeded",
    "url": "https://navjotsingh-ca.github.io/real-limits/chromium/#sessionstorage-characters",
-   "summary": "Chromium 158.0.8127.107: sessionStorage size: 5,242,880 characters (5 MB). Past that: QuotaExceededError: Failed to execute 'setItem' on 'Storage': Setting the value of 'k' exceeded the quota."
+   "summary": "Chromium 161.0.8219.4: sessionStorage size: 5,242,880 characters (5 MB). Past that: QuotaExceededError: Failed to execute 'setItem' on 'Storage': Setting the value of 'k' exceeded the quota."
   },
   {
    "id": "chromium.fetch-url-length",
@@ -231,12 +291,22 @@
    "title": "Longest URL in fetch()",
    "counts": "Characters in the whole URL, https:// and host included.",
    "unit": "characters",
-   "version": "158.0.8127.107",
+   "version": "161.0.8219.4",
    "max": 2097152,
    "silent": false,
    "what_happens": "TypeError: Failed to fetch.",
    "changed_between_versions": false,
    "results": [
+    {
+     "version": "161.0.8219.4",
+     "source": "Playwright build",
+     "max": 2097152,
+     "past_it": {
+      "kind": "error",
+      "what_happens": "TypeError: Failed to fetch."
+     },
+     "measured_on": "2026-12-22"
+    },
     {
      "version": "158.0.8127.107",
      "source": "Playwright build",
@@ -250,7 +320,7 @@
    ],
    "search_words": "max url length browser fetch failed",
    "url": "https://navjotsingh-ca.github.io/real-limits/chromium/#fetch-url-length",
-   "summary": "Chromium 158.0.8127.107: longest URL in fetch(): 2,097,152 characters (2 MB). Past that: TypeError: Failed to fetch."
+   "summary": "Chromium 161.0.8219.4: longest URL in fetch(): 2,097,152 characters (2 MB). Past that: TypeError: Failed to fetch."
   },
   {
    "id": "chromium.page-url-length",
@@ -261,12 +331,22 @@
    "title": "Longest page address",
    "counts": "Characters in the whole URL when opening a page.",
    "unit": "characters",
-   "version": "158.0.8127.107",
+   "version": "161.0.8219.4",
    "max": 2097152,
    "silent": false,
    "what_happens": "The page does not open (net::ERR_ABORTED)",
    "changed_between_versions": false,
    "results": [
+    {
+     "version": "161.0.8219.4",
+     "source": "Playwright build",
+     "max": 2097152,
+     "past_it": {
+      "kind": "error",
+      "what_happens": "The page does not open (net::ERR_ABORTED)"
+     },
+     "measured_on": "2026-12-22"
+    },
     {
      "version": "158.0.8127.107",
      "source": "Playwright build",
@@ -294,7 +374,7 @@
    ],
    "search_words": "max url length browser address bar",
    "url": "https://navjotsingh-ca.github.io/real-limits/chromium/#page-url-length",
-   "summary": "Chromium 158.0.8127.107: longest page address: 2,097,152 characters (2 MB). Past that: The page does not open (net::ERR_ABORTED)"
+   "summary": "Chromium 161.0.8219.4: longest page address: 2,097,152 characters (2 MB). Past that: The page does not open (net::ERR_ABORTED)"
   },
   {
    "id": "chromium.fetch-request-header-size",
@@ -305,12 +385,19 @@
    "title": "Largest request header in fetch()",
    "counts": "Characters in one header's value.",
    "unit": "characters",
-   "version": "158.0.8127.107",
+   "version": "161.0.8219.4",
    "max": null,
    "silent": false,
    "tested_to": 33554432,
    "changed_between_versions": false,
    "results": [
+    {
+     "version": "161.0.8219.4",
+     "source": "Playwright build",
+     "max": null,
+     "tested_to": 33554432,
+     "measured_on": "2026-12-22"
+    },
     {
      "version": "158.0.8127.107",
      "source": "Playwright build",
@@ -321,7 +408,7 @@
    ],
    "search_words": "browser max request header",
    "url": "https://navjotsingh-ca.github.io/real-limits/chromium/#fetch-request-header-size",
-   "summary": "Chromium 158.0.8127.107: no limit found for \"largest request header in fetch()\", tested up to 33,554,432 characters."
+   "summary": "Chromium 161.0.8219.4: no limit found for \"largest request header in fetch()\", tested up to 33,554,432 characters."
   },
   {
    "id": "chromium.fetch-response-header-size",
@@ -332,12 +419,22 @@
    "title": "Largest response header a page can receive",
    "counts": "Characters in one header's value.",
    "unit": "characters",
-   "version": "158.0.8127.107",
+   "version": "161.0.8219.4",
    "max": 262039,
    "silent": false,
    "what_happens": "TypeError: Failed to fetch.",
    "changed_between_versions": false,
    "results": [
+    {
+     "version": "161.0.8219.4",
+     "source": "Playwright build",
+     "max": 262039,
+     "past_it": {
+      "kind": "error",
+      "what_happens": "TypeError: Failed to fetch."
+     },
+     "measured_on": "2026-12-22"
+    },
     {
      "version": "158.0.8127.107",
      "source": "Playwright build",
@@ -351,7 +448,7 @@
    ],
    "search_words": "err_response_headers_too_big ERR_RESPONSE_HEADERS_TOO_BIG",
    "url": "https://navjotsingh-ca.github.io/real-limits/chromium/#fetch-response-header-size",
-   "summary": "Chromium 158.0.8127.107: largest response header a page can receive: 262,039 characters (about 255.9 KB). Past that: TypeError: Failed to fetch."
+   "summary": "Chromium 161.0.8219.4: largest response header a page can receive: 262,039 characters (about 255.9 KB). Past that: TypeError: Failed to fetch."
   },
   {
    "id": "chromium.fetch-redirects",
@@ -362,12 +459,22 @@
    "title": "Redirects followed by fetch()",
    "counts": "Redirects in a row that still end in an answer.",
    "unit": "redirects",
-   "version": "158.0.8127.107",
+   "version": "161.0.8219.4",
    "max": 20,
    "silent": false,
    "what_happens": "TypeError: Failed to fetch.",
    "changed_between_versions": false,
    "results": [
+    {
+     "version": "161.0.8219.4",
+     "source": "Playwright build",
+     "max": 20,
+     "past_it": {
+      "kind": "error",
+      "what_happens": "TypeError: Failed to fetch."
+     },
+     "measured_on": "2026-12-22"
+    },
     {
      "version": "158.0.8127.107",
      "source": "Playwright build",
@@ -381,7 +488,7 @@
    ],
    "search_words": "too many redirects fetch",
    "url": "https://navjotsingh-ca.github.io/real-limits/chromium/#fetch-redirects",
-   "summary": "Chromium 158.0.8127.107: redirects followed by fetch(): 20 redirects. Past that: TypeError: Failed to fetch."
+   "summary": "Chromium 161.0.8219.4: redirects followed by fetch(): 20 redirects. Past that: TypeError: Failed to fetch."
   },
   {
    "id": "chromium.page-redirects",
@@ -392,13 +499,23 @@
    "title": "Redirects followed when opening a page",
    "counts": "Redirects in a row that still end in a page.",
    "unit": "redirects",
-   "version": "158.0.8127.107",
+   "version": "161.0.8219.4",
    "max": 19,
    "silent": false,
    "what_happens": "net::ERR_TOO_MANY_REDIRECTS.",
    "note": "One fewer than fetch(), which follows 20.",
    "changed_between_versions": false,
    "results": [
+    {
+     "version": "161.0.8219.4",
+     "source": "Playwright build",
+     "max": 19,
+     "past_it": {
+      "kind": "error",
+      "what_happens": "net::ERR_TOO_MANY_REDIRECTS."
+     },
+     "measured_on": "2026-12-22"
+    },
     {
      "version": "158.0.8127.107",
      "source": "Playwright build",
@@ -412,7 +529,7 @@
    ],
    "search_words": "err_too_many_redirects redirect loop ERR_TOO_MANY_REDIRECTS",
    "url": "https://navjotsingh-ca.github.io/real-limits/chromium/#page-redirects",
-   "summary": "Chromium 158.0.8127.107: redirects followed when opening a page: 19 redirects. Past that: net::ERR_TOO_MANY_REDIRECTS."
+   "summary": "Chromium 161.0.8219.4: redirects followed when opening a page: 19 redirects. Past that: net::ERR_TOO_MANY_REDIRECTS."
   },
   {
    "id": "chromium.send-beacon-size",
@@ -423,12 +540,22 @@
    "title": "navigator.sendBeacon() size",
    "counts": "Characters of text in one beacon.",
    "unit": "characters",
-   "version": "158.0.8127.107",
+   "version": "161.0.8219.4",
    "max": 65536,
    "silent": false,
    "what_happens": "sendBeacon() returns false and sends nothing.",
    "changed_between_versions": false,
    "results": [
+    {
+     "version": "161.0.8219.4",
+     "source": "Playwright build",
+     "max": 65536,
+     "past_it": {
+      "kind": "error",
+      "what_happens": "sendBeacon() returns false and sends nothing."
+     },
+     "measured_on": "2026-12-22"
+    },
     {
      "version": "158.0.8127.107",
      "source": "Playwright build",
@@ -443,7 +570,7 @@
    ],
    "search_words": "sendbeacon returns false 64kb",
    "url": "https://navjotsingh-ca.github.io/real-limits/chromium/#send-beacon-size",
-   "summary": "Chromium 158.0.8127.107: navigator.sendBeacon() size: 65,536 characters (64 KB). Past that: sendBeacon() returns false and sends nothing."
+   "summary": "Chromium 161.0.8219.4: navigator.sendBeacon() size: 65,536 characters (64 KB). Past that: sendBeacon() returns false and sends nothing."
   },
   {
    "id": "chromium.fetch-keepalive-body-size",
@@ -454,12 +581,22 @@
    "title": "fetch() with keepalive: body size",
    "counts": "Bytes in the body.",
    "unit": "bytes",
-   "version": "158.0.8127.107",
+   "version": "161.0.8219.4",
    "max": 65536,
    "silent": false,
    "what_happens": "TypeError: Failed to fetch.",
    "changed_between_versions": false,
    "results": [
+    {
+     "version": "161.0.8219.4",
+     "source": "Playwright build",
+     "max": 65536,
+     "past_it": {
+      "kind": "error",
+      "what_happens": "TypeError: Failed to fetch."
+     },
+     "measured_on": "2026-12-22"
+    },
     {
      "version": "158.0.8127.107",
      "source": "Playwright build",
@@ -473,7 +610,7 @@
    ],
    "search_words": "fetch keepalive 64kb failed to fetch",
    "url": "https://navjotsingh-ca.github.io/real-limits/chromium/#fetch-keepalive-body-size",
-   "summary": "Chromium 158.0.8127.107: fetch() with keepalive: body size: 65,536 bytes (64 KB). Past that: TypeError: Failed to fetch."
+   "summary": "Chromium 161.0.8219.4: fetch() with keepalive: body size: 65,536 bytes (64 KB). Past that: TypeError: Failed to fetch."
   },
   {
    "id": "chromium.connections-per-host",
@@ -484,12 +621,22 @@
    "title": "Requests at the same time to one host (HTTP/1.1)",
    "counts": "Requests in progress at once.",
    "unit": "requests",
-   "version": "158.0.8127.107",
+   "version": "161.0.8219.4",
    "max": 6,
    "silent": false,
    "what_happens": "No error. Further requests wait in a queue.",
    "changed_between_versions": false,
    "results": [
+    {
+     "version": "161.0.8219.4",
+     "source": "Playwright build",
+     "max": 6,
+     "past_it": {
+      "kind": "timeout",
+      "what_happens": "No error. Further requests wait in a queue."
+     },
+     "measured_on": "2026-12-22"
+    },
     {
      "version": "158.0.8127.107",
      "source": "Playwright build",
@@ -503,7 +650,7 @@
    ],
    "search_words": "max concurrent connections per host 6 requests pending queue",
    "url": "https://navjotsingh-ca.github.io/real-limits/chromium/#connections-per-host",
-   "summary": "Chromium 158.0.8127.107: requests at the same time to one host (HTTP/1.1): 6 requests. Past that: No error. Further requests wait in a queue."
+   "summary": "Chromium 161.0.8219.4: requests at the same time to one host (HTTP/1.1): 6 requests. Past that: No error. Further requests wait in a queue."
   },
   {
    "id": "chromium.websockets-per-host",
@@ -514,12 +661,22 @@
    "title": "Open WebSockets to one host",
    "counts": "Sockets open at once.",
    "unit": "sockets",
-   "version": "158.0.8127.107",
+   "version": "161.0.8219.4",
    "max": 255,
    "silent": false,
    "what_happens": "945 of 1200 sockets failed to open.",
    "changed_between_versions": false,
    "results": [
+    {
+     "version": "161.0.8219.4",
+     "source": "Playwright build",
+     "max": 255,
+     "past_it": {
+      "kind": "error",
+      "what_happens": "945 of 1200 sockets failed to open."
+     },
+     "measured_on": "2026-12-22"
+    },
     {
      "version": "158.0.8127.107",
      "source": "Playwright build",
@@ -533,7 +690,7 @@
    ],
    "search_words": "websocket connection limit insufficient resources ERR_INSUFFICIENT_RESOURCES",
    "url": "https://navjotsingh-ca.github.io/real-limits/chromium/#websockets-per-host",
-   "summary": "Chromium 158.0.8127.107: open WebSockets to one host: 255 sockets. Past that: 945 of 1200 sockets failed to open."
+   "summary": "Chromium 161.0.8219.4: open WebSockets to one host: 255 sockets. Past that: 945 of 1200 sockets failed to open."
   },
   {
    "id": "chromium.resource-timing-entries",
@@ -544,12 +701,22 @@
    "title": "Resource timing entries",
    "counts": "Requests recorded by performance.getEntriesByType('resource').",
    "unit": "entries",
-   "version": "158.0.8127.107",
+   "version": "161.0.8219.4",
    "max": 250,
    "silent": true,
    "what_happens": "No error. Later requests are not recorded.",
    "changed_between_versions": false,
    "results": [
+    {
+     "version": "161.0.8219.4",
+     "source": "Playwright build",
+     "max": 250,
+     "past_it": {
+      "kind": "silent",
+      "what_happens": "No error. Later requests are not recorded."
+     },
+     "measured_on": "2026-12-22"
+    },
     {
      "version": "158.0.8127.107",
      "source": "Playwright build",
@@ -563,7 +730,7 @@
    ],
    "search_words": "performance resource timing buffer full 250",
    "url": "https://navjotsingh-ca.github.io/real-limits/chromium/#resource-timing-entries",
-   "summary": "Chromium 158.0.8127.107: resource timing entries: 250 entries. Past that: No error. Later requests are not recorded."
+   "summary": "Chromium 161.0.8219.4: resource timing entries: 250 entries. Past that: No error. Later requests are not recorded."
   },
   {
    "id": "chromium.history-entries",
@@ -574,12 +741,22 @@
    "title": "Pages in the history",
    "counts": "Largest value of history.length.",
    "unit": "entries",
-   "version": "158.0.8127.107",
+   "version": "161.0.8219.4",
    "max": 50,
    "silent": true,
    "what_happens": "No error. The oldest entry is forgotten.",
    "changed_between_versions": false,
    "results": [
+    {
+     "version": "161.0.8219.4",
+     "source": "Playwright build",
+     "max": 50,
+     "past_it": {
+      "kind": "silent",
+      "what_happens": "No error. The oldest entry is forgotten."
+     },
+     "measured_on": "2026-12-22"
+    },
     {
      "version": "158.0.8127.107",
      "source": "Playwright build",
@@ -593,7 +770,7 @@
    ],
    "search_words": "history.length 50",
    "url": "https://navjotsingh-ca.github.io/real-limits/chromium/#history-entries",
-   "summary": "Chromium 158.0.8127.107: pages in the history: 50 entries. Past that: No error. The oldest entry is forgotten."
+   "summary": "Chromium 161.0.8219.4: pages in the history: 50 entries. Past that: No error. The oldest entry is forgotten."
   },
   {
    "id": "chromium.pushstate-calls-in-a-burst",
@@ -604,13 +781,23 @@
    "title": "history.pushState() calls in a burst",
    "counts": "Calls in one go that still change the address.",
    "unit": "calls",
-   "version": "158.0.8127.107",
+   "version": "161.0.8219.4",
    "max": 200,
    "silent": true,
    "what_happens": "No error. No error in the script: the call does nothing.",
    "note": "Further calls do nothing until some time has passed. Only a console warning says so.",
    "changed_between_versions": false,
    "results": [
+    {
+     "version": "161.0.8219.4",
+     "source": "Playwright build",
+     "max": 200,
+     "past_it": {
+      "kind": "silent",
+      "what_happens": "No error. No error in the script: the call does nothing."
+     },
+     "measured_on": "2026-12-22"
+    },
     {
      "version": "158.0.8127.107",
      "source": "Playwright build",
@@ -624,7 +811,7 @@
    ],
    "search_words": "throttling navigation pushstate replaceState too many calls",
    "url": "https://navjotsingh-ca.github.io/real-limits/chromium/#pushstate-calls-in-a-burst",
-   "summary": "Chromium 158.0.8127.107: history.pushState() calls in a burst: 200 calls. Past that: No error. No error in the script: the call does nothing."
+   "summary": "Chromium 161.0.8219.4: history.pushState() calls in a burst: 200 calls. Past that: No error. No error in the script: the call does nothing."
   },
   {
    "id": "chromium.html-nesting-depth",
@@ -635,12 +822,22 @@
    "title": "Nesting of HTML elements",
    "counts": "Elements inside each other in parsed HTML.",
    "unit": "levels",
-   "version": "158.0.8127.107",
+   "version": "161.0.8219.4",
    "max": 512,
    "silent": true,
    "what_happens": "No error. Only 512 levels were nested, the rest became siblings.",
    "changed_between_versions": false,
    "results": [
+    {
+     "version": "161.0.8219.4",
+     "source": "Playwright build",
+     "max": 512,
+     "past_it": {
+      "kind": "silent",
+      "what_happens": "No error. Only 512 levels were nested, the rest became siblings."
+     },
+     "measured_on": "2026-12-22"
+    },
     {
      "version": "158.0.8127.107",
      "source": "Playwright build",
@@ -654,7 +851,7 @@
    ],
    "search_words": "dom depth limit 512 nested divs flattened",
    "url": "https://navjotsingh-ca.github.io/real-limits/chromium/#html-nesting-depth",
-   "summary": "Chromium 158.0.8127.107: nesting of HTML elements: 512 levels. Past that: No error. Only 512 levels were nested, the rest became siblings."
+   "summary": "Chromium 161.0.8219.4: nesting of HTML elements: 512 levels. Past that: No error. Only 512 levels were nested, the rest became siblings."
   },
   {
    "id": "chromium.iframes-per-page",
@@ -665,12 +862,22 @@
    "title": "iframes on one page",
    "counts": "iframes that get a working window.",
    "unit": "iframes",
-   "version": "158.0.8127.107",
+   "version": "161.0.8219.4",
    "max": 1000,
    "silent": true,
    "what_happens": "No error. The iframe has no window.",
    "changed_between_versions": false,
    "results": [
+    {
+     "version": "161.0.8219.4",
+     "source": "Playwright build",
+     "max": 1000,
+     "past_it": {
+      "kind": "silent",
+      "what_happens": "No error. The iframe has no window."
+     },
+     "measured_on": "2026-12-22"
+    },
     {
      "version": "158.0.8127.107",
      "source": "Playwright build",
@@ -684,7 +891,7 @@
    ],
    "search_words": "max iframes 1000",
    "url": "https://navjotsingh-ca.github.io/real-limits/chromium/#iframes-per-page",
-   "summary": "Chromium 158.0.8127.107: iframes on one page: 1,000 iframes. Past that: No error. The iframe has no window."
+   "summary": "Chromium 161.0.8219.4: iframes on one page: 1,000 iframes. Past that: No error. The iframe has no window."
   },
   {
    "id": "chromium.element-height-px",
@@ -695,12 +902,22 @@
    "title": "Tallest element",
    "counts": "Height in CSS pixels.",
    "unit": "pixels",
-   "version": "158.0.8127.107",
+   "version": "161.0.8219.4",
    "max": 33554428,
    "silent": true,
    "what_happens": "No error. Anything taller is drawn at this height.",
    "changed_between_versions": false,
    "results": [
+    {
+     "version": "161.0.8219.4",
+     "source": "Playwright build",
+     "max": 33554428,
+     "past_it": {
+      "kind": "silent",
+      "what_happens": "No error. Anything taller is drawn at this height."
+     },
+     "measured_on": "2026-12-22"
+    },
     {
      "version": "158.0.8127.107",
      "source": "Playwright build",
@@ -714,7 +931,7 @@
    ],
    "search_words": "max element height virtual scroll list too tall 33554428",
    "url": "https://navjotsingh-ca.github.io/real-limits/chromium/#element-height-px",
-   "summary": "Chromium 158.0.8127.107: tallest element: 33,554,428 pixels. Past that: No error. Anything taller is drawn at this height."
+   "summary": "Chromium 161.0.8219.4: tallest element: 33,554,428 pixels. Past that: No error. Anything taller is drawn at this height."
   },
   {
    "id": "chromium.z-index",
@@ -725,12 +942,22 @@
    "title": "Highest z-index",
    "counts": "The CSS z-index value.",
    "unit": "value",
-   "version": "158.0.8127.107",
+   "version": "161.0.8219.4",
    "max": 2147483647,
    "silent": true,
    "what_happens": "No error. It becomes 2147483647.",
    "changed_between_versions": false,
    "results": [
+    {
+     "version": "161.0.8219.4",
+     "source": "Playwright build",
+     "max": 2147483647,
+     "past_it": {
+      "kind": "silent",
+      "what_happens": "No error. It becomes 2147483647."
+     },
+     "measured_on": "2026-12-22"
+    },
     {
      "version": "158.0.8127.107",
      "source": "Playwright build",
@@ -744,7 +971,7 @@
    ],
    "search_words": "max z-index 2147483647",
    "url": "https://navjotsingh-ca.github.io/real-limits/chromium/#z-index",
-   "summary": "Chromium 158.0.8127.107: highest z-index: 2,147,483,647. Past that: No error. It becomes 2147483647."
+   "summary": "Chromium 161.0.8219.4: highest z-index: 2,147,483,647. Past that: No error. It becomes 2147483647."
   },
   {
    "id": "chromium.canvas-width",
@@ -755,12 +982,22 @@
    "title": "Widest canvas",
    "counts": "Pixels, with a height of 1.",
    "unit": "pixels",
-   "version": "158.0.8127.107",
+   "version": "161.0.8219.4",
    "max": 65535,
    "silent": true,
    "what_happens": "No error. The canvas stays blank.",
    "changed_between_versions": false,
    "results": [
+    {
+     "version": "161.0.8219.4",
+     "source": "Playwright build",
+     "max": 65535,
+     "past_it": {
+      "kind": "silent",
+      "what_happens": "No error. The canvas stays blank."
+     },
+     "measured_on": "2026-12-22"
+    },
     {
      "version": "158.0.8127.107",
      "source": "Playwright build",
@@ -774,7 +1011,7 @@
    ],
    "search_words": "canvas max width blank",
    "url": "https://navjotsingh-ca.github.io/real-limits/chromium/#canvas-width",
-   "summary": "Chromium 158.0.8127.107: widest canvas: 65,535 pixels. Past that: No error. The canvas stays blank."
+   "summary": "Chromium 161.0.8219.4: widest canvas: 65,535 pixels. Past that: No error. The canvas stays blank."
   },
   {
    "id": "chromium.canvas-height",
@@ -785,12 +1022,22 @@
    "title": "Tallest canvas",
    "counts": "Pixels, with a width of 1.",
    "unit": "pixels",
-   "version": "158.0.8127.107",
+   "version": "161.0.8219.4",
    "max": 65535,
    "silent": true,
    "what_happens": "No error. The canvas stays blank.",
    "changed_between_versions": false,
    "results": [
+    {
+     "version": "161.0.8219.4",
+     "source": "Playwright build",
+     "max": 65535,
+     "past_it": {
+      "kind": "silent",
+      "what_happens": "No error. The canvas stays blank."
+     },
+     "measured_on": "2026-12-22"
+    },
     {
      "version": "158.0.8127.107",
      "source": "Playwright build",
@@ -804,7 +1051,7 @@
    ],
    "search_words": "canvas max height blank",
    "url": "https://navjotsingh-ca.github.io/real-limits/chromium/#canvas-height",
-   "summary": "Chromium 158.0.8127.107: tallest canvas: 65,535 pixels. Past that: No error. The canvas stays blank."
+   "summary": "Chromium 161.0.8219.4: tallest canvas: 65,535 pixels. Past that: No error. The canvas stays blank."
   },
   {
    "id": "chromium.canvas-square-side",
@@ -815,12 +1062,22 @@
    "title": "Largest square canvas",
    "counts": "Pixels along one side.",
    "unit": "pixels",
-   "version": "158.0.8127.107",
+   "version": "161.0.8219.4",
    "max": 16384,
    "silent": true,
    "what_happens": "No error. The canvas stays blank.",
    "changed_between_versions": false,
    "results": [
+    {
+     "version": "161.0.8219.4",
+     "source": "Playwright build",
+     "max": 16384,
+     "past_it": {
+      "kind": "silent",
+      "what_happens": "No error. The canvas stays blank."
+     },
+     "measured_on": "2026-12-22"
+    },
     {
      "version": "158.0.8127.107",
      "source": "Playwright build",
@@ -834,7 +1091,7 @@
    ],
    "search_words": "canvas max area 16384 blank export",
    "url": "https://navjotsingh-ca.github.io/real-limits/chromium/#canvas-square-side",
-   "summary": "Chromium 158.0.8127.107: largest square canvas: 16,384 pixels. Past that: No error. The canvas stays blank."
+   "summary": "Chromium 161.0.8219.4: largest square canvas: 16,384 pixels. Past that: No error. The canvas stays blank."
   },
   {
    "id": "chromium.settimeout-delay-ms",
@@ -845,13 +1102,23 @@
    "title": "Longest setTimeout() delay",
    "counts": "Milliseconds. The limit is about 24.8 days.",
    "unit": "milliseconds",
-   "version": "158.0.8127.107",
+   "version": "161.0.8219.4",
    "max": 2147483647,
    "silent": true,
    "what_happens": "No error. It fires immediately.",
    "note": "2,147,483,647 ms is about 24.8 days. One more and it runs straight away.",
    "changed_between_versions": false,
    "results": [
+    {
+     "version": "161.0.8219.4",
+     "source": "Playwright build",
+     "max": 2147483647,
+     "past_it": {
+      "kind": "silent",
+      "what_happens": "No error. It fires immediately."
+     },
+     "measured_on": "2026-12-22"
+    },
     {
      "version": "158.0.8127.107",
      "source": "Playwright build",
@@ -865,7 +1132,7 @@
    ],
    "search_words": "settimeout fires immediately 2147483647 32-bit overflow 24.8 days",
    "url": "https://navjotsingh-ca.github.io/real-limits/chromium/#settimeout-delay-ms",
-   "summary": "Chromium 158.0.8127.107: longest setTimeout() delay: 2,147,483,647 milliseconds (about 24.8 days). Past that: No error. It fires immediately."
+   "summary": "Chromium 161.0.8219.4: longest setTimeout() delay: 2,147,483,647 milliseconds (about 24.8 days). Past that: No error. It fires immediately."
   },
   {
    "id": "chromium.string-length",
@@ -876,12 +1143,22 @@
    "title": "Longest string",
    "counts": "Characters (UTF-16 units).",
    "unit": "characters",
-   "version": "158.0.8127.107",
+   "version": "161.0.8219.4",
    "max": 536870888,
    "silent": false,
    "what_happens": "RangeError: Invalid string length.",
    "changed_between_versions": false,
    "results": [
+    {
+     "version": "161.0.8219.4",
+     "source": "Playwright build",
+     "max": 536870888,
+     "past_it": {
+      "kind": "error",
+      "what_happens": "RangeError: Invalid string length."
+     },
+     "measured_on": "2026-12-22"
+    },
     {
      "version": "158.0.8127.107",
      "source": "Playwright build",
@@ -895,7 +1172,7 @@
    ],
    "search_words": "invalid string length max string size",
    "url": "https://navjotsingh-ca.github.io/real-limits/chromium/#string-length",
-   "summary": "Chromium 158.0.8127.107: longest string: 536,870,888 characters (512 MB). Past that: RangeError: Invalid string length."
+   "summary": "Chromium 161.0.8219.4: longest string: 536,870,888 characters (512 MB). Past that: RangeError: Invalid string length."
   },
   {
    "id": "chromium.get-random-values-bytes",
@@ -906,12 +1183,22 @@
    "title": "crypto.getRandomValues() size",
    "counts": "Bytes in one call.",
    "unit": "bytes",
-   "version": "158.0.8127.107",
+   "version": "161.0.8219.4",
    "max": 65536,
    "silent": false,
    "what_happens": "QuotaExceededError: Failed to execute 'getRandomValues' on 'Crypto': The ArrayBufferView's byte length (65537) exceeds the number of bytes of entropy available via this API (65536).",
    "changed_between_versions": false,
    "results": [
+    {
+     "version": "161.0.8219.4",
+     "source": "Playwright build",
+     "max": 65536,
+     "past_it": {
+      "kind": "error",
+      "what_happens": "QuotaExceededError: Failed to execute 'getRandomValues' on 'Crypto': The ArrayBufferView's byte length (65537) exceeds the number of bytes of entropy available via this API (65536)."
+     },
+     "measured_on": "2026-12-22"
+    },
     {
      "version": "158.0.8127.107",
      "source": "Playwright build",
@@ -925,7 +1212,7 @@
    ],
    "search_words": "quotaexceedederror getrandomvalues 65536",
    "url": "https://navjotsingh-ca.github.io/real-limits/chromium/#get-random-values-bytes",
-   "summary": "Chromium 158.0.8127.107: crypto.getRandomValues() size: 65,536 bytes (64 KB). Past that: QuotaExceededError: Failed to execute 'getRandomValues' on 'Crypto': The ArrayBufferView's byte length (65537) exceeds the number of bytes of entropy available via this API (65536)."
+   "summary": "Chromium 161.0.8219.4: crypto.getRandomValues() size: 65,536 bytes (64 KB). Past that: QuotaExceededError: Failed to execute 'getRandomValues' on 'Crypto': The ArrayBufferView's byte length (65537) exceeds the number of bytes of entropy available via this API (65536)."
   },
   {
    "id": "chromium.spread-arguments",
@@ -936,12 +1223,22 @@
    "title": "Arguments when spreading an array",
    "counts": "Items in Math.max(...array). Depends on how much stack is already in use.",
    "unit": "arguments",
-   "version": "158.0.8127.107",
-   "max": 124579,
+   "version": "161.0.8219.4",
+   "max": 124535,
    "silent": false,
    "what_happens": "RangeError: Maximum call stack size exceeded.",
-   "changed_between_versions": false,
+   "changed_between_versions": true,
    "results": [
+    {
+     "version": "161.0.8219.4",
+     "source": "Playwright build",
+     "max": 124535,
+     "past_it": {
+      "kind": "error",
+      "what_happens": "RangeError: Maximum call stack size exceeded."
+     },
+     "measured_on": "2026-12-22"
+    },
     {
      "version": "158.0.8127.107",
      "source": "Playwright build",
@@ -955,7 +1252,7 @@
    ],
    "search_words": "maximum call stack size exceeded spread push apply",
    "url": "https://navjotsingh-ca.github.io/real-limits/chromium/#spread-arguments",
-   "summary": "Chromium 158.0.8127.107: arguments when spreading an array: 124,579 arguments. Past that: RangeError: Maximum call stack size exceeded."
+   "summary": "Chromium 161.0.8219.4: arguments when spreading an array: 124,535 arguments. Past that: RangeError: Maximum call stack size exceeded."
   },
   {
    "id": "chromium.bigint-bits",
@@ -966,12 +1263,22 @@
    "title": "Largest BigInt",
    "counts": "Bits.",
    "unit": "bits",
-   "version": "158.0.8127.107",
+   "version": "161.0.8219.4",
    "max": 1073741760,
    "silent": false,
    "what_happens": "RangeError: Maximum BigInt size exceeded.",
    "changed_between_versions": false,
    "results": [
+    {
+     "version": "161.0.8219.4",
+     "source": "Playwright build",
+     "max": 1073741760,
+     "past_it": {
+      "kind": "error",
+      "what_happens": "RangeError: Maximum BigInt size exceeded."
+     },
+     "measured_on": "2026-12-22"
+    },
     {
      "version": "158.0.8127.107",
      "source": "Playwright build",
@@ -985,7 +1292,7 @@
    ],
    "search_words": "maximum bigint size exceeded",
    "url": "https://navjotsingh-ca.github.io/real-limits/chromium/#bigint-bits",
-   "summary": "Chromium 158.0.8127.107: largest BigInt: 1,073,741,760 bits. Past that: RangeError: Maximum BigInt size exceeded."
+   "summary": "Chromium 161.0.8219.4: largest BigInt: 1,073,741,760 bits. Past that: RangeError: Maximum BigInt size exceeded."
   },
   {
    "id": "chromium.call-depth",
@@ -996,13 +1303,22 @@
    "title": "Recursion depth",
    "counts": "Calls of a tiny function inside itself. Real functions use more stack, so expect less.",
    "unit": "calls",
-   "version": "158.0.8127.107",
-   "max": 12459,
+   "version": "161.0.8219.4",
+   "max": 18298,
    "silent": false,
    "what_happens": "RangeError: Maximum call stack size exceeded.",
-   "note": "Measured twice: 12,459 and 18,874. The lower one is shown.",
-   "changed_between_versions": false,
+   "changed_between_versions": true,
    "results": [
+    {
+     "version": "161.0.8219.4",
+     "source": "Playwright build",
+     "max": 18298,
+     "past_it": {
+      "kind": "error",
+      "what_happens": "RangeError: Maximum call stack size exceeded."
+     },
+     "measured_on": "2026-12-22"
+    },
     {
      "version": "158.0.8127.107",
      "source": "Playwright build",
@@ -1017,7 +1333,7 @@
    ],
    "search_words": "maximum call stack size exceeded recursion",
    "url": "https://navjotsingh-ca.github.io/real-limits/chromium/#call-depth",
-   "summary": "Chromium 158.0.8127.107: recursion depth: 12,459 calls. Past that: RangeError: Maximum call stack size exceeded."
+   "summary": "Chromium 161.0.8219.4: recursion depth: 18,298 calls. Past that: RangeError: Maximum call stack size exceeded."
   },
   {
    "id": "chromium.map-entries",
@@ -1028,12 +1344,22 @@
    "title": "Entries in a Map",
    "counts": "Entries in one Map.",
    "unit": "entries",
-   "version": "158.0.8127.107",
+   "version": "161.0.8219.4",
    "max": 16777216,
    "silent": false,
    "what_happens": "RangeError: Map maximum size exceeded.",
    "changed_between_versions": false,
    "results": [
+    {
+     "version": "161.0.8219.4",
+     "source": "Playwright build",
+     "max": 16777216,
+     "past_it": {
+      "kind": "error",
+      "what_happens": "RangeError: Map maximum size exceeded."
+     },
+     "measured_on": "2026-12-22"
+    },
     {
      "version": "158.0.8127.107",
      "source": "Playwright build",
@@ -1047,7 +1373,7 @@
    ],
    "search_words": "map maximum size exceeded 16777216",
    "url": "https://navjotsingh-ca.github.io/real-limits/chromium/#map-entries",
-   "summary": "Chromium 158.0.8127.107: entries in a Map: 16,777,216 entries. Past that: RangeError: Map maximum size exceeded."
+   "summary": "Chromium 161.0.8219.4: entries in a Map: 16,777,216 entries. Past that: RangeError: Map maximum size exceeded."
   },
   {
    "id": "chromium.json-parse-nesting",
@@ -1058,12 +1384,19 @@
    "title": "JSON.parse() nesting",
    "counts": "Arrays inside each other, with one number in the innermost.",
    "unit": "levels",
-   "version": "158.0.8127.107",
+   "version": "161.0.8219.4",
    "max": null,
    "silent": false,
    "tested_to": 4194304,
    "changed_between_versions": false,
    "results": [
+    {
+     "version": "161.0.8219.4",
+     "source": "Playwright build",
+     "max": null,
+     "tested_to": 4194304,
+     "measured_on": "2026-12-22"
+    },
     {
      "version": "158.0.8127.107",
      "source": "Playwright build",
@@ -1074,7 +1407,7 @@
    ],
    "search_words": "json nesting depth",
    "url": "https://navjotsingh-ca.github.io/real-limits/chromium/#json-parse-nesting",
-   "summary": "Chromium 158.0.8127.107: no limit found for \"JSON.parse() nesting\", tested up to 4,194,304 levels."
+   "summary": "Chromium 161.0.8219.4: no limit found for \"JSON.parse() nesting\", tested up to 4,194,304 levels."
   }
  ]
 }

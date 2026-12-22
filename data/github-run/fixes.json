@@ -1,0 +1,917 @@
+{
+ "actix.body-size": {
+  "how": "App::new().app_data(web::PayloadConfig::default().limit(10 * 1024 * 1024))",
+  "lang": "rust",
+  "tested_with": 5242880
+ },
+ "actix.json-body-size": {
+  "how": "App::new().app_data(web::JsonConfig::default().limit(10 * 1024 * 1024))",
+  "lang": "rust",
+  "tested_with": 5242880
+ },
+ "actix.text-body-size": {
+  "how": "App::new().app_data(web::PayloadConfig::default().limit(10 * 1024 * 1024))",
+  "lang": "rust",
+  "tested_with": 5242880
+ },
+ "actix.urlencoded-body-size": {
+  "how": "App::new().app_data(web::FormConfig::default().limit(10 * 1024 * 1024))",
+  "lang": "rust",
+  "tested_with": 5242880
+ },
+ "aiohttp-client.redirects": {
+  "how": "session.get(url, max_redirects=50)",
+  "lang": "python",
+  "tested_with": 40
+ },
+ "aiohttp-client.response-header-size": {
+  "how": "aiohttp.ClientSession(max_field_size=65536, max_line_size=65536)",
+  "lang": "python",
+  "tested_with": 50000
+ },
+ "aiohttp.form-text-field-size": {
+  "how": "app = web.Application(client_max_size=10 * 1024 * 1024)",
+  "lang": "python",
+  "tested_with": 5242880
+ },
+ "aiohttp.header-size": {
+  "how": "web.run_app(app, max_field_size=65536)",
+  "lang": "python",
+  "tested_with": 50000
+ },
+ "aiohttp.json-body-size": {
+  "how": "app = web.Application(client_max_size=10 * 1024 * 1024)",
+  "lang": "python",
+  "tested_with": 5242880
+ },
+ "aiohttp.url-length": {
+  "how": "web.run_app(app, max_line_size=65536)",
+  "lang": "python",
+  "tested_with": 50000
+ },
+ "apache.header-count": {
+  "how": "LimitRequestFields 10000",
+  "lang": "apache",
+  "tested_with": 2000
+ },
+ "apache.header-size": {
+  "how": "LimitRequestFieldSize 262144",
+  "lang": "apache",
+  "tested_with": 60000
+ },
+ "apache.requests-per-connection": {
+  "how": "MaxKeepAliveRequests 0  # 0 means no limit",
+  "lang": "apache",
+  "tested_with": 3000
+ },
+ "apache.response-header-size": {
+  "how": "ProxyPass \"/\" \"http://127.0.0.1:3000/\" responsefieldsize=262144",
+  "lang": "apache",
+  "tested_with": 60000
+ },
+ "apache.url-length": {
+  "how": "LimitRequestLine 262144",
+  "lang": "apache",
+  "tested_with": 60000
+ },
+ "axios.redirects": {
+  "how": "axios.get(url, { maxRedirects: 50 })",
+  "lang": "js",
+  "tested_with": 40
+ },
+ "axios.response-header-size": {
+  "how": "node --max-http-header-size=65536 app.js",
+  "lang": "sh",
+  "tested_with": 50000
+ },
+ "axum.body-size": {
+  "how": "let app = app.layer(axum::extract::DefaultBodyLimit::max(10 * 1024 * 1024));",
+  "lang": "rust",
+  "tested_with": 5242880
+ },
+ "axum.file-size": {
+  "how": "let app = app.layer(axum::extract::DefaultBodyLimit::max(10 * 1024 * 1024));",
+  "lang": "rust",
+  "tested_with": 5242880
+ },
+ "axum.json-body-size": {
+  "how": "let app = app.layer(axum::extract::DefaultBodyLimit::max(10 * 1024 * 1024));",
+  "lang": "rust",
+  "tested_with": 5242880
+ },
+ "axum.text-body-size": {
+  "how": "let app = app.layer(axum::extract::DefaultBodyLimit::max(10 * 1024 * 1024));",
+  "lang": "rust",
+  "tested_with": 5242880
+ },
+ "axum.urlencoded-body-size": {
+  "how": "let app = app.layer(axum::extract::DefaultBodyLimit::max(10 * 1024 * 1024));",
+  "lang": "rust",
+  "tested_with": 5242880
+ },
+ "bcrypt-npm.password-bytes": {
+  "how": "import { createHash } from 'node:crypto';\nbcrypt.hash(createHash('sha256').update(password).digest('base64'), 12)  // and the same for compare()",
+  "lang": "js",
+  "tested_with": 200
+ },
+ "bcrypt-pypi.password-bytes": {
+  "how": "import base64, hashlib\nready = base64.b64encode(hashlib.sha256(password).digest())\nbcrypt.hashpw(ready, bcrypt.gensalt())  # and the same before checkpw()",
+  "lang": "python",
+  "tested_with": 200
+ },
+ "bcryptjs-npm.password-bytes": {
+  "how": "import { createHash } from 'node:crypto';\nbcrypt.hash(createHash('sha256').update(password).digest('base64'), 12)  // and the same for compare()",
+  "lang": "js",
+  "tested_with": 200
+ },
+ "bottle.json-body-size": {
+  "how": "bottle.BaseRequest.MEMFILE_MAX = 10 * 1024 * 1024",
+  "lang": "python",
+  "tested_with": 5242880
+ },
+ "bottle.urlencoded-body-size": {
+  "how": "bottle.BaseRequest.MEMFILE_MAX = 10 * 1024 * 1024",
+  "lang": "python",
+  "tested_with": 5242880
+ },
+ "busboy.field-value-size": {
+  "how": "busboy({ headers: req.headers, limits: { fieldSize: 10 * 1024 * 1024 } })",
+  "lang": "js",
+  "tested_with": 5242880
+ },
+ "caddy.header-size": {
+  "how": "{\n\tservers {\n\t\tmax_header_size 1MB\n\t}\n}",
+  "lang": "caddyfile",
+  "tested_with": 100000
+ },
+ "caddy.headers-total": {
+  "how": "{\n\tservers {\n\t\tmax_header_size 1MB\n\t}\n}",
+  "lang": "caddyfile",
+  "tested_with": 100000
+ },
+ "caddy.url-length": {
+  "how": "{\n\tservers {\n\t\tmax_header_size 1MB\n\t}\n}",
+  "lang": "caddyfile",
+  "tested_with": 100000
+ },
+ "curl.redirects": {
+  "how": "curl -L --max-redirs 100 https://example.com",
+  "lang": "sh",
+  "tested_with": 80
+ },
+ "django.body-size": {
+  "how": "DATA_UPLOAD_MAX_MEMORY_SIZE = 10 * 1024 * 1024  # settings.py",
+  "lang": "python",
+  "tested_with": 5242880
+ },
+ "django.form-fields": {
+  "how": "DATA_UPLOAD_MAX_NUMBER_FIELDS = 10000  # settings.py",
+  "lang": "python",
+  "tested_with": 5000
+ },
+ "django.form-files": {
+  "how": "DATA_UPLOAD_MAX_NUMBER_FILES = 1000  # settings.py",
+  "lang": "python",
+  "tested_with": 500
+ },
+ "etcd.operations-per-transaction": {
+  "how": "etcd --max-txn-ops 1000",
+  "lang": "sh",
+  "tested_with": 500
+ },
+ "etcd.value-size": {
+  "how": "etcd --max-request-bytes 10485760",
+  "lang": "sh",
+  "tested_with": 5242880
+ },
+ "express.json-body-size": {
+  "how": "app.use(express.json({ limit: '10mb' }));",
+  "lang": "js",
+  "tested_with": 5242880
+ },
+ "express.raw-body-size": {
+  "how": "app.use(express.raw({ limit: '10mb' }));",
+  "lang": "js",
+  "tested_with": 5242880
+ },
+ "express.text-body-size": {
+  "how": "app.use(express.text({ limit: '10mb' }));",
+  "lang": "js",
+  "tested_with": 5242880
+ },
+ "express.urlencoded-body-size": {
+  "how": "app.use(express.urlencoded({ extended: false, limit: '10mb' }));",
+  "lang": "js",
+  "tested_with": 5242880
+ },
+ "express.urlencoded-fields": {
+  "how": "app.use(express.urlencoded({ extended: false, parameterLimit: 10000 }));",
+  "lang": "js",
+  "tested_with": 5000
+ },
+ "fastapi.form-fields": {
+  "how": "form = await request.form(max_fields=10000)",
+  "lang": "python",
+  "tested_with": 5000
+ },
+ "fastapi.form-files": {
+  "how": "form = await request.form(max_files=10000)",
+  "lang": "python",
+  "tested_with": 3000
+ },
+ "fastapi.form-text-field-size": {
+  "how": "form = await request.form(max_part_size=10 * 1024 * 1024)",
+  "lang": "python",
+  "tested_with": 5242880
+ },
+ "fastify.json-body-size": {
+  "how": "const app = fastify({ bodyLimit: 10 * 1024 * 1024 });",
+  "lang": "js",
+  "tested_with": 5242880
+ },
+ "fastify.route-parameter-length": {
+  "how": "const app = fastify({ routerOptions: { maxParamLength: 500 } });",
+  "lang": "js",
+  "tested_with": 400
+ },
+ "flask.form-parts": {
+  "how": "app.config['MAX_FORM_PARTS'] = 10000",
+  "lang": "python",
+  "tested_with": 5000
+ },
+ "flask.form-text-field-size": {
+  "how": "app.config['MAX_FORM_MEMORY_SIZE'] = 10 * 1024 * 1024",
+  "lang": "python",
+  "tested_with": 5242880
+ },
+ "formidable.field-total-size": {
+  "how": "formidable({ maxFieldsSize: 50 * 1024 * 1024 })",
+  "lang": "js",
+  "tested_with": 31457280
+ },
+ "formidable.fields": {
+  "how": "formidable({ maxFields: 10000 })",
+  "lang": "js",
+  "tested_with": 5000
+ },
+ "formidable.file-size": {
+  "how": "formidable({ maxFileSize: 500 * 1024 * 1024, maxTotalFileSize: 500 * 1024 * 1024 })",
+  "lang": "js",
+  "tested_with": 262144000
+ },
+ "go.scanner-line-bytes": {
+  "how": "scanner.Buffer(nil, 10*1024*1024)  // before the first Scan()",
+  "lang": "go",
+  "tested_with": 5242880
+ },
+ "got.redirects": {
+  "how": "got(url, { maxRedirects: 50 })",
+  "lang": "js",
+  "tested_with": 40
+ },
+ "got.response-header-size": {
+  "how": "node --max-http-header-size=65536 app.js",
+  "lang": "sh",
+  "tested_with": 50000
+ },
+ "grpc-node.answer-message-size": {
+  "how": "new Client(address, credentials, { 'grpc.max_receive_message_length': 50 * 1024 * 1024 })",
+  "lang": "js",
+  "tested_with": 20971520
+ },
+ "grpc-node.request-message-size": {
+  "how": "new grpc.Server({ 'grpc.max_receive_message_length': 50 * 1024 * 1024 })",
+  "lang": "js",
+  "tested_with": 20971520
+ },
+ "grpc-python.answer-message-size": {
+  "how": "grpc.insecure_channel(target, options=[('grpc.max_receive_message_length', 50 * 1024 * 1024)])",
+  "lang": "python",
+  "tested_with": 20971520
+ },
+ "grpc-python.metadata-size": {
+  "how": "grpc.server(pool, options=[('grpc.max_metadata_size', 1024 * 1024), ('grpc.absolute_max_metadata_size', 1024 * 1024)])",
+  "lang": "python",
+  "tested_with": 100000
+ },
+ "grpc-python.request-message-size": {
+  "how": "grpc.server(pool, options=[('grpc.max_receive_message_length', 50 * 1024 * 1024)])",
+  "lang": "python",
+  "tested_with": 20971520
+ },
+ "gunicorn.header-count": {
+  "how": "gunicorn --limit-request-fields 1000 app:app",
+  "lang": "sh",
+  "tested_with": 500
+ },
+ "gunicorn.header-size": {
+  "how": "gunicorn --limit-request-field_size 65536 app:app",
+  "lang": "sh",
+  "tested_with": 60000
+ },
+ "gunicorn.url-length": {
+  "how": "gunicorn --limit-request-line 0 app:app  # 0 means no limit",
+  "lang": "sh",
+  "tested_with": 60000
+ },
+ "h2o.body-size": {
+  "how": "limit-request-body: 107374182400",
+  "lang": "yaml",
+  "tested_with": 1178599424
+ },
+ "hapi.json-body-size": {
+  "how": "options: { payload: { maxBytes: 10485760 } }  // on the route",
+  "lang": "js",
+  "tested_with": 5242880
+ },
+ "haproxy.header-count": {
+  "how": "global\n  tune.bufsize 262144\n  tune.http.maxhdr 5000",
+  "lang": "haproxy",
+  "tested_with": 1000
+ },
+ "haproxy.header-size": {
+  "how": "global\n  tune.bufsize 262144",
+  "lang": "haproxy",
+  "tested_with": 60000
+ },
+ "haproxy.headers-total": {
+  "how": "global\n  tune.bufsize 262144",
+  "lang": "haproxy",
+  "tested_with": 100000
+ },
+ "haproxy.response-header-size": {
+  "how": "global\n  tune.bufsize 262144",
+  "lang": "haproxy",
+  "tested_with": 60000
+ },
+ "haproxy.url-length": {
+  "how": "global\n  tune.bufsize 262144",
+  "lang": "haproxy",
+  "tested_with": 60000
+ },
+ "httpx.redirects": {
+  "how": "httpx.Client(follow_redirects=True, max_redirects=100)",
+  "lang": "python",
+  "tested_with": 80
+ },
+ "kestrel.body-size": {
+  "how": "builder.WebHost.ConfigureKestrel(o =>\n    o.Limits.MaxRequestBodySize = 1L << 30);",
+  "lang": "csharp",
+  "tested_with": 104857600
+ },
+ "kestrel.form-field-name-length": {
+  "how": "builder.Services.Configure<FormOptions>(o =>\n    o.KeyLengthLimit = 65536);",
+  "lang": "csharp",
+  "tested_with": 10000
+ },
+ "kestrel.form-fields": {
+  "how": "builder.Services.Configure<FormOptions>(o =>\n    o.ValueCountLimit = 10000);",
+  "lang": "csharp",
+  "tested_with": 5000
+ },
+ "kestrel.form-value-size": {
+  "how": "builder.Services.Configure<FormOptions>(o =>\n    o.ValueLengthLimit = 100 << 20);",
+  "lang": "csharp",
+  "tested_with": 20971520
+ },
+ "kestrel.header-count": {
+  "how": "builder.WebHost.ConfigureKestrel(o =>\n    o.Limits.MaxRequestHeaderCount = 1000);",
+  "lang": "csharp",
+  "tested_with": 500
+ },
+ "kestrel.header-size": {
+  "how": "builder.WebHost.ConfigureKestrel(o =>\n    o.Limits.MaxRequestHeadersTotalSize = 1 << 20);",
+  "lang": "csharp",
+  "tested_with": 500000
+ },
+ "kestrel.headers-total": {
+  "how": "builder.WebHost.ConfigureKestrel(o =>\n    o.Limits.MaxRequestHeadersTotalSize = 1 << 20);",
+  "lang": "csharp",
+  "tested_with": 300000
+ },
+ "kestrel.json-nesting": {
+  "how": "builder.Services.ConfigureHttpJsonOptions(o =>\n    o.SerializerOptions.MaxDepth = 500);",
+  "lang": "csharp",
+  "tested_with": 200
+ },
+ "kestrel.url-length": {
+  "how": "builder.WebHost.ConfigureKestrel(o =>\n    o.Limits.MaxRequestLineSize = 65536);",
+  "lang": "csharp",
+  "tested_with": 50000
+ },
+ "koa-bodyparser.json-body-size": {
+  "how": "app.use(bodyParser({ jsonLimit: '10mb' }));",
+  "lang": "js",
+  "tested_with": 5242880
+ },
+ "koa-bodyparser.urlencoded-body-size": {
+  "how": "app.use(bodyParser({ formLimit: '10mb' }));",
+  "lang": "js",
+  "tested_with": 5242880
+ },
+ "kubernetes.kubectl-apply-size": {
+  "how": "kubectl apply --server-side -f file.yaml",
+  "lang": "shell",
+  "tested_with": 900000
+ },
+ "lighttpd.header-size": {
+  "how": "server.max-request-field-size = 65535",
+  "lang": "lighttpd",
+  "tested_with": 40000
+ },
+ "lighttpd.headers-total": {
+  "how": "server.max-request-field-size = 65535",
+  "lang": "lighttpd",
+  "tested_with": 40000
+ },
+ "lighttpd.url-length": {
+  "how": "server.max-request-field-size = 65535",
+  "lang": "lighttpd",
+  "tested_with": 40000
+ },
+ "memcached.ttl-seconds": {
+  "how": "expires = int(time.time()) + 60 * 86400  # past 30 days, send a date instead of a number of seconds",
+  "lang": "python",
+  "tested_with": 5184000
+ },
+ "memcached.value-size": {
+  "how": "memcached -I 8m",
+  "lang": "sh",
+  "tested_with": 5242880
+ },
+ "multer.field-value-size": {
+  "how": "multer({ limits: { fieldSize: 10 * 1024 * 1024 } })",
+  "lang": "js",
+  "tested_with": 5242880
+ },
+ "mysql.connections": {
+  "how": "[mysqld]\nmax_connections = 500",
+  "lang": "ini",
+  "tested_with": 400
+ },
+ "mysql.group-concat-length": {
+  "how": "SET SESSION group_concat_max_len = 1000000;",
+  "lang": "sql",
+  "tested_with": 500000
+ },
+ "mysql.query-size": {
+  "how": "[mysqld]\nmax_allowed_packet = 256M",
+  "lang": "ini",
+  "tested_with": 104857600
+ },
+ "nats.message-size": {
+  "how": "max_payload: 8MB  # nats-server.conf",
+  "lang": "conf",
+  "tested_with": 5242880
+ },
+ "nestjs.json-body-size": {
+  "how": "const app = await NestFactory.create<NestExpressApplication>(AppModule);\napp.useBodyParser('json', { limit: '10mb' });",
+  "lang": "ts",
+  "tested_with": 5242880
+ },
+ "nestjs.urlencoded-body-size": {
+  "how": "const app = await NestFactory.create<NestExpressApplication>(AppModule);\napp.useBodyParser('urlencoded', { limit: '10mb', extended: true });",
+  "lang": "ts",
+  "tested_with": 5242880
+ },
+ "nestjs.urlencoded-fields": {
+  "how": "const app = await NestFactory.create<NestExpressApplication>(AppModule);\napp.useBodyParser('urlencoded', { extended: true, parameterLimit: 10000 });",
+  "lang": "ts",
+  "tested_with": 5000
+ },
+ "nginx.body-size": {
+  "how": "client_max_body_size 100m;  # 0 means no limit",
+  "lang": "nginx",
+  "tested_with": 52428800
+ },
+ "nginx.header-size": {
+  "how": "large_client_header_buffers 8 256k;",
+  "lang": "nginx",
+  "tested_with": 60000
+ },
+ "nginx.headers-total": {
+  "how": "large_client_header_buffers 8 256k;",
+  "lang": "nginx",
+  "tested_with": 200000
+ },
+ "nginx.requests-per-connection": {
+  "how": "keepalive_requests 100000;",
+  "lang": "nginx",
+  "tested_with": 3000
+ },
+ "nginx.response-header-size": {
+  "how": "proxy_buffer_size 256k;\nproxy_buffers 8 256k;\nproxy_busy_buffers_size 512k;",
+  "lang": "nginx",
+  "tested_with": 60000
+ },
+ "nginx.url-length": {
+  "how": "large_client_header_buffers 8 256k;",
+  "lang": "nginx",
+  "tested_with": 60000
+ },
+ "node-fetch-builtin.response-header-size": {
+  "how": "node --max-http-header-size=65536 app.js",
+  "lang": "sh",
+  "tested_with": 50000
+ },
+ "node-fetch.redirects": {
+  "how": "fetch(url, { follow: 50 })",
+  "lang": "js",
+  "tested_with": 40
+ },
+ "node-fetch.response-header-size": {
+  "how": "node --max-http-header-size=65536 app.js",
+  "lang": "sh",
+  "tested_with": 50000
+ },
+ "node-http-get.response-header-size": {
+  "how": "http.get(url, { maxHeaderSize: 65536 }, callback);",
+  "lang": "js",
+  "tested_with": 50000
+ },
+ "node.exec-output-bytes": {
+  "how": "exec(command, { maxBuffer: 50 * 1024 * 1024 }, callback);",
+  "lang": "js",
+  "tested_with": 10485760
+ },
+ "node.header-size": {
+  "how": "node --max-http-header-size=65536 server.js",
+  "lang": "sh",
+  "tested_with": 50000
+ },
+ "node.headers-total": {
+  "how": "node --max-http-header-size=65536 server.js",
+  "lang": "sh",
+  "tested_with": 50000
+ },
+ "node.json-whole-number": {
+  "how": "const id = '9007199254740995000';  // send big IDs as strings, or read them with BigInt",
+  "lang": "js",
+  "tested_with": 9007199254740995000
+ },
+ "node.settimeout-delay-ms": {
+  "how": "const wait = (ms) => ms > 2147483647\n  ? new Promise((r) => setTimeout(r, 2147483647)).then(() => wait(ms - 2147483647))\n  : new Promise((r) => setTimeout(r, ms));",
+  "lang": "js",
+  "tested_with": 3000000000
+ },
+ "node.url-length": {
+  "how": "node --max-http-header-size=65536 server.js",
+  "lang": "sh",
+  "tested_with": 50000
+ },
+ "opensearch.aggregation-buckets": {
+  "how": "PUT /_cluster/settings\n{ \"persistent\": { \"search.max_buckets\": 200000 } }",
+  "lang": "json",
+  "tested_with": 150000
+ },
+ "opensearch.bool-clauses": {
+  "how": "PUT /_cluster/settings\n{ \"persistent\": { \"indices.query.bool.max_clause_count\": 5000 } }",
+  "lang": "json",
+  "tested_with": 4000
+ },
+ "opensearch.field-nesting": {
+  "how": "PUT /my-index/_settings\n{ \"index.mapping.depth.limit\": 50 }",
+  "lang": "json",
+  "tested_with": 40
+ },
+ "opensearch.fields-per-index": {
+  "how": "PUT /my-index/_settings\n{ \"index.mapping.total_fields.limit\": 5000 }",
+  "lang": "json",
+  "tested_with": 4000
+ },
+ "opensearch.inner-hits-window": {
+  "how": "PUT /my-index/_settings\n{ \"index.max_inner_result_window\": 1000 }",
+  "lang": "json",
+  "tested_with": 800
+ },
+ "opensearch.nested-fields-per-index": {
+  "how": "PUT /my-index/_settings\n{ \"index.mapping.nested_fields.limit\": 200 }",
+  "lang": "json",
+  "tested_with": 150
+ },
+ "opensearch.nested-objects-per-document": {
+  "how": "PUT /my-index/_settings\n{ \"index.mapping.nested_objects.limit\": 50000 }",
+  "lang": "json",
+  "tested_with": 30000
+ },
+ "opensearch.regex-length": {
+  "how": "PUT /my-index/_settings\n{ \"index.max_regex_length\": 5000 }",
+  "lang": "json",
+  "tested_with": 4000
+ },
+ "opensearch.result-window": {
+  "how": "PUT /my-index/_settings\n{ \"index.max_result_window\": 50000 }",
+  "lang": "json",
+  "tested_with": 40000
+ },
+ "opensearch.terms-per-query": {
+  "how": "PUT /my-index/_settings\n{ \"index.max_terms_count\": 200000 }",
+  "lang": "json",
+  "tested_with": 150000
+ },
+ "php-file-get-contents.redirects": {
+  "how": "$context = stream_context_create(['http' => ['max_redirects' => 100]]);\nfile_get_contents($url, false, $context);",
+  "lang": "php",
+  "tested_with": 80
+ },
+ "php.files-per-request": {
+  "how": "max_file_uploads = 200  ; php.ini",
+  "lang": "ini",
+  "tested_with": 100
+ },
+ "php.form-array-nesting": {
+  "how": "max_input_nesting_level = 200  ; php.ini",
+  "lang": "ini",
+  "tested_with": 100
+ },
+ "php.form-fields": {
+  "how": "max_input_vars = 10000  ; php.ini",
+  "lang": "ini",
+  "tested_with": 5000
+ },
+ "php.json-decode-depth": {
+  "how": "json_decode($text, true, 5000);",
+  "lang": "php",
+  "tested_with": 2000
+ },
+ "php.json-encode-depth": {
+  "how": "json_encode($data, 0, 5000);",
+  "lang": "php",
+  "tested_with": 2000
+ },
+ "php.memory-one-string-bytes": {
+  "how": "memory_limit = 512M  ; php.ini",
+  "lang": "ini",
+  "tested_with": 314572800
+ },
+ "php.password-hash-bytes": {
+  "how": "password_hash(base64_encode(hash('sha256', $password, true)), PASSWORD_BCRYPT);  // and the same for password_verify()",
+  "lang": "php",
+  "tested_with": 200
+ },
+ "php.post-body-size": {
+  "how": "post_max_size = 64M  ; php.ini",
+  "lang": "ini",
+  "tested_with": 20971520
+ },
+ "php.upload-file-size": {
+  "how": "upload_max_filesize = 32M  ; php.ini\npost_max_size = 64M  ; must be at least as big",
+  "lang": "ini",
+  "tested_with": 20971520
+ },
+ "postfix.message-size": {
+  "how": "message_size_limit = 52428800  # main.cf",
+  "lang": "ini",
+  "tested_with": 31457280
+ },
+ "postgresql.connections": {
+  "how": "max_connections = 300  # postgresql.conf, needs a restart",
+  "lang": "ini",
+  "tested_with": 250
+ },
+ "postgresql.indexed-text-length": {
+  "how": "CREATE UNIQUE INDEX ON t (sha256(token::bytea));",
+  "lang": "sql",
+  "tested_with": 100000
+ },
+ "python.csv-field-size": {
+  "how": "csv.field_size_limit(10 * 1024 * 1024)",
+  "lang": "python",
+  "tested_with": 5242880
+ },
+ "python.int-text-digits": {
+  "how": "sys.set_int_max_str_digits(0)  # 0 means no limit",
+  "lang": "python",
+  "tested_with": 50000
+ },
+ "python.recursion-depth": {
+  "how": "sys.setrecursionlimit(10000)",
+  "lang": "python",
+  "tested_with": 5000
+ },
+ "qs.array-index": {
+  "how": "qs.parse(text, { arrayLimit: 1000 })",
+  "lang": "js",
+  "tested_with": 500
+ },
+ "qs.array-items": {
+  "how": "qs.parse(text, { arrayLimit: 1000 })",
+  "lang": "js",
+  "tested_with": 500
+ },
+ "qs.object-depth": {
+  "how": "qs.parse(text, { depth: 20 })",
+  "lang": "js",
+  "tested_with": 15
+ },
+ "qs.parameters": {
+  "how": "qs.parse(text, { parameterLimit: 10000 })",
+  "lang": "js",
+  "tested_with": 5000
+ },
+ "quart.json-body-size": {
+  "how": "app.config['MAX_CONTENT_LENGTH'] = 100 * 1024 * 1024",
+  "lang": "python",
+  "tested_with": 31457280
+ },
+ "rabbitmq.channels-per-connection": {
+  "how": "channel_max = 2047  # rabbitmq.conf",
+  "lang": "ini",
+  "tested_with": 1000
+ },
+ "rabbitmq.message-size": {
+  "how": "max_message_size = 134217728  # rabbitmq.conf",
+  "lang": "ini",
+  "tested_with": 52428800
+ },
+ "requests.redirects": {
+  "how": "session = requests.Session()\nsession.max_redirects = 100",
+  "lang": "python",
+  "tested_with": 80
+ },
+ "rocket.body-size": {
+  "how": "# Rocket.toml\n[default.limits]\nbytes = \"10 MiB\"",
+  "lang": "toml",
+  "tested_with": 5242880
+ },
+ "rocket.json-body-size": {
+  "how": "# Rocket.toml\n[default.limits]\njson = \"10 MiB\"",
+  "lang": "toml",
+  "tested_with": 5242880
+ },
+ "rocket.text-body-size": {
+  "how": "# Rocket.toml\n[default.limits]\nstring = \"10 MiB\"",
+  "lang": "toml",
+  "tested_with": 5242880
+ },
+ "rocket.urlencoded-body-size": {
+  "how": "# Rocket.toml\n[default.limits]\nform = \"10 MiB\"",
+  "lang": "toml",
+  "tested_with": 5242880
+ },
+ "ruby.json-generate-nesting": {
+  "how": "JSON.generate(data, max_nesting: 1000)  # false means no limit",
+  "lang": "ruby",
+  "tested_with": 500
+ },
+ "ruby.json-nesting": {
+  "how": "JSON.parse(text, max_nesting: 1000)  # false means no limit",
+  "lang": "ruby",
+  "tested_with": 500
+ },
+ "socket.io.message-size": {
+  "how": "const io = new Server(server, { maxHttpBufferSize: 1e8 });",
+  "lang": "js",
+  "tested_with": 5000000
+ },
+ "squid.headers-total": {
+  "how": "request_header_max_size 256 KB",
+  "lang": "squid",
+  "tested_with": 200000
+ },
+ "superagent.redirects": {
+  "how": "superagent.get(url).redirects(50)",
+  "lang": "js",
+  "tested_with": 40
+ },
+ "superagent.response-header-size": {
+  "how": "node --max-http-header-size=65536 app.js",
+  "lang": "sh",
+  "tested_with": 50000
+ },
+ "tomcat.form-body-size": {
+  "how": "<Connector port=\"8080\" protocol=\"HTTP/1.1\"\n           maxPostSize=\"10485760\" />",
+  "lang": "xml",
+  "tested_with": 5242880
+ },
+ "tomcat.form-fields": {
+  "how": "<Connector port=\"8080\" protocol=\"HTTP/1.1\"\n           maxParameterCount=\"50000\" />",
+  "lang": "xml",
+  "tested_with": 20000
+ },
+ "tomcat.header-size": {
+  "how": "<Connector port=\"8080\" protocol=\"HTTP/1.1\"\n           maxHttpRequestHeaderSize=\"65536\" />",
+  "lang": "xml",
+  "tested_with": 50000
+ },
+ "tomcat.headers-total": {
+  "how": "<Connector port=\"8080\" protocol=\"HTTP/1.1\"\n           maxHttpRequestHeaderSize=\"65536\" />",
+  "lang": "xml",
+  "tested_with": 50000
+ },
+ "tomcat.url-length": {
+  "how": "<Connector port=\"8080\" protocol=\"HTTP/1.1\"\n           maxHttpRequestHeaderSize=\"65536\" />",
+  "lang": "xml",
+  "tested_with": 50000
+ },
+ "tornado.header-size": {
+  "how": "app.listen(8888, max_header_size=1 << 20)",
+  "lang": "python",
+  "tested_with": 500000
+ },
+ "tornado.headers-total": {
+  "how": "app.listen(8888, max_header_size=1 << 20)",
+  "lang": "python",
+  "tested_with": 500000
+ },
+ "tornado.url-length": {
+  "how": "app.listen(8888, max_header_size=1 << 20)",
+  "lang": "python",
+  "tested_with": 500000
+ },
+ "traefik.header-size": {
+  "how": "entryPoints:\n  web:\n    address: \":80\"\n    http:\n      maxHeaderBytes: 4194304",
+  "lang": "yaml",
+  "tested_with": 1500000
+ },
+ "traefik.headers-total": {
+  "how": "entryPoints:\n  web:\n    address: \":80\"\n    http:\n      maxHeaderBytes: 4194304",
+  "lang": "yaml",
+  "tested_with": 1500000
+ },
+ "traefik.url-length": {
+  "how": "entryPoints:\n  web:\n    address: \":80\"\n    http:\n      maxHeaderBytes: 4194304",
+  "lang": "yaml",
+  "tested_with": 1500000
+ },
+ "urllib3.redirects": {
+  "how": "urllib3.request('GET', url, retries=urllib3.Retry(redirect=50, total=50))",
+  "lang": "python",
+  "tested_with": 40
+ },
+ "uvicorn-h11.header-size": {
+  "how": "uvicorn --h11-max-incomplete-event-size 1048576 app:app",
+  "lang": "sh",
+  "tested_with": 500000
+ },
+ "uvicorn-h11.headers-total": {
+  "how": "uvicorn --h11-max-incomplete-event-size 1048576 app:app",
+  "lang": "sh",
+  "tested_with": 500000
+ },
+ "uvicorn-h11.url-length": {
+  "how": "uvicorn --h11-max-incomplete-event-size 1048576 app:app",
+  "lang": "sh",
+  "tested_with": 500000
+ },
+ "uwsgi.header-size": {
+  "how": "uwsgi --buffer-size 65535",
+  "lang": "sh",
+  "tested_with": 50000
+ },
+ "uwsgi.url-length": {
+  "how": "uwsgi --buffer-size 65535",
+  "lang": "sh",
+  "tested_with": 20000
+ },
+ "varnish.header-count": {
+  "how": "varnishd -p http_req_hdr_len=256k -p http_req_size=512k \\\n  -p http_resp_hdr_len=256k -p http_resp_size=512k \\\n  -p workspace_client=2m -p workspace_backend=2m -p http_max_hdr=1024",
+  "lang": "sh",
+  "tested_with": 500
+ },
+ "varnish.header-size": {
+  "how": "varnishd -p http_req_hdr_len=256k -p http_req_size=512k \\\n  -p http_resp_hdr_len=256k -p http_resp_size=512k \\\n  -p workspace_client=2m -p workspace_backend=2m -p http_max_hdr=1024",
+  "lang": "sh",
+  "tested_with": 60000
+ },
+ "varnish.headers-total": {
+  "how": "varnishd -p http_req_hdr_len=256k -p http_req_size=512k \\\n  -p http_resp_hdr_len=256k -p http_resp_size=512k \\\n  -p workspace_client=2m -p workspace_backend=2m -p http_max_hdr=1024",
+  "lang": "sh",
+  "tested_with": 200000
+ },
+ "varnish.response-header-size": {
+  "how": "varnishd -p http_req_hdr_len=256k -p http_req_size=512k \\\n  -p http_resp_hdr_len=256k -p http_resp_size=512k \\\n  -p workspace_client=2m -p workspace_backend=2m -p http_max_hdr=1024",
+  "lang": "sh",
+  "tested_with": 60000
+ },
+ "varnish.url-length": {
+  "how": "varnishd -p http_req_hdr_len=256k -p http_req_size=512k \\\n  -p http_resp_hdr_len=256k -p http_resp_size=512k \\\n  -p workspace_client=2m -p workspace_backend=2m -p http_max_hdr=1024",
+  "lang": "sh",
+  "tested_with": 60000
+ },
+ "waitress.header-size": {
+  "how": "waitress.serve(app, max_request_header_size=1 << 20)",
+  "lang": "python",
+  "tested_with": 500000
+ },
+ "waitress.headers-total": {
+  "how": "waitress.serve(app, max_request_header_size=1 << 20)",
+  "lang": "python",
+  "tested_with": 500000
+ },
+ "waitress.url-length": {
+  "how": "waitress.serve(app, max_request_header_size=1 << 20)",
+  "lang": "python",
+  "tested_with": 500000
+ },
+ "wget.redirects": {
+  "how": "wget --max-redirect=100 https://example.com",
+  "lang": "sh",
+  "tested_with": 80
+ },
+ "ws.message-size": {
+  "how": "new WebSocketServer({ port: 8080, maxPayload: 500 * 1024 * 1024 })",
+  "lang": "js",
+  "tested_with": 157286400
+ }
+}

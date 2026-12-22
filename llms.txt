@@ -1,6 +1,6 @@
 # Real Limits
 
-> The limits software really has by default, found by running it until it breaks. 997 measurements of 777 limits in 112 programs, each with the exact number, what happens one step past it, and often a tested fix. Data is CC0: use it freely.
+> The limits software really has by default, found by running it until it breaks. 1062 measurements of 777 limits in 112 programs, each with the exact number, what happens one step past it, and often a tested fix. Data is CC0: use it freely.
 
 Use this when code fails near a size, count or time limit, or before you pick a maximum for a header, URL, body, name, field or timeout. Numbers are defaults for the version named. A setting, a hosting platform or another version can change them.
 
@@ -30,11 +30,11 @@ These lose or change data and say nothing. Check them first when data goes missi
 - PostgreSQL 19.0: longest table or column name: 63 characters. Past that: No error. The name was cut to 63 bytes.
 - Memcached 1.6.24: longest expiry time in seconds: 2,592,000 seconds (30 days). Past that: No error. Answers STORED, but the item is already gone when you read it.
 - bcrypt (npm) 6.0.0: password bytes that count: 72 bytes. Past that: No error. The rest of the password is ignored, so a different password also logs in.
-- Chromium 158.0.8127.107: cookies per site: 180 cookies. Past that: No error. Only 150 of 181 cookies were kept.
-- Chromium 158.0.8127.107: nesting of HTML elements: 512 levels. Past that: No error. Only 512 levels were nested, the rest became siblings.
+- Chromium 161.0.8219.4: cookies per site: 180 cookies. Past that: No error. Only 150 of 181 cookies were kept.
+- Chromium 161.0.8219.4: nesting of HTML elements: 512 levels. Past that: No error. Only 512 levels were nested, the rest became siblings.
 - Node.js 26.15.1: longest setTimeout() delay: 2,147,483,647 milliseconds (about 24.8 days). Past that: No error. It fires immediately.
 - Node.js 26.15.1: largest whole number in JSON: 9,007,199,254,740,992. Past that: No error. 9007199254740993 becomes 9007199254740992.
-- Linux (kernel 6.18.44): line typed or pasted into a terminal: 4,095 characters. Past that: No error. The program receives only 4095 characters.
+- Linux (kernel 7.0.0): line typed or pasted into a terminal: 4,095 characters. Past that: No error. The program receives only 4095 characters.
 - Bash 5.2.21: exit code: 255. Past that: No error. exit 256 becomes exit code 0.
 - Go 1.27.5: bufio.Scanner line: 65,535 bytes (64 KB). Past that: No error. Scan() returns false. The reason is only in s.Err(): bufio.Scanner: token too long.
 - [All 70 silent limits](https://navjotsingh-ca.github.io/real-limits/silent.md)

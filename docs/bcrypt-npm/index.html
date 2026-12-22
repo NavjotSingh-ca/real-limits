@@ -18,7 +18,7 @@
 </head>
 <body>
 <a class="skip" href="#main">Skip to the content</a>
-<header class="top small"><nav class="bar"><a href="../">Real Limits</a></nav><h1>bcrypt (npm) limits</h1><p>compareSync() against a hash of a longer password. Tested version 6.0.0 on <time datetime="2026-12-21">21 December 2026</time>.</p></header><main id="main" class="program"><ul class="toc"><li><a href="#password-bytes">Password bytes that count</a> <span>72 bytes</span></li></ul><article id="password-bytes"><h2><a href="#password-bytes">Password bytes that count</a></h2>
+<header class="top small"><nav class="bar"><a href="../">Real Limits</a></nav><h1>bcrypt (npm) limits</h1><p>compareSync() against a hash of a longer password. Tested version 6.0.0 on <time datetime="2026-12-22">22 December 2026</time>.</p></header><main id="main" class="program"><ul class="toc"><li><a href="#password-bytes">Password bytes that count</a> <span>72 bytes</span></li></ul><article id="password-bytes"><h2><a href="#password-bytes">Password bytes that count</a></h2>
 <div class="plate silent"><div class="ok"><strong>72</strong><span>bytes</span></div><div class="over"><b>At 73: no error</b><span>The rest of the password is ignored, so a different password also logs in.</span></div></div>
 <p>Bytes of the password that are actually checked.</p>
 <p class="note">Two passwords that share their first 72 bytes both log in. This matters if you add a long pepper in front, or use long passphrases. Emoji and accented letters take 2 to 4 bytes each.</p>

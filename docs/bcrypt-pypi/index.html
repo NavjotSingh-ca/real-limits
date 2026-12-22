@@ -18,7 +18,7 @@
 </head>
 <body>
 <a class="skip" href="#main">Skip to the content</a>
-<header class="top small"><nav class="bar"><a href="../">Real Limits</a></nav><h1>bcrypt (Python) limits</h1><p>hashpw() and checkpw(). Tested version 5.1.0 on <time datetime="2026-12-21">21 December 2026</time>.</p></header><main id="main" class="program"><ul class="toc"><li><a href="#password-bytes">Password bytes that count</a> <span>72 bytes</span></li></ul><article id="password-bytes"><h2><a href="#password-bytes">Password bytes that count</a></h2>
+<header class="top small"><nav class="bar"><a href="../">Real Limits</a></nav><h1>bcrypt (Python) limits</h1><p>hashpw() and checkpw(). Tested version 5.1.0 on <time datetime="2026-12-22">22 December 2026</time>.</p></header><main id="main" class="program"><ul class="toc"><li><a href="#password-bytes">Password bytes that count</a> <span>72 bytes</span></li></ul><article id="password-bytes"><h2><a href="#password-bytes">Password bytes that count</a></h2>
 <div class="plate loud"><div class="ok"><strong>72</strong><span>bytes</span></div><div class="over"><b>At 73</b><span>ValueError: password cannot be longer than 72 bytes, truncate manually if necessary (e.g. my_password[:72])</span></div></div>
 <p>Bytes of the password that are actually checked.</p>
 <p class="note">Version 5 raises an error. Older versions ignored the rest silently.</p>

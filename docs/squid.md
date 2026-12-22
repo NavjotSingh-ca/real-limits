@@ -1,6 +1,6 @@
 # Squid: default limits, tested
 
-> Measured 2026-12-21 by running the program until it broke. Run as a reverse proxy (accelerator) with caching off.
+> Measured 2026-12-22 by running the program until it broke. Run as a reverse proxy (accelerator) with caching off.
 > All data: https://navjotsingh-ca.github.io/real-limits/limits.json
 
 ## Longest URL

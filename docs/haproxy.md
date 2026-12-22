@@ -1,6 +1,6 @@
 # HAProxy: default limits, tested
 
-> Measured 2026-12-21 by running the program until it broke. Run as a reverse proxy. HAProxy needs timeouts in its config, so its three time limits are the 60 seconds set for this test, not defaults.
+> Measured 2026-12-22 by running the program until it broke. Run as a reverse proxy. HAProxy needs timeouts in its config, so its three time limits are the 60 seconds set for this test, not defaults.
 > All data: https://navjotsingh-ca.github.io/real-limits/limits.json
 
 ## Longest URL

@@ -1,0 +1,84 @@
+{
+ "machine": "Linux 7.0.0-1020-azure x86_64",
+ "results": [
+  {
+   "id": "grpc-node.answer-message-size",
+   "version": "1.14.7",
+   "source": "npm",
+   "max": 4194304,
+   "over": {
+    "kind": "error",
+    "detail": "RESOURCE_EXHAUSTED: Received message larger than max (4194305 vs 4194304)"
+   },
+   "calls": 50,
+   "seconds": 6.0,
+   "measured_on": "2026-12-22"
+  },
+  {
+   "id": "grpc-node.metadata-size",
+   "version": "1.14.7",
+   "source": "npm",
+   "max": 104857,
+   "over": {
+    "kind": "error",
+    "detail": "INTERNAL: Received RST_STREAM with code 9"
+   },
+   "calls": 40,
+   "seconds": 4.6,
+   "measured_on": "2026-12-22"
+  },
+  {
+   "id": "grpc-node.request-message-size",
+   "version": "1.14.7",
+   "source": "npm",
+   "max": 4194304,
+   "over": {
+    "kind": "error",
+    "detail": "RESOURCE_EXHAUSTED: Received message larger than max (4194305 vs 4194304)"
+   },
+   "calls": 50,
+   "seconds": 6.0,
+   "measured_on": "2026-12-22"
+  },
+  {
+   "id": "grpc-python.answer-message-size",
+   "version": "1.86.1",
+   "source": "pypi",
+   "max": 4194304,
+   "over": {
+    "kind": "error",
+    "detail": "RESOURCE_EXHAUSTED: Stream removed (CLIENT: Received message larger than max (4194305 vs. 4194304))"
+   },
+   "calls": 50,
+   "seconds": 3.2,
+   "measured_on": "2026-12-22"
+  },
+  {
+   "id": "grpc-python.metadata-size",
+   "version": "1.86.1",
+   "source": "pypi",
+   "max": 8784,
+   "over": {
+    "kind": "error",
+    "detail": "RESOURCE_EXHAUSTED: received metadata size exceeds hard limit (value length 16384 vs. 16384)"
+   },
+   "calls": 28,
+   "fuzzy": true,
+   "seconds": 15.3,
+   "measured_on": "2026-12-22"
+  },
+  {
+   "id": "grpc-python.request-message-size",
+   "version": "1.86.1",
+   "source": "pypi",
+   "max": 4194304,
+   "over": {
+    "kind": "error",
+    "detail": "RESOURCE_EXHAUSTED: SERVER: Received message larger than max (4194305 vs. 4194304)"
+   },
+   "calls": 50,
+   "seconds": 7.4,
+   "measured_on": "2026-12-22"
+  }
+ ]
+}

@@ -37,7 +37,7 @@ jobs:
       - name: Install and measure
         run: |
           mkdir -p out && chmod 777 out
-          docker run --rm --privileged --shm-size=1g --ulimit nofile=1048576:1048576 -e LATEST -e RUNS_DIR=/real-limits/out -v "$PWD:/real-limits" ubuntu:24.04 \
+          docker run --rm --privileged --shm-size=1g --ulimit nofile=1048576:1048576 --ulimit stack=8388608:8388608 -e LATEST -e RUNS_DIR=/real-limits/out -v "$PWD:/real-limits" ubuntu:24.04 \
             bash -c "/real-limits/probes/setup.sh && /real-limits/probes/run.sh ${{ matrix.tests }}"
       - uses: actions/upload-artifact@v5
         if: always()

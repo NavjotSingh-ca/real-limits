@@ -465,7 +465,12 @@ def write_readme(limits, meta):
     said = lambda i: re.sub(r"^No error\. ", "", i["what_happens"])
     silent = "| Program | Limit | One step further |\n| --- | --- | --- |\n" + "\n".join(f"| {i['program_name']} | {i['title']}: **{amount(i)}** | {said(i)} |" for i in (ids[p] for p in picks if p in ids))
     example = {k: v for k, v in ids["nginx.header-size"].items() if k in ("id", "title", "counts", "unit", "version", "max", "silent", "what_happens", "setting", "fix", "url")}
-    parts = {"programs": str(meta["programs"]), "twice": number(TWICE["all"]), "same": number(TWICE["all"] - TWICE["different"]), "different": number(TWICE["different"]), "silentcount": str(sum(i["silent"] for i in limits)), "silent": f"\n{silent}\n", "example": f"\n```json\n{json.dumps(example, indent=2, ensure_ascii=False)}\n```\n"}
+    sys.path.insert(0, os.path.join(ROOT, "probes"))
+    import compare
+    there, here, first = (compare.rows(os.path.join(ROOT, "data", d)) for d in ("github-run", "runs", "first-run"))
+    both = [k for k in there if k in here and k in first]
+    equal = sum(compare.same(here[k][1], there[k][1], first[k][1].get("max")) for k in both)
+    parts = {"public": number(len(both)), "publicsame": number(equal), "programs": str(meta["programs"]), "twice": number(TWICE["all"]), "same": number(TWICE["all"] - TWICE["different"]), "different": number(TWICE["different"]), "silentcount": str(sum(i["silent"] for i in limits)), "silent": f"\n{silent}\n", "example": f"\n```json\n{json.dumps(example, indent=2, ensure_ascii=False)}\n```\n"}
     path = os.path.join(ROOT, "README.md")
     text = open(path, encoding="utf-8").read()
     for name, value in parts.items():

@@ -5,9 +5,9 @@
   "website": "https://navjotsingh-ca.github.io/real-limits",
   "source": "https://github.com/NavjotSingh-ca/real-limits",
   "license": "CC0-1.0 (data), MIT (code)",
-  "measured_on": "2026-12-21",
+  "measured_on": "2026-12-22",
   "limits": 777,
-  "measurements": 997,
+  "measurements": 1062,
   "programs": 112,
   "how_to_read": "max is the largest value that worked in the version named. The next larger whole value failed; what_happens says how. max null means nothing failed up to tested_to. silent true means there was no error, so data is lost or changed without warning. fix was tested: it made tested_with work."
  },
@@ -33,12 +33,22 @@
    "title": "Longest file name",
    "counts": "Bytes in one name.",
    "unit": "bytes",
-   "version": "kernel 6.18.44",
+   "version": "kernel 7.0.0",
    "max": 255,
    "silent": false,
    "what_happens": "File name too long.",
    "changed_between_versions": false,
    "results": [
+    {
+     "version": "kernel 7.0.0",
+     "source": "test machine",
+     "max": 255,
+     "past_it": {
+      "kind": "error",
+      "what_happens": "File name too long."
+     },
+     "measured_on": "2026-12-22"
+    },
     {
      "version": "kernel 6.18.44",
      "source": "test machine",
@@ -52,7 +62,7 @@
    ],
    "search_words": "file name too long enametoolong 255 ENAMETOOLONG File name too long",
    "url": "https://navjotsingh-ca.github.io/real-limits/linux/#filename-bytes",
-   "summary": "Linux (kernel 6.18.44): longest file name: 255 bytes. Past that: File name too long."
+   "summary": "Linux (kernel 7.0.0): longest file name: 255 bytes. Past that: File name too long."
   },
   {
    "id": "linux.path-bytes",
@@ -63,12 +73,22 @@
    "title": "Longest path",
    "counts": "Bytes in one path given to a system call.",
    "unit": "bytes",
-   "version": "kernel 6.18.44",
+   "version": "kernel 7.0.0",
    "max": 4095,
    "silent": false,
    "what_happens": "File name too long.",
    "changed_between_versions": false,
    "results": [
+    {
+     "version": "kernel 7.0.0",
+     "source": "test machine",
+     "max": 4095,
+     "past_it": {
+      "kind": "error",
+      "what_happens": "File name too long."
+     },
+     "measured_on": "2026-12-22"
+    },
     {
      "version": "kernel 6.18.44",
      "source": "test machine",
@@ -82,7 +102,7 @@
    ],
    "search_words": "path too long path_max 4096 ENAMETOOLONG",
    "url": "https://navjotsingh-ca.github.io/real-limits/linux/#path-bytes",
-   "summary": "Linux (kernel 6.18.44): longest path: 4,095 bytes. Past that: File name too long."
+   "summary": "Linux (kernel 7.0.0): longest path: 4,095 bytes. Past that: File name too long."
   },
   {
    "id": "linux.symlinks-in-a-row",
@@ -93,12 +113,22 @@
    "title": "Symlinks in a row",
    "counts": "Links that lead to each other.",
    "unit": "links",
-   "version": "kernel 6.18.44",
+   "version": "kernel 7.0.0",
    "max": 40,
    "silent": false,
    "what_happens": "Too many levels of symbolic links.",
    "changed_between_versions": false,
    "results": [
+    {
+     "version": "kernel 7.0.0",
+     "source": "test machine",
+     "max": 40,
+     "past_it": {
+      "kind": "error",
+      "what_happens": "Too many levels of symbolic links."
+     },
+     "measured_on": "2026-12-22"
+    },
     {
      "version": "kernel 6.18.44",
      "source": "test machine",
@@ -112,7 +142,7 @@
    ],
    "search_words": "too many levels of symbolic links eloop ELOOP",
    "url": "https://navjotsingh-ca.github.io/real-limits/linux/#symlinks-in-a-row",
-   "summary": "Linux (kernel 6.18.44): symlinks in a row: 40 links. Past that: Too many levels of symbolic links."
+   "summary": "Linux (kernel 7.0.0): symlinks in a row: 40 links. Past that: Too many levels of symbolic links."
   },
   {
    "id": "linux.one-argument-bytes",
@@ -123,12 +153,22 @@
    "title": "One command line argument",
    "counts": "Bytes in a single argument.",
    "unit": "bytes",
-   "version": "kernel 6.18.44",
+   "version": "kernel 7.0.0",
    "max": 131071,
    "silent": false,
    "what_happens": "Argument list too long.",
    "changed_between_versions": false,
    "results": [
+    {
+     "version": "kernel 7.0.0",
+     "source": "test machine",
+     "max": 131071,
+     "past_it": {
+      "kind": "error",
+      "what_happens": "Argument list too long."
+     },
+     "measured_on": "2026-12-22"
+    },
     {
      "version": "kernel 6.18.44",
      "source": "test machine",
@@ -142,7 +182,7 @@
    ],
    "search_words": "argument list too long single argument 128kb max_arg_strlen E2BIG Argument list too long",
    "url": "https://navjotsingh-ca.github.io/real-limits/linux/#one-argument-bytes",
-   "summary": "Linux (kernel 6.18.44): one command line argument: 131,071 bytes (128 KB). Past that: Argument list too long."
+   "summary": "Linux (kernel 7.0.0): one command line argument: 131,071 bytes (128 KB). Past that: Argument list too long."
   },
   {
    "id": "linux.all-arguments-bytes",
@@ -184,12 +224,22 @@
    "title": "Unix socket path",
    "counts": "Bytes, without the closing zero.",
    "unit": "bytes",
-   "version": "kernel 6.18.44",
+   "version": "kernel 7.0.0",
    "max": 107,
    "silent": false,
    "what_happens": "AF_UNIX path too long.",
    "changed_between_versions": false,
    "results": [
+    {
+     "version": "kernel 7.0.0",
+     "source": "test machine",
+     "max": 107,
+     "past_it": {
+      "kind": "error",
+      "what_happens": "AF_UNIX path too long."
+     },
+     "measured_on": "2026-12-22"
+    },
     {
      "version": "kernel 6.18.44",
      "source": "test machine",
@@ -203,7 +253,7 @@
    ],
    "search_words": "af_unix path too long 108",
    "url": "https://navjotsingh-ca.github.io/real-limits/linux/#unix-socket-path-bytes",
-   "summary": "Linux (kernel 6.18.44): unix socket path: 107 bytes. Past that: AF_UNIX path too long."
+   "summary": "Linux (kernel 7.0.0): unix socket path: 107 bytes. Past that: AF_UNIX path too long."
   },
   {
    "id": "linux.pipe-buffer-bytes",
@@ -214,13 +264,23 @@
    "title": "Pipe buffer",
    "counts": "Bytes a program can write before it has to wait for the reader.",
    "unit": "bytes",
-   "version": "kernel 6.18.44",
+   "version": "kernel 7.0.0",
    "max": 65536,
    "silent": false,
    "what_happens": "the writer waits until someone reads.",
    "note": "This is why a program can hang when you start it, wait for it to finish, and only then read its output.",
    "changed_between_versions": false,
    "results": [
+    {
+     "version": "kernel 7.0.0",
+     "source": "test machine",
+     "max": 65536,
+     "past_it": {
+      "kind": "timeout",
+      "what_happens": "the writer waits until someone reads."
+     },
+     "measured_on": "2026-12-22"
+    },
     {
      "version": "kernel 6.18.44",
      "source": "test machine",
@@ -234,7 +294,7 @@
    ],
    "search_words": "pipe hangs deadlock subprocess 65536",
    "url": "https://navjotsingh-ca.github.io/real-limits/linux/#pipe-buffer-bytes",
-   "summary": "Linux (kernel 6.18.44): pipe buffer: 65,536 bytes (64 KB). Past that: the writer waits until someone reads."
+   "summary": "Linux (kernel 7.0.0): pipe buffer: 65,536 bytes (64 KB). Past that: the writer waits until someone reads."
   },
   {
    "id": "linux.terminal-line-characters",
@@ -245,13 +305,23 @@
    "title": "Line typed or pasted into a terminal",
    "counts": "Characters before Enter, when a program reads normal input.",
    "unit": "characters",
-   "version": "kernel 6.18.44",
+   "version": "kernel 7.0.0",
    "max": 4095,
    "silent": true,
    "what_happens": "No error. The program receives only 4095 characters.",
    "note": "Long tokens pasted into a prompt lose their end. Use a file or a pipe instead.",
    "changed_between_versions": false,
    "results": [
+    {
+     "version": "kernel 7.0.0",
+     "source": "test machine",
+     "max": 4095,
+     "past_it": {
+      "kind": "silent",
+      "what_happens": "No error. The program receives only 4095 characters."
+     },
+     "measured_on": "2026-12-22"
+    },
     {
      "version": "kernel 6.18.44",
      "source": "test machine",
@@ -265,7 +335,7 @@
    ],
    "search_words": "pasted text cut off terminal 4095 long password token input",
    "url": "https://navjotsingh-ca.github.io/real-limits/linux/#terminal-line-characters",
-   "summary": "Linux (kernel 6.18.44): line typed or pasted into a terminal: 4,095 characters. Past that: No error. The program receives only 4095 characters."
+   "summary": "Linux (kernel 7.0.0): line typed or pasted into a terminal: 4,095 characters. Past that: No error. The program receives only 4095 characters."
   },
   {
    "id": "linux.process-name-characters",
@@ -276,12 +346,22 @@
    "title": "Process and thread name",
    "counts": "Characters.",
    "unit": "characters",
-   "version": "kernel 6.18.44",
+   "version": "kernel 7.0.0",
    "max": 15,
    "silent": true,
    "what_happens": "No error. The name was cut to 15 characters.",
    "changed_between_versions": false,
    "results": [
+    {
+     "version": "kernel 7.0.0",
+     "source": "test machine",
+     "max": 15,
+     "past_it": {
+      "kind": "silent",
+      "what_happens": "No error. The name was cut to 15 characters."
+     },
+     "measured_on": "2026-12-22"
+    },
     {
      "version": "kernel 6.18.44",
      "source": "test machine",
@@ -295,7 +375,7 @@
    ],
    "search_words": "comm name truncated 15 pkill ps",
    "url": "https://navjotsingh-ca.github.io/real-limits/linux/#process-name-characters",
-   "summary": "Linux (kernel 6.18.44): process and thread name: 15 characters. Past that: No error. The name was cut to 15 characters."
+   "summary": "Linux (kernel 7.0.0): process and thread name: 15 characters. Past that: No error. The name was cut to 15 characters."
   },
   {
    "id": "linux.hostname-characters",
@@ -306,12 +386,22 @@
    "title": "Host name",
    "counts": "Characters.",
    "unit": "characters",
-   "version": "kernel 6.18.44",
+   "version": "kernel 7.0.0",
    "max": 64,
    "silent": false,
    "what_happens": "hostname: name too long.",
    "changed_between_versions": false,
    "results": [
+    {
+     "version": "kernel 7.0.0",
+     "source": "test machine",
+     "max": 64,
+     "past_it": {
+      "kind": "error",
+      "what_happens": "hostname: name too long."
+     },
+     "measured_on": "2026-12-22"
+    },
     {
      "version": "kernel 6.18.44",
      "source": "test machine",
@@ -325,7 +415,7 @@
    ],
    "search_words": "hostname too long 64",
    "url": "https://navjotsingh-ca.github.io/real-limits/linux/#hostname-characters",
-   "summary": "Linux (kernel 6.18.44): host name: 64 characters. Past that: hostname: name too long."
+   "summary": "Linux (kernel 7.0.0): host name: 64 characters. Past that: hostname: name too long."
   },
   {
    "id": "linux.shebang-line-characters",
@@ -336,13 +426,23 @@
    "title": "The #! line of a script",
    "counts": "Characters, #! included.",
    "unit": "characters",
-   "version": "kernel 6.18.44",
+   "version": "kernel 7.0.0",
    "max": 255,
    "silent": true,
    "what_happens": "No error. The line was cut, so the program gets a shorter argument.",
    "note": "The rest of the line is cut off without an error. If the cut falls inside the interpreter's path, the script does not start.",
    "changed_between_versions": false,
    "results": [
+    {
+     "version": "kernel 7.0.0",
+     "source": "test machine",
+     "max": 255,
+     "past_it": {
+      "kind": "silent",
+      "what_happens": "No error. The line was cut, so the program gets a shorter argument."
+     },
+     "measured_on": "2026-12-22"
+    },
     {
      "version": "kernel 6.18.44",
      "source": "test machine",
@@ -356,7 +456,7 @@
    ],
    "search_words": "shebang too long bad interpreter 127 255",
    "url": "https://navjotsingh-ca.github.io/real-limits/linux/#shebang-line-characters",
-   "summary": "Linux (kernel 6.18.44): the #! line of a script: 255 characters. Past that: No error. The line was cut, so the program gets a shorter argument."
+   "summary": "Linux (kernel 7.0.0): the #! line of a script: 255 characters. Past that: No error. The line was cut, so the program gets a shorter argument."
   },
   {
    "id": "linux.user-name-characters",
@@ -367,12 +467,22 @@
    "title": "User name",
    "counts": "Characters, as accepted by useradd.",
    "unit": "characters",
-   "version": "kernel 6.18.44",
+   "version": "kernel 7.0.0",
    "max": 32,
    "silent": false,
    "what_happens": "useradd: invalid user name 'aaa…': use --badname to ignore.",
    "changed_between_versions": false,
    "results": [
+    {
+     "version": "kernel 7.0.0",
+     "source": "test machine",
+     "max": 32,
+     "past_it": {
+      "kind": "error",
+      "what_happens": "useradd: invalid user name 'aaa…': use --badname to ignore."
+     },
+     "measured_on": "2026-12-22"
+    },
     {
      "version": "kernel 6.18.44",
      "source": "test machine",
@@ -386,7 +496,7 @@
    ],
    "search_words": "useradd invalid user name 32",
    "url": "https://navjotsingh-ca.github.io/real-limits/linux/#user-name-characters",
-   "summary": "Linux (kernel 6.18.44): user name: 32 characters. Past that: useradd: invalid user name 'aaa…': use --badname to ignore."
+   "summary": "Linux (kernel 7.0.0): user name: 32 characters. Past that: useradd: invalid user name 'aaa…': use --badname to ignore."
   }
  ]
 }

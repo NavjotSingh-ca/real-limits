@@ -1,6 +1,6 @@
 # Python http.server: default limits, tested
 
-> Measured 2026-12-21 by running the program until it broke. ThreadingHTTPServer. Meant for development.
+> Measured 2026-12-22 by running the program until it broke. ThreadingHTTPServer. Meant for development.
 > All data: https://navjotsingh-ca.github.io/real-limits/limits.json
 
 ## Longest URL

@@ -143,7 +143,12 @@ For web servers, the requests were sent twice: in one go, and in small pieces li
 
 Then everything was measured a second time: of <!--twice-->997<!--/--> numbers, <!--same-->981<!--/--> came out the same. The other <!--different-->16<!--/--> depend on timing or on free memory. For those the lower value is shown. Both runs are in [`data/runs`](data/runs) and [`data/first-run`](data/first-run).
 
-As a further check, separate code in another language ([`bin/measure.js`](bin/measure.js)) measured 40 web servers again. 185 of 200 numbers were identical. The other 15 are limits that depend on how the data arrives, that differ between a long path and a long query, or that fail silently and can't be seen from outside. The notes on those limits say so.
+Two more checks, so that you don't have to take our word for it:
+
+- **On another computer, in public.** GitHub's own computers install every program from scratch and run every test. Of <!--public-->877<!--/--> numbers for the same versions, <!--publicsame-->870<!--/--> came out the same. The others differ by a few bytes, or depend on timing or free memory. [The runs and their full logs](https://github.com/NavjotSingh-ca/real-limits/actions/workflows/measure.yml) are open, and so are [the results](data/github-run).
+- **With other code.** [`bin/measure.js`](bin/measure.js), written separately in another language, measured 40 web servers again. 185 of 200 numbers were identical. The other 15 are limits that depend on how the data arrives, that differ between a long path and a long query, or that fail silently and can't be seen from outside. The notes on those limits say so.
+
+**It keeps itself up to date.** Every month GitHub does all of this again with the newest version of every program, and opens an issue that lists what changed.
 
 ## Know before you rely on it
 
@@ -152,7 +157,7 @@ As a further check, separate code in another language ([`bin/measure.js`](bin/me
 - **A limit is often there to protect you.** Raising it lets others send you more. Raise it to what you need, not to the maximum.
 - **"No limit found" is not "safe".** It can mean that anyone can fill up your memory.
 - Recursion depth, spread arguments and similar limits depend on how much memory is free at that moment. Treat them as rough.
-- This was built and tested with Claude, an AI, and has not been reviewed by a second person. The tests are all here, so you can check any number yourself.
+- This was built and tested with Claude, an AI, and has not been reviewed by a second person. The tests are all here, and they run in public, so you can check any number yourself.
 
 ## Check a number yourself
 

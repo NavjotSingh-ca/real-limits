@@ -1,6 +1,6 @@
 # MongoDB: default limits, tested
 
-> Measured 2026-12-21 by running the program until it broke. A single server with no config. This package is a debug build; a limit known to differ in debug builds was left out.
+> Measured 2026-12-22 by running the program until it broke. A single server with no config. This package is a debug build; a limit known to differ in debug builds was left out.
 > All data: https://navjotsingh-ca.github.io/real-limits/limits.json
 
 ## Longest database name

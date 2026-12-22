@@ -1,7 +1,7 @@
 #!/bin/bash
 # Installs everything the tests run. Use a throwaway Ubuntu 24.04 container and run it as root:
 #
-#   docker run -it --rm --privileged -v "$PWD:/real-limits" ubuntu:24.04 bash
+#   docker run -it --rm --privileged --ulimit stack=8388608 -v "$PWD:/real-limits" ubuntu:24.04 bash
 #   /real-limits/probes/setup.sh
 #
 # Without anything else it installs the versions behind the published numbers. LATEST=1 installs the newest ones.
