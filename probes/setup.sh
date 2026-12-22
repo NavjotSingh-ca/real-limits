@@ -95,7 +95,7 @@ retry /opt/py/bin/playwright install --with-deps chromium > /dev/null
 
 say "Apps that have to be compiled"
 export DOTNET_ROOT=/opt/mm/root/envs/dn/lib/dotnet DOTNET_CLI_TELEMETRY_OPTOUT=1 DOTNET_SYSTEM_GLOBALIZATION_INVARIANT=1
-mkdir -p /tmp/kestrel && cp "$HERE"/apps/kestrel/* /tmp/kestrel && cd /tmp/kestrel && retry /opt/mm/root/envs/dn/bin/dotnet publish -c Release -o out > /dev/null
+mkdir -p /tmp/kestrel && cp "$HERE"/apps/kestrel/* /tmp/kestrel && cd /tmp/kestrel && retry "$DOTNET_ROOT/dotnet" publish -c Release -o out > /dev/null
 mkdir -p /opt/rust-app && cp -r "$HERE"/apps/rust/. /opt/rust-app && cd /opt/rust-app
 export CARGO_HOME=/opt/cargo PATH="/opt/mm/root/envs/rust/bin:$PATH"
 [ -n "$LATEST" ] && rm -f Cargo.lock
