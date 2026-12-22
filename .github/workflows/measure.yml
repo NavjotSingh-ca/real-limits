@@ -37,13 +37,13 @@ jobs:
           mkdir -p out && chmod 777 out
           docker run --rm --privileged --shm-size=1g --ulimit nofile=1048576:1048576 -e LATEST -e RUNS_DIR=/real-limits/out -v "$PWD:/real-limits" ubuntu:24.04 \
             bash -c "/real-limits/probes/setup.sh && /real-limits/probes/run.sh ${{ matrix.tests }}"
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v5
         if: always()
         with: { name: "results-${{ matrix.part }}", path: out, if-no-files-found: warn }
 
   compare:
     needs: measure
-    if: always()
+    if: ${{ !cancelled() }}
     runs-on: ubuntu-24.04
     permissions:
       contents: write

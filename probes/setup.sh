@@ -55,6 +55,7 @@ jdk|openjdk=27.0.1.1|openjdk
 ruby|ruby=4.0.10|ruby
 php|php=8.6.1|php
 py310|python=3.10.22 pip|python=3.10 pip
+py313|python=3.13|python=3.13
 py315|python=3.15.3 pip|python pip
 rust|rust=1.100.1 c-compiler|rust c-compiler
 dn|dotnet-sdk=11.0.100 dotnet-aspnetcore=11.0.0 dotnet=11.0.100|dotnet-sdk dotnet-aspnetcore dotnet
@@ -85,7 +86,7 @@ mkdir -p /opt/next && cp -r "$HERE"/apps/next/. /opt/next && cd /opt/next
 retry npm install --no-audit --no-fund --loglevel=error && NEXT_TELEMETRY_DISABLED=1 npx next build > /dev/null
 
 say "Libraries for Python"
-python3 -m venv /opt/py
+/opt/mm/root/envs/py313/bin/python -m venv /opt/py  # one of the libraries needs 3.13
 retry /opt/py/bin/pip install -q $(libraries aiohttp==3.14.5 bcrypt==5.1.0 boto3==1.45.6 bottle==0.13.5 cheroot==11.1.2 daphne==4.2.3 Django==6.1.4 fastapi==0.168.4 granian==2.8.10 grpcio==1.86.1 gunicorn==27.0.1 httpx==0.29.0 \
   hypercorn==0.18.0 pika==1.5.2 paho-mqtt==2.2.0 nats-py==2.17.0 playwright==1.66.1 psycopg==3.3.10 psycopg-binary==3.3.10 pymemcache==4.0.0 pymongo==4.20.3 PyMySQL==1.2.4 python-multipart==0.0.37 Quart==0.23.1 redis==8.2.1 \
   requests==2.34.2 selenium==4.55.0 tornado==6.6.2 uvicorn==0.58.0 waitress==3.0.2) "uvicorn[standard]" cryptography
