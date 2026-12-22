@@ -1,0 +1,142 @@
+{
+ "meta": {
+  "name": "Real Limits",
+  "about": "The limits software really has by default, found by running it until it breaks.",
+  "website": "https://navjotsingh-ca.github.io/real-limits",
+  "source": "https://github.com/NavjotSingh-ca/real-limits",
+  "license": "CC0-1.0 (data), MIT (code)",
+  "measured_on": "2026-12-21",
+  "limits": 692,
+  "measurements": 912,
+  "programs": 101,
+  "how_to_read": "max is the largest value that worked in the version named. The next larger whole value failed; what_happens says how. max null means nothing failed up to tested_to. silent true means there was no error, so data is lost or changed without warning. fix was tested: it made tested_with work."
+ },
+ "program": {
+  "id": "go-http-get",
+  "name": "http.Get in Go",
+  "group": "client",
+  "also_called": [
+   "golang",
+   "go"
+  ],
+  "setup": "The default client.",
+  "url": "https://navjotsingh-ca.github.io/real-limits/go-http-get/"
+ },
+ "limits": [
+  {
+   "id": "go-http-get.response-header-size",
+   "program": "go-http-get",
+   "program_name": "http.Get in Go",
+   "group": "client",
+   "limit": "response-header-size",
+   "title": "Largest response header",
+   "counts": "Characters in one header of the answer.",
+   "unit": "characters",
+   "version": "1.27.5",
+   "max": 10485713,
+   "silent": false,
+   "what_happens": "Get \"http://localhost/…\": net/http: HTTP/1.x transport connection broken: net/http: server response headers exceeded 10485760 bytes; aborted.",
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "1.27.5",
+     "source": "conda-forge",
+     "max": 10485713,
+     "past_it": {
+      "kind": "error",
+      "what_happens": "Get \"http://localhost/…\": net/http: HTTP/1.x transport connection broken: net/http: server response headers exceeded 10485760 bytes; aborted."
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "upstream sent too big header 502 bad gateway set-cookie large response header overflow",
+   "url": "https://navjotsingh-ca.github.io/real-limits/go-http-get/#response-header-size",
+   "summary": "http.Get in Go 1.27.5: largest response header: 10,485,713 characters (10 MB). Past that: Get \"http://localhost/…\": net/http: HTTP/1.x transport connection broken: net/http: server response headers exceeded 10485760 bytes; aborted."
+  },
+  {
+   "id": "go-http-get.response-header-count",
+   "program": "go-http-get",
+   "program_name": "http.Get in Go",
+   "group": "client",
+   "limit": "response-header-count",
+   "title": "Number of response headers",
+   "counts": "Header lines in one answer.",
+   "unit": "headers",
+   "version": "1.27.5",
+   "max": null,
+   "silent": false,
+   "tested_to": 20000,
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "1.27.5",
+     "source": "conda-forge",
+     "max": null,
+     "tested_to": 20000,
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "too many response headers",
+   "url": "https://navjotsingh-ca.github.io/real-limits/go-http-get/#response-header-count",
+   "summary": "http.Get in Go 1.27.5: no limit found for \"number of response headers\", tested up to 20,000 headers."
+  },
+  {
+   "id": "go-http-get.redirects",
+   "program": "go-http-get",
+   "program_name": "http.Get in Go",
+   "group": "client",
+   "limit": "redirects",
+   "title": "Redirects followed",
+   "counts": "Redirects in a row that still end in a normal answer.",
+   "unit": "redirects",
+   "version": "1.27.5",
+   "max": 9,
+   "silent": false,
+   "what_happens": "Get \"http://localhost/…\": stopped after 10 redirects.",
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "1.27.5",
+     "source": "conda-forge",
+     "max": 9,
+     "past_it": {
+      "kind": "error",
+      "what_happens": "Get \"http://localhost/…\": stopped after 10 redirects."
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "too many redirects max redirects",
+   "url": "https://navjotsingh-ca.github.io/real-limits/go-http-get/#redirects",
+   "summary": "http.Get in Go 1.27.5: redirects followed: 9 redirects. Past that: Get \"http://localhost/…\": stopped after 10 redirects."
+  },
+  {
+   "id": "go-http-get.wait-for-response",
+   "program": "go-http-get",
+   "program_name": "http.Get in Go",
+   "group": "client",
+   "limit": "wait-for-response",
+   "title": "Wait for a response",
+   "counts": "Seconds the client waits for a server that accepted the request but has not answered.",
+   "unit": "seconds",
+   "version": "1.27.5",
+   "max": null,
+   "silent": false,
+   "tested_to": 400,
+   "setting": "Client.Timeout (none)",
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "1.27.5",
+     "source": "conda-forge",
+     "max": null,
+     "tested_to": 400,
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "default timeout request hangs forever",
+   "url": "https://navjotsingh-ca.github.io/real-limits/go-http-get/#wait-for-response",
+   "summary": "http.Get in Go 1.27.5: no limit found for \"wait for a response\", tested up to 400 seconds."
+  }
+ ]
+}

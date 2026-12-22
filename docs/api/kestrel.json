@@ -1,0 +1,443 @@
+{
+ "meta": {
+  "name": "Real Limits",
+  "about": "The limits software really has by default, found by running it until it breaks.",
+  "website": "https://navjotsingh-ca.github.io/real-limits",
+  "source": "https://github.com/NavjotSingh-ca/real-limits",
+  "license": "CC0-1.0 (data), MIT (code)",
+  "measured_on": "2026-12-21",
+  "limits": 692,
+  "measurements": 912,
+  "programs": 101,
+  "how_to_read": "max is the largest value that worked in the version named. The next larger whole value failed; what_happens says how. max null means nothing failed up to tested_to. silent true means there was no error, so data is lost or changed without warning. fix was tested: it made tested_with work."
+ },
+ "program": {
+  "id": "kestrel",
+  "name": "ASP.NET Core (Kestrel)",
+  "group": "app",
+  "also_called": [
+   "asp.net",
+   "aspnet",
+   "dotnet",
+   ".net",
+   "c#"
+  ],
+  "setup": "Serving a small app directly, with default settings.",
+  "url": "https://navjotsingh-ca.github.io/real-limits/kestrel/"
+ },
+ "limits": [
+  {
+   "id": "kestrel.url-length",
+   "program": "kestrel",
+   "program_name": "ASP.NET Core (Kestrel)",
+   "group": "app",
+   "limit": "url-length",
+   "title": "Longest URL",
+   "counts": "Characters after the host name: path and query together, in one GET request.",
+   "unit": "characters",
+   "version": "11.0.0",
+   "max": 8177,
+   "silent": false,
+   "what_happens": "HTTP 414.",
+   "setting": "MaxRequestLineSize (8192)",
+   "fix": {
+    "code": "builder.WebHost.ConfigureKestrel(o =>\n    o.Limits.MaxRequestLineSize = 65536);",
+    "language": "csharp",
+    "tested_with": 50000
+   },
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "11.0.0",
+     "source": "conda-forge",
+     "max": 8177,
+     "past_it": {
+      "kind": "error",
+      "what_happens": "HTTP 414."
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "max url length uri too long 414 request line query string",
+   "url": "https://navjotsingh-ca.github.io/real-limits/kestrel/#url-length",
+   "summary": "ASP.NET Core (Kestrel) 11.0.0: longest URL: 8,177 characters. Past that: HTTP 414."
+  },
+  {
+   "id": "kestrel.header-size",
+   "program": "kestrel",
+   "program_name": "ASP.NET Core (Kestrel)",
+   "group": "app",
+   "limit": "header-size",
+   "title": "Largest single request header",
+   "counts": "Characters in one header's value (a cookie or token, for example). The whole request had only the usual few headers besides this.",
+   "unit": "characters",
+   "version": "11.0.0",
+   "max": 32741,
+   "silent": false,
+   "what_happens": "HTTP 431.",
+   "setting": "MaxRequestHeadersTotalSize (32768)",
+   "fix": {
+    "code": "builder.WebHost.ConfigureKestrel(o =>\n    o.Limits.MaxRequestHeadersTotalSize = 1 << 20);",
+    "language": "csharp",
+    "tested_with": 500000
+   },
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "11.0.0",
+     "source": "conda-forge",
+     "max": 32741,
+     "past_it": {
+      "kind": "error",
+      "what_happens": "HTTP 431."
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "max header size cookie too large 431 400 bad request authorization jwt token",
+   "url": "https://navjotsingh-ca.github.io/real-limits/kestrel/#header-size",
+   "summary": "ASP.NET Core (Kestrel) 11.0.0: largest single request header: 32,741 characters (about 32 KB). Past that: HTTP 431."
+  },
+  {
+   "id": "kestrel.headers-total",
+   "program": "kestrel",
+   "program_name": "ASP.NET Core (Kestrel)",
+   "group": "app",
+   "limit": "headers-total",
+   "title": "All request headers together",
+   "counts": "Bytes in all header lines, names and line endings included, sent as lines of up to 4,000 bytes.",
+   "unit": "bytes",
+   "version": "11.0.0",
+   "max": 32768,
+   "silent": false,
+   "what_happens": "HTTP 431.",
+   "setting": "MaxRequestHeadersTotalSize (32768)",
+   "fix": {
+    "code": "builder.WebHost.ConfigureKestrel(o =>\n    o.Limits.MaxRequestHeadersTotalSize = 1 << 20);",
+    "language": "csharp",
+    "tested_with": 300000
+   },
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "11.0.0",
+     "source": "conda-forge",
+     "max": 32768,
+     "past_it": {
+      "kind": "error",
+      "what_happens": "HTTP 431."
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "total header size limit 431 request header fields too large",
+   "url": "https://navjotsingh-ca.github.io/real-limits/kestrel/#headers-total",
+   "summary": "ASP.NET Core (Kestrel) 11.0.0: all request headers together: 32,768 bytes (32 KB). Past that: HTTP 431."
+  },
+  {
+   "id": "kestrel.header-count",
+   "program": "kestrel",
+   "program_name": "ASP.NET Core (Kestrel)",
+   "group": "app",
+   "limit": "header-count",
+   "title": "Number of request headers",
+   "counts": "Header lines in one request, Host included.",
+   "unit": "headers",
+   "version": "11.0.0",
+   "max": 100,
+   "silent": false,
+   "what_happens": "HTTP 431.",
+   "setting": "MaxRequestHeaderCount (100)",
+   "fix": {
+    "code": "builder.WebHost.ConfigureKestrel(o =>\n    o.Limits.MaxRequestHeaderCount = 1000);",
+    "language": "csharp",
+    "tested_with": 500
+   },
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "11.0.0",
+     "source": "conda-forge",
+     "max": 100,
+     "past_it": {
+      "kind": "error",
+      "what_happens": "HTTP 431."
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "max number of headers too many headers",
+   "url": "https://navjotsingh-ca.github.io/real-limits/kestrel/#header-count",
+   "summary": "ASP.NET Core (Kestrel) 11.0.0: number of request headers: 100 headers. Past that: HTTP 431."
+  },
+  {
+   "id": "kestrel.body-size",
+   "program": "kestrel",
+   "program_name": "ASP.NET Core (Kestrel)",
+   "group": "app",
+   "limit": "body-size",
+   "title": "Largest request body",
+   "counts": "Bytes in one POST body.",
+   "unit": "bytes",
+   "version": "11.0.0",
+   "max": 30000000,
+   "silent": false,
+   "what_happens": "HTTP 413.",
+   "setting": "MaxRequestBodySize (30000000)",
+   "fix": {
+    "code": "builder.WebHost.ConfigureKestrel(o =>\n    o.Limits.MaxRequestBodySize = 1L << 30);",
+    "language": "csharp",
+    "tested_with": 104857600
+   },
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "11.0.0",
+     "source": "conda-forge",
+     "max": 30000000,
+     "past_it": {
+      "kind": "error",
+      "what_happens": "HTTP 413."
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "max upload size body too large 413 payload too large file upload Request body too large BadHttpRequestException IIS",
+   "url": "https://navjotsingh-ca.github.io/real-limits/kestrel/#body-size",
+   "summary": "ASP.NET Core (Kestrel) 11.0.0: largest request body: 30,000,000 bytes (about 28.6 MB). Past that: HTTP 413."
+  },
+  {
+   "id": "kestrel.keepalive-idle",
+   "program": "kestrel",
+   "program_name": "ASP.NET Core (Kestrel)",
+   "group": "app",
+   "limit": "keepalive-idle",
+   "title": "Idle time before a connection is closed",
+   "counts": "Seconds an open connection may sit unused after a request.",
+   "unit": "seconds",
+   "version": "11.0.0",
+   "max": 132,
+   "silent": false,
+   "what_happens": "The connection is closed.",
+   "setting": "KeepAliveTimeout (130 s)",
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "11.0.0",
+     "source": "conda-forge",
+     "max": 132,
+     "past_it": {
+      "kind": "disconnect",
+      "what_happens": "The connection is closed."
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "keep-alive timeout idle connection reset 502 econnreset",
+   "url": "https://navjotsingh-ca.github.io/real-limits/kestrel/#keepalive-idle",
+   "summary": "ASP.NET Core (Kestrel) 11.0.0: idle time before a connection is closed: about 132 seconds. Past that: The connection is closed."
+  },
+  {
+   "id": "kestrel.slow-request-headers",
+   "program": "kestrel",
+   "program_name": "ASP.NET Core (Kestrel)",
+   "group": "app",
+   "limit": "slow-request-headers",
+   "title": "Time allowed to finish sending headers",
+   "counts": "Seconds from connecting until the server gives up on headers that never finish.",
+   "unit": "seconds",
+   "version": "11.0.0",
+   "max": 32,
+   "silent": false,
+   "what_happens": "HTTP/1.1 408 Request Timeout.",
+   "setting": "RequestHeadersTimeout (30 s)",
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "11.0.0",
+     "source": "conda-forge",
+     "max": 32,
+     "past_it": {
+      "kind": "timeout",
+      "what_happens": "HTTP/1.1 408 Request Timeout."
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "slowloris header timeout 408 request timeout",
+   "url": "https://navjotsingh-ca.github.io/real-limits/kestrel/#slow-request-headers",
+   "summary": "ASP.NET Core (Kestrel) 11.0.0: time allowed to finish sending headers: about 32 seconds. Past that: HTTP/1.1 408 Request Timeout."
+  },
+  {
+   "id": "kestrel.requests-per-connection",
+   "program": "kestrel",
+   "program_name": "ASP.NET Core (Kestrel)",
+   "group": "app",
+   "limit": "requests-per-connection",
+   "title": "Requests per connection",
+   "counts": "Requests one connection gets before the server closes it.",
+   "unit": "requests",
+   "version": "11.0.0",
+   "max": null,
+   "silent": false,
+   "tested_to": 5000,
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "11.0.0",
+     "source": "conda-forge",
+     "max": null,
+     "tested_to": 5000,
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "keepalive_requests max keep alive requests",
+   "url": "https://navjotsingh-ca.github.io/real-limits/kestrel/#requests-per-connection",
+   "summary": "ASP.NET Core (Kestrel) 11.0.0: no limit found for \"requests per connection\", tested up to 5,000 requests."
+  },
+  {
+   "id": "kestrel.form-fields",
+   "program": "kestrel",
+   "program_name": "ASP.NET Core (Kestrel)",
+   "group": "app",
+   "limit": "form-fields",
+   "title": "Form fields",
+   "counts": "Fields in one form.",
+   "unit": "fields",
+   "version": "11.0.0",
+   "max": 1024,
+   "silent": false,
+   "what_happens": "HTTP 500.",
+   "setting": "FormOptions.ValueCountLimit (1024)",
+   "fix": {
+    "code": "builder.Services.Configure<FormOptions>(o =>\n    o.ValueCountLimit = 10000);",
+    "language": "csharp",
+    "tested_with": 5000
+   },
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "11.0.0",
+     "source": "conda-forge",
+     "max": 1024,
+     "past_it": {
+      "kind": "error",
+      "what_happens": "HTTP 500."
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "too many form fields max_input_vars Form value count limit 1024 exceeded InvalidDataException",
+   "url": "https://navjotsingh-ca.github.io/real-limits/kestrel/#form-fields",
+   "summary": "ASP.NET Core (Kestrel) 11.0.0: form fields: 1,024 fields. Past that: HTTP 500."
+  },
+  {
+   "id": "kestrel.form-value-size",
+   "program": "kestrel",
+   "program_name": "ASP.NET Core (Kestrel)",
+   "group": "app",
+   "limit": "form-value-size",
+   "title": "Largest form value",
+   "counts": "Bytes in one value of a urlencoded form.",
+   "unit": "bytes",
+   "version": "11.0.0",
+   "max": 4194304,
+   "silent": false,
+   "what_happens": "HTTP 500.",
+   "setting": "FormOptions.ValueLengthLimit (4194304)",
+   "fix": {
+    "code": "builder.Services.Configure<FormOptions>(o =>\n    o.ValueLengthLimit = 100 << 20);",
+    "language": "csharp",
+    "tested_with": 20971520
+   },
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "11.0.0",
+     "source": "conda-forge",
+     "max": 4194304,
+     "past_it": {
+      "kind": "error",
+      "what_happens": "HTTP 500."
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "form value length limit",
+   "url": "https://navjotsingh-ca.github.io/real-limits/kestrel/#form-value-size",
+   "summary": "ASP.NET Core (Kestrel) 11.0.0: largest form value: 4,194,304 bytes (4 MB). Past that: HTTP 500."
+  },
+  {
+   "id": "kestrel.form-field-name-length",
+   "program": "kestrel",
+   "program_name": "ASP.NET Core (Kestrel)",
+   "group": "app",
+   "limit": "form-field-name-length",
+   "title": "Longest form field name",
+   "counts": "Characters in one field name.",
+   "unit": "characters",
+   "version": "11.0.0",
+   "max": 2048,
+   "silent": false,
+   "what_happens": "HTTP 500.",
+   "setting": "FormOptions.KeyLengthLimit (2048)",
+   "fix": {
+    "code": "builder.Services.Configure<FormOptions>(o =>\n    o.KeyLengthLimit = 65536);",
+    "language": "csharp",
+    "tested_with": 10000
+   },
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "11.0.0",
+     "source": "conda-forge",
+     "max": 2048,
+     "past_it": {
+      "kind": "error",
+      "what_happens": "HTTP 500."
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "form key length limit",
+   "url": "https://navjotsingh-ca.github.io/real-limits/kestrel/#form-field-name-length",
+   "summary": "ASP.NET Core (Kestrel) 11.0.0: longest form field name: 2,048 characters. Past that: HTTP 500."
+  },
+  {
+   "id": "kestrel.json-nesting",
+   "program": "kestrel",
+   "program_name": "ASP.NET Core (Kestrel)",
+   "group": "app",
+   "limit": "json-nesting",
+   "title": "JSON nesting",
+   "counts": "Arrays inside each other, with one number in the innermost.",
+   "unit": "levels",
+   "version": "11.0.0",
+   "max": 64,
+   "silent": false,
+   "what_happens": "HTTP 400.",
+   "setting": "JsonSerializerOptions.MaxDepth (64)",
+   "fix": {
+    "code": "builder.Services.ConfigureHttpJsonOptions(o =>\n    o.SerializerOptions.MaxDepth = 500);",
+    "language": "csharp",
+    "tested_with": 200
+   },
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "11.0.0",
+     "source": "conda-forge",
+     "max": 64,
+     "past_it": {
+      "kind": "error",
+      "what_happens": "HTTP 400."
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "json too deep nesting depth possible object cycle was detected maximum allowed depth",
+   "url": "https://navjotsingh-ca.github.io/real-limits/kestrel/#json-nesting",
+   "summary": "ASP.NET Core (Kestrel) 11.0.0: JSON nesting: 64 levels. Past that: HTTP 400."
+  }
+ ]
+}

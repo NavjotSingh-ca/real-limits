@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>http.get in Node.js limits: real default numbers, tested</title>
+<meta name="description" content="http.get in Node.js default limits found by testing. Largest response header: 16,361 characters; Number of response headers: 1,000 headers">
+<link rel="canonical" href="https://navjotsingh-ca.github.io/real-limits/node-http-get/">
+<meta property="og:title" content="http.get in Node.js limits: real default numbers, tested">
+<meta property="og:description" content="http.get in Node.js default limits found by testing. Largest response header: 16,361 characters; Number of response headers: 1,000 headers">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://navjotsingh-ca.github.io/real-limits/node-http-get/">
+<meta name="theme-color" content="#ffc800">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="preload" href="../overpass.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../style.css">
+<link rel="alternate" type="text/markdown" href="https://navjotsingh-ca.github.io/real-limits/node-http-get.md">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<header class="top small"><nav class="bar"><a href="../">Real Limits</a></nav><h1>http.get in Node.js limits</h1><p>No options. Tested version 24.24.0 on <time datetime="2026-12-21">21 December 2026</time>.</p></header><main id="main" class="program"><ul class="toc"><li><a href="#response-header-size">Largest response header</a> <span>16,361 characters</span></li><li><a href="#response-header-count">Number of response headers</a> <span>1,000 headers</span></li><li><a href="#wait-for-response">Wait for a response</a> <span>none found</span></li></ul><article id="response-header-size"><h2><a href="#response-header-size">Largest response header</a></h2>
+<div class="plate loud"><div class="ok"><strong>16,361</strong><span>characters, about 16 KB</span></div><div class="over"><b>At 16,362</b><span>Parse Error: Header overflow (HPE_HEADER_OVERFLOW)</span></div></div>
+<p>Characters in one header of the answer.</p>
+<div class="fix"><h3>Fix</h3><pre><code>http.get(url, { maxHeaderSize: 65536 }, callback);</code></pre><p>We ran this, and 50,000 characters worked.</p></div>
+<p>Setting: <code>maxHeaderSize (16384)</code></p>
+</article><article id="response-header-count"><h2><a href="#response-header-count">Number of response headers</a></h2>
+<div class="plate silent"><div class="ok"><strong>1,000</strong><span>headers</span></div><div class="over"><b>At 1,001: no error</b><span>Headers were dropped.</span></div></div>
+<p>Header lines in one answer.</p>
+</article><article id="wait-for-response"><h2><a href="#wait-for-response">Wait for a response</a></h2>
+<div class="plate open"><div class="ok"><strong>No limit found</strong><span>tested up to 400 seconds</span></div></div>
+<p>Seconds the client waits for a server that accepted the request but has not answered.</p>
+</article><p class="raw">Same data for programs: <a href="../api/node-http-get.json">JSON</a>, <a href="../node-http-get.md">Markdown</a></p></main>
+<footer>
+<p>Measured by running the software on Linux. Defaults change with versions, settings and hosting, so run the test yourself before you rely on a number.</p>
+<p>Built with Claude, an AI. <a href="https://github.com/NavjotSingh-ca/real-limits">Code and raw results on GitHub</a>. The data is free to use for anything (CC0).</p>
+</footer>
+</body>
+</html>

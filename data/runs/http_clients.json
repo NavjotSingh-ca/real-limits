@@ -1,0 +1,1082 @@
+{
+ "machine": "Linux 6.18.44-fc-v3140 x86_64",
+ "results": [
+  {
+   "id": "aiohttp-client.redirects",
+   "version": "3.14.5",
+   "source": "pypi",
+   "max": 9,
+   "over": {
+    "kind": "error",
+    "detail": "TooManyRedirects: 0, message='', url='http://127.0.0.1:33183/redirect/10'"
+   },
+   "calls": 14,
+   "seconds": 2.5,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "aiohttp-client.response-header-count",
+   "version": "3.14.5",
+   "source": "pypi",
+   "max": 128,
+   "over": {
+    "kind": "error",
+    "detail": "ClientResponseError: 400, message='Too many headers received', url='http://127.0.0.1:33183/resp-count/129'"
+   },
+   "calls": 20,
+   "seconds": 3.6,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "aiohttp-client.response-header-size",
+   "version": "3.14.5",
+   "source": "pypi",
+   "max": 8185,
+   "over": {
+    "kind": "error",
+    "detail": "ClientResponseError: 400, message=\"Got more than 8190 bytes when reading: b'aaa…...'.\", url='http://127.0.0.1:33183/resp-header/8186'"
+   },
+   "calls": 30,
+   "seconds": 5.4,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "aiohttp-client.wait-for-response",
+   "version": "3.14.5",
+   "source": "pypi",
+   "max": 300.7,
+   "over": {
+    "kind": "timeout",
+    "detail": "TimeoutError:"
+   },
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "axios.redirects",
+   "version": "1.22.0",
+   "source": "npm",
+   "max": 21,
+   "over": {
+    "kind": "error",
+    "detail": "Maximum number of redirects exceeded (ERR_FR_TOO_MANY_REDIRECTS)"
+   },
+   "calls": 16,
+   "seconds": 8.8,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "axios.response-header-count",
+   "version": "1.22.0",
+   "source": "npm",
+   "max": 1000,
+   "over": {
+    "kind": "silent",
+    "detail": "no error: headers were dropped"
+   },
+   "calls": 24,
+   "seconds": 18.0,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "axios.response-header-size",
+   "version": "1.22.0",
+   "source": "npm",
+   "max": 16361,
+   "over": {
+    "kind": "error",
+    "detail": "Parse Error: Header overflow (HPE_HEADER_OVERFLOW)"
+   },
+   "calls": 32,
+   "seconds": 16.5,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "axios.wait-for-response",
+   "version": "1.22.0",
+   "source": "npm",
+   "max": null,
+   "tested_to": 400,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "bun-fetch.redirects",
+   "version": "1.4.5",
+   "source": "conda-forge",
+   "max": 126,
+   "over": {
+    "kind": "error",
+    "detail": "TooManyRedirects: The response redirected too many times. For more information, pass `verbose: true` in the second argument to fetch() (TooManyRedirects)"
+   },
+   "calls": 19,
+   "seconds": 1.8,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "bun-fetch.response-header-count",
+   "version": "1.4.5",
+   "source": "conda-forge",
+   "max": 256,
+   "over": {
+    "kind": "error",
+    "detail": "Malformed_HTTP_Response fetching \"http://127.0.0.1:33183/resp-count/257\". For more information, pass `verbose: true` in the second argument to fetch() (Malformed_HTTP_Response)"
+   },
+   "calls": 22,
+   "seconds": 0.6,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "bun-fetch.response-header-size",
+   "version": "1.4.5",
+   "source": "conda-forge",
+   "max": 1271649,
+   "over": {
+    "kind": "error",
+    "detail": "ResponseHeadersTooLarge fetching \"http://127.0.0.1:33183/resp-header/2097152\". For more information, pass `verbose: true` in the second argument to fetch() (ResponseHeadersTooLarge)"
+   },
+   "calls": 42,
+   "fuzzy": true,
+   "seconds": 11.5,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "bun-fetch.wait-for-response",
+   "version": "1.4.5",
+   "source": "conda-forge",
+   "max": 360.4,
+   "over": {
+    "kind": "timeout",
+    "detail": "The operation timed out. (23)"
+   },
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "curl.redirects",
+   "version": "8.24.0",
+   "source": "conda-forge",
+   "max": 50,
+   "over": {
+    "kind": "error",
+    "detail": "curl: (47) Maximum (50) redirects followed"
+   },
+   "calls": 18,
+   "seconds": 0.3,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "curl.redirects",
+   "version": "8.5.0",
+   "source": "ubuntu-24.04",
+   "max": 50,
+   "over": {
+    "kind": "error",
+    "detail": "curl: (47) Maximum (50) redirects followed"
+   },
+   "calls": 18,
+   "seconds": 0.2,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "curl.response-header-count",
+   "version": "8.24.0",
+   "source": "conda-forge",
+   "max": 5000,
+   "over": {
+    "kind": "error",
+    "detail": "curl: (100) Too many response headers, 5000 is max"
+   },
+   "calls": 30,
+   "seconds": 0.4,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "curl.response-header-count",
+   "version": "8.5.0",
+   "source": "ubuntu-24.04",
+   "max": null,
+   "tested_to": 20000,
+   "calls": 16,
+   "seconds": 0.3,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "curl.response-header-size",
+   "version": "8.24.0",
+   "source": "conda-forge",
+   "max": 102390,
+   "over": {
+    "kind": "error",
+    "detail": "curl: (100) A value or data field grew larger than allowed"
+   },
+   "calls": 38,
+   "seconds": 0.4,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "curl.response-header-size",
+   "version": "8.5.0",
+   "source": "ubuntu-24.04",
+   "max": 102390,
+   "over": {
+    "kind": "error",
+    "detail": "curl: (27) Out of memory"
+   },
+   "calls": 38,
+   "seconds": 0.4,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "curl.wait-for-response",
+   "version": "8.24.0",
+   "source": "conda-forge",
+   "max": null,
+   "tested_to": 400,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "curl.wait-for-response",
+   "version": "8.5.0",
+   "source": "ubuntu-24.04",
+   "max": null,
+   "tested_to": 400,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "deno-fetch.redirects",
+   "version": "2.9.8",
+   "source": "conda-forge",
+   "max": 20,
+   "over": {
+    "kind": "error",
+    "detail": "Fetch failed: Maximum number of redirects (20) reached"
+   },
+   "calls": 16,
+   "seconds": 2.7,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "deno-fetch.response-header-count",
+   "version": "2.9.8",
+   "source": "conda-forge",
+   "max": 100,
+   "over": {
+    "kind": "error",
+    "detail": "error sending request from 127.0.0.1:33690 for http://127.0.0.1:33183/resp-count/101 (127.0.0.1:33183): client error (SendRequest): message head is too large"
+   },
+   "calls": 18,
+   "seconds": 2.6,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "deno-fetch.response-header-size",
+   "version": "2.9.8",
+   "source": "conda-forge",
+   "max": 507857,
+   "over": {
+    "kind": "error",
+    "detail": "error sending request from 127.0.0.1:47880 for http://127.0.0.1:33183/resp-header/524288 (127.0.0.1:33183): client error (SendRequest): message head is too large"
+   },
+   "calls": 38,
+   "fuzzy": true,
+   "seconds": 40.6,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "deno-fetch.wait-for-response",
+   "version": "2.9.8",
+   "source": "conda-forge",
+   "max": null,
+   "tested_to": 400,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "go-http-get.redirects",
+   "version": "1.27.5",
+   "source": "conda-forge",
+   "max": 9,
+   "over": {
+    "kind": "error",
+    "detail": "Get \"http://127.0.0.1:33183/redirect/0\": stopped after 10 redirects"
+   },
+   "calls": 14,
+   "seconds": 0.1,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "go-http-get.response-header-count",
+   "version": "1.27.5",
+   "source": "conda-forge",
+   "max": null,
+   "tested_to": 20000,
+   "calls": 16,
+   "seconds": 0.1,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "go-http-get.response-header-size",
+   "version": "1.27.5",
+   "source": "conda-forge",
+   "max": 10485713,
+   "over": {
+    "kind": "error",
+    "detail": "Get \"http://127.0.0.1:33183/resp-header/10485714\": net/http: HTTP/1.x transport connection broken: net/http: server response headers exceeded 10485760 bytes; aborted"
+   },
+   "calls": 51,
+   "seconds": 4.7,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "go-http-get.wait-for-response",
+   "version": "1.27.5",
+   "source": "conda-forge",
+   "max": null,
+   "tested_to": 400,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "got.redirects",
+   "version": "16.3.2",
+   "source": "npm",
+   "max": 10,
+   "over": {
+    "kind": "error",
+    "detail": "Redirected 10 times. Aborting."
+   },
+   "calls": 14,
+   "seconds": 9.3,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "got.response-header-count",
+   "version": "16.3.2",
+   "source": "npm",
+   "max": 1000,
+   "over": {
+    "kind": "silent",
+    "detail": "no error: headers were dropped"
+   },
+   "calls": 24,
+   "seconds": 15.1,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "got.response-header-size",
+   "version": "16.3.2",
+   "source": "npm",
+   "max": 16361,
+   "over": {
+    "kind": "error",
+    "detail": "Parse Error: Header overflow (HPE_HEADER_OVERFLOW)"
+   },
+   "calls": 32,
+   "seconds": 14.9,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "got.wait-for-response",
+   "version": "16.3.2",
+   "source": "npm",
+   "max": null,
+   "tested_to": 400,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "httpx.redirects",
+   "version": "0.29.0",
+   "source": "pypi",
+   "max": 20,
+   "over": {
+    "kind": "error",
+    "detail": "TooManyRedirects: Exceeded maximum allowed redirects."
+   },
+   "calls": 16,
+   "seconds": 11.8,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "httpx.response-header-count",
+   "version": "0.29.0",
+   "source": "pypi",
+   "max": 10935,
+   "over": {
+    "kind": "error",
+    "detail": "RemoteProtocolError: Receive buffer too long"
+   },
+   "calls": 31,
+   "seconds": 8.4,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "httpx.response-header-size",
+   "version": "0.29.0",
+   "source": "pypi",
+   "max": 131025,
+   "over": {
+    "kind": "error",
+    "detail": "RemoteProtocolError: Receive buffer too long"
+   },
+   "calls": 34,
+   "fuzzy": true,
+   "seconds": 99.4,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "httpx.wait-for-response",
+   "version": "0.29.0",
+   "source": "pypi",
+   "max": 5.0,
+   "over": {
+    "kind": "timeout",
+    "detail": "ReadTimeout: timed out"
+   },
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "java-httpclient.redirects",
+   "version": "27.0.1.1",
+   "source": "conda-forge",
+   "max": 4,
+   "over": {
+    "kind": "silent",
+    "detail": "stops and hands you the HTTP 302 redirect"
+   },
+   "calls": 12,
+   "seconds": 20.3,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "java-httpclient.response-header-count",
+   "version": "27.0.1.1",
+   "source": "conda-forge",
+   "max": 9856,
+   "over": {
+    "kind": "error",
+    "detail": "java.net.ProtocolException: Header size too big: 393217 > 393216"
+   },
+   "calls": 32,
+   "seconds": 58.7,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "java-httpclient.response-header-size",
+   "version": "27.0.1.1",
+   "source": "conda-forge",
+   "max": 393083,
+   "over": {
+    "kind": "error",
+    "detail": "java.net.ProtocolException: Header size too big: 393217 > 393216"
+   },
+   "calls": 42,
+   "seconds": 73.0,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "java-httpclient.wait-for-response",
+   "version": "27.0.1.1",
+   "source": "conda-forge",
+   "max": null,
+   "tested_to": 400,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "java-urlconnection.redirects",
+   "version": "27.0.1.1",
+   "source": "conda-forge",
+   "max": 19,
+   "over": {
+    "kind": "error",
+    "detail": "java.net.ProtocolException: Server redirected too many times (20)"
+   },
+   "calls": 16,
+   "seconds": 5.4,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "java-urlconnection.response-header-count",
+   "version": "27.0.1.1",
+   "source": "conda-forge",
+   "max": 9856,
+   "over": {
+    "kind": "error",
+    "detail": "java.net.ProtocolException: Header size too big: 393217 > 393216"
+   },
+   "calls": 32,
+   "seconds": 13.0,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "java-urlconnection.response-header-size",
+   "version": "27.0.1.1",
+   "source": "conda-forge",
+   "max": 393083,
+   "over": {
+    "kind": "error",
+    "detail": "java.net.ProtocolException: Header size too big: 393217 > 393216"
+   },
+   "calls": 42,
+   "seconds": 13.6,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "java-urlconnection.wait-for-response",
+   "version": "27.0.1.1",
+   "source": "conda-forge",
+   "max": null,
+   "tested_to": 400,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "node-fetch-builtin.redirects",
+   "version": "24.24.0",
+   "source": "conda-forge",
+   "max": 20,
+   "over": {
+    "kind": "error",
+    "detail": "redirect count exceeded"
+   },
+   "calls": 16,
+   "seconds": 6.8,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "node-fetch-builtin.redirects",
+   "version": "26.15.1",
+   "source": "conda-forge",
+   "max": 20,
+   "over": {
+    "kind": "error",
+    "detail": "redirect count exceeded"
+   },
+   "calls": 16,
+   "seconds": 9.3,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "node-fetch-builtin.response-header-count",
+   "version": "24.24.0",
+   "source": "conda-forge",
+   "max": 2185,
+   "over": {
+    "kind": "error",
+    "detail": "Headers Overflow Error (UND_ERR_HEADERS_OVERFLOW)"
+   },
+   "calls": 28,
+   "seconds": 14.4,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "node-fetch-builtin.response-header-count",
+   "version": "26.15.1",
+   "source": "conda-forge",
+   "max": 2185,
+   "over": {
+    "kind": "error",
+    "detail": "Headers Overflow Error (UND_ERR_HEADERS_OVERFLOW)"
+   },
+   "calls": 28,
+   "seconds": 13.5,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "node-fetch-builtin.response-header-size",
+   "version": "24.24.0",
+   "source": "conda-forge",
+   "max": 16363,
+   "over": {
+    "kind": "error",
+    "detail": "Headers Overflow Error (UND_ERR_HEADERS_OVERFLOW)"
+   },
+   "calls": 32,
+   "seconds": 12.8,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "node-fetch-builtin.response-header-size",
+   "version": "26.15.1",
+   "source": "conda-forge",
+   "max": 16363,
+   "over": {
+    "kind": "error",
+    "detail": "Headers Overflow Error (UND_ERR_HEADERS_OVERFLOW)"
+   },
+   "calls": 32,
+   "seconds": 13.0,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "node-fetch-builtin.wait-for-response",
+   "version": "24.24.0",
+   "source": "conda-forge",
+   "max": 300.7,
+   "over": {
+    "kind": "timeout",
+    "detail": "Headers Timeout Error (UND_ERR_HEADERS_TIMEOUT)"
+   },
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "node-fetch-builtin.wait-for-response",
+   "version": "26.15.1",
+   "source": "conda-forge",
+   "max": 300.7,
+   "over": {
+    "kind": "timeout",
+    "detail": "Headers Timeout Error (UND_ERR_HEADERS_TIMEOUT)"
+   },
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "node-fetch.redirects",
+   "version": "3.3.2",
+   "source": "npm",
+   "max": 20,
+   "over": {
+    "kind": "error",
+    "detail": "maximum redirect reached at: http://127.0.0.1:33183/redirect/1"
+   },
+   "calls": 16,
+   "seconds": 11.8,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "node-fetch.response-header-count",
+   "version": "3.3.2",
+   "source": "npm",
+   "max": 1000,
+   "over": {
+    "kind": "silent",
+    "detail": "no error: headers were dropped"
+   },
+   "calls": 24,
+   "seconds": 16.9,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "node-fetch.response-header-size",
+   "version": "3.3.2",
+   "source": "npm",
+   "max": 16361,
+   "over": {
+    "kind": "error",
+    "detail": "request to http://127.0.0.1:33183/resp-header/16362 failed, reason: Parse Error: Header overflow (HPE_HEADER_OVERFLOW)"
+   },
+   "calls": 32,
+   "seconds": 19.8,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "node-fetch.wait-for-response",
+   "version": "3.3.2",
+   "source": "npm",
+   "max": null,
+   "tested_to": 400,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "node-http-get.response-header-count",
+   "version": "24.24.0",
+   "source": "conda-forge",
+   "max": 1000,
+   "over": {
+    "kind": "silent",
+    "detail": "no error: headers were dropped"
+   },
+   "calls": 24,
+   "seconds": 6.2,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "node-http-get.response-header-size",
+   "version": "24.24.0",
+   "source": "conda-forge",
+   "max": 16361,
+   "over": {
+    "kind": "error",
+    "detail": "Parse Error: Header overflow (HPE_HEADER_OVERFLOW)"
+   },
+   "calls": 32,
+   "seconds": 7.4,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "node-http-get.wait-for-response",
+   "version": "24.24.0",
+   "source": "conda-forge",
+   "max": null,
+   "tested_to": 400,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "php-file-get-contents.redirects",
+   "version": "8.6.1",
+   "source": "conda-forge",
+   "max": 19,
+   "over": {
+    "kind": "error",
+    "detail": "file_get_contents(): Failed to open stream: Redirection limit reached, aborting"
+   },
+   "calls": 16,
+   "seconds": 0.9,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "php-file-get-contents.redirects",
+   "version": "8.3.6",
+   "source": "ubuntu-24.04",
+   "max": 19,
+   "over": {
+    "kind": "error",
+    "detail": "file_get_contents(http://127.0.0.1:33183/redirect/20): Failed to open stream: Redirection limit reached, aborting"
+   },
+   "calls": 16,
+   "seconds": 0.4,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "php-file-get-contents.response-header-count",
+   "version": "8.6.1",
+   "source": "conda-forge",
+   "max": null,
+   "tested_to": 20000,
+   "calls": 16,
+   "seconds": 0.5,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "php-file-get-contents.response-header-count",
+   "version": "8.3.6",
+   "source": "ubuntu-24.04",
+   "max": null,
+   "tested_to": 20000,
+   "calls": 16,
+   "seconds": 0.3,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "php-file-get-contents.response-header-size",
+   "version": "8.6.1",
+   "source": "conda-forge",
+   "max": null,
+   "tested_to": 16777216,
+   "calls": 25,
+   "seconds": 1.2,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "php-file-get-contents.response-header-size",
+   "version": "8.3.6",
+   "source": "ubuntu-24.04",
+   "max": null,
+   "tested_to": 16777216,
+   "calls": 25,
+   "seconds": 0.6,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "php-file-get-contents.wait-for-response",
+   "version": "8.6.1",
+   "source": "conda-forge",
+   "max": 60.0,
+   "over": {
+    "kind": "timeout",
+    "detail": "file_get_contents(): Failed to open stream: HTTP request failed!"
+   },
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "php-file-get-contents.wait-for-response",
+   "version": "8.3.6",
+   "source": "ubuntu-24.04",
+   "max": 60.0,
+   "over": {
+    "kind": "timeout",
+    "detail": "file_get_contents(http://127.0.0.1:33183/slow/400/php-file-get-contents-8.3.6): Failed to open stream: HTTP request failed!"
+   },
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "python-urllib.redirects",
+   "version": "3.15.3",
+   "source": "conda-forge",
+   "max": 10,
+   "over": {
+    "kind": "error",
+    "detail": "HTTPError: HTTP Error 302: The HTTP server returned a redirect error that would lead to an infinite loop."
+   },
+   "calls": 14,
+   "seconds": 3.9,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "python-urllib.redirects",
+   "version": "3.12.3",
+   "source": "ubuntu-24.04",
+   "max": 10,
+   "over": {
+    "kind": "error",
+    "detail": "HTTPError: HTTP Error 302: The HTTP server returned a redirect error that would lead to an infinite loop."
+   },
+   "calls": 14,
+   "seconds": 4.4,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "python-urllib.response-header-count",
+   "version": "3.15.3",
+   "source": "conda-forge",
+   "max": 100,
+   "over": {
+    "kind": "error",
+    "detail": "HTTPException: got more than 100 headers"
+   },
+   "calls": 18,
+   "seconds": 3.8,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "python-urllib.response-header-count",
+   "version": "3.12.3",
+   "source": "ubuntu-24.04",
+   "max": 99,
+   "over": {
+    "kind": "error",
+    "detail": "HTTPException: got more than 100 headers"
+   },
+   "calls": 18,
+   "seconds": 4.2,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "python-urllib.response-header-size",
+   "version": "3.15.3",
+   "source": "conda-forge",
+   "max": 65527,
+   "over": {
+    "kind": "error",
+    "detail": "LineTooLong: got more than 65536 bytes when reading header line"
+   },
+   "calls": 36,
+   "seconds": 7.0,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "python-urllib.response-header-size",
+   "version": "3.12.3",
+   "source": "ubuntu-24.04",
+   "max": 65527,
+   "over": {
+    "kind": "error",
+    "detail": "LineTooLong: got more than 65536 bytes when reading header line"
+   },
+   "calls": 36,
+   "seconds": 8.6,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "python-urllib.wait-for-response",
+   "version": "3.15.3",
+   "source": "conda-forge",
+   "max": null,
+   "tested_to": 400,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "python-urllib.wait-for-response",
+   "version": "3.12.3",
+   "source": "ubuntu-24.04",
+   "max": null,
+   "tested_to": 400,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "requests.redirects",
+   "version": "2.34.2",
+   "source": "pypi",
+   "max": 30,
+   "over": {
+    "kind": "error",
+    "detail": "TooManyRedirects: Exceeded 30 redirects."
+   },
+   "calls": 16,
+   "seconds": 8.5,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "requests.response-header-count",
+   "version": "2.34.2",
+   "source": "pypi",
+   "max": 99,
+   "over": {
+    "kind": "error",
+    "detail": "ConnectionError: ('Connection aborted.', HTTPException('got more than 100 headers'))"
+   },
+   "calls": 18,
+   "seconds": 7.8,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "requests.response-header-size",
+   "version": "2.34.2",
+   "source": "pypi",
+   "max": 65527,
+   "over": {
+    "kind": "error",
+    "detail": "ConnectionError: ('Connection aborted.', LineTooLong('got more than 65536 bytes when reading header line'))"
+   },
+   "calls": 36,
+   "seconds": 17.2,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "requests.wait-for-response",
+   "version": "2.34.2",
+   "source": "pypi",
+   "max": null,
+   "tested_to": 400,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "superagent.redirects",
+   "version": "10.4.2",
+   "source": "npm",
+   "max": 5,
+   "over": {
+    "kind": "error",
+    "detail": "Found"
+   },
+   "calls": 12,
+   "seconds": 8.8,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "superagent.response-header-count",
+   "version": "10.4.2",
+   "source": "npm",
+   "max": 1000,
+   "over": {
+    "kind": "silent",
+    "detail": "no error: headers were dropped"
+   },
+   "calls": 24,
+   "seconds": 11.5,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "superagent.response-header-size",
+   "version": "10.4.2",
+   "source": "npm",
+   "max": 16361,
+   "over": {
+    "kind": "error",
+    "detail": "Parse Error: Header overflow (HPE_HEADER_OVERFLOW)"
+   },
+   "calls": 32,
+   "seconds": 16.9,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "superagent.wait-for-response",
+   "version": "10.4.2",
+   "source": "npm",
+   "max": null,
+   "tested_to": 400,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "urllib3.redirects",
+   "version": "2.8.1",
+   "source": "pypi",
+   "max": 3,
+   "over": {
+    "kind": "error",
+    "detail": "MaxRetryError: HTTPConnectionPool(host='127.0.0.1', port=33183): Max retries exceeded with url: http://127.0.0.1:33183/redirect/1 (Caused by ResponseError('too many redirects'))"
+   },
+   "calls": 10,
+   "seconds": 1.3,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "urllib3.response-header-count",
+   "version": "2.8.1",
+   "source": "pypi",
+   "max": 99,
+   "over": {
+    "kind": "error",
+    "detail": "MaxRetryError: HTTPConnectionPool(host='127.0.0.1', port=33183): Max retries exceeded with url: /resp-count/100 (Caused by ProtocolError('Connection aborted.', HTTPException('got more than 100 headers')))"
+   },
+   "calls": 18,
+   "seconds": 1.5,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "urllib3.response-header-size",
+   "version": "2.8.1",
+   "source": "pypi",
+   "max": 65527,
+   "over": {
+    "kind": "error",
+    "detail": "MaxRetryError: HTTPConnectionPool(host='127.0.0.1', port=33183): Max retries exceeded with url: /resp-header/65528 (Caused by ProtocolError('Connection aborted.', LineTooLong('got more than 65536 bytes when reading header line')))"
+   },
+   "calls": 36,
+   "seconds": 3.3,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "urllib3.wait-for-response",
+   "version": "2.8.1",
+   "source": "pypi",
+   "max": 3.0,
+   "over": {
+    "kind": "timeout",
+    "detail": "MaxRetryError: HTTPConnectionPool(host='127.0.0.1', port=33183): Max retries exceeded with url: /slow/400/urllib3-2.8.1 (Caused by ReadTimeoutError(\"HTTPConnectionPool(host='127.0.0.1', port=33183): Read timed out. (read timeout=3)\"))"
+   },
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "wget.redirects",
+   "version": "1.21.4",
+   "source": "ubuntu-24.04",
+   "max": 20,
+   "over": {
+    "kind": "error",
+    "detail": "20 redirections exceeded."
+   },
+   "calls": 16,
+   "seconds": 0.1,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "wget.response-header-count",
+   "version": "1.21.4",
+   "source": "ubuntu-24.04",
+   "max": 5551,
+   "over": {
+    "kind": "error",
+    "detail": "HTTP request sent, awaiting response... Read error (Cannot allocate memory) in headers."
+   },
+   "calls": 30,
+   "seconds": 0.3,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "wget.response-header-size",
+   "version": "1.21.4",
+   "source": "ubuntu-24.04",
+   "max": 65488,
+   "over": {
+    "kind": "error",
+    "detail": "HTTP request sent, awaiting response... Read error (Cannot allocate memory) in headers."
+   },
+   "calls": 36,
+   "seconds": 0.2,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "wget.wait-for-response",
+   "version": "1.21.4",
+   "source": "ubuntu-24.04",
+   "max": null,
+   "tested_to": 400,
+   "measured_on": "2026-12-21"
+  }
+ ]
+}

@@ -1,0 +1,8 @@
+name: Add a limit or a program
+description: Something you would like to have measured
+body:
+  - type: input
+    attributes: { label: Program, placeholder: "for example: Envoy" }
+    validations: { required: true }
+  - type: textarea
+    attributes: { label: Which limits matter, description: "What did you run into?" }

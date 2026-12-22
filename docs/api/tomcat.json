@@ -1,0 +1,372 @@
+{
+ "meta": {
+  "name": "Real Limits",
+  "about": "The limits software really has by default, found by running it until it breaks.",
+  "website": "https://navjotsingh-ca.github.io/real-limits",
+  "source": "https://github.com/NavjotSingh-ca/real-limits",
+  "license": "CC0-1.0 (data), MIT (code)",
+  "measured_on": "2026-12-21",
+  "limits": 692,
+  "measurements": 912,
+  "programs": 101,
+  "how_to_read": "max is the largest value that worked in the version named. The next larger whole value failed; what_happens says how. max null means nothing failed up to tested_to. silent true means there was no error, so data is lost or changed without warning. fix was tested: it made tested_with work."
+ },
+ "program": {
+  "id": "tomcat",
+  "name": "Tomcat",
+  "group": "app",
+  "also_called": [
+   "java",
+   "spring boot"
+  ],
+  "setup": "One plain HTTP connector with no attributes set.",
+  "url": "https://navjotsingh-ca.github.io/real-limits/tomcat/"
+ },
+ "limits": [
+  {
+   "id": "tomcat.url-length",
+   "program": "tomcat",
+   "program_name": "Tomcat",
+   "group": "app",
+   "limit": "url-length",
+   "title": "Longest URL",
+   "counts": "Characters after the host name: path and query together, in one GET request.",
+   "unit": "characters",
+   "version": "10.1.63",
+   "max": 8158,
+   "silent": false,
+   "what_happens": "HTTP 400 HTTP Status 400 – Bad Request.",
+   "setting": "maxHttpRequestHeaderSize (8192)",
+   "fix": {
+    "code": "<Connector port=\"8080\" protocol=\"HTTP/1.1\"\n           maxHttpRequestHeaderSize=\"65536\" />",
+    "language": "xml",
+    "tested_with": 50000
+   },
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "10.1.63",
+     "source": "Ubuntu 24.04 package",
+     "max": 8158,
+     "package": "10.1.63~us1-0ubuntu1~24.04.1",
+     "past_it": {
+      "kind": "error",
+      "what_happens": "HTTP 400 HTTP Status 400 – Bad Request."
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "max url length uri too long 414 request line query string",
+   "url": "https://navjotsingh-ca.github.io/real-limits/tomcat/#url-length",
+   "summary": "Tomcat 10.1.63: longest URL: 8,158 characters. Past that: HTTP 400 HTTP Status 400 – Bad Request."
+  },
+  {
+   "id": "tomcat.header-size",
+   "program": "tomcat",
+   "program_name": "Tomcat",
+   "group": "app",
+   "limit": "header-size",
+   "title": "Largest single request header",
+   "counts": "Characters in one header's value (a cookie or token, for example). The whole request had only the usual few headers besides this.",
+   "unit": "characters",
+   "version": "10.1.63",
+   "max": 8147,
+   "silent": false,
+   "what_happens": "HTTP 400 HTTP Status 400 – Bad Request.",
+   "setting": "maxHttpRequestHeaderSize (8192)",
+   "fix": {
+    "code": "<Connector port=\"8080\" protocol=\"HTTP/1.1\"\n           maxHttpRequestHeaderSize=\"65536\" />",
+    "language": "xml",
+    "tested_with": 50000
+   },
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "10.1.63",
+     "source": "Ubuntu 24.04 package",
+     "max": 8147,
+     "package": "10.1.63~us1-0ubuntu1~24.04.1",
+     "past_it": {
+      "kind": "error",
+      "what_happens": "HTTP 400 HTTP Status 400 – Bad Request."
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "max header size cookie too large 431 400 bad request authorization jwt token Request header is too large IllegalArgumentException",
+   "url": "https://navjotsingh-ca.github.io/real-limits/tomcat/#header-size",
+   "summary": "Tomcat 10.1.63: largest single request header: 8,147 characters. Past that: HTTP 400 HTTP Status 400 – Bad Request."
+  },
+  {
+   "id": "tomcat.headers-total",
+   "program": "tomcat",
+   "program_name": "Tomcat",
+   "group": "app",
+   "limit": "headers-total",
+   "title": "All request headers together",
+   "counts": "Bytes in all header lines, names and line endings included, sent as lines of up to 4,000 bytes.",
+   "unit": "bytes",
+   "version": "10.1.63",
+   "max": 8174,
+   "silent": false,
+   "what_happens": "HTTP 400 HTTP Status 400 – Bad Request.",
+   "setting": "maxHttpRequestHeaderSize (8192)",
+   "fix": {
+    "code": "<Connector port=\"8080\" protocol=\"HTTP/1.1\"\n           maxHttpRequestHeaderSize=\"65536\" />",
+    "language": "xml",
+    "tested_with": 50000
+   },
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "10.1.63",
+     "source": "Ubuntu 24.04 package",
+     "max": 8174,
+     "package": "10.1.63~us1-0ubuntu1~24.04.1",
+     "past_it": {
+      "kind": "error",
+      "what_happens": "HTTP 400 HTTP Status 400 – Bad Request."
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "total header size limit 431 request header fields too large Request header is too large IllegalArgumentException",
+   "url": "https://navjotsingh-ca.github.io/real-limits/tomcat/#headers-total",
+   "summary": "Tomcat 10.1.63: all request headers together: 8,174 bytes. Past that: HTTP 400 HTTP Status 400 – Bad Request."
+  },
+  {
+   "id": "tomcat.header-count",
+   "program": "tomcat",
+   "program_name": "Tomcat",
+   "group": "app",
+   "limit": "header-count",
+   "title": "Number of request headers",
+   "counts": "Header lines in one request, Host included.",
+   "unit": "headers",
+   "version": "10.1.63",
+   "max": 100,
+   "silent": false,
+   "what_happens": "HTTP 400 HTTP Status 400 – Bad Request.",
+   "setting": "maxHeaderCount (100)",
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "10.1.63",
+     "source": "Ubuntu 24.04 package",
+     "max": 100,
+     "package": "10.1.63~us1-0ubuntu1~24.04.1",
+     "past_it": {
+      "kind": "error",
+      "what_happens": "HTTP 400 HTTP Status 400 – Bad Request."
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "max number of headers too many headers",
+   "url": "https://navjotsingh-ca.github.io/real-limits/tomcat/#header-count",
+   "summary": "Tomcat 10.1.63: number of request headers: 100 headers. Past that: HTTP 400 HTTP Status 400 – Bad Request."
+  },
+  {
+   "id": "tomcat.body-size",
+   "program": "tomcat",
+   "program_name": "Tomcat",
+   "group": "app",
+   "limit": "body-size",
+   "title": "Largest request body",
+   "counts": "Bytes in one POST body.",
+   "unit": "bytes",
+   "version": "10.1.63",
+   "max": null,
+   "silent": false,
+   "tested_to": 2147483648,
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "10.1.63",
+     "source": "Ubuntu 24.04 package",
+     "max": null,
+     "package": "10.1.63~us1-0ubuntu1~24.04.1",
+     "tested_to": 2147483648,
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "max upload size body too large 413 payload too large file upload",
+   "url": "https://navjotsingh-ca.github.io/real-limits/tomcat/#body-size",
+   "summary": "Tomcat 10.1.63: no limit found for \"largest request body\", tested up to 2,147,483,648 bytes."
+  },
+  {
+   "id": "tomcat.keepalive-idle",
+   "program": "tomcat",
+   "program_name": "Tomcat",
+   "group": "app",
+   "limit": "keepalive-idle",
+   "title": "Idle time before a connection is closed",
+   "counts": "Seconds an open connection may sit unused after a request.",
+   "unit": "seconds",
+   "version": "10.1.63",
+   "max": 60,
+   "silent": false,
+   "what_happens": "The connection is closed.",
+   "setting": "connectionTimeout (60000)",
+   "note": "The server.xml that comes with Tomcat sets 20 seconds instead.",
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "10.1.63",
+     "source": "Ubuntu 24.04 package",
+     "max": 60,
+     "package": "10.1.63~us1-0ubuntu1~24.04.1",
+     "past_it": {
+      "kind": "disconnect",
+      "what_happens": "The connection is closed."
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "keep-alive timeout idle connection reset 502 econnreset",
+   "url": "https://navjotsingh-ca.github.io/real-limits/tomcat/#keepalive-idle",
+   "summary": "Tomcat 10.1.63: idle time before a connection is closed: about 60 seconds. Past that: The connection is closed."
+  },
+  {
+   "id": "tomcat.slow-request-headers",
+   "program": "tomcat",
+   "program_name": "Tomcat",
+   "group": "app",
+   "limit": "slow-request-headers",
+   "title": "Time allowed to finish sending headers",
+   "counts": "Seconds from connecting until the server gives up on headers that never finish.",
+   "unit": "seconds",
+   "version": "10.1.63",
+   "max": 60,
+   "silent": false,
+   "what_happens": "The connection is closed.",
+   "setting": "connectionTimeout (60000)",
+   "note": "The server.xml that comes with Tomcat sets 20 seconds instead.",
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "10.1.63",
+     "source": "Ubuntu 24.04 package",
+     "max": 60,
+     "package": "10.1.63~us1-0ubuntu1~24.04.1",
+     "past_it": {
+      "kind": "timeout",
+      "what_happens": "The connection is closed."
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "slowloris header timeout 408 request timeout",
+   "url": "https://navjotsingh-ca.github.io/real-limits/tomcat/#slow-request-headers",
+   "summary": "Tomcat 10.1.63: time allowed to finish sending headers: about 60 seconds. Past that: The connection is closed."
+  },
+  {
+   "id": "tomcat.requests-per-connection",
+   "program": "tomcat",
+   "program_name": "Tomcat",
+   "group": "app",
+   "limit": "requests-per-connection",
+   "title": "Requests per connection",
+   "counts": "Requests one connection gets before the server closes it.",
+   "unit": "requests",
+   "version": "10.1.63",
+   "max": 100,
+   "silent": false,
+   "what_happens": "The connection is closed after the answer.",
+   "setting": "maxKeepAliveRequests (100)",
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "10.1.63",
+     "source": "Ubuntu 24.04 package",
+     "max": 100,
+     "package": "10.1.63~us1-0ubuntu1~24.04.1",
+     "past_it": {
+      "kind": "disconnect",
+      "what_happens": "The connection is closed after the answer."
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "keepalive_requests max keep alive requests",
+   "url": "https://navjotsingh-ca.github.io/real-limits/tomcat/#requests-per-connection",
+   "summary": "Tomcat 10.1.63: requests per connection: 100 requests. Past that: The connection is closed after the answer."
+  },
+  {
+   "id": "tomcat.form-fields",
+   "program": "tomcat",
+   "program_name": "Tomcat",
+   "group": "app",
+   "limit": "form-fields",
+   "title": "Form fields",
+   "counts": "Fields in one form.",
+   "unit": "fields",
+   "version": "10.1.63",
+   "max": 10000,
+   "silent": true,
+   "what_happens": "No error. The app saw 10000 of 10001.",
+   "setting": "maxParameterCount (10000 in this version)",
+   "fix": {
+    "code": "<Connector port=\"8080\" protocol=\"HTTP/1.1\"\n           maxParameterCount=\"50000\" />",
+    "language": "xml",
+    "tested_with": 20000
+   },
+   "note": "Extra fields vanish. Check request.getAttribute(\"org.apache.catalina.parameter_parse_failed\").",
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "10.1.63",
+     "source": "Ubuntu 24.04 package",
+     "max": 10000,
+     "package": "10.1.63~us1-0ubuntu1~24.04.1",
+     "past_it": {
+      "kind": "silent",
+      "what_happens": "No error. The app saw 10000 of 10001."
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "too many form fields max_input_vars",
+   "url": "https://navjotsingh-ca.github.io/real-limits/tomcat/#form-fields",
+   "summary": "Tomcat 10.1.63: form fields: 10,000 fields. Past that: No error. The app saw 10000 of 10001."
+  },
+  {
+   "id": "tomcat.form-body-size",
+   "program": "tomcat",
+   "program_name": "Tomcat",
+   "group": "app",
+   "limit": "form-body-size",
+   "title": "Largest form body (urlencoded)",
+   "counts": "Bytes in the whole form body.",
+   "unit": "bytes",
+   "version": "10.1.63",
+   "max": 2097152,
+   "silent": true,
+   "what_happens": "No error. getParameter() returns nothing.",
+   "setting": "maxPostSize (2097152)",
+   "fix": {
+    "code": "<Connector port=\"8080\" protocol=\"HTTP/1.1\"\n           maxPostSize=\"10485760\" />",
+    "language": "xml",
+    "tested_with": 5242880
+   },
+   "note": "getParameter() returns null as if the field was never sent.",
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "10.1.63",
+     "source": "Ubuntu 24.04 package",
+     "max": 2097152,
+     "package": "10.1.63~us1-0ubuntu1~24.04.1",
+     "past_it": {
+      "kind": "silent",
+      "what_happens": "No error. getParameter() returns nothing."
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "form post too large empty parameters",
+   "url": "https://navjotsingh-ca.github.io/real-limits/tomcat/#form-body-size",
+   "summary": "Tomcat 10.1.63: largest form body (urlencoded): 2,097,152 bytes (2 MB). Past that: No error. getParameter() returns nothing."
+  }
+ ]
+}

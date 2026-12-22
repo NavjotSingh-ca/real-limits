@@ -1,0 +1,46 @@
+{
+ "trafficserver.header-count|9.2.3": {
+  "one_go": 2559,
+  "in_pieces": "unstable: 3141 failed, then worked"
+ },
+ "jetty.url-length|9.4.53": {
+  "one_go": 8170,
+  "in_pieces": 8174
+ },
+ "uvicorn-h11.url-length|0.58.0": {
+  "one_go": 127939,
+  "in_pieces": 16966
+ },
+ "uvicorn-h11.header-size|0.58.0": {
+  "one_go": 127928,
+  "in_pieces": 16955
+ },
+ "uvicorn-h11.headers-total|0.58.0": {
+  "one_go": 127955,
+  "in_pieces": 16982
+ },
+ "uvicorn-h11.header-count|0.58.0": {
+  "one_go": 10697,
+  "in_pieces": 1507
+ },
+ "hypercorn.url-length|0.18.0": {
+  "one_go": 65502,
+  "in_pieces": 16966
+ },
+ "hypercorn.header-size|0.18.0": {
+  "one_go": 65491,
+  "in_pieces": 16955
+ },
+ "hypercorn.headers-total|0.18.0": {
+  "one_go": 65518,
+  "in_pieces": 16982
+ },
+ "hypercorn.header-count|0.18.0": {
+  "one_go": 5551,
+  "in_pieces": 1507
+ },
+ "granian.header-size|2.8.10": {
+  "one_go": 524243,
+  "in_pieces": 417955
+ }
+}

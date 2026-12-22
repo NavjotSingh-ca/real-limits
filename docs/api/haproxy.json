@@ -1,0 +1,393 @@
+{
+ "meta": {
+  "name": "Real Limits",
+  "about": "The limits software really has by default, found by running it until it breaks.",
+  "website": "https://navjotsingh-ca.github.io/real-limits",
+  "source": "https://github.com/NavjotSingh-ca/real-limits",
+  "license": "CC0-1.0 (data), MIT (code)",
+  "measured_on": "2026-12-21",
+  "limits": 692,
+  "measurements": 912,
+  "programs": 101,
+  "how_to_read": "max is the largest value that worked in the version named. The next larger whole value failed; what_happens says how. max null means nothing failed up to tested_to. silent true means there was no error, so data is lost or changed without warning. fix was tested: it made tested_with work."
+ },
+ "program": {
+  "id": "haproxy",
+  "name": "HAProxy",
+  "group": "web",
+  "also_called": [],
+  "setup": "Run as a reverse proxy. HAProxy needs timeouts in its config, so its three time limits are the 60 seconds set for this test, not defaults.",
+  "url": "https://navjotsingh-ca.github.io/real-limits/haproxy/"
+ },
+ "limits": [
+  {
+   "id": "haproxy.url-length",
+   "program": "haproxy",
+   "program_name": "HAProxy",
+   "group": "web",
+   "limit": "url-length",
+   "title": "Longest URL",
+   "counts": "Characters after the host name: path and query together, in one GET request.",
+   "unit": "characters",
+   "version": "2.8.30",
+   "max": 15243,
+   "silent": false,
+   "what_happens": "HTTP 400 Bad request Your browser sent an invalid request.",
+   "setting": "tune.bufsize (16384) minus tune.maxrewrite (1024)",
+   "fix": {
+    "code": "global\n  tune.bufsize 262144",
+    "language": "haproxy",
+    "tested_with": 60000
+   },
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "2.8.30",
+     "source": "Ubuntu 24.04 package",
+     "max": 15243,
+     "package": "2.8.30-0ubuntu0.24.04.2",
+     "past_it": {
+      "kind": "error",
+      "what_happens": "HTTP 400 Bad request Your browser sent an invalid request."
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "max url length uri too long 414 request line query string",
+   "url": "https://navjotsingh-ca.github.io/real-limits/haproxy/#url-length",
+   "summary": "HAProxy 2.8.30: longest URL: 15,243 characters (about 14.9 KB). Past that: HTTP 400 Bad request Your browser sent an invalid request."
+  },
+  {
+   "id": "haproxy.header-size",
+   "program": "haproxy",
+   "program_name": "HAProxy",
+   "group": "web",
+   "limit": "header-size",
+   "title": "Largest single request header",
+   "counts": "Characters in one header's value (a cookie or token, for example). The whole request had only the usual few headers besides this.",
+   "unit": "characters",
+   "version": "2.8.30",
+   "max": 15228,
+   "silent": false,
+   "what_happens": "HTTP 400 Bad request Your browser sent an invalid request.",
+   "setting": "tune.bufsize (16384)",
+   "fix": {
+    "code": "global\n  tune.bufsize 262144",
+    "language": "haproxy",
+    "tested_with": 60000
+   },
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "2.8.30",
+     "source": "Ubuntu 24.04 package",
+     "max": 15228,
+     "package": "2.8.30-0ubuntu0.24.04.2",
+     "past_it": {
+      "kind": "error",
+      "what_happens": "HTTP 400 Bad request Your browser sent an invalid request."
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "max header size cookie too large 431 400 bad request authorization jwt token",
+   "url": "https://navjotsingh-ca.github.io/real-limits/haproxy/#header-size",
+   "summary": "HAProxy 2.8.30: largest single request header: 15,228 characters (about 14.9 KB). Past that: HTTP 400 Bad request Your browser sent an invalid request."
+  },
+  {
+   "id": "haproxy.headers-total",
+   "program": "haproxy",
+   "program_name": "HAProxy",
+   "group": "web",
+   "limit": "headers-total",
+   "title": "All request headers together",
+   "counts": "Bytes in all header lines, names and line endings included, sent as lines of up to 4,000 bytes.",
+   "unit": "bytes",
+   "version": "2.8.30",
+   "max": 15243,
+   "silent": false,
+   "what_happens": "HTTP 400 Bad request Your browser sent an invalid request.",
+   "setting": "tune.bufsize (16384)",
+   "fix": {
+    "code": "global\n  tune.bufsize 262144",
+    "language": "haproxy",
+    "tested_with": 100000
+   },
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "2.8.30",
+     "source": "Ubuntu 24.04 package",
+     "max": 15243,
+     "package": "2.8.30-0ubuntu0.24.04.2",
+     "past_it": {
+      "kind": "error",
+      "what_happens": "HTTP 400 Bad request Your browser sent an invalid request."
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "total header size limit 431 request header fields too large",
+   "url": "https://navjotsingh-ca.github.io/real-limits/haproxy/#headers-total",
+   "summary": "HAProxy 2.8.30: all request headers together: 15,243 bytes (about 14.9 KB). Past that: HTTP 400 Bad request Your browser sent an invalid request."
+  },
+  {
+   "id": "haproxy.header-count",
+   "program": "haproxy",
+   "program_name": "HAProxy",
+   "group": "web",
+   "limit": "header-count",
+   "title": "Number of request headers",
+   "counts": "Header lines in one request, Host included.",
+   "unit": "headers",
+   "version": "2.8.30",
+   "max": 100,
+   "silent": false,
+   "what_happens": "HTTP 400 Bad request Your browser sent an invalid request.",
+   "setting": "tune.http.maxhdr (101)",
+   "fix": {
+    "code": "global\n  tune.bufsize 262144\n  tune.http.maxhdr 5000",
+    "language": "haproxy",
+    "tested_with": 1000
+   },
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "2.8.30",
+     "source": "Ubuntu 24.04 package",
+     "max": 100,
+     "package": "2.8.30-0ubuntu0.24.04.2",
+     "past_it": {
+      "kind": "error",
+      "what_happens": "HTTP 400 Bad request Your browser sent an invalid request."
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "max number of headers too many headers",
+   "url": "https://navjotsingh-ca.github.io/real-limits/haproxy/#header-count",
+   "summary": "HAProxy 2.8.30: number of request headers: 100 headers. Past that: HTTP 400 Bad request Your browser sent an invalid request."
+  },
+  {
+   "id": "haproxy.body-size",
+   "program": "haproxy",
+   "program_name": "HAProxy",
+   "group": "web",
+   "limit": "body-size",
+   "title": "Largest request body",
+   "counts": "Bytes in one POST body.",
+   "unit": "bytes",
+   "version": "2.8.30",
+   "max": null,
+   "silent": false,
+   "tested_to": 2147483648,
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "2.8.30",
+     "source": "Ubuntu 24.04 package",
+     "max": null,
+     "package": "2.8.30-0ubuntu0.24.04.2",
+     "tested_to": 2147483648,
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "max upload size body too large 413 payload too large file upload",
+   "url": "https://navjotsingh-ca.github.io/real-limits/haproxy/#body-size",
+   "summary": "HAProxy 2.8.30: no limit found for \"largest request body\", tested up to 2,147,483,648 bytes."
+  },
+  {
+   "id": "haproxy.response-header-size",
+   "program": "haproxy",
+   "program_name": "HAProxy",
+   "group": "web",
+   "limit": "response-header-size",
+   "title": "Largest response header",
+   "counts": "Characters in one header of the answer.",
+   "unit": "characters",
+   "version": "2.8.30",
+   "max": 15189,
+   "silent": false,
+   "what_happens": "HTTP 502 Bad Gateway The server returned an invalid or incomplete response.",
+   "setting": "tune.bufsize (16384)",
+   "fix": {
+    "code": "global\n  tune.bufsize 262144",
+    "language": "haproxy",
+    "tested_with": 60000
+   },
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "2.8.30",
+     "source": "Ubuntu 24.04 package",
+     "max": 15189,
+     "package": "2.8.30-0ubuntu0.24.04.2",
+     "past_it": {
+      "kind": "error",
+      "what_happens": "HTTP 502 Bad Gateway The server returned an invalid or incomplete response."
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "upstream sent too big header 502 bad gateway set-cookie large response header overflow",
+   "url": "https://navjotsingh-ca.github.io/real-limits/haproxy/#response-header-size",
+   "summary": "HAProxy 2.8.30: largest response header: 15,189 characters (about 14.8 KB). Past that: HTTP 502 Bad Gateway The server returned an invalid or incomplete response."
+  },
+  {
+   "id": "haproxy.response-header-count",
+   "program": "haproxy",
+   "program_name": "HAProxy",
+   "group": "web",
+   "limit": "response-header-count",
+   "title": "Number of response headers",
+   "counts": "Header lines in one answer.",
+   "unit": "headers",
+   "version": "2.8.30",
+   "max": 100,
+   "silent": false,
+   "what_happens": "HTTP 502 Bad Gateway The server returned an invalid or incomplete response.",
+   "setting": "tune.http.maxhdr (101)",
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "2.8.30",
+     "source": "Ubuntu 24.04 package",
+     "max": 100,
+     "package": "2.8.30-0ubuntu0.24.04.2",
+     "past_it": {
+      "kind": "error",
+      "what_happens": "HTTP 502 Bad Gateway The server returned an invalid or incomplete response."
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "too many response headers",
+   "url": "https://navjotsingh-ca.github.io/real-limits/haproxy/#response-header-count",
+   "summary": "HAProxy 2.8.30: number of response headers: 100 headers. Past that: HTTP 502 Bad Gateway The server returned an invalid or incomplete response."
+  },
+  {
+   "id": "haproxy.keepalive-idle",
+   "program": "haproxy",
+   "program_name": "HAProxy",
+   "group": "web",
+   "limit": "keepalive-idle",
+   "title": "Idle time before a connection is closed",
+   "counts": "Seconds an open connection may sit unused after a request.",
+   "unit": "seconds",
+   "version": "2.8.30",
+   "max": 60,
+   "silent": false,
+   "what_happens": "The connection is closed.",
+   "setting": "timeout client",
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "2.8.30",
+     "source": "Ubuntu 24.04 package",
+     "max": 60,
+     "package": "2.8.30-0ubuntu0.24.04.2",
+     "past_it": {
+      "kind": "disconnect",
+      "what_happens": "The connection is closed."
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "keep-alive timeout idle connection reset 502 econnreset",
+   "url": "https://navjotsingh-ca.github.io/real-limits/haproxy/#keepalive-idle",
+   "summary": "HAProxy 2.8.30: idle time before a connection is closed: about 60 seconds. Past that: The connection is closed."
+  },
+  {
+   "id": "haproxy.slow-request-headers",
+   "program": "haproxy",
+   "program_name": "HAProxy",
+   "group": "web",
+   "limit": "slow-request-headers",
+   "title": "Time allowed to finish sending headers",
+   "counts": "Seconds from connecting until the server gives up on headers that never finish.",
+   "unit": "seconds",
+   "version": "2.8.30",
+   "max": 60,
+   "silent": false,
+   "what_happens": "HTTP/1.1 408 Request Time-out.",
+   "setting": "timeout client",
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "2.8.30",
+     "source": "Ubuntu 24.04 package",
+     "max": 60,
+     "package": "2.8.30-0ubuntu0.24.04.2",
+     "past_it": {
+      "kind": "timeout",
+      "what_happens": "HTTP/1.1 408 Request Time-out."
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "slowloris header timeout 408 request timeout",
+   "url": "https://navjotsingh-ca.github.io/real-limits/haproxy/#slow-request-headers",
+   "summary": "HAProxy 2.8.30: time allowed to finish sending headers: about 60 seconds. Past that: HTTP/1.1 408 Request Time-out."
+  },
+  {
+   "id": "haproxy.requests-per-connection",
+   "program": "haproxy",
+   "program_name": "HAProxy",
+   "group": "web",
+   "limit": "requests-per-connection",
+   "title": "Requests per connection",
+   "counts": "Requests one connection gets before the server closes it.",
+   "unit": "requests",
+   "version": "2.8.30",
+   "max": null,
+   "silent": false,
+   "tested_to": 5000,
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "2.8.30",
+     "source": "Ubuntu 24.04 package",
+     "max": null,
+     "package": "2.8.30-0ubuntu0.24.04.2",
+     "tested_to": 5000,
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "keepalive_requests max keep alive requests",
+   "url": "https://navjotsingh-ca.github.io/real-limits/haproxy/#requests-per-connection",
+   "summary": "HAProxy 2.8.30: no limit found for \"requests per connection\", tested up to 5,000 requests."
+  },
+  {
+   "id": "haproxy.app-response-wait",
+   "program": "haproxy",
+   "program_name": "HAProxy",
+   "group": "web",
+   "limit": "app-response-wait",
+   "title": "Wait for a slow app",
+   "counts": "Seconds the proxy waits for the app behind it to start answering.",
+   "unit": "seconds",
+   "version": "2.8.30",
+   "max": 60,
+   "silent": false,
+   "what_happens": "HTTP 504.",
+   "setting": "timeout server",
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "2.8.30",
+     "source": "Ubuntu 24.04 package",
+     "max": 60,
+     "package": "2.8.30-0ubuntu0.24.04.2",
+     "past_it": {
+      "kind": "timeout",
+      "what_happens": "HTTP 504."
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "504 gateway timeout proxy_read_timeout slow backend upstream timed out",
+   "url": "https://navjotsingh-ca.github.io/real-limits/haproxy/#app-response-wait",
+   "summary": "HAProxy 2.8.30: wait for a slow app: about 60 seconds. Past that: HTTP 504."
+  }
+ ]
+}

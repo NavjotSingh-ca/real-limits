@@ -1,0 +1,60 @@
+{
+ "meta": {
+  "name": "Real Limits",
+  "about": "The limits software really has by default, found by running it until it breaks.",
+  "website": "https://navjotsingh-ca.github.io/real-limits",
+  "source": "https://github.com/NavjotSingh-ca/real-limits",
+  "license": "CC0-1.0 (data), MIT (code)",
+  "measured_on": "2026-12-21",
+  "limits": 692,
+  "measurements": 912,
+  "programs": 101,
+  "how_to_read": "max is the largest value that worked in the version named. The next larger whole value failed; what_happens says how. max null means nothing failed up to tested_to. silent true means there was no error, so data is lost or changed without warning. fix was tested: it made tested_with work."
+ },
+ "program": {
+  "id": "openssl",
+  "name": "OpenSSL",
+  "group": "system",
+  "also_called": [
+   "ssl",
+   "tls",
+   "certificate"
+  ],
+  "setup": "openssl req -x509.",
+  "url": "https://navjotsingh-ca.github.io/real-limits/openssl/"
+ },
+ "limits": [
+  {
+   "id": "openssl.common-name-characters",
+   "program": "openssl",
+   "program_name": "OpenSSL",
+   "group": "system",
+   "limit": "common-name-characters",
+   "title": "Certificate common name (CN)",
+   "counts": "Characters.",
+   "unit": "characters",
+   "version": "3.0.13",
+   "max": 64,
+   "silent": false,
+   "what_happens": "error:06800097:asn1 encoding routines:ASN1_mbstring_ncopy:string too long: maxsize=64.",
+   "note": "Put long names in the subject alternative name (SAN) instead.",
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "3.0.13",
+     "source": "Ubuntu 24.04 package",
+     "max": 64,
+     "package": "3.0.13-0ubuntu3.18",
+     "past_it": {
+      "kind": "error",
+      "what_happens": "error:06800097:asn1 encoding routines:ASN1_mbstring_ncopy:string too long: maxsize=64."
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "string too long cn 64 let's encrypt long domain",
+   "url": "https://navjotsingh-ca.github.io/real-limits/openssl/#common-name-characters",
+   "summary": "OpenSSL 3.0.13: certificate common name (CN): 64 characters. Past that: error:06800097:asn1 encoding routines:ASN1_mbstring_ncopy:string too long: maxsize=64."
+  }
+ ]
+}

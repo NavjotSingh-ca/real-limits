@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Express limits: real default numbers, tested</title>
+<meta name="description" content="Express default limits found by testing. Largest JSON body: 102,400 bytes; Largest form body (urlencoded): 102,400 bytes; Largest text body: 102,400 bytes; Largest raw body: 102,400 bytes; Fo">
+<link rel="canonical" href="https://navjotsingh-ca.github.io/real-limits/express/">
+<meta property="og:title" content="Express limits: real default numbers, tested">
+<meta property="og:description" content="Express default limits found by testing. Largest JSON body: 102,400 bytes; Largest form body (urlencoded): 102,400 bytes; Largest text body: 102,400 bytes; Largest raw body: 102,400 bytes; Fo">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://navjotsingh-ca.github.io/real-limits/express/">
+<meta name="theme-color" content="#ffc800">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="preload" href="../overpass.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../style.css">
+<link rel="alternate" type="text/markdown" href="https://navjotsingh-ca.github.io/real-limits/express.md">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<header class="top small"><nav class="bar"><a href="../">Real Limits</a></nav><h1>Express limits</h1><p>express.json(), express.urlencoded() and friends with no options. Tested version 5.3.0 on <time datetime="2026-12-21">21 December 2026</time>.</p></header><main id="main" class="program"><ul class="toc"><li><a href="#json-body-size">Largest JSON body</a> <span>102,400 bytes</span></li><li><a href="#urlencoded-body-size">Largest form body (urlencoded)</a> <span>102,400 bytes</span></li><li><a href="#text-body-size">Largest text body</a> <span>102,400 bytes</span></li><li><a href="#raw-body-size">Largest raw body</a> <span>102,400 bytes</span></li><li><a href="#urlencoded-fields">Form fields</a> <span>1,000 fields</span></li></ul><article id="json-body-size"><h2><a href="#json-body-size">Largest JSON body</a></h2>
+<div class="plate loud"><div class="ok"><strong>102,400</strong><span>bytes, 100 KB</span></div><div class="over"><b>At 102,401</b><span>HTTP 413 PayloadTooLargeError: request entity too large.</span></div></div>
+<p>Bytes in the whole JSON body.</p>
+<div class="fix"><h3>Fix</h3><pre><code>app.use(express.json({ limit: &#x27;10mb&#x27; }));</code></pre><p>We ran this, and 5,242,880 bytes worked.</p></div>
+<p>Setting: <code>limit (&#x27;100kb&#x27;)</code></p>
+</article><article id="urlencoded-body-size"><h2><a href="#urlencoded-body-size">Largest form body (urlencoded)</a></h2>
+<div class="plate loud"><div class="ok"><strong>102,400</strong><span>bytes, 100 KB</span></div><div class="over"><b>At 102,401</b><span>HTTP 413 PayloadTooLargeError: request entity too large.</span></div></div>
+<p>Bytes in the whole form body.</p>
+<div class="fix"><h3>Fix</h3><pre><code>app.use(express.urlencoded({ extended: false, limit: &#x27;10mb&#x27; }));</code></pre><p>We ran this, and 5,242,880 bytes worked.</p></div>
+<p>Setting: <code>limit (&#x27;100kb&#x27;)</code></p>
+</article><article id="text-body-size"><h2><a href="#text-body-size">Largest text body</a></h2>
+<div class="plate loud"><div class="ok"><strong>102,400</strong><span>bytes, 100 KB</span></div><div class="over"><b>At 102,401</b><span>HTTP 413 PayloadTooLargeError: request entity too large.</span></div></div>
+<p>Bytes in the whole body.</p>
+<div class="fix"><h3>Fix</h3><pre><code>app.use(express.text({ limit: &#x27;10mb&#x27; }));</code></pre><p>We ran this, and 5,242,880 bytes worked.</p></div>
+<p>Setting: <code>limit (&#x27;100kb&#x27;)</code></p>
+</article><article id="raw-body-size"><h2><a href="#raw-body-size">Largest raw body</a></h2>
+<div class="plate loud"><div class="ok"><strong>102,400</strong><span>bytes, 100 KB</span></div><div class="over"><b>At 102,401</b><span>HTTP 413 PayloadTooLargeError: request entity too large.</span></div></div>
+<p>Bytes in the whole body.</p>
+<div class="fix"><h3>Fix</h3><pre><code>app.use(express.raw({ limit: &#x27;10mb&#x27; }));</code></pre><p>We ran this, and 5,242,880 bytes worked.</p></div>
+<p>Setting: <code>limit (&#x27;100kb&#x27;)</code></p>
+</article><article id="urlencoded-fields"><h2><a href="#urlencoded-fields">Form fields</a></h2>
+<div class="plate loud"><div class="ok"><strong>1,000</strong><span>fields</span></div><div class="over"><b>At 1,001</b><span>HTTP 413 PayloadTooLargeError: too many parameters.</span></div></div>
+<p>Fields in one urlencoded form.</p>
+<p class="note">This one also answers 413, even though the body is small.</p>
+<div class="fix"><h3>Fix</h3><pre><code>app.use(express.urlencoded({ extended: false, parameterLimit: 10000 }));</code></pre><p>We ran this, and 5,000 fields worked.</p></div>
+<p>Setting: <code>parameterLimit (1000)</code></p>
+</article><p class="raw">Same data for programs: <a href="../api/express.json">JSON</a>, <a href="../express.md">Markdown</a></p></main>
+<footer>
+<p>Measured by running the software on Linux. Defaults change with versions, settings and hosting, so run the test yourself before you rely on a number.</p>
+<p>Built with Claude, an AI. <a href="https://github.com/NavjotSingh-ca/real-limits">Code and raw results on GitHub</a>. The data is free to use for anything (CC0).</p>
+</footer>
+</body>
+</html>

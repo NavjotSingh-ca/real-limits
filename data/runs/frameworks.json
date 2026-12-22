@@ -1,0 +1,809 @@
+{
+ "machine": "Linux 6.18.44-fc-v3140 x86_64",
+ "results": [
+  {
+   "id": "aiohttp.form-text-field-size",
+   "version": "3.14.5",
+   "source": "pypi",
+   "max": 1048494,
+   "over": {
+    "kind": "error",
+    "detail": "HTTP 413 Maximum request body size 1048576 exceeded."
+   },
+   "calls": 43,
+   "seconds": 0.2,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "aiohttp.json-body-size",
+   "version": "3.14.5",
+   "source": "pypi",
+   "max": 1048576,
+   "over": {
+    "kind": "error",
+    "detail": "HTTP 413 Maximum request body size 1048576 exceeded."
+   },
+   "calls": 41,
+   "seconds": 0.1,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "bottle.json-body-size",
+   "version": "0.13.5",
+   "source": "pypi",
+   "max": 102400,
+   "over": {
+    "kind": "error",
+    "detail": "HTTP 413 Error: 413 Content Too Large"
+   },
+   "calls": 36,
+   "seconds": 0.0,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "bottle.urlencoded-body-size",
+   "version": "0.13.5",
+   "source": "pypi",
+   "max": 102400,
+   "over": {
+    "kind": "error",
+    "detail": "HTTP 413 Error: 413 Content Too Large"
+   },
+   "calls": 38,
+   "seconds": 0.0,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "busboy.field-name-length",
+   "version": "1.6.0",
+   "source": "npm",
+   "max": 16340,
+   "over": {
+    "kind": "error",
+    "detail": "HTTP 400 Malformed part header"
+   },
+   "calls": 34,
+   "seconds": 0.0,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "busboy.field-value-size",
+   "version": "1.6.0",
+   "source": "npm",
+   "max": 1048576,
+   "over": {
+    "kind": "silent",
+    "detail": "no error: the app saw 1048576 of 1048577"
+   },
+   "calls": 44,
+   "seconds": 0.5,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "django.body-size",
+   "version": "6.1.4",
+   "source": "pypi",
+   "max": 2621440,
+   "over": {
+    "kind": "error",
+    "detail": "HTTP 400 Bad Request (400)"
+   },
+   "calls": 45,
+   "seconds": 0.5,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "django.form-fields",
+   "version": "6.1.4",
+   "source": "pypi",
+   "max": 1000,
+   "over": {
+    "kind": "error",
+    "detail": "HTTP 400 Bad Request (400)"
+   },
+   "calls": 26,
+   "seconds": 0.1,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "django.form-files",
+   "version": "6.1.4",
+   "source": "pypi",
+   "max": 100,
+   "over": {
+    "kind": "error",
+    "detail": "HTTP 400 Bad Request (400)"
+   },
+   "calls": 20,
+   "seconds": 0.2,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "express.json-body-size",
+   "version": "5.3.0",
+   "source": "npm",
+   "max": 102400,
+   "over": {
+    "kind": "error",
+    "detail": "HTTP 413 PayloadTooLargeError: request entity too large"
+   },
+   "calls": 36,
+   "seconds": 0.1,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "express.raw-body-size",
+   "version": "5.3.0",
+   "source": "npm",
+   "max": 102400,
+   "over": {
+    "kind": "error",
+    "detail": "HTTP 413 PayloadTooLargeError: request entity too large"
+   },
+   "calls": 38,
+   "seconds": 0.1,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "express.text-body-size",
+   "version": "5.3.0",
+   "source": "npm",
+   "max": 102400,
+   "over": {
+    "kind": "error",
+    "detail": "HTTP 413 PayloadTooLargeError: request entity too large"
+   },
+   "calls": 38,
+   "seconds": 0.1,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "express.urlencoded-body-size",
+   "version": "5.3.0",
+   "source": "npm",
+   "max": 102400,
+   "over": {
+    "kind": "error",
+    "detail": "HTTP 413 PayloadTooLargeError: request entity too large"
+   },
+   "calls": 38,
+   "seconds": 0.1,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "express.urlencoded-fields",
+   "version": "5.3.0",
+   "source": "npm",
+   "max": 1000,
+   "over": {
+    "kind": "error",
+    "detail": "HTTP 413 PayloadTooLargeError: too many parameters"
+   },
+   "calls": 26,
+   "seconds": 0.1,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "fastapi.form-fields",
+   "version": "0.168.4",
+   "source": "pypi",
+   "max": 1000,
+   "over": {
+    "kind": "error",
+    "detail": "HTTP 400 {\"detail\":\"Too many fields. Maximum number of fields is 1000.\"}"
+   },
+   "calls": 26,
+   "seconds": 0.2,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "fastapi.form-files",
+   "version": "0.168.4",
+   "source": "pypi",
+   "max": 1000,
+   "over": {
+    "kind": "error",
+    "detail": "HTTP 400 {\"detail\":\"Too many files. Maximum number of files is 1000.\"}"
+   },
+   "calls": 26,
+   "seconds": 0.5,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "fastapi.form-text-field-size",
+   "version": "0.168.4",
+   "source": "pypi",
+   "max": 1048576,
+   "over": {
+    "kind": "error",
+    "detail": "HTTP 400 {\"detail\":\"Part exceeded maximum size of 1024KB.\"}"
+   },
+   "calls": 44,
+   "seconds": 0.1,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "fastapi.json-body-size",
+   "version": "0.168.4",
+   "source": "pypi",
+   "max": null,
+   "tested_to": 134217728,
+   "calls": 25,
+   "seconds": 1.4,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "fastify.json-body-size",
+   "version": "5.12.10",
+   "source": "npm",
+   "max": 1048576,
+   "over": {
+    "kind": "error",
+    "detail": "HTTP 413 {\"statusCode\":413,\"code\":\"FST_ERR_CTP_BODY_TOO_LARGE\",\"error\":\"Payload Too Large\",\"message\":\"Request body is too large\"}"
+   },
+   "calls": 41,
+   "seconds": 0.2,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "fastify.route-parameter-length",
+   "version": "5.12.10",
+   "source": "npm",
+   "max": 100,
+   "over": {
+    "kind": "error",
+    "detail": "HTTP 414 {\"error\":\"Bad Request\",\"code\":\"FST_ERR_MAX_PARAM_LENGTH\",\"message\":\"'/item/aaa…"
+   },
+   "calls": 20,
+   "seconds": 0.1,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "flask.form-parts",
+   "version": "3.1.3",
+   "source": "pypi",
+   "max": 1000,
+   "over": {
+    "kind": "error",
+    "detail": "HTTP 413 413 Request Entity Too Large"
+   },
+   "calls": 26,
+   "seconds": 0.3,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "flask.form-text-field-size",
+   "version": "3.1.3",
+   "source": "pypi",
+   "max": 500000,
+   "over": {
+    "kind": "error",
+    "detail": "HTTP 413 413 Request Entity Too Large"
+   },
+   "calls": 42,
+   "seconds": 0.1,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "flask.json-body-size",
+   "version": "3.1.3",
+   "source": "pypi",
+   "max": null,
+   "tested_to": 134217728,
+   "calls": 25,
+   "seconds": 1.7,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "flask.urlencoded-body-size",
+   "version": "3.1.3",
+   "source": "pypi",
+   "max": null,
+   "tested_to": 134217728,
+   "calls": 27,
+   "seconds": 2.1,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "formidable.field-total-size",
+   "version": "3.5.4",
+   "source": "npm",
+   "max": 20971520,
+   "over": {
+    "kind": "error",
+    "detail": "HTTP 413 {\"error\":\"options.maxFieldsSize (20971520 bytes) exceeded, received 20971521 bytes of field data\"}"
+   },
+   "calls": 52,
+   "seconds": 20.2,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "formidable.fields",
+   "version": "3.5.4",
+   "source": "npm",
+   "max": 1000,
+   "over": {
+    "kind": "error",
+    "detail": "HTTP 413 {\"error\":\"options.maxFields (1000) exceeded\"}"
+   },
+   "calls": 26,
+   "seconds": 0.2,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "formidable.file-size",
+   "version": "3.5.4",
+   "source": "npm",
+   "max": 209715200,
+   "over": {
+    "kind": "error",
+    "detail": "HTTP 413 {\"error\":\"options.maxTotalFileSize (209715200 bytes) exceeded, received 209715201 bytes of file data\"}"
+   },
+   "calls": 56,
+   "seconds": 258.9,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "go.form-body-size",
+   "version": "1.27.5",
+   "source": "conda-forge",
+   "max": 10485760,
+   "over": {
+    "kind": "silent",
+    "detail": "no error: r.FormValue() returns an empty string"
+   },
+   "calls": 50,
+   "seconds": 0.7,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "hapi.json-body-size",
+   "version": "21.4.15",
+   "source": "npm",
+   "max": 1048576,
+   "over": {
+    "kind": "error",
+    "detail": "HTTP 413 {\"statusCode\":413,\"error\":\"Request Entity Too Large\",\"message\":\"Payload content length greater than maximum allowed: 104"
+   },
+   "calls": 41,
+   "seconds": 0.3,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "jetty.form-body-size",
+   "version": "9.4.53",
+   "source": "ubuntu-24.04",
+   "max": 200000,
+   "over": {
+    "kind": "error",
+    "detail": "HTTP 400 Error 400 Unable to parse form content"
+   },
+   "calls": 40,
+   "seconds": 0.5,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "jetty.form-fields",
+   "version": "9.4.53",
+   "source": "ubuntu-24.04",
+   "max": 1000,
+   "over": {
+    "kind": "error",
+    "detail": "HTTP 400 Error 400 Unable to parse form content"
+   },
+   "calls": 26,
+   "seconds": 0.2,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "kestrel.form-field-name-length",
+   "version": "11.0.0",
+   "source": "conda-forge",
+   "max": 2048,
+   "over": {
+    "kind": "error",
+    "detail": "HTTP 500"
+   },
+   "calls": 30,
+   "seconds": 0.0,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "kestrel.form-fields",
+   "version": "11.0.0",
+   "source": "conda-forge",
+   "max": 1024,
+   "over": {
+    "kind": "error",
+    "detail": "HTTP 500"
+   },
+   "calls": 28,
+   "seconds": 0.1,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "kestrel.form-value-size",
+   "version": "11.0.0",
+   "source": "conda-forge",
+   "max": 4194304,
+   "over": {
+    "kind": "error",
+    "detail": "HTTP 500"
+   },
+   "calls": 48,
+   "seconds": 0.7,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "kestrel.json-nesting",
+   "version": "11.0.0",
+   "source": "conda-forge",
+   "max": 64,
+   "over": {
+    "kind": "error",
+    "detail": "HTTP 400"
+   },
+   "calls": 20,
+   "seconds": 0.0,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "koa-bodyparser.json-body-size",
+   "version": "4.4.1",
+   "source": "npm",
+   "max": 1048576,
+   "over": {
+    "kind": "error",
+    "detail": "HTTP 413 request entity too large"
+   },
+   "calls": 41,
+   "seconds": 0.2,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "koa-bodyparser.urlencoded-body-size",
+   "version": "4.4.1",
+   "source": "npm",
+   "max": 57344,
+   "over": {
+    "kind": "error",
+    "detail": "HTTP 413 request entity too large"
+   },
+   "calls": 36,
+   "seconds": 0.1,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "multer.field-name-length",
+   "version": "2.5.0",
+   "source": "npm",
+   "max": 16340,
+   "over": {
+    "kind": "error",
+    "detail": "HTTP 500 Error: Malformed part header"
+   },
+   "calls": 34,
+   "seconds": 0.1,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "multer.field-value-size",
+   "version": "2.5.0",
+   "source": "npm",
+   "max": 1048576,
+   "over": {
+    "kind": "error",
+    "detail": "HTTP 500 MulterError: Field value too long"
+   },
+   "calls": 44,
+   "seconds": 0.7,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "multer.file-size",
+   "version": "2.5.0",
+   "source": "npm",
+   "max": null,
+   "tested_to": 134217728,
+   "calls": 27,
+   "seconds": 4.5,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "nextjs.pages-api-body-size",
+   "version": "16.5.3",
+   "source": "npm",
+   "max": 1048576,
+   "over": {
+    "kind": "error",
+    "detail": "HTTP 413 Body exceeded 1mb limit"
+   },
+   "calls": 41,
+   "seconds": 0.2,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "nextjs.route-handler-body-size",
+   "version": "16.5.3",
+   "source": "npm",
+   "max": null,
+   "tested_to": 134217728,
+   "calls": 25,
+   "seconds": 1.7,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "nextjs.server-action-body-size",
+   "version": "16.5.3",
+   "source": "npm",
+   "max": 1048576,
+   "over": {
+    "kind": "error",
+    "detail": "HTTP 500"
+   },
+   "calls": 39,
+   "seconds": 0.5,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "php.files-per-request",
+   "version": "8.6.1",
+   "source": "conda-forge",
+   "max": 20,
+   "over": {
+    "kind": "silent",
+    "detail": "no error page: only 20 of 21 files arrive"
+   },
+   "calls": 16,
+   "seconds": 0.0,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "php.files-per-request",
+   "version": "8.3.6",
+   "source": "ubuntu-24.04",
+   "max": 20,
+   "over": {
+    "kind": "silent",
+    "detail": "no error page: only 20 of 21 files arrive"
+   },
+   "calls": 16,
+   "seconds": 0.0,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "php.form-array-nesting",
+   "version": "8.6.1",
+   "source": "conda-forge",
+   "max": 64,
+   "over": {
+    "kind": "silent",
+    "detail": "no error: the field is dropped"
+   },
+   "calls": 20,
+   "seconds": 0.0,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "php.form-array-nesting",
+   "version": "8.3.6",
+   "source": "ubuntu-24.04",
+   "max": 64,
+   "over": {
+    "kind": "silent",
+    "detail": "no error: the field is dropped"
+   },
+   "calls": 20,
+   "seconds": 0.0,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "php.form-fields",
+   "version": "8.6.1",
+   "source": "conda-forge",
+   "max": 1001,
+   "over": {
+    "kind": "silent",
+    "detail": "no error page: only 1001 of 1002 fields arrive"
+   },
+   "calls": 26,
+   "seconds": 0.0,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "php.form-fields",
+   "version": "8.3.6",
+   "source": "ubuntu-24.04",
+   "max": 1001,
+   "over": {
+    "kind": "silent",
+    "detail": "no error page: only 1001 of 1002 fields arrive"
+   },
+   "calls": 26,
+   "seconds": 0.0,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "php.post-body-size",
+   "version": "8.6.1",
+   "source": "conda-forge",
+   "max": 8388608,
+   "over": {
+    "kind": "error",
+    "detail": "HTTP 413 413 Request Entity Too Large"
+   },
+   "calls": 50,
+   "seconds": 0.5,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "php.post-body-size",
+   "version": "8.3.6",
+   "source": "ubuntu-24.04",
+   "max": 8388608,
+   "over": {
+    "kind": "silent",
+    "detail": "no error page: $_POST arrives empty"
+   },
+   "calls": 50,
+   "seconds": 0.6,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "php.upload-file-size",
+   "version": "8.6.1",
+   "source": "conda-forge",
+   "max": 2097152,
+   "over": {
+    "kind": "silent",
+    "detail": "no error page: $_FILES has size 0 and error code 1"
+   },
+   "calls": 46,
+   "seconds": 0.1,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "php.upload-file-size",
+   "version": "8.3.6",
+   "source": "ubuntu-24.04",
+   "max": 2097152,
+   "over": {
+    "kind": "silent",
+    "detail": "no error page: $_FILES has size 0 and error code 1"
+   },
+   "calls": 46,
+   "seconds": 0.1,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "qs.array-index",
+   "version": "6.17.2",
+   "source": "npm",
+   "max": 19,
+   "over": {
+    "kind": "silent",
+    "detail": "no error: the array becomes an object"
+   },
+   "calls": 16,
+   "seconds": 1.6,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "qs.array-items",
+   "version": "6.17.2",
+   "source": "npm",
+   "max": 20,
+   "over": {
+    "kind": "silent",
+    "detail": "no error: the array becomes an object with numbered keys"
+   },
+   "calls": 16,
+   "seconds": 1.5,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "qs.object-depth",
+   "version": "6.17.2",
+   "source": "npm",
+   "max": 5,
+   "over": {
+    "kind": "silent",
+    "detail": "no error: only 5 levels were read, the rest is kept as one odd key"
+   },
+   "calls": 12,
+   "seconds": 1.2,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "qs.parameters",
+   "version": "6.17.2",
+   "source": "npm",
+   "max": 1000,
+   "over": {
+    "kind": "silent",
+    "detail": "no error: only 1000 of 1001 were read"
+   },
+   "calls": 26,
+   "seconds": 2.6,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "quart.json-body-size",
+   "version": "0.23.1",
+   "source": "pypi",
+   "max": 16777216,
+   "over": {
+    "kind": "error",
+    "detail": "HTTP 413 413 Request Entity Too Large"
+   },
+   "calls": 49,
+   "seconds": 1.0,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "semver.version-length",
+   "version": "7.8.6",
+   "source": "npm",
+   "max": 256,
+   "over": {
+    "kind": "silent",
+    "detail": "no error: valid() returns null"
+   },
+   "calls": 21,
+   "seconds": 1.9,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "socket.io.message-size",
+   "version": "4.8.4",
+   "source": "npm",
+   "max": 999990,
+   "over": {
+    "kind": "error",
+    "detail": "disconnected: transport close"
+   },
+   "calls": 46,
+   "seconds": 10.2,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "tomcat.form-body-size",
+   "version": "10.1.63",
+   "source": "ubuntu-24.04",
+   "max": 2097152,
+   "over": {
+    "kind": "silent",
+    "detail": "no error: getParameter() returns nothing"
+   },
+   "calls": 46,
+   "seconds": 0.3,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "tomcat.form-fields",
+   "version": "10.1.63",
+   "source": "ubuntu-24.04",
+   "max": 10000,
+   "over": {
+    "kind": "silent",
+    "detail": "no error: the app saw 10000 of 10001"
+   },
+   "calls": 34,
+   "seconds": 0.5,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "ws.message-size",
+   "version": "8.23.4",
+   "source": "npm",
+   "max": 104857600,
+   "over": {
+    "kind": "error",
+    "detail": "connection closed with code 1009"
+   },
+   "calls": 56,
+   "seconds": 17.1,
+   "measured_on": "2026-12-21"
+  }
+ ]
+}

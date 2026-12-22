@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>etcd limits: real default numbers, tested</title>
+<meta name="description" content="etcd default limits found by testing. Largest value: 1,572,840 bytes; Operations in a transaction: 128 operations">
+<link rel="canonical" href="https://navjotsingh-ca.github.io/real-limits/etcd/">
+<meta property="og:title" content="etcd limits: real default numbers, tested">
+<meta property="og:description" content="etcd default limits found by testing. Largest value: 1,572,840 bytes; Operations in a transaction: 128 operations">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://navjotsingh-ca.github.io/real-limits/etcd/">
+<meta name="theme-color" content="#ffc800">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="preload" href="../overpass.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../style.css">
+<link rel="alternate" type="text/markdown" href="https://navjotsingh-ca.github.io/real-limits/etcd.md">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<header class="top small"><nav class="bar"><a href="../">Real Limits</a></nav><h1>etcd limits</h1><p>One node, default flags. Tested versions 3.7.5, 3.4.30 on <time datetime="2026-12-21">21 December 2026</time>.</p></header><main id="main" class="program"><ul class="toc"><li><a href="#value-size">Largest value</a> <span>1,572,840 bytes</span></li><li><a href="#operations-per-transaction">Operations in a transaction</a> <span>128 operations</span></li></ul><article id="value-size"><h2><a href="#value-size">Largest value</a></h2>
+<div class="plate loud"><div class="ok"><strong>1,572,840</strong><span>bytes, about 1.5 MB</span></div><div class="over"><b>At 1,572,841</b><span>etcdserver: request is too large.</span></div></div>
+<p>Bytes in one value, with a 1 letter key.</p>
+<div class="fix"><h3>Fix</h3><pre><code>etcd --max-request-bytes 10485760</code></pre><p>We ran this, and 5,242,880 bytes worked.</p></div>
+<p>Setting: <code>--max-request-bytes (1572864)</code></p>
+<details><summary>Versions tested</summary><div class="scroll"><table><tr><th>Version</th><th class="n">Limit</th><th>Installed from</th></tr><tr><td>3.7.5</td><td class="n">1,572,840</td><td>conda-forge</td></tr><tr><td>3.4.30</td><td class="n">1,572,840</td><td>Ubuntu 24.04 package (3.4.30-1ubuntu0.24.04.3)</td></tr></table></div></details>
+</article><article id="operations-per-transaction"><h2><a href="#operations-per-transaction">Operations in a transaction</a></h2>
+<div class="plate loud"><div class="ok"><strong>128</strong><span>operations</span></div><div class="over"><b>At 129</b><span>etcdserver: too many operations in txn request.</span></div></div>
+<p>Puts in one transaction.</p>
+<div class="fix"><h3>Fix</h3><pre><code>etcd --max-txn-ops 1000</code></pre><p>We ran this, and 500 operations worked.</p></div>
+<p>Setting: <code>--max-txn-ops (128)</code></p>
+<details><summary>Versions tested</summary><div class="scroll"><table><tr><th>Version</th><th class="n">Limit</th><th>Installed from</th></tr><tr><td>3.7.5</td><td class="n">128</td><td>conda-forge</td></tr><tr><td>3.4.30</td><td class="n">128</td><td>Ubuntu 24.04 package (3.4.30-1ubuntu0.24.04.3)</td></tr></table></div></details>
+</article><p class="raw">Same data for programs: <a href="../api/etcd.json">JSON</a>, <a href="../etcd.md">Markdown</a></p></main>
+<footer>
+<p>Measured by running the software on Linux. Defaults change with versions, settings and hosting, so run the test yourself before you rely on a number.</p>
+<p>Built with Claude, an AI. <a href="https://github.com/NavjotSingh-ca/real-limits">Code and raw results on GitHub</a>. The data is free to use for anything (CC0).</p>
+</footer>
+</body>
+</html>

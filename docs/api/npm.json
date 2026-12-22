@@ -1,0 +1,54 @@
+{
+ "meta": {
+  "name": "Real Limits",
+  "about": "The limits software really has by default, found by running it until it breaks.",
+  "website": "https://navjotsingh-ca.github.io/real-limits",
+  "source": "https://github.com/NavjotSingh-ca/real-limits",
+  "license": "CC0-1.0 (data), MIT (code)",
+  "measured_on": "2026-12-21",
+  "limits": 692,
+  "measurements": 912,
+  "programs": 101,
+  "how_to_read": "max is the largest value that worked in the version named. The next larger whole value failed; what_happens says how. max null means nothing failed up to tested_to. silent true means there was no error, so data is lost or changed without warning. fix was tested: it made tested_with work."
+ },
+ "program": {
+  "id": "npm",
+  "name": "npm",
+  "group": "system",
+  "also_called": [],
+  "setup": "npm's own package name check.",
+  "url": "https://navjotsingh-ca.github.io/real-limits/npm/"
+ },
+ "limits": [
+  {
+   "id": "npm.package-name-characters",
+   "program": "npm",
+   "program_name": "npm",
+   "group": "system",
+   "limit": "package-name-characters",
+   "title": "Package name",
+   "counts": "Characters, scope included.",
+   "unit": "characters",
+   "version": "11.21.3",
+   "max": 214,
+   "silent": false,
+   "what_happens": "npm refuses the name: name can no longer contain more than 214 characters.",
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "11.21.3",
+     "source": "conda-forge",
+     "max": 214,
+     "past_it": {
+      "kind": "error",
+      "what_happens": "npm refuses the name: name can no longer contain more than 214 characters."
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "npm name too long 214",
+   "url": "https://navjotsingh-ca.github.io/real-limits/npm/#package-name-characters",
+   "summary": "npm 11.21.3: package name: 214 characters. Past that: npm refuses the name: name can no longer contain more than 214 characters."
+  }
+ ]
+}

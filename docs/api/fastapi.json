@@ -1,0 +1,162 @@
+{
+ "meta": {
+  "name": "Real Limits",
+  "about": "The limits software really has by default, found by running it until it breaks.",
+  "website": "https://navjotsingh-ca.github.io/real-limits",
+  "source": "https://github.com/NavjotSingh-ca/real-limits",
+  "license": "CC0-1.0 (data), MIT (code)",
+  "measured_on": "2026-12-21",
+  "limits": 692,
+  "measurements": 912,
+  "programs": 101,
+  "how_to_read": "max is the largest value that worked in the version named. The next larger whole value failed; what_happens says how. max null means nothing failed up to tested_to. silent true means there was no error, so data is lost or changed without warning. fix was tested: it made tested_with work."
+ },
+ "program": {
+  "id": "fastapi",
+  "name": "FastAPI / Starlette",
+  "group": "framework",
+  "also_called": [
+   "starlette"
+  ],
+  "setup": "Served by Uvicorn. request.form() with no arguments.",
+  "url": "https://navjotsingh-ca.github.io/real-limits/fastapi/"
+ },
+ "limits": [
+  {
+   "id": "fastapi.json-body-size",
+   "program": "fastapi",
+   "program_name": "FastAPI / Starlette",
+   "group": "framework",
+   "limit": "json-body-size",
+   "title": "Largest JSON body",
+   "counts": "Bytes in the whole JSON body.",
+   "unit": "bytes",
+   "version": "0.168.4",
+   "max": null,
+   "silent": false,
+   "tested_to": 134217728,
+   "note": "There is no limit, so anyone can send a huge body. Set one in the proxy in front.",
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "0.168.4",
+     "source": "PyPI",
+     "max": null,
+     "tested_to": 134217728,
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "payload too large 413 request entity too large json limit",
+   "url": "https://navjotsingh-ca.github.io/real-limits/fastapi/#json-body-size",
+   "summary": "FastAPI / Starlette 0.168.4: no limit found for \"largest JSON body\", tested up to 134,217,728 bytes."
+  },
+  {
+   "id": "fastapi.form-fields",
+   "program": "fastapi",
+   "program_name": "FastAPI / Starlette",
+   "group": "framework",
+   "limit": "form-fields",
+   "title": "Form fields",
+   "counts": "Fields in one form.",
+   "unit": "fields",
+   "version": "0.168.4",
+   "max": 1000,
+   "silent": false,
+   "what_happens": "HTTP 400 {\"detail\":\"Too many fields. Maximum number of fields is 1000.\"}.",
+   "setting": "max_fields (1000)",
+   "fix": {
+    "code": "form = await request.form(max_fields=10000)",
+    "language": "python",
+    "tested_with": 5000
+   },
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "0.168.4",
+     "source": "PyPI",
+     "max": 1000,
+     "past_it": {
+      "kind": "error",
+      "what_happens": "HTTP 400 {\"detail\":\"Too many fields. Maximum number of fields is 1000.\"}."
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "too many form fields max_input_vars Too many fields. Maximum number of fields is 1000",
+   "url": "https://navjotsingh-ca.github.io/real-limits/fastapi/#form-fields",
+   "summary": "FastAPI / Starlette 0.168.4: form fields: 1,000 fields. Past that: HTTP 400 {\"detail\":\"Too many fields. Maximum number of fields is 1000.\"}."
+  },
+  {
+   "id": "fastapi.form-files",
+   "program": "fastapi",
+   "program_name": "FastAPI / Starlette",
+   "group": "framework",
+   "limit": "form-files",
+   "title": "Files per upload",
+   "counts": "Files in one multipart form.",
+   "unit": "files",
+   "version": "0.168.4",
+   "max": 1000,
+   "silent": false,
+   "what_happens": "HTTP 400 {\"detail\":\"Too many files. Maximum number of files is 1000.\"}.",
+   "setting": "max_files (1000)",
+   "fix": {
+    "code": "form = await request.form(max_files=10000)",
+    "language": "python",
+    "tested_with": 3000
+   },
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "0.168.4",
+     "source": "PyPI",
+     "max": 1000,
+     "past_it": {
+      "kind": "error",
+      "what_happens": "HTTP 400 {\"detail\":\"Too many files. Maximum number of files is 1000.\"}."
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "too many files upload multiple files Too many files. Maximum number of files is 1000",
+   "url": "https://navjotsingh-ca.github.io/real-limits/fastapi/#form-files",
+   "summary": "FastAPI / Starlette 0.168.4: files per upload: 1,000 files. Past that: HTTP 400 {\"detail\":\"Too many files. Maximum number of files is 1000.\"}."
+  },
+  {
+   "id": "fastapi.form-text-field-size",
+   "program": "fastapi",
+   "program_name": "FastAPI / Starlette",
+   "group": "framework",
+   "limit": "form-text-field-size",
+   "title": "Largest text field in a multipart form",
+   "counts": "Bytes in one non-file field.",
+   "unit": "bytes",
+   "version": "0.168.4",
+   "max": 1048576,
+   "silent": false,
+   "what_happens": "HTTP 400 {\"detail\":\"Part exceeded maximum size of 1024KB.\"}.",
+   "setting": "max_part_size (1 MB)",
+   "fix": {
+    "code": "form = await request.form(max_part_size=10 * 1024 * 1024)",
+    "language": "python",
+    "tested_with": 5242880
+   },
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "0.168.4",
+     "source": "PyPI",
+     "max": 1048576,
+     "past_it": {
+      "kind": "error",
+      "what_happens": "HTTP 400 {\"detail\":\"Part exceeded maximum size of 1024KB.\"}."
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "form field too large textarea base64 413 Part exceeded maximum size of 1024KB",
+   "url": "https://navjotsingh-ca.github.io/real-limits/fastapi/#form-text-field-size",
+   "summary": "FastAPI / Starlette 0.168.4: largest text field in a multipart form: 1,048,576 bytes (1 MB). Past that: HTTP 400 {\"detail\":\"Part exceeded maximum size of 1024KB.\"}."
+  }
+ ]
+}

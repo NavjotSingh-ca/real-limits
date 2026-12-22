@@ -1,0 +1,359 @@
+{
+ "meta": {
+  "name": "Real Limits",
+  "about": "The limits software really has by default, found by running it until it breaks.",
+  "website": "https://navjotsingh-ca.github.io/real-limits",
+  "source": "https://github.com/NavjotSingh-ca/real-limits",
+  "license": "CC0-1.0 (data), MIT (code)",
+  "measured_on": "2026-12-21",
+  "limits": 692,
+  "measurements": 912,
+  "programs": 101,
+  "how_to_read": "max is the largest value that worked in the version named. The next larger whole value failed; what_happens says how. max null means nothing failed up to tested_to. silent true means there was no error, so data is lost or changed without warning. fix was tested: it made tested_with work."
+ },
+ "program": {
+  "id": "traefik",
+  "name": "Traefik",
+  "group": "web",
+  "also_called": [],
+  "setup": "Run as a reverse proxy in front of a small app, with no limits set in its configuration.",
+  "url": "https://navjotsingh-ca.github.io/real-limits/traefik/"
+ },
+ "limits": [
+  {
+   "id": "traefik.url-length",
+   "program": "traefik",
+   "program_name": "Traefik",
+   "group": "web",
+   "limit": "url-length",
+   "title": "Longest URL",
+   "counts": "Characters after the host name: path and query together, in one GET request.",
+   "unit": "characters",
+   "version": "3.8.3",
+   "max": 1052652,
+   "silent": false,
+   "what_happens": "HTTP 431 Request Header Fields Too Large.",
+   "setting": "http.maxHeaderBytes (1048576)",
+   "fix": {
+    "code": "entryPoints:\n  web:\n    address: \":80\"\n    http:\n      maxHeaderBytes: 4194304",
+    "language": "yaml",
+    "tested_with": 1500000
+   },
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "3.8.3",
+     "source": "conda-forge",
+     "max": 1052652,
+     "past_it": {
+      "kind": "error",
+      "what_happens": "HTTP 431 Request Header Fields Too Large."
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "max url length uri too long 414 request line query string",
+   "url": "https://navjotsingh-ca.github.io/real-limits/traefik/#url-length",
+   "summary": "Traefik 3.8.3: longest URL: 1,052,652 characters (1 MB). Past that: HTTP 431 Request Header Fields Too Large."
+  },
+  {
+   "id": "traefik.header-size",
+   "program": "traefik",
+   "program_name": "Traefik",
+   "group": "web",
+   "limit": "header-size",
+   "title": "Largest single request header",
+   "counts": "Characters in one header's value (a cookie or token, for example). The whole request had only the usual few headers besides this.",
+   "unit": "characters",
+   "version": "3.8.3",
+   "max": 1052641,
+   "silent": false,
+   "what_happens": "HTTP 431 Request Header Fields Too Large.",
+   "setting": "http.maxHeaderBytes (1048576)",
+   "fix": {
+    "code": "entryPoints:\n  web:\n    address: \":80\"\n    http:\n      maxHeaderBytes: 4194304",
+    "language": "yaml",
+    "tested_with": 1500000
+   },
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "3.8.3",
+     "source": "conda-forge",
+     "max": 1052641,
+     "past_it": {
+      "kind": "error",
+      "what_happens": "HTTP 431 Request Header Fields Too Large."
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "max header size cookie too large 431 400 bad request authorization jwt token",
+   "url": "https://navjotsingh-ca.github.io/real-limits/traefik/#header-size",
+   "summary": "Traefik 3.8.3: largest single request header: 1,052,641 characters (1 MB). Past that: HTTP 431 Request Header Fields Too Large."
+  },
+  {
+   "id": "traefik.headers-total",
+   "program": "traefik",
+   "program_name": "Traefik",
+   "group": "web",
+   "limit": "headers-total",
+   "title": "All request headers together",
+   "counts": "Bytes in all header lines, names and line endings included, sent as lines of up to 4,000 bytes.",
+   "unit": "bytes",
+   "version": "3.8.3",
+   "max": 1052668,
+   "silent": false,
+   "what_happens": "HTTP 431 Request Header Fields Too Large.",
+   "setting": "http.maxHeaderBytes (1048576)",
+   "fix": {
+    "code": "entryPoints:\n  web:\n    address: \":80\"\n    http:\n      maxHeaderBytes: 4194304",
+    "language": "yaml",
+    "tested_with": 1500000
+   },
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "3.8.3",
+     "source": "conda-forge",
+     "max": 1052668,
+     "past_it": {
+      "kind": "error",
+      "what_happens": "HTTP 431 Request Header Fields Too Large."
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "total header size limit 431 request header fields too large",
+   "url": "https://navjotsingh-ca.github.io/real-limits/traefik/#headers-total",
+   "summary": "Traefik 3.8.3: all request headers together: 1,052,668 bytes (1 MB). Past that: HTTP 431 Request Header Fields Too Large."
+  },
+  {
+   "id": "traefik.header-count",
+   "program": "traefik",
+   "program_name": "Traefik",
+   "group": "web",
+   "limit": "header-count",
+   "title": "Number of request headers",
+   "counts": "Header lines in one request, Host included.",
+   "unit": "headers",
+   "version": "3.8.3",
+   "max": 500,
+   "silent": false,
+   "what_happens": "HTTP 431 Request Header Fields Too Large.",
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "3.8.3",
+     "source": "conda-forge",
+     "max": 500,
+     "past_it": {
+      "kind": "error",
+      "what_happens": "HTTP 431 Request Header Fields Too Large."
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "max number of headers too many headers",
+   "url": "https://navjotsingh-ca.github.io/real-limits/traefik/#header-count",
+   "summary": "Traefik 3.8.3: number of request headers: 500 headers. Past that: HTTP 431 Request Header Fields Too Large."
+  },
+  {
+   "id": "traefik.body-size",
+   "program": "traefik",
+   "program_name": "Traefik",
+   "group": "web",
+   "limit": "body-size",
+   "title": "Largest request body",
+   "counts": "Bytes in one POST body.",
+   "unit": "bytes",
+   "version": "3.8.3",
+   "max": null,
+   "silent": false,
+   "tested_to": 2147483648,
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "3.8.3",
+     "source": "conda-forge",
+     "max": null,
+     "tested_to": 2147483648,
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "max upload size body too large 413 payload too large file upload",
+   "url": "https://navjotsingh-ca.github.io/real-limits/traefik/#body-size",
+   "summary": "Traefik 3.8.3: no limit found for \"largest request body\", tested up to 2,147,483,648 bytes."
+  },
+  {
+   "id": "traefik.response-header-size",
+   "program": "traefik",
+   "program_name": "Traefik",
+   "group": "web",
+   "limit": "response-header-size",
+   "title": "Largest response header",
+   "counts": "Characters in one header of the answer.",
+   "unit": "characters",
+   "version": "3.8.3",
+   "max": null,
+   "silent": false,
+   "tested_to": 4194304,
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "3.8.3",
+     "source": "conda-forge",
+     "max": null,
+     "tested_to": 4194304,
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "upstream sent too big header 502 bad gateway set-cookie large response header overflow",
+   "url": "https://navjotsingh-ca.github.io/real-limits/traefik/#response-header-size",
+   "summary": "Traefik 3.8.3: no limit found for \"largest response header\", tested up to 4,194,304 characters."
+  },
+  {
+   "id": "traefik.response-header-count",
+   "program": "traefik",
+   "program_name": "Traefik",
+   "group": "web",
+   "limit": "response-header-count",
+   "title": "Number of response headers",
+   "counts": "Header lines in one answer.",
+   "unit": "headers",
+   "version": "3.8.3",
+   "max": null,
+   "silent": false,
+   "tested_to": 20000,
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "3.8.3",
+     "source": "conda-forge",
+     "max": null,
+     "tested_to": 20000,
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "too many response headers",
+   "url": "https://navjotsingh-ca.github.io/real-limits/traefik/#response-header-count",
+   "summary": "Traefik 3.8.3: no limit found for \"number of response headers\", tested up to 20,000 headers."
+  },
+  {
+   "id": "traefik.keepalive-idle",
+   "program": "traefik",
+   "program_name": "Traefik",
+   "group": "web",
+   "limit": "keepalive-idle",
+   "title": "Idle time before a connection is closed",
+   "counts": "Seconds an open connection may sit unused after a request.",
+   "unit": "seconds",
+   "version": "3.8.3",
+   "max": 180,
+   "silent": false,
+   "what_happens": "The connection is closed.",
+   "setting": "respondingTimeouts.idleTimeout (180s)",
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "3.8.3",
+     "source": "conda-forge",
+     "max": 180,
+     "past_it": {
+      "kind": "disconnect",
+      "what_happens": "The connection is closed."
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "keep-alive timeout idle connection reset 502 econnreset",
+   "url": "https://navjotsingh-ca.github.io/real-limits/traefik/#keepalive-idle",
+   "summary": "Traefik 3.8.3: idle time before a connection is closed: about 180 seconds. Past that: The connection is closed."
+  },
+  {
+   "id": "traefik.slow-request-headers",
+   "program": "traefik",
+   "program_name": "Traefik",
+   "group": "web",
+   "limit": "slow-request-headers",
+   "title": "Time allowed to finish sending headers",
+   "counts": "Seconds from connecting until the server gives up on headers that never finish.",
+   "unit": "seconds",
+   "version": "3.8.3",
+   "max": 60,
+   "silent": false,
+   "what_happens": "The connection is closed.",
+   "setting": "respondingTimeouts.readTimeout (60s)",
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "3.8.3",
+     "source": "conda-forge",
+     "max": 60,
+     "past_it": {
+      "kind": "timeout",
+      "what_happens": "The connection is closed."
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "slowloris header timeout 408 request timeout",
+   "url": "https://navjotsingh-ca.github.io/real-limits/traefik/#slow-request-headers",
+   "summary": "Traefik 3.8.3: time allowed to finish sending headers: about 60 seconds. Past that: The connection is closed."
+  },
+  {
+   "id": "traefik.requests-per-connection",
+   "program": "traefik",
+   "program_name": "Traefik",
+   "group": "web",
+   "limit": "requests-per-connection",
+   "title": "Requests per connection",
+   "counts": "Requests one connection gets before the server closes it.",
+   "unit": "requests",
+   "version": "3.8.3",
+   "max": null,
+   "silent": false,
+   "tested_to": 5000,
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "3.8.3",
+     "source": "conda-forge",
+     "max": null,
+     "tested_to": 5000,
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "keepalive_requests max keep alive requests",
+   "url": "https://navjotsingh-ca.github.io/real-limits/traefik/#requests-per-connection",
+   "summary": "Traefik 3.8.3: no limit found for \"requests per connection\", tested up to 5,000 requests."
+  },
+  {
+   "id": "traefik.app-response-wait",
+   "program": "traefik",
+   "program_name": "Traefik",
+   "group": "web",
+   "limit": "app-response-wait",
+   "title": "Wait for a slow app",
+   "counts": "Seconds the proxy waits for the app behind it to start answering.",
+   "unit": "seconds",
+   "version": "3.8.3",
+   "max": null,
+   "silent": false,
+   "tested_to": 400,
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "3.8.3",
+     "source": "conda-forge",
+     "max": null,
+     "tested_to": 400,
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "504 gateway timeout proxy_read_timeout slow backend upstream timed out",
+   "url": "https://navjotsingh-ca.github.io/real-limits/traefik/#app-response-wait",
+   "summary": "Traefik 3.8.3: no limit found for \"wait for a slow app\", tested up to 400 seconds."
+  }
+ ]
+}

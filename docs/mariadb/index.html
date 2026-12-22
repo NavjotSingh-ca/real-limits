@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MariaDB limits: real default numbers, tested</title>
+<meta name="description" content="MariaDB default limits found by testing. Longest table or column name: 64 characters; Columns in a table: 1,017 columns; Columns in an index: 32 columns; JSON nesting: 31 levels; Connections ">
+<link rel="canonical" href="https://navjotsingh-ca.github.io/real-limits/mariadb/">
+<meta property="og:title" content="MariaDB limits: real default numbers, tested">
+<meta property="og:description" content="MariaDB default limits found by testing. Longest table or column name: 64 characters; Columns in a table: 1,017 columns; Columns in an index: 32 columns; JSON nesting: 31 levels; Connections ">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://navjotsingh-ca.github.io/real-limits/mariadb/">
+<meta name="theme-color" content="#ffc800">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="preload" href="../overpass.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../style.css">
+<link rel="alternate" type="text/markdown" href="https://navjotsingh-ca.github.io/real-limits/mariadb.md">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<header class="top small"><nav class="bar"><a href="../">Real Limits</a></nav><h1>MariaDB limits</h1><p>Fresh install with --no-defaults, InnoDB, default SQL mode. Tested version 10.11.14 on <time datetime="2026-12-21">21 December 2026</time>.</p></header><main id="main" class="program"><ul class="toc"><li><a href="#identifier-length">Longest table or column name</a> <span>64 characters</span></li><li><a href="#columns-per-table">Columns in a table</a> <span>1,017 columns</span></li><li><a href="#index-columns">Columns in an index</a> <span>32 columns</span></li><li><a href="#json-nesting">JSON nesting</a> <span>31 levels</span></li><li><a href="#connections">Connections at the same time</a> <span>151 connections</span></li><li><a href="#column-alias-length">Longest column alias</a> <span>255 characters</span></li><li><a href="#varchar-utf8mb4-declared">Largest VARCHAR(n) in utf8mb4</a> <span>16,383 characters</span></li><li><a href="#varchar-latin1-declared">Largest VARCHAR(n) in latin1</a> <span>65,532 characters</span></li><li><a href="#indexed-varchar-utf8mb4">Largest indexed VARCHAR(n) in utf8mb4</a> <span>none found</span></li><li><a href="#text-column-size">TEXT column size</a> <span>65,535 bytes</span></li><li><a href="#indexes-per-table">Indexes per table</a> <span>64 indexes</span></li><li><a href="#tables-per-join">Tables in a join</a> <span>61 tables</span></li><li><a href="#group-concat-length">GROUP_CONCAT() result</a> <span>1,048,576 bytes</span></li><li><a href="#query-size">Largest SQL statement</a> <span>16,777,214 bytes</span></li><li><a href="#column-comment-length">Column comment</a> <span>1,024 characters</span></li><li><a href="#table-comment-length">Table comment</a> <span>2,048 characters</span></li><li><a href="#user-name-length">User name</a> <span>128 characters</span></li><li><a href="#prepared-placeholders">Placeholders in a prepared statement</a> <span>65,535 parameters</span></li><li><a href="#decimal-digits">DECIMAL digits</a> <span>65 digits</span></li></ul><article id="identifier-length"><h2><a href="#identifier-length">Longest table or column name</a></h2>
+<div class="plate loud"><div class="ok"><strong>64</strong><span>characters</span></div><div class="over"><b>At 65</b><span>Incorrect table name &#x27;aaa…&#x27;.</span></div></div>
+<p>Characters (one byte each here).</p>
+<details><summary>Versions tested</summary><div class="scroll"><table><tr><th>Version</th><th class="n">Limit</th><th>Installed from</th></tr><tr><td>10.11.14</td><td class="n">64</td><td>Ubuntu 24.04 package (1:10.11.14-0ubuntu0.24.04.1)</td></tr></table></div></details>
+</article><article id="columns-per-table"><h2><a href="#columns-per-table">Columns in a table</a></h2>
+<div class="plate loud"><div class="ok"><strong>1,017</strong><span>columns</span></div><div class="over"><b>At 1,018</b><span>Can&#x27;t create table `lim`.`t` (errno: 185 &quot;Too many columns&quot;)</span></div></div>
+<p>INT columns in one CREATE TABLE.</p>
+<details><summary>Versions tested</summary><div class="scroll"><table><tr><th>Version</th><th class="n">Limit</th><th>Installed from</th></tr><tr><td>10.11.14</td><td class="n">1,017</td><td>Ubuntu 24.04 package (1:10.11.14-0ubuntu0.24.04.1)</td></tr></table></div></details>
+</article><article id="index-columns"><h2><a href="#index-columns">Columns in an index</a></h2>
+<div class="plate loud"><div class="ok"><strong>32</strong><span>columns</span></div><div class="over"><b>At 33</b><span>Too many key parts specified; max 32 parts allowed.</span></div></div>
+<p>Columns in one index.</p>
+<details><summary>Versions tested</summary><div class="scroll"><table><tr><th>Version</th><th class="n">Limit</th><th>Installed from</th></tr><tr><td>10.11.14</td><td class="n">32</td><td>Ubuntu 24.04 package (1:10.11.14-0ubuntu0.24.04.1)</td></tr></table></div></details>
+</article><article id="json-nesting"><h2><a href="#json-nesting">JSON nesting</a></h2>
+<div class="plate loud"><div class="ok"><strong>31</strong><span>levels</span></div><div class="over"><b>At 32</b><span>json_valid() says the document is not valid.</span></div></div>
+<p>Arrays inside each other, with one number in the innermost.</p>
+<details><summary>Versions tested</summary><div class="scroll"><table><tr><th>Version</th><th class="n">Limit</th><th>Installed from</th></tr><tr><td>10.11.14</td><td class="n">31</td><td>Ubuntu 24.04 package (1:10.11.14-0ubuntu0.24.04.1)</td></tr></table></div></details>
+</article><article id="connections"><h2><a href="#connections">Connections at the same time</a></h2>
+<div class="plate loud"><div class="ok"><strong>151</strong><span>connections</span></div><div class="over"><b>At 152</b><span>Too many connections.</span></div></div>
+<p>Open connections when a normal user is refused.</p>
+<p class="note">A normal user is refused after 151 connections.</p>
+<p>Setting: <code>max_connections (151)</code></p>
+<details><summary>Versions tested</summary><div class="scroll"><table><tr><th>Version</th><th class="n">Limit</th><th>Installed from</th></tr><tr><td>10.11.14</td><td class="n">151</td><td>Ubuntu 24.04 package (1:10.11.14-0ubuntu0.24.04.1)</td></tr></table></div></details>
+</article><article id="column-alias-length"><h2><a href="#column-alias-length">Longest column alias</a></h2>
+<div class="plate silent"><div class="ok"><strong>255</strong><span>characters</span></div><div class="over"><b>At 256: no error</b><span>The name was cut to 255 characters.</span></div></div>
+<p>Characters in SELECT 1 AS alias.</p>
+<details><summary>Versions tested</summary><div class="scroll"><table><tr><th>Version</th><th class="n">Limit</th><th>Installed from</th></tr><tr><td>10.11.14</td><td class="n">255</td><td>Ubuntu 24.04 package (1:10.11.14-0ubuntu0.24.04.1)</td></tr></table></div></details>
+</article><article id="varchar-utf8mb4-declared"><h2><a href="#varchar-utf8mb4-declared">Largest VARCHAR(n) in utf8mb4</a></h2>
+<div class="plate loud"><div class="ok"><strong>16,383</strong><span>characters, 16 KB</span></div><div class="over"><b>At 16,384</b><span>Column length too big for column &#x27;x&#x27; (max = 16383); use BLOB or TEXT instead.</span></div></div>
+<p>The n, for a table with only this column.</p>
+<details><summary>Versions tested</summary><div class="scroll"><table><tr><th>Version</th><th class="n">Limit</th><th>Installed from</th></tr><tr><td>10.11.14</td><td class="n">16,383</td><td>Ubuntu 24.04 package (1:10.11.14-0ubuntu0.24.04.1)</td></tr></table></div></details>
+</article><article id="varchar-latin1-declared"><h2><a href="#varchar-latin1-declared">Largest VARCHAR(n) in latin1</a></h2>
+<div class="plate loud"><div class="ok"><strong>65,532</strong><span>characters, 64 KB</span></div><div class="over"><b>At 65,533</b><span>Column length too big for column &#x27;x&#x27; (max = 65532); use BLOB or TEXT instead.</span></div></div>
+<p>The n, for a table with only this column that allows NULL.</p>
+<details><summary>Versions tested</summary><div class="scroll"><table><tr><th>Version</th><th class="n">Limit</th><th>Installed from</th></tr><tr><td>10.11.14</td><td class="n">65,532</td><td>Ubuntu 24.04 package (1:10.11.14-0ubuntu0.24.04.1)</td></tr></table></div></details>
+</article><article id="indexed-varchar-utf8mb4"><h2><a href="#indexed-varchar-utf8mb4">Largest indexed VARCHAR(n) in utf8mb4</a></h2>
+<div class="plate open"><div class="ok"><strong>No limit found</strong><span>tested up to 16,000 characters (about 15.6 KB)</span></div></div>
+<p>The n in a UNIQUE key.</p>
+<p class="note">MariaDB quietly uses a hash index for long unique keys. A normal (not unique) index still stops at 3,072 bytes.</p>
+<details><summary>Versions tested</summary><div class="scroll"><table><tr><th>Version</th><th class="n">Limit</th><th>Installed from</th></tr><tr><td>10.11.14</td><td class="n">none up to 16,000</td><td>Ubuntu 24.04 package (1:10.11.14-0ubuntu0.24.04.1)</td></tr></table></div></details>
+</article><article id="text-column-size"><h2><a href="#text-column-size">TEXT column size</a></h2>
+<div class="plate loud"><div class="ok"><strong>65,535</strong><span>bytes, 64 KB</span></div><div class="over"><b>At 65,536</b><span>Data too long for column &#x27;x&#x27; at row 1.</span></div></div>
+<p>Bytes in one TEXT value.</p>
+<details><summary>Versions tested</summary><div class="scroll"><table><tr><th>Version</th><th class="n">Limit</th><th>Installed from</th></tr><tr><td>10.11.14</td><td class="n">65,535</td><td>Ubuntu 24.04 package (1:10.11.14-0ubuntu0.24.04.1)</td></tr></table></div></details>
+</article><article id="indexes-per-table"><h2><a href="#indexes-per-table">Indexes per table</a></h2>
+<div class="plate loud"><div class="ok"><strong>64</strong><span>indexes</span></div><div class="over"><b>At 65</b><span>Too many keys specified; max 64 keys allowed.</span></div></div>
+<p>Secondary indexes on one table.</p>
+<details><summary>Versions tested</summary><div class="scroll"><table><tr><th>Version</th><th class="n">Limit</th><th>Installed from</th></tr><tr><td>10.11.14</td><td class="n">64</td><td>Ubuntu 24.04 package (1:10.11.14-0ubuntu0.24.04.1)</td></tr></table></div></details>
+</article><article id="tables-per-join"><h2><a href="#tables-per-join">Tables in a join</a></h2>
+<div class="plate loud"><div class="ok"><strong>61</strong><span>tables</span></div><div class="over"><b>At 62</b><span>Too many tables; MariaDB can only use 61 tables in a join.</span></div></div>
+<p>Tables in one query.</p>
+<details><summary>Versions tested</summary><div class="scroll"><table><tr><th>Version</th><th class="n">Limit</th><th>Installed from</th></tr><tr><td>10.11.14</td><td class="n">61</td><td>Ubuntu 24.04 package (1:10.11.14-0ubuntu0.24.04.1)</td></tr></table></div></details>
+</article><article id="group-concat-length"><h2><a href="#group-concat-length">GROUP_CONCAT() result</a></h2>
+<div class="plate silent"><div class="ok"><strong>1,048,576</strong><span>bytes, 1 MB</span></div><div class="over"><b>At 1,048,577: no error</b><span>The result was cut (Row 1 was cut by GROUP_CONCAT())</span></div></div>
+<p>Bytes in the result.</p>
+<p>Setting: <code>group_concat_max_len (1M)</code></p>
+<details><summary>Versions tested</summary><div class="scroll"><table><tr><th>Version</th><th class="n">Limit</th><th>Installed from</th></tr><tr><td>10.11.14</td><td class="n">1,048,576</td><td>Ubuntu 24.04 package (1:10.11.14-0ubuntu0.24.04.1)</td></tr></table></div></details>
+</article><article id="query-size"><h2><a href="#query-size">Largest SQL statement</a></h2>
+<div class="plate loud"><div class="ok"><strong>16,777,214</strong><span>bytes, 16 MB</span></div><div class="over"><b>At 16,777,215</b><span>Got a packet bigger than &#x27;max_allowed_packet&#x27; bytes.</span></div></div>
+<p>Bytes in one statement.</p>
+<p>Setting: <code>max_allowed_packet (16M)</code></p>
+<details><summary>Versions tested</summary><div class="scroll"><table><tr><th>Version</th><th class="n">Limit</th><th>Installed from</th></tr><tr><td>10.11.14</td><td class="n">16,777,214</td><td>Ubuntu 24.04 package (1:10.11.14-0ubuntu0.24.04.1)</td></tr></table></div></details>
+</article><article id="column-comment-length"><h2><a href="#column-comment-length">Column comment</a></h2>
+<div class="plate loud"><div class="ok"><strong>1,024</strong><span>characters</span></div><div class="over"><b>At 1,025</b><span>Comment for field &#x27;x&#x27; is too long (max = 1024)</span></div></div>
+<p>Characters.</p>
+<details><summary>Versions tested</summary><div class="scroll"><table><tr><th>Version</th><th class="n">Limit</th><th>Installed from</th></tr><tr><td>10.11.14</td><td class="n">1,024</td><td>Ubuntu 24.04 package (1:10.11.14-0ubuntu0.24.04.1)</td></tr></table></div></details>
+</article><article id="table-comment-length"><h2><a href="#table-comment-length">Table comment</a></h2>
+<div class="plate loud"><div class="ok"><strong>2,048</strong><span>characters</span></div><div class="over"><b>At 2,049</b><span>Comment for table &#x27;t&#x27; is too long (max = 2048)</span></div></div>
+<p>Characters.</p>
+<details><summary>Versions tested</summary><div class="scroll"><table><tr><th>Version</th><th class="n">Limit</th><th>Installed from</th></tr><tr><td>10.11.14</td><td class="n">2,048</td><td>Ubuntu 24.04 package (1:10.11.14-0ubuntu0.24.04.1)</td></tr></table></div></details>
+</article><article id="user-name-length"><h2><a href="#user-name-length">User name</a></h2>
+<div class="plate loud"><div class="ok"><strong>128</strong><span>characters</span></div><div class="over"><b>At 129</b><span>String &#x27;aaa…...&#x27; is too long for user name (should be no longer than 128)</span></div></div>
+<p>Characters.</p>
+<details><summary>Versions tested</summary><div class="scroll"><table><tr><th>Version</th><th class="n">Limit</th><th>Installed from</th></tr><tr><td>10.11.14</td><td class="n">128</td><td>Ubuntu 24.04 package (1:10.11.14-0ubuntu0.24.04.1)</td></tr></table></div></details>
+</article><article id="prepared-placeholders"><h2><a href="#prepared-placeholders">Placeholders in a prepared statement</a></h2>
+<div class="plate loud"><div class="ok"><strong>65,535</strong><span>parameters</span></div><div class="over"><b>At 65,536</b><span>Prepared statement contains too many placeholders.</span></div></div>
+<p>? marks in one statement.</p>
+<details><summary>Versions tested</summary><div class="scroll"><table><tr><th>Version</th><th class="n">Limit</th><th>Installed from</th></tr><tr><td>10.11.14</td><td class="n">65,535</td><td>Ubuntu 24.04 package (1:10.11.14-0ubuntu0.24.04.1)</td></tr></table></div></details>
+</article><article id="decimal-digits"><h2><a href="#decimal-digits">DECIMAL digits</a></h2>
+<div class="plate loud"><div class="ok"><strong>65</strong><span>digits</span></div><div class="over"><b>At 66</b><span>Too big precision specified for &#x27;x&#x27;. Maximum is 65.</span></div></div>
+<p>Digits in DECIMAL(n,0).</p>
+<details><summary>Versions tested</summary><div class="scroll"><table><tr><th>Version</th><th class="n">Limit</th><th>Installed from</th></tr><tr><td>10.11.14</td><td class="n">65</td><td>Ubuntu 24.04 package (1:10.11.14-0ubuntu0.24.04.1)</td></tr></table></div></details>
+</article><p class="raw">Same data for programs: <a href="../api/mariadb.json">JSON</a>, <a href="../mariadb.md">Markdown</a></p></main>
+<footer>
+<p>Measured by running the software on Linux. Defaults change with versions, settings and hosting, so run the test yourself before you rely on a number.</p>
+<p>Built with Claude, an AI. <a href="https://github.com/NavjotSingh-ca/real-limits">Code and raw results on GitHub</a>. The data is free to use for anything (CC0).</p>
+</footer>
+</body>
+</html>

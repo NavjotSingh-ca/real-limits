@@ -1,0 +1,228 @@
+{
+ "meta": {
+  "name": "Real Limits",
+  "about": "The limits software really has by default, found by running it until it breaks.",
+  "website": "https://navjotsingh-ca.github.io/real-limits",
+  "source": "https://github.com/NavjotSingh-ca/real-limits",
+  "license": "CC0-1.0 (data), MIT (code)",
+  "measured_on": "2026-12-21",
+  "limits": 692,
+  "measurements": 912,
+  "programs": 101,
+  "how_to_read": "max is the largest value that worked in the version named. The next larger whole value failed; what_happens says how. max null means nothing failed up to tested_to. silent true means there was no error, so data is lost or changed without warning. fix was tested: it made tested_with work."
+ },
+ "program": {
+  "id": "curl",
+  "name": "curl",
+  "group": "client",
+  "also_called": [],
+  "setup": "curl -sSL, no config file.",
+  "url": "https://navjotsingh-ca.github.io/real-limits/curl/"
+ },
+ "limits": [
+  {
+   "id": "curl.url-length",
+   "program": "curl",
+   "program_name": "curl",
+   "group": "client",
+   "limit": "url-length",
+   "title": "Longest URL",
+   "counts": "Characters in the whole URL, read from a config file.",
+   "unit": "characters",
+   "version": "8.24.0",
+   "max": 1048519,
+   "silent": false,
+   "what_happens": "curl: (100) HTTP request too large.",
+   "note": "curl 8.5.0, the version in Ubuntu 24.04, sends only the first 128 KB of a longer request and then waits forever. Checked separately with a second server.",
+   "changed_between_versions": true,
+   "results": [
+    {
+     "version": "8.24.0",
+     "source": "conda-forge",
+     "max": 1048519,
+     "past_it": {
+      "kind": "error",
+      "what_happens": "curl: (100) HTTP request too large."
+     },
+     "measured_on": "2026-12-21"
+    },
+    {
+     "version": "8.5.0",
+     "source": "Ubuntu 24.04 package",
+     "max": 131017,
+     "package": "8.5.0-2ubuntu10.16",
+     "past_it": {
+      "kind": "timeout",
+      "what_happens": "no answer after 20 seconds."
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "curl url too long hangs empty reply 128kb",
+   "url": "https://navjotsingh-ca.github.io/real-limits/curl/#url-length",
+   "summary": "curl 8.24.0: longest URL: 1,048,519 characters (about 1023.9 KB). Past that: curl: (100) HTTP request too large."
+  },
+  {
+   "id": "curl.response-header-size",
+   "program": "curl",
+   "program_name": "curl",
+   "group": "client",
+   "limit": "response-header-size",
+   "title": "Largest response header",
+   "counts": "Characters in one header of the answer.",
+   "unit": "characters",
+   "version": "8.24.0",
+   "max": 102390,
+   "silent": false,
+   "what_happens": "curl: (100) A value or data field grew larger than allowed.",
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "8.24.0",
+     "source": "conda-forge",
+     "max": 102390,
+     "past_it": {
+      "kind": "error",
+      "what_happens": "curl: (100) A value or data field grew larger than allowed."
+     },
+     "measured_on": "2026-12-21"
+    },
+    {
+     "version": "8.5.0",
+     "source": "Ubuntu 24.04 package",
+     "max": 102390,
+     "package": "8.5.0-2ubuntu10.16",
+     "past_it": {
+      "kind": "error",
+      "what_happens": "curl: (27) Out of memory."
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "upstream sent too big header 502 bad gateway set-cookie large response header overflow",
+   "url": "https://navjotsingh-ca.github.io/real-limits/curl/#response-header-size",
+   "summary": "curl 8.24.0: largest response header: 102,390 characters (about 100 KB). Past that: curl: (100) A value or data field grew larger than allowed."
+  },
+  {
+   "id": "curl.response-header-count",
+   "program": "curl",
+   "program_name": "curl",
+   "group": "client",
+   "limit": "response-header-count",
+   "title": "Number of response headers",
+   "counts": "Header lines in one answer.",
+   "unit": "headers",
+   "version": "8.24.0",
+   "max": 5000,
+   "silent": false,
+   "what_happens": "curl: (100) Too many response headers, 5000 is max.",
+   "note": "curl 8.5.0 had no limit we could find.",
+   "changed_between_versions": true,
+   "results": [
+    {
+     "version": "8.24.0",
+     "source": "conda-forge",
+     "max": 5000,
+     "past_it": {
+      "kind": "error",
+      "what_happens": "curl: (100) Too many response headers, 5000 is max."
+     },
+     "measured_on": "2026-12-21"
+    },
+    {
+     "version": "8.5.0",
+     "source": "Ubuntu 24.04 package",
+     "max": null,
+     "package": "8.5.0-2ubuntu10.16",
+     "tested_to": 20000,
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "too many response headers",
+   "url": "https://navjotsingh-ca.github.io/real-limits/curl/#response-header-count",
+   "summary": "curl 8.24.0: number of response headers: 5,000 headers. Past that: curl: (100) Too many response headers, 5000 is max."
+  },
+  {
+   "id": "curl.redirects",
+   "program": "curl",
+   "program_name": "curl",
+   "group": "client",
+   "limit": "redirects",
+   "title": "Redirects followed",
+   "counts": "Redirects in a row that still end in a normal answer.",
+   "unit": "redirects",
+   "version": "8.24.0",
+   "max": 50,
+   "silent": false,
+   "what_happens": "curl: (47) Maximum (50) redirects followed.",
+   "setting": "--max-redirs (50)",
+   "fix": {
+    "code": "curl -L --max-redirs 100 https://example.com",
+    "language": "sh",
+    "tested_with": 80
+   },
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "8.24.0",
+     "source": "conda-forge",
+     "max": 50,
+     "past_it": {
+      "kind": "error",
+      "what_happens": "curl: (47) Maximum (50) redirects followed."
+     },
+     "measured_on": "2026-12-21"
+    },
+    {
+     "version": "8.5.0",
+     "source": "Ubuntu 24.04 package",
+     "max": 50,
+     "package": "8.5.0-2ubuntu10.16",
+     "past_it": {
+      "kind": "error",
+      "what_happens": "curl: (47) Maximum (50) redirects followed."
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "too many redirects max redirects",
+   "url": "https://navjotsingh-ca.github.io/real-limits/curl/#redirects",
+   "summary": "curl 8.24.0: redirects followed: 50 redirects. Past that: curl: (47) Maximum (50) redirects followed."
+  },
+  {
+   "id": "curl.wait-for-response",
+   "program": "curl",
+   "program_name": "curl",
+   "group": "client",
+   "limit": "wait-for-response",
+   "title": "Wait for a response",
+   "counts": "Seconds the client waits for a server that accepted the request but has not answered.",
+   "unit": "seconds",
+   "version": "8.24.0",
+   "max": null,
+   "silent": false,
+   "tested_to": 400,
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "8.24.0",
+     "source": "conda-forge",
+     "max": null,
+     "tested_to": 400,
+     "measured_on": "2026-12-21"
+    },
+    {
+     "version": "8.5.0",
+     "source": "Ubuntu 24.04 package",
+     "max": null,
+     "package": "8.5.0-2ubuntu10.16",
+     "tested_to": 400,
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "default timeout request hangs forever",
+   "url": "https://navjotsingh-ca.github.io/real-limits/curl/#wait-for-response",
+   "summary": "curl 8.24.0: no limit found for \"wait for a response\", tested up to 400 seconds."
+  }
+ ]
+}

@@ -1,0 +1,261 @@
+{
+ "meta": {
+  "name": "Real Limits",
+  "about": "The limits software really has by default, found by running it until it breaks.",
+  "website": "https://navjotsingh-ca.github.io/real-limits",
+  "source": "https://github.com/NavjotSingh-ca/real-limits",
+  "license": "CC0-1.0 (data), MIT (code)",
+  "measured_on": "2026-12-21",
+  "limits": 692,
+  "measurements": 912,
+  "programs": 101,
+  "how_to_read": "max is the largest value that worked in the version named. The next larger whole value failed; what_happens says how. max null means nothing failed up to tested_to. silent true means there was no error, so data is lost or changed without warning. fix was tested: it made tested_with work."
+ },
+ "program": {
+  "id": "werkzeug",
+  "name": "Werkzeug dev server",
+  "group": "app",
+  "also_called": [
+   "flask run",
+   "flask"
+  ],
+  "setup": "run_simple(), the server behind flask run. Meant for development.",
+  "url": "https://navjotsingh-ca.github.io/real-limits/werkzeug/"
+ },
+ "limits": [
+  {
+   "id": "werkzeug.url-length",
+   "program": "werkzeug",
+   "program_name": "Werkzeug dev server",
+   "group": "app",
+   "limit": "url-length",
+   "title": "Longest URL",
+   "counts": "Characters after the host name: path and query together, in one GET request.",
+   "unit": "characters",
+   "version": "3.1.9",
+   "max": 65521,
+   "silent": false,
+   "what_happens": "HTTP 414 Error response.",
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "3.1.9",
+     "source": "PyPI",
+     "max": 65521,
+     "past_it": {
+      "kind": "error",
+      "what_happens": "HTTP 414 Error response."
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "max url length uri too long 414 request line query string",
+   "url": "https://navjotsingh-ca.github.io/real-limits/werkzeug/#url-length",
+   "summary": "Werkzeug dev server 3.1.9: longest URL: 65,521 characters (about 64 KB). Past that: HTTP 414 Error response."
+  },
+  {
+   "id": "werkzeug.header-size",
+   "program": "werkzeug",
+   "program_name": "Werkzeug dev server",
+   "group": "app",
+   "limit": "header-size",
+   "title": "Largest single request header",
+   "counts": "Characters in one header's value (a cookie or token, for example). The whole request had only the usual few headers besides this.",
+   "unit": "characters",
+   "version": "3.1.9",
+   "max": 65526,
+   "silent": false,
+   "what_happens": "HTTP 431 Error response.",
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "3.1.9",
+     "source": "PyPI",
+     "max": 65526,
+     "past_it": {
+      "kind": "error",
+      "what_happens": "HTTP 431 Error response."
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "max header size cookie too large 431 400 bad request authorization jwt token",
+   "url": "https://navjotsingh-ca.github.io/real-limits/werkzeug/#header-size",
+   "summary": "Werkzeug dev server 3.1.9: largest single request header: 65,526 characters (about 64 KB). Past that: HTTP 431 Error response."
+  },
+  {
+   "id": "werkzeug.headers-total",
+   "program": "werkzeug",
+   "program_name": "Werkzeug dev server",
+   "group": "app",
+   "limit": "headers-total",
+   "title": "All request headers together",
+   "counts": "Bytes in all header lines, names and line endings included, sent as lines of up to 4,000 bytes.",
+   "unit": "bytes",
+   "version": "3.1.9",
+   "max": 392017,
+   "silent": false,
+   "what_happens": "HTTP 431 Error response.",
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "3.1.9",
+     "source": "PyPI",
+     "max": 392017,
+     "past_it": {
+      "kind": "error",
+      "what_happens": "HTTP 431 Error response."
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "total header size limit 431 request header fields too large",
+   "url": "https://navjotsingh-ca.github.io/real-limits/werkzeug/#headers-total",
+   "summary": "Werkzeug dev server 3.1.9: all request headers together: 392,017 bytes (about 382.8 KB). Past that: HTTP 431 Error response."
+  },
+  {
+   "id": "werkzeug.header-count",
+   "program": "werkzeug",
+   "program_name": "Werkzeug dev server",
+   "group": "app",
+   "limit": "header-count",
+   "title": "Number of request headers",
+   "counts": "Header lines in one request, Host included.",
+   "unit": "headers",
+   "version": "3.1.9",
+   "max": 99,
+   "silent": false,
+   "what_happens": "HTTP 431 Error response.",
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "3.1.9",
+     "source": "PyPI",
+     "max": 99,
+     "past_it": {
+      "kind": "error",
+      "what_happens": "HTTP 431 Error response."
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "max number of headers too many headers",
+   "url": "https://navjotsingh-ca.github.io/real-limits/werkzeug/#header-count",
+   "summary": "Werkzeug dev server 3.1.9: number of request headers: 99 headers. Past that: HTTP 431 Error response."
+  },
+  {
+   "id": "werkzeug.body-size",
+   "program": "werkzeug",
+   "program_name": "Werkzeug dev server",
+   "group": "app",
+   "limit": "body-size",
+   "title": "Largest request body",
+   "counts": "Bytes in one POST body.",
+   "unit": "bytes",
+   "version": "3.1.9",
+   "max": null,
+   "silent": false,
+   "tested_to": 2147483648,
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "3.1.9",
+     "source": "PyPI",
+     "max": null,
+     "tested_to": 2147483648,
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "max upload size body too large 413 payload too large file upload",
+   "url": "https://navjotsingh-ca.github.io/real-limits/werkzeug/#body-size",
+   "summary": "Werkzeug dev server 3.1.9: no limit found for \"largest request body\", tested up to 2,147,483,648 bytes."
+  },
+  {
+   "id": "werkzeug.keepalive-idle",
+   "program": "werkzeug",
+   "program_name": "Werkzeug dev server",
+   "group": "app",
+   "limit": "keepalive-idle",
+   "title": "Idle time before a connection is closed",
+   "counts": "Seconds an open connection may sit unused after a request.",
+   "unit": "seconds",
+   "version": "3.1.9",
+   "max": 0,
+   "silent": false,
+   "what_happens": "The connection is closed.",
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "3.1.9",
+     "source": "PyPI",
+     "max": 0,
+     "past_it": {
+      "kind": "disconnect",
+      "what_happens": "The connection is closed."
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "keep-alive timeout idle connection reset 502 econnreset",
+   "url": "https://navjotsingh-ca.github.io/real-limits/werkzeug/#keepalive-idle",
+   "summary": "Werkzeug dev server 3.1.9: idle time before a connection is closed: less than 1 second. Past that: The connection is closed."
+  },
+  {
+   "id": "werkzeug.slow-request-headers",
+   "program": "werkzeug",
+   "program_name": "Werkzeug dev server",
+   "group": "app",
+   "limit": "slow-request-headers",
+   "title": "Time allowed to finish sending headers",
+   "counts": "Seconds from connecting until the server gives up on headers that never finish.",
+   "unit": "seconds",
+   "version": "3.1.9",
+   "max": null,
+   "silent": false,
+   "tested_to": 400,
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "3.1.9",
+     "source": "PyPI",
+     "max": null,
+     "tested_to": 400,
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "slowloris header timeout 408 request timeout",
+   "url": "https://navjotsingh-ca.github.io/real-limits/werkzeug/#slow-request-headers",
+   "summary": "Werkzeug dev server 3.1.9: no limit found for \"time allowed to finish sending headers\", tested up to 400 seconds."
+  },
+  {
+   "id": "werkzeug.requests-per-connection",
+   "program": "werkzeug",
+   "program_name": "Werkzeug dev server",
+   "group": "app",
+   "limit": "requests-per-connection",
+   "title": "Requests per connection",
+   "counts": "Requests one connection gets before the server closes it.",
+   "unit": "requests",
+   "version": "3.1.9",
+   "max": 1,
+   "silent": false,
+   "what_happens": "The connection is closed after the answer.",
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "3.1.9",
+     "source": "PyPI",
+     "max": 1,
+     "past_it": {
+      "kind": "disconnect",
+      "what_happens": "The connection is closed after the answer."
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "keepalive_requests max keep alive requests",
+   "url": "https://navjotsingh-ca.github.io/real-limits/werkzeug/#requests-per-connection",
+   "summary": "Werkzeug dev server 3.1.9: requests per connection: 1 request. Past that: The connection is closed after the answer."
+  }
+ ]
+}

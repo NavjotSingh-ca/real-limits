@@ -1,0 +1,270 @@
+{
+ "meta": {
+  "name": "Real Limits",
+  "about": "The limits software really has by default, found by running it until it breaks.",
+  "website": "https://navjotsingh-ca.github.io/real-limits",
+  "source": "https://github.com/NavjotSingh-ca/real-limits",
+  "license": "CC0-1.0 (data), MIT (code)",
+  "measured_on": "2026-12-21",
+  "limits": 692,
+  "measurements": 912,
+  "programs": 101,
+  "how_to_read": "max is the largest value that worked in the version named. The next larger whole value failed; what_happens says how. max null means nothing failed up to tested_to. silent true means there was no error, so data is lost or changed without warning. fix was tested: it made tested_with work."
+ },
+ "program": {
+  "id": "puma",
+  "name": "Puma",
+  "group": "app",
+  "also_called": [
+   "ruby",
+   "rails"
+  ],
+  "setup": "Serving a small app directly, with default settings.",
+  "url": "https://navjotsingh-ca.github.io/real-limits/puma/"
+ },
+ "limits": [
+  {
+   "id": "puma.url-length",
+   "program": "puma",
+   "program_name": "Puma",
+   "group": "app",
+   "limit": "url-length",
+   "title": "Longest URL",
+   "counts": "Characters after the host name: path and query together, in one GET request.",
+   "unit": "characters",
+   "version": "6.4.2",
+   "max": 8192,
+   "silent": false,
+   "what_happens": "HTTP 400 Puma caught this error: HTTP element REQUEST_PATH is longer than the (8192) allowed length (was 8193) (Puma::HttpParserE.",
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "6.4.2",
+     "source": "Ubuntu 24.04 package",
+     "max": 8192,
+     "package": "6.4.2-4ubuntu4.4",
+     "past_it": {
+      "kind": "error",
+      "what_happens": "HTTP 400 Puma caught this error: HTTP element REQUEST_PATH is longer than the (8192) allowed length (was 8193) (Puma::HttpParserE."
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "max url length uri too long 414 request line query string",
+   "url": "https://navjotsingh-ca.github.io/real-limits/puma/#url-length",
+   "summary": "Puma 6.4.2: longest URL: 8,192 characters. Past that: HTTP 400 Puma caught this error: HTTP element REQUEST_PATH is longer than the (8192) allowed length (was 8193) (Puma::HttpParserE."
+  },
+  {
+   "id": "puma.header-size",
+   "program": "puma",
+   "program_name": "Puma",
+   "group": "app",
+   "limit": "header-size",
+   "title": "Largest single request header",
+   "counts": "Characters in one header's value (a cookie or token, for example). The whole request had only the usual few headers besides this.",
+   "unit": "characters",
+   "version": "6.4.2",
+   "max": 81920,
+   "silent": false,
+   "what_happens": "HTTP 400 Puma caught this error: HTTP element FIELD_VALUE is longer than the 80 * 1024 allowed length (was 81921) (Puma::HttpPars.",
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "6.4.2",
+     "source": "Ubuntu 24.04 package",
+     "max": 81920,
+     "package": "6.4.2-4ubuntu4.4",
+     "past_it": {
+      "kind": "error",
+      "what_happens": "HTTP 400 Puma caught this error: HTTP element FIELD_VALUE is longer than the 80 * 1024 allowed length (was 81921) (Puma::HttpPars.",
+      "further_on": "The connection is dropped with no answer."
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "max header size cookie too large 431 400 bad request authorization jwt token",
+   "url": "https://navjotsingh-ca.github.io/real-limits/puma/#header-size",
+   "summary": "Puma 6.4.2: largest single request header: 81,920 characters (80 KB). Past that: HTTP 400 Puma caught this error: HTTP element FIELD_VALUE is longer than the 80 * 1024 allowed length (was 81921) (Puma::HttpPars."
+  },
+  {
+   "id": "puma.headers-total",
+   "program": "puma",
+   "program_name": "Puma",
+   "group": "app",
+   "limit": "headers-total",
+   "title": "All request headers together",
+   "counts": "Bytes in all header lines, names and line endings included, sent as lines of up to 4,000 bytes.",
+   "unit": "bytes",
+   "version": "6.4.2",
+   "max": 114670,
+   "silent": false,
+   "what_happens": "The connection is dropped with no answer.",
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "6.4.2",
+     "source": "Ubuntu 24.04 package",
+     "max": 114670,
+     "package": "6.4.2-4ubuntu4.4",
+     "past_it": {
+      "kind": "disconnect",
+      "what_happens": "The connection is dropped with no answer."
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "total header size limit 431 request header fields too large",
+   "url": "https://navjotsingh-ca.github.io/real-limits/puma/#headers-total",
+   "summary": "Puma 6.4.2: all request headers together: 114,670 bytes (about 112 KB). Past that: The connection is dropped with no answer."
+  },
+  {
+   "id": "puma.header-count",
+   "program": "puma",
+   "program_name": "Puma",
+   "group": "app",
+   "limit": "header-count",
+   "title": "Number of request headers",
+   "counts": "Header lines in one request, Host included.",
+   "unit": "headers",
+   "version": "6.4.2",
+   "max": 9647,
+   "silent": false,
+   "what_happens": "The connection is dropped with no answer.",
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "6.4.2",
+     "source": "Ubuntu 24.04 package",
+     "max": 9647,
+     "package": "6.4.2-4ubuntu4.4",
+     "past_it": {
+      "kind": "disconnect",
+      "what_happens": "The connection is dropped with no answer."
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "max number of headers too many headers",
+   "url": "https://navjotsingh-ca.github.io/real-limits/puma/#header-count",
+   "summary": "Puma 6.4.2: number of request headers: 9,647 headers. Past that: The connection is dropped with no answer."
+  },
+  {
+   "id": "puma.body-size",
+   "program": "puma",
+   "program_name": "Puma",
+   "group": "app",
+   "limit": "body-size",
+   "title": "Largest request body",
+   "counts": "Bytes in one POST body.",
+   "unit": "bytes",
+   "version": "6.4.2",
+   "max": null,
+   "silent": false,
+   "tested_to": 2147483648,
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "6.4.2",
+     "source": "Ubuntu 24.04 package",
+     "max": null,
+     "package": "6.4.2-4ubuntu4.4",
+     "tested_to": 2147483648,
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "max upload size body too large 413 payload too large file upload",
+   "url": "https://navjotsingh-ca.github.io/real-limits/puma/#body-size",
+   "summary": "Puma 6.4.2: no limit found for \"largest request body\", tested up to 2,147,483,648 bytes."
+  },
+  {
+   "id": "puma.keepalive-idle",
+   "program": "puma",
+   "program_name": "Puma",
+   "group": "app",
+   "limit": "keepalive-idle",
+   "title": "Idle time before a connection is closed",
+   "counts": "Seconds an open connection may sit unused after a request.",
+   "unit": "seconds",
+   "version": "6.4.2",
+   "max": 20,
+   "silent": false,
+   "what_happens": "The connection is closed.",
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "6.4.2",
+     "source": "Ubuntu 24.04 package",
+     "max": 20,
+     "package": "6.4.2-4ubuntu4.4",
+     "past_it": {
+      "kind": "disconnect",
+      "what_happens": "The connection is closed."
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "keep-alive timeout idle connection reset 502 econnreset",
+   "url": "https://navjotsingh-ca.github.io/real-limits/puma/#keepalive-idle",
+   "summary": "Puma 6.4.2: idle time before a connection is closed: about 20 seconds. Past that: The connection is closed."
+  },
+  {
+   "id": "puma.slow-request-headers",
+   "program": "puma",
+   "program_name": "Puma",
+   "group": "app",
+   "limit": "slow-request-headers",
+   "title": "Time allowed to finish sending headers",
+   "counts": "Seconds from connecting until the server gives up on headers that never finish.",
+   "unit": "seconds",
+   "version": "6.4.2",
+   "max": 30,
+   "silent": false,
+   "what_happens": "The connection is closed.",
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "6.4.2",
+     "source": "Ubuntu 24.04 package",
+     "max": 30,
+     "package": "6.4.2-4ubuntu4.4",
+     "past_it": {
+      "kind": "timeout",
+      "what_happens": "The connection is closed."
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "slowloris header timeout 408 request timeout",
+   "url": "https://navjotsingh-ca.github.io/real-limits/puma/#slow-request-headers",
+   "summary": "Puma 6.4.2: time allowed to finish sending headers: about 30 seconds. Past that: The connection is closed."
+  },
+  {
+   "id": "puma.requests-per-connection",
+   "program": "puma",
+   "program_name": "Puma",
+   "group": "app",
+   "limit": "requests-per-connection",
+   "title": "Requests per connection",
+   "counts": "Requests one connection gets before the server closes it.",
+   "unit": "requests",
+   "version": "6.4.2",
+   "max": null,
+   "silent": false,
+   "tested_to": 5000,
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "6.4.2",
+     "source": "Ubuntu 24.04 package",
+     "max": null,
+     "package": "6.4.2-4ubuntu4.4",
+     "tested_to": 5000,
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "keepalive_requests max keep alive requests",
+   "url": "https://navjotsingh-ca.github.io/real-limits/puma/#requests-per-connection",
+   "summary": "Puma 6.4.2: no limit found for \"requests per connection\", tested up to 5,000 requests."
+  }
+ ]
+}

@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RabbitMQ limits: real default numbers, tested</title>
+<meta name="description" content="RabbitMQ default limits found by testing. Largest message: 16,777,216 bytes; Longest queue name: 255 bytes; Highest x-max-priority: 255; Channels per connection: 256 channels">
+<link rel="canonical" href="https://navjotsingh-ca.github.io/real-limits/rabbitmq/">
+<meta property="og:title" content="RabbitMQ limits: real default numbers, tested">
+<meta property="og:description" content="RabbitMQ default limits found by testing. Largest message: 16,777,216 bytes; Longest queue name: 255 bytes; Highest x-max-priority: 255; Channels per connection: 256 channels">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://navjotsingh-ca.github.io/real-limits/rabbitmq/">
+<meta name="theme-color" content="#ffc800">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="preload" href="../overpass.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../style.css">
+<link rel="alternate" type="text/markdown" href="https://navjotsingh-ca.github.io/real-limits/rabbitmq.md">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<header class="top small"><nav class="bar"><a href="../">Real Limits</a></nav><h1>RabbitMQ limits</h1><p>No config file, one node, classic queues. Tested versions 4.4.2, 3.12.1 on <time datetime="2026-12-21">21 December 2026</time>.</p></header><main id="main" class="program"><ul class="toc"><li><a href="#message-size">Largest message</a> <span>16,777,216 bytes</span></li><li><a href="#queue-name-length">Longest queue name</a> <span>255 bytes</span></li><li><a href="#max-priority">Highest x-max-priority</a> <span>255</span></li><li><a href="#channels-per-connection">Channels per connection</a> <span>256 channels</span></li></ul><article id="message-size"><h2><a href="#message-size">Largest message</a></h2>
+<div class="plate loud"><div class="ok"><strong>16,777,216</strong><span>bytes, 16 MB</span></div><div class="over"><b>At 16,777,217</b><span>PRECONDITION_FAILED - message size 16777217 is larger than configured max size 16777216.</span></div></div>
+<p>Bytes in one message.</p>
+<p class="note">Changed: 134,217,728 (128 MB) in version 3.12.1. Messages that worked before an upgrade can now fail.</p>
+<div class="fix"><h3>Fix</h3><pre><code>max_message_size = 134217728  # rabbitmq.conf</code></pre><p>We ran this, and 52,428,800 bytes worked.</p></div>
+<p>Setting: <code>max_message_size</code></p>
+<details open><summary>Changed between versions</summary><div class="scroll"><table><tr><th>Version</th><th class="n">Limit</th><th>Installed from</th></tr><tr><td>4.4.2</td><td class="n">16,777,216</td><td>conda-forge</td></tr><tr><td>3.12.1</td><td class="n">134,217,728</td><td>Ubuntu 24.04 package (3.12.1-1ubuntu1.7)</td></tr></table></div></details>
+<ul class="claims"><li><a href="https://devopsaitoolkit.com/blog/rabbitmq-error-message-size-exceeds-limit/" rel="nofollow">DevOps AI Toolkit</a> says 128 MB &quot;in modern versions&quot;: out of date.</li><li><a href="https://www.cloudamqp.com/blog/what-is-the-message-size-limit-in-rabbitmq/" rel="nofollow">CloudAMQP</a> says 16 MB since 4.0, 128 MB before: matches.</li></ul>
+</article><article id="queue-name-length"><h2><a href="#queue-name-length">Longest queue name</a></h2>
+<div class="plate loud"><div class="ok"><strong>255</strong><span>bytes</span></div><div class="over"><b>At 256</b><span>It cannot be sent, because AMQP keeps the length in one byte. The client library raises an error.</span></div></div>
+<p>Bytes.</p>
+<details><summary>Versions tested</summary><div class="scroll"><table><tr><th>Version</th><th class="n">Limit</th><th>Installed from</th></tr><tr><td>4.4.2</td><td class="n">255</td><td>conda-forge</td></tr><tr><td>3.12.1</td><td class="n">255</td><td>Ubuntu 24.04 package (3.12.1-1ubuntu1.7)</td></tr></table></div></details>
+</article><article id="max-priority"><h2><a href="#max-priority">Highest x-max-priority</a></h2>
+<div class="plate loud"><div class="ok"><strong>255</strong><span></span></div><div class="over"><b>At 256</b><span>PRECONDITION_FAILED - invalid arg &#x27;x-max-priority&#x27; for queue: {max_value_exceeded,256}</span></div></div>
+<p>The value of x-max-priority.</p>
+<details><summary>Versions tested</summary><div class="scroll"><table><tr><th>Version</th><th class="n">Limit</th><th>Installed from</th></tr><tr><td>4.4.2</td><td class="n">255</td><td>conda-forge</td></tr><tr><td>3.12.1</td><td class="n">255</td><td>Ubuntu 24.04 package (3.12.1-1ubuntu1.7)</td></tr></table></div></details>
+</article><article id="channels-per-connection"><h2><a href="#channels-per-connection">Channels per connection</a></h2>
+<div class="plate loud"><div class="ok"><strong>256</strong><span>channels</span></div><div class="over"><b>At 257</b><span>NoFreeChannels: The connection has run out of free channels (host=&#x27;localhost&#x27;)</span></div></div>
+<p>Channels open at once on one connection.</p>
+<p class="note">Changed: 2,047 in version 3.12.1.</p>
+<div class="fix"><h3>Fix</h3><pre><code>channel_max = 2047  # rabbitmq.conf</code></pre><p>We ran this, and 1,000 channels worked.</p></div>
+<p>Setting: <code>channel_max</code></p>
+<details open><summary>Changed between versions</summary><div class="scroll"><table><tr><th>Version</th><th class="n">Limit</th><th>Installed from</th></tr><tr><td>4.4.2</td><td class="n">256</td><td>conda-forge</td></tr><tr><td>3.12.1</td><td class="n">2,047</td><td>Ubuntu 24.04 package (3.12.1-1ubuntu1.7)</td></tr></table></div></details>
+</article><p class="raw">Same data for programs: <a href="../api/rabbitmq.json">JSON</a>, <a href="../rabbitmq.md">Markdown</a></p></main>
+<footer>
+<p>Measured by running the software on Linux. Defaults change with versions, settings and hosting, so run the test yourself before you rely on a number.</p>
+<p>Built with Claude, an AI. <a href="https://github.com/NavjotSingh-ca/real-limits">Code and raw results on GitHub</a>. The data is free to use for anything (CC0).</p>
+</footer>
+</body>
+</html>

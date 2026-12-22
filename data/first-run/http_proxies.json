@@ -1,0 +1,1539 @@
+{
+ "machine": "Linux 6.18.44-fc-v3140 x86_64",
+ "results": [
+  {
+   "id": "apache.app-response-wait",
+   "version": "2.4.58",
+   "source": "ubuntu-24.04",
+   "max": 60.1,
+   "over": {
+    "kind": "timeout",
+    "detail": "HTTP 502"
+   }
+  },
+  {
+   "id": "apache.body-size",
+   "version": "2.4.58",
+   "source": "ubuntu-24.04",
+   "max": null,
+   "tested_to": 2147483648,
+   "calls": 32,
+   "seconds": 4.2
+  },
+  {
+   "id": "apache.header-count",
+   "version": "2.4.58",
+   "source": "ubuntu-24.04",
+   "max": 100,
+   "over": {
+    "kind": "error",
+    "detail": "HTTP 400 400 Bad Request"
+   },
+   "calls": 19,
+   "seconds": 0.0
+  },
+  {
+   "id": "apache.header-size",
+   "version": "2.4.58",
+   "source": "ubuntu-24.04",
+   "max": 8183,
+   "over": {
+    "kind": "error",
+    "detail": "HTTP 400 400 Bad Request"
+   },
+   "calls": 32,
+   "seconds": 0.0
+  },
+  {
+   "id": "apache.headers-total",
+   "version": "2.4.58",
+   "source": "ubuntu-24.04",
+   "max": 396017,
+   "over": {
+    "kind": "error",
+    "detail": "HTTP 400 400 Bad Request"
+   },
+   "calls": 37,
+   "seconds": 0.0
+  },
+  {
+   "id": "apache.keepalive-idle",
+   "version": "2.4.58",
+   "source": "ubuntu-24.04",
+   "max": 5.0,
+   "over": {
+    "kind": "disconnect",
+    "detail": "connection closed with no answer"
+   }
+  },
+  {
+   "id": "apache.requests-per-connection",
+   "version": "2.4.58",
+   "source": "ubuntu-24.04",
+   "max": 101,
+   "over": {
+    "kind": "disconnect",
+    "detail": "answers with Connection: close, then closes"
+   }
+  },
+  {
+   "id": "apache.response-header-count",
+   "version": "2.4.58",
+   "source": "ubuntu-24.04",
+   "max": null,
+   "tested_to": 20000,
+   "calls": 14,
+   "seconds": 0.1,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "apache.response-header-size",
+   "version": "2.4.58",
+   "source": "ubuntu-24.04",
+   "max": 8184,
+   "over": {
+    "kind": "error",
+    "detail": "HTTP 502 502 Bad Gateway"
+   },
+   "calls": 32,
+   "seconds": 0.0
+  },
+  {
+   "id": "apache.slow-request-headers",
+   "version": "2.4.58",
+   "source": "ubuntu-24.04",
+   "max": 60.1,
+   "over": {
+    "kind": "timeout",
+    "detail": "HTTP/1.1 408 Request Timeout"
+   }
+  },
+  {
+   "id": "apache.url-length",
+   "version": "2.4.58",
+   "source": "ubuntu-24.04",
+   "max": 8178,
+   "over": {
+    "kind": "error",
+    "detail": "HTTP 414 414 Request-URI Too Long"
+   },
+   "calls": 32,
+   "seconds": 0.0
+  },
+  {
+   "id": "caddy.app-response-wait",
+   "version": "2.11.9",
+   "source": "conda-forge",
+   "max": null,
+   "tested_to": 400
+  },
+  {
+   "id": "caddy.app-response-wait",
+   "version": "2.6.2",
+   "source": "ubuntu-24.04",
+   "max": null,
+   "tested_to": 400
+  },
+  {
+   "id": "caddy.body-size",
+   "version": "2.11.9",
+   "source": "conda-forge",
+   "max": null,
+   "tested_to": 2147483648,
+   "calls": 32,
+   "seconds": 3.3
+  },
+  {
+   "id": "caddy.body-size",
+   "version": "2.6.2",
+   "source": "ubuntu-24.04",
+   "max": null,
+   "tested_to": 2147483648,
+   "calls": 32,
+   "seconds": 3.3
+  },
+  {
+   "id": "caddy.header-count",
+   "version": "2.11.9",
+   "source": "conda-forge",
+   "max": 500,
+   "over": {
+    "kind": "error",
+    "detail": "HTTP 431 431 Request Header Fields Too Large"
+   },
+   "calls": 23,
+   "seconds": 0.0
+  },
+  {
+   "id": "caddy.header-count",
+   "version": "2.6.2",
+   "source": "ubuntu-24.04",
+   "max": null,
+   "tested_to": 20000,
+   "calls": 15,
+   "seconds": 0.2
+  },
+  {
+   "id": "caddy.header-size",
+   "version": "2.11.9",
+   "source": "conda-forge",
+   "max": 20449,
+   "over": {
+    "kind": "error",
+    "detail": "HTTP 431 431 Request Header Fields Too Large"
+   },
+   "calls": 36,
+   "seconds": 0.0
+  },
+  {
+   "id": "caddy.header-size",
+   "version": "2.6.2",
+   "source": "ubuntu-24.04",
+   "max": 1052627,
+   "over": {
+    "kind": "error",
+    "detail": "HTTP 431 431 Request Header Fields Too Large"
+   },
+   "calls": 48,
+   "seconds": 0.4
+  },
+  {
+   "id": "caddy.headers-total",
+   "version": "2.11.9",
+   "source": "conda-forge",
+   "max": 20476,
+   "over": {
+    "kind": "error",
+    "detail": "HTTP 431 431 Request Header Fields Too Large"
+   },
+   "calls": 29,
+   "seconds": 0.0
+  },
+  {
+   "id": "caddy.headers-total",
+   "version": "2.6.2",
+   "source": "ubuntu-24.04",
+   "max": 1052654,
+   "over": {
+    "kind": "error",
+    "detail": "HTTP 431 431 Request Header Fields Too Large"
+   },
+   "calls": 41,
+   "seconds": 0.4
+  },
+  {
+   "id": "caddy.keepalive-idle",
+   "version": "2.11.9",
+   "source": "conda-forge",
+   "max": 300.0,
+   "over": {
+    "kind": "disconnect",
+    "detail": "connection closed with no answer"
+   }
+  },
+  {
+   "id": "caddy.keepalive-idle",
+   "version": "2.6.2",
+   "source": "ubuntu-24.04",
+   "max": 300.0,
+   "over": {
+    "kind": "disconnect",
+    "detail": "connection closed with no answer"
+   }
+  },
+  {
+   "id": "caddy.requests-per-connection",
+   "version": "2.11.9",
+   "source": "conda-forge",
+   "max": null,
+   "tested_to": 5000
+  },
+  {
+   "id": "caddy.requests-per-connection",
+   "version": "2.6.2",
+   "source": "ubuntu-24.04",
+   "max": null,
+   "tested_to": 5000
+  },
+  {
+   "id": "caddy.response-header-count",
+   "version": "2.11.9",
+   "source": "conda-forge",
+   "max": null,
+   "tested_to": 20000,
+   "calls": 14,
+   "seconds": 0.1,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "caddy.response-header-count",
+   "version": "2.6.2",
+   "source": "ubuntu-24.04",
+   "max": null,
+   "tested_to": 20000,
+   "calls": 14,
+   "seconds": 0.1,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "caddy.response-header-size",
+   "version": "2.11.9",
+   "source": "conda-forge",
+   "max": null,
+   "tested_to": 4194304,
+   "calls": 23,
+   "seconds": 0.1
+  },
+  {
+   "id": "caddy.response-header-size",
+   "version": "2.6.2",
+   "source": "ubuntu-24.04",
+   "max": null,
+   "tested_to": 4194304,
+   "calls": 23,
+   "seconds": 0.1
+  },
+  {
+   "id": "caddy.slow-request-headers",
+   "version": "2.11.9",
+   "source": "conda-forge",
+   "max": 60.0,
+   "over": {
+    "kind": "timeout",
+    "detail": "connection closed with no answer"
+   }
+  },
+  {
+   "id": "caddy.slow-request-headers",
+   "version": "2.6.2",
+   "source": "ubuntu-24.04",
+   "max": null,
+   "tested_to": 400
+  },
+  {
+   "id": "caddy.url-length",
+   "version": "2.11.9",
+   "source": "conda-forge",
+   "max": 20460,
+   "over": {
+    "kind": "error",
+    "detail": "HTTP 431 431 Request Header Fields Too Large"
+   },
+   "calls": 36,
+   "seconds": 0.0
+  },
+  {
+   "id": "caddy.url-length",
+   "version": "2.6.2",
+   "source": "ubuntu-24.04",
+   "max": 1052638,
+   "over": {
+    "kind": "error",
+    "detail": "HTTP 431 431 Request Header Fields Too Large"
+   },
+   "calls": 48,
+   "seconds": 0.5
+  },
+  {
+   "id": "h2o.app-response-wait",
+   "version": "2.2.5",
+   "source": "ubuntu-24.04",
+   "max": 30.0,
+   "over": {
+    "kind": "timeout",
+    "detail": "HTTP 502"
+   }
+  },
+  {
+   "id": "h2o.body-size",
+   "version": "2.2.5",
+   "source": "ubuntu-24.04",
+   "max": 1073741824,
+   "over": {
+    "kind": "error",
+    "detail": "HTTP 413 request entity is too large"
+   },
+   "calls": 64,
+   "seconds": 3.7
+  },
+  {
+   "id": "h2o.header-count",
+   "version": "2.2.5",
+   "source": "ubuntu-24.04",
+   "max": 100,
+   "over": {
+    "kind": "error",
+    "detail": "HTTP 400 Bad Request"
+   },
+   "calls": 19,
+   "seconds": 0.0
+  },
+  {
+   "id": "h2o.header-size",
+   "version": "2.2.5",
+   "source": "ubuntu-24.04",
+   "max": 417747,
+   "over": {
+    "kind": "error",
+    "detail": "HTTP 400 Bad Request"
+   },
+   "calls": 44,
+   "seconds": 0.1
+  },
+  {
+   "id": "h2o.headers-total",
+   "version": "2.2.5",
+   "source": "ubuntu-24.04",
+   "max": 396017,
+   "over": {
+    "kind": "error",
+    "detail": "HTTP 400 Bad Request"
+   },
+   "calls": 37,
+   "seconds": 0.1
+  },
+  {
+   "id": "h2o.keepalive-idle",
+   "version": "2.2.5",
+   "source": "ubuntu-24.04",
+   "max": 10.0,
+   "over": {
+    "kind": "disconnect",
+    "detail": "connection closed with no answer"
+   }
+  },
+  {
+   "id": "h2o.requests-per-connection",
+   "version": "2.2.5",
+   "source": "ubuntu-24.04",
+   "max": null,
+   "tested_to": 5000
+  },
+  {
+   "id": "h2o.response-header-count",
+   "version": "2.2.5",
+   "source": "ubuntu-24.04",
+   "max": 100,
+   "over": {
+    "kind": "error",
+    "detail": "HTTP 502 failed to parse the response"
+   },
+   "calls": 20,
+   "seconds": 0.0,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "h2o.response-header-size",
+   "version": "2.2.5",
+   "source": "ubuntu-24.04",
+   "max": null,
+   "tested_to": 4194304,
+   "calls": 23,
+   "seconds": 0.1
+  },
+  {
+   "id": "h2o.slow-request-headers",
+   "version": "2.2.5",
+   "source": "ubuntu-24.04",
+   "max": 10.0,
+   "over": {
+    "kind": "timeout",
+    "detail": "connection closed with no answer"
+   }
+  },
+  {
+   "id": "h2o.url-length",
+   "version": "2.2.5",
+   "source": "ubuntu-24.04",
+   "max": 417758,
+   "over": {
+    "kind": "error",
+    "detail": "HTTP 400 Bad Request"
+   },
+   "calls": 44,
+   "seconds": 0.1
+  },
+  {
+   "id": "haproxy.app-response-wait",
+   "version": "2.8.30",
+   "source": "ubuntu-24.04",
+   "max": 60.0,
+   "over": {
+    "kind": "timeout",
+    "detail": "HTTP 504"
+   }
+  },
+  {
+   "id": "haproxy.body-size",
+   "version": "2.8.30",
+   "source": "ubuntu-24.04",
+   "max": null,
+   "tested_to": 2147483648,
+   "calls": 32,
+   "seconds": 3.7
+  },
+  {
+   "id": "haproxy.header-count",
+   "version": "2.8.30",
+   "source": "ubuntu-24.04",
+   "max": 100,
+   "over": {
+    "kind": "error",
+    "detail": "HTTP 400 400 Bad request Your browser sent an invalid request."
+   },
+   "calls": 19,
+   "seconds": 0.0
+  },
+  {
+   "id": "haproxy.header-size",
+   "version": "2.8.30",
+   "source": "ubuntu-24.04",
+   "max": 15228,
+   "over": {
+    "kind": "error",
+    "detail": "HTTP 400 400 Bad request Your browser sent an invalid request."
+   },
+   "calls": 34,
+   "seconds": 0.0
+  },
+  {
+   "id": "haproxy.headers-total",
+   "version": "2.8.30",
+   "source": "ubuntu-24.04",
+   "max": 15243,
+   "over": {
+    "kind": "error",
+    "detail": "HTTP 400 400 Bad request Your browser sent an invalid request."
+   },
+   "calls": 28,
+   "seconds": 0.0
+  },
+  {
+   "id": "haproxy.keepalive-idle",
+   "version": "2.8.30",
+   "source": "ubuntu-24.04",
+   "max": 60.0,
+   "over": {
+    "kind": "disconnect",
+    "detail": "connection closed with no answer"
+   }
+  },
+  {
+   "id": "haproxy.requests-per-connection",
+   "version": "2.8.30",
+   "source": "ubuntu-24.04",
+   "max": null,
+   "tested_to": 5000
+  },
+  {
+   "id": "haproxy.response-header-count",
+   "version": "2.8.30",
+   "source": "ubuntu-24.04",
+   "max": 100,
+   "over": {
+    "kind": "error",
+    "detail": "HTTP 502 502 Bad Gateway The server returned an invalid or incomplete response."
+   },
+   "calls": 20,
+   "seconds": 0.0,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "haproxy.response-header-size",
+   "version": "2.8.30",
+   "source": "ubuntu-24.04",
+   "max": 15189,
+   "over": {
+    "kind": "error",
+    "detail": "HTTP 502 502 Bad Gateway The server returned an invalid or incomplete response."
+   },
+   "calls": 34,
+   "seconds": 0.0
+  },
+  {
+   "id": "haproxy.slow-request-headers",
+   "version": "2.8.30",
+   "source": "ubuntu-24.04",
+   "max": 60.0,
+   "over": {
+    "kind": "timeout",
+    "detail": "HTTP/1.1 408 Request Time-out"
+   }
+  },
+  {
+   "id": "haproxy.url-length",
+   "version": "2.8.30",
+   "source": "ubuntu-24.04",
+   "max": 15243,
+   "over": {
+    "kind": "error",
+    "detail": "HTTP 400 400 Bad request Your browser sent an invalid request."
+   },
+   "calls": 34,
+   "seconds": 0.0
+  },
+  {
+   "id": "lighttpd.app-response-wait",
+   "version": "1.4.84",
+   "source": "conda-forge",
+   "max": null,
+   "tested_to": 400
+  },
+  {
+   "id": "lighttpd.app-response-wait",
+   "version": "1.4.74",
+   "source": "ubuntu-24.04",
+   "max": null,
+   "tested_to": 400
+  },
+  {
+   "id": "lighttpd.body-size",
+   "version": "1.4.84",
+   "source": "conda-forge",
+   "max": null,
+   "tested_to": 2147483648,
+   "calls": 32,
+   "seconds": 5.6
+  },
+  {
+   "id": "lighttpd.body-size",
+   "version": "1.4.74",
+   "source": "ubuntu-24.04",
+   "max": null,
+   "tested_to": 2147483648,
+   "calls": 32,
+   "seconds": 5.4
+  },
+  {
+   "id": "lighttpd.header-count",
+   "version": "1.4.84",
+   "source": "conda-forge",
+   "max": 752,
+   "over": {
+    "kind": "error",
+    "detail": "HTTP 431 431 Request Header Fields Too Large"
+   },
+   "calls": 25,
+   "seconds": 0.0
+  },
+  {
+   "id": "lighttpd.header-count",
+   "version": "1.4.74",
+   "source": "ubuntu-24.04",
+   "max": 752,
+   "over": {
+    "kind": "error",
+    "detail": "HTTP 431 431 Request Header Fields Too Large"
+   },
+   "calls": 25,
+   "seconds": 0.0
+  },
+  {
+   "id": "lighttpd.header-size",
+   "version": "1.4.84",
+   "source": "conda-forge",
+   "max": 8147,
+   "over": {
+    "kind": "error",
+    "detail": "HTTP 431 431 Request Header Fields Too Large"
+   },
+   "calls": 32,
+   "seconds": 0.0
+  },
+  {
+   "id": "lighttpd.header-size",
+   "version": "1.4.74",
+   "source": "ubuntu-24.04",
+   "max": 8147,
+   "over": {
+    "kind": "error",
+    "detail": "HTTP 431 431 Request Header Fields Too Large"
+   },
+   "calls": 32,
+   "seconds": 0.0
+  },
+  {
+   "id": "lighttpd.headers-total",
+   "version": "1.4.84",
+   "source": "conda-forge",
+   "max": 8174,
+   "over": {
+    "kind": "error",
+    "detail": "HTTP 431 431 Request Header Fields Too Large"
+   },
+   "calls": 27,
+   "seconds": 0.0
+  },
+  {
+   "id": "lighttpd.headers-total",
+   "version": "1.4.74",
+   "source": "ubuntu-24.04",
+   "max": 8174,
+   "over": {
+    "kind": "error",
+    "detail": "HTTP 431 431 Request Header Fields Too Large"
+   },
+   "calls": 27,
+   "seconds": 0.0
+  },
+  {
+   "id": "lighttpd.keepalive-idle",
+   "version": "1.4.84",
+   "source": "conda-forge",
+   "max": 5.7,
+   "over": {
+    "kind": "disconnect",
+    "detail": "connection closed with no answer"
+   }
+  },
+  {
+   "id": "lighttpd.keepalive-idle",
+   "version": "1.4.74",
+   "source": "ubuntu-24.04",
+   "max": 5.7,
+   "over": {
+    "kind": "disconnect",
+    "detail": "connection closed with no answer"
+   }
+  },
+  {
+   "id": "lighttpd.requests-per-connection",
+   "version": "1.4.84",
+   "source": "conda-forge",
+   "max": 1001,
+   "over": {
+    "kind": "disconnect",
+    "detail": "answers with Connection: close, then closes"
+   }
+  },
+  {
+   "id": "lighttpd.requests-per-connection",
+   "version": "1.4.74",
+   "source": "ubuntu-24.04",
+   "max": 1001,
+   "over": {
+    "kind": "disconnect",
+    "detail": "answers with Connection: close, then closes"
+   }
+  },
+  {
+   "id": "lighttpd.response-header-count",
+   "version": "1.4.84",
+   "source": "conda-forge",
+   "max": 5549,
+   "over": {
+    "kind": "error",
+    "detail": "HTTP 502 502 Bad Gateway"
+   },
+   "calls": 30,
+   "seconds": 0.0,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "lighttpd.response-header-count",
+   "version": "1.4.74",
+   "source": "ubuntu-24.04",
+   "max": 5549,
+   "over": {
+    "kind": "error",
+    "detail": "HTTP 502 502 Bad Gateway"
+   },
+   "calls": 30,
+   "seconds": 0.0,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "lighttpd.response-header-size",
+   "version": "1.4.84",
+   "source": "conda-forge",
+   "max": 65455,
+   "over": {
+    "kind": "error",
+    "detail": "HTTP 502 502 Bad Gateway"
+   },
+   "calls": 38,
+   "seconds": 0.0
+  },
+  {
+   "id": "lighttpd.response-header-size",
+   "version": "1.4.74",
+   "source": "ubuntu-24.04",
+   "max": 65455,
+   "over": {
+    "kind": "error",
+    "detail": "HTTP 502 502 Bad Gateway"
+   },
+   "calls": 38,
+   "seconds": 0.0
+  },
+  {
+   "id": "lighttpd.slow-request-headers",
+   "version": "1.4.84",
+   "source": "conda-forge",
+   "max": 60.5,
+   "over": {
+    "kind": "timeout",
+    "detail": "connection closed with no answer"
+   }
+  },
+  {
+   "id": "lighttpd.slow-request-headers",
+   "version": "1.4.74",
+   "source": "ubuntu-24.04",
+   "max": 61.6,
+   "over": {
+    "kind": "timeout",
+    "detail": "connection closed with no answer"
+   }
+  },
+  {
+   "id": "lighttpd.url-length",
+   "version": "1.4.84",
+   "source": "conda-forge",
+   "max": 8158,
+   "over": {
+    "kind": "error",
+    "detail": "HTTP 431 431 Request Header Fields Too Large"
+   },
+   "calls": 32,
+   "seconds": 0.0
+  },
+  {
+   "id": "lighttpd.url-length",
+   "version": "1.4.74",
+   "source": "ubuntu-24.04",
+   "max": 8158,
+   "over": {
+    "kind": "error",
+    "detail": "HTTP 431 431 Request Header Fields Too Large"
+   },
+   "calls": 32,
+   "seconds": 0.0
+  },
+  {
+   "id": "nginx.app-response-wait",
+   "version": "1.31.11",
+   "source": "conda-forge",
+   "max": 60.1,
+   "over": {
+    "kind": "timeout",
+    "detail": "HTTP 504"
+   }
+  },
+  {
+   "id": "nginx.app-response-wait",
+   "version": "1.24.0",
+   "source": "ubuntu-24.04",
+   "max": 60.0,
+   "over": {
+    "kind": "timeout",
+    "detail": "HTTP 504"
+   }
+  },
+  {
+   "id": "nginx.body-size",
+   "version": "1.31.11",
+   "source": "conda-forge",
+   "max": 1048576,
+   "over": {
+    "kind": "error",
+    "detail": "HTTP 413 413 Request Entity Too Large"
+   },
+   "calls": 44,
+   "seconds": 0.0
+  },
+  {
+   "id": "nginx.body-size",
+   "version": "1.24.0",
+   "source": "ubuntu-24.04",
+   "max": 1048576,
+   "over": {
+    "kind": "error",
+    "detail": "HTTP 413 413 Request Entity Too Large"
+   },
+   "calls": 44,
+   "seconds": 0.0
+  },
+  {
+   "id": "nginx.header-count",
+   "version": "1.31.11",
+   "source": "conda-forge",
+   "max": 1000,
+   "over": {
+    "kind": "error",
+    "detail": "HTTP 400 400 Request Header Or Cookie Too Large"
+   },
+   "calls": 25,
+   "seconds": 0.0
+  },
+  {
+   "id": "nginx.header-count",
+   "version": "1.24.0",
+   "source": "ubuntu-24.04",
+   "max": 1000,
+   "over": {
+    "kind": "error",
+    "detail": "HTTP 400 400 Request Header Or Cookie Too Large"
+   },
+   "calls": 25,
+   "seconds": 0.0
+  },
+  {
+   "id": "nginx.header-size",
+   "version": "1.31.11",
+   "source": "conda-forge",
+   "max": 8182,
+   "over": {
+    "kind": "error",
+    "detail": "HTTP 400 400 Request Header Or Cookie Too Large"
+   },
+   "calls": 32,
+   "seconds": 0.0
+  },
+  {
+   "id": "nginx.header-size",
+   "version": "1.24.0",
+   "source": "ubuntu-24.04",
+   "max": 8182,
+   "over": {
+    "kind": "error",
+    "detail": "HTTP 400 400 Request Header Or Cookie Too Large"
+   },
+   "calls": 32,
+   "seconds": 0.0
+  },
+  {
+   "id": "nginx.headers-total",
+   "version": "1.31.11",
+   "source": "conda-forge",
+   "max": 32207,
+   "over": {
+    "kind": "error",
+    "detail": "HTTP 400 400 Request Header Or Cookie Too Large"
+   },
+   "calls": 31,
+   "seconds": 0.0
+  },
+  {
+   "id": "nginx.headers-total",
+   "version": "1.24.0",
+   "source": "ubuntu-24.04",
+   "max": 32207,
+   "over": {
+    "kind": "error",
+    "detail": "HTTP 400 400 Request Header Or Cookie Too Large"
+   },
+   "calls": 31,
+   "seconds": 0.0
+  },
+  {
+   "id": "nginx.keepalive-idle",
+   "version": "1.31.11",
+   "source": "conda-forge",
+   "max": 75.0,
+   "over": {
+    "kind": "disconnect",
+    "detail": "connection closed with no answer"
+   }
+  },
+  {
+   "id": "nginx.keepalive-idle",
+   "version": "1.24.0",
+   "source": "ubuntu-24.04",
+   "max": 75.0,
+   "over": {
+    "kind": "disconnect",
+    "detail": "connection closed with no answer"
+   }
+  },
+  {
+   "id": "nginx.requests-per-connection",
+   "version": "1.31.11",
+   "source": "conda-forge",
+   "max": 1000,
+   "over": {
+    "kind": "disconnect",
+    "detail": "answers with Connection: close, then closes"
+   }
+  },
+  {
+   "id": "nginx.requests-per-connection",
+   "version": "1.24.0",
+   "source": "ubuntu-24.04",
+   "max": 1000,
+   "over": {
+    "kind": "disconnect",
+    "detail": "answers with Connection: close, then closes"
+   }
+  },
+  {
+   "id": "nginx.response-header-count",
+   "version": "1.31.11",
+   "source": "conda-forge",
+   "max": 377,
+   "over": {
+    "kind": "error",
+    "detail": "HTTP 502 502 Bad Gateway"
+   },
+   "calls": 22,
+   "seconds": 0.0,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "nginx.response-header-count",
+   "version": "1.24.0",
+   "source": "ubuntu-24.04",
+   "max": 377,
+   "over": {
+    "kind": "error",
+    "detail": "HTTP 502 502 Bad Gateway"
+   },
+   "calls": 22,
+   "seconds": 0.0,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "nginx.response-header-size",
+   "version": "1.31.11",
+   "source": "conda-forge",
+   "max": 4015,
+   "over": {
+    "kind": "silent",
+    "detail": "HTTP 200, but the page arrived empty or damaged (0 bytes)"
+   },
+   "calls": 30,
+   "far_over": {
+    "at": 8033,
+    "kind": "error",
+    "detail": "HTTP 502 502 Bad Gateway"
+   },
+   "seconds": 0.0
+  },
+  {
+   "id": "nginx.response-header-size",
+   "version": "1.24.0",
+   "source": "ubuntu-24.04",
+   "max": 4015,
+   "over": {
+    "kind": "silent",
+    "detail": "HTTP 200, but the page arrived empty or damaged (0 bytes)"
+   },
+   "calls": 30,
+   "far_over": {
+    "at": 8033,
+    "kind": "error",
+    "detail": "HTTP 502 502 Bad Gateway"
+   },
+   "seconds": 0.0
+  },
+  {
+   "id": "nginx.slow-request-headers",
+   "version": "1.31.11",
+   "source": "conda-forge",
+   "max": 60.1,
+   "over": {
+    "kind": "timeout",
+    "detail": "connection closed with no answer"
+   }
+  },
+  {
+   "id": "nginx.slow-request-headers",
+   "version": "1.24.0",
+   "source": "ubuntu-24.04",
+   "max": 60.0,
+   "over": {
+    "kind": "timeout",
+    "detail": "connection closed with no answer"
+   }
+  },
+  {
+   "id": "nginx.url-length",
+   "version": "1.31.11",
+   "source": "conda-forge",
+   "max": 8177,
+   "over": {
+    "kind": "error",
+    "detail": "HTTP 414 414 Request-URI Too Large"
+   },
+   "calls": 32,
+   "seconds": 0.0
+  },
+  {
+   "id": "nginx.url-length",
+   "version": "1.24.0",
+   "source": "ubuntu-24.04",
+   "max": 8177,
+   "over": {
+    "kind": "error",
+    "detail": "HTTP 414 414 Request-URI Too Large"
+   },
+   "calls": 32,
+   "seconds": 0.0
+  },
+  {
+   "id": "squid.app-response-wait",
+   "version": "6.14",
+   "source": "ubuntu-24.04",
+   "max": null,
+   "tested_to": 400
+  },
+  {
+   "id": "squid.body-size",
+   "version": "6.14",
+   "source": "ubuntu-24.04",
+   "max": null,
+   "tested_to": 2147483648,
+   "calls": 32,
+   "seconds": 6.6
+  },
+  {
+   "id": "squid.header-count",
+   "version": "6.14",
+   "source": "ubuntu-24.04",
+   "max": 5551,
+   "over": {
+    "kind": "error",
+    "detail": "HTTP 431 ERROR: The requested URL could not be retrieved"
+   },
+   "calls": 31,
+   "seconds": 0.1
+  },
+  {
+   "id": "squid.header-size",
+   "version": "6.14",
+   "source": "ubuntu-24.04",
+   "max": 65490,
+   "over": {
+    "kind": "error",
+    "detail": "HTTP 431 ERROR: The requested URL could not be retrieved"
+   },
+   "calls": 38,
+   "seconds": 0.0
+  },
+  {
+   "id": "squid.headers-total",
+   "version": "6.14",
+   "source": "ubuntu-24.04",
+   "max": 65517,
+   "over": {
+    "kind": "error",
+    "detail": "HTTP 431 ERROR: The requested URL could not be retrieved"
+   },
+   "calls": 33,
+   "seconds": 0.0
+  },
+  {
+   "id": "squid.keepalive-idle",
+   "version": "6.14",
+   "source": "ubuntu-24.04",
+   "max": 120.5,
+   "over": {
+    "kind": "disconnect",
+    "detail": "connection closed with no answer"
+   }
+  },
+  {
+   "id": "squid.requests-per-connection",
+   "version": "6.14",
+   "source": "ubuntu-24.04",
+   "max": null,
+   "tested_to": 5000
+  },
+  {
+   "id": "squid.response-header-count",
+   "version": "6.14",
+   "source": "ubuntu-24.04",
+   "max": 5549,
+   "over": {
+    "kind": "error",
+    "detail": "HTTP 502 ERROR: The requested URL could not be retrieved"
+   },
+   "calls": 30,
+   "seconds": 0.1,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "squid.response-header-size",
+   "version": "6.14",
+   "source": "ubuntu-24.04",
+   "max": 65455,
+   "over": {
+    "kind": "error",
+    "detail": "HTTP 502 ERROR: The requested URL could not be retrieved"
+   },
+   "calls": 38,
+   "seconds": 0.0
+  },
+  {
+   "id": "squid.slow-request-headers",
+   "version": "6.14",
+   "source": "ubuntu-24.04",
+   "max": 300.7,
+   "over": {
+    "kind": "timeout",
+    "detail": "connection closed with no answer"
+   }
+  },
+  {
+   "id": "squid.url-length",
+   "version": "6.14",
+   "source": "ubuntu-24.04",
+   "max": 8175,
+   "over": {
+    "kind": "error",
+    "detail": "HTTP 400 ERROR: The requested URL could not be retrieved"
+   },
+   "calls": 32,
+   "seconds": 0.0
+  },
+  {
+   "id": "traefik.app-response-wait",
+   "version": "3.8.3",
+   "source": "conda-forge",
+   "max": null,
+   "tested_to": 400
+  },
+  {
+   "id": "traefik.body-size",
+   "version": "3.8.3",
+   "source": "conda-forge",
+   "max": null,
+   "tested_to": 2147483648,
+   "calls": 32,
+   "seconds": 2.6
+  },
+  {
+   "id": "traefik.header-count",
+   "version": "3.8.3",
+   "source": "conda-forge",
+   "max": 500,
+   "over": {
+    "kind": "error",
+    "detail": "HTTP 431 431 Request Header Fields Too Large"
+   },
+   "calls": 23,
+   "seconds": 0.0
+  },
+  {
+   "id": "traefik.header-size",
+   "version": "3.8.3",
+   "source": "conda-forge",
+   "max": 1052641,
+   "over": {
+    "kind": "error",
+    "detail": "HTTP 431 431 Request Header Fields Too Large"
+   },
+   "calls": 48,
+   "seconds": 0.4
+  },
+  {
+   "id": "traefik.headers-total",
+   "version": "3.8.3",
+   "source": "conda-forge",
+   "max": 1052668,
+   "over": {
+    "kind": "error",
+    "detail": "HTTP 431 431 Request Header Fields Too Large"
+   },
+   "calls": 40,
+   "seconds": 0.2
+  },
+  {
+   "id": "traefik.keepalive-idle",
+   "version": "3.8.3",
+   "source": "conda-forge",
+   "max": 180.0,
+   "over": {
+    "kind": "disconnect",
+    "detail": "connection closed with no answer"
+   }
+  },
+  {
+   "id": "traefik.requests-per-connection",
+   "version": "3.8.3",
+   "source": "conda-forge",
+   "max": null,
+   "tested_to": 5000
+  },
+  {
+   "id": "traefik.response-header-count",
+   "version": "3.8.3",
+   "source": "conda-forge",
+   "max": null,
+   "tested_to": 20000,
+   "calls": 14,
+   "seconds": 0.1,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "traefik.response-header-size",
+   "version": "3.8.3",
+   "source": "conda-forge",
+   "max": null,
+   "tested_to": 4194304,
+   "calls": 23,
+   "seconds": 0.1
+  },
+  {
+   "id": "traefik.slow-request-headers",
+   "version": "3.8.3",
+   "source": "conda-forge",
+   "max": 60.0,
+   "over": {
+    "kind": "timeout",
+    "detail": "connection closed with no answer"
+   }
+  },
+  {
+   "id": "traefik.url-length",
+   "version": "3.8.3",
+   "source": "conda-forge",
+   "max": 1052652,
+   "over": {
+    "kind": "error",
+    "detail": "HTTP 431 431 Request Header Fields Too Large"
+   },
+   "calls": 48,
+   "seconds": 0.6
+  },
+  {
+   "id": "trafficserver.app-response-wait",
+   "version": "9.2.3",
+   "source": "ubuntu-24.04",
+   "max": 121.3,
+   "over": {
+    "kind": "timeout",
+    "detail": "HTTP 504"
+   }
+  },
+  {
+   "id": "trafficserver.body-size",
+   "version": "9.2.3",
+   "source": "ubuntu-24.04",
+   "max": null,
+   "tested_to": 2147483648,
+   "calls": 32,
+   "seconds": 4.5
+  },
+  {
+   "id": "trafficserver.header-count",
+   "version": "9.2.3",
+   "source": "ubuntu-24.04",
+   "max": 2559,
+   "over": {
+    "kind": "timeout",
+    "detail": "no answer with no HTTP answer"
+   },
+   "calls": 23,
+   "fuzzy": true,
+   "seconds": 1178.3
+  },
+  {
+   "id": "trafficserver.header-size",
+   "version": "9.2.3",
+   "source": "ubuntu-24.04",
+   "max": 131027,
+   "over": {
+    "kind": "error",
+    "detail": "HTTP 400 Bad Request Bad Request Description: Could not process this request."
+   },
+   "calls": 40,
+   "seconds": 0.0
+  },
+  {
+   "id": "trafficserver.headers-total",
+   "version": "9.2.3",
+   "source": "ubuntu-24.04",
+   "max": 131054,
+   "over": {
+    "kind": "error",
+    "detail": "HTTP 400 Bad Request Bad Request Description: Could not process this request."
+   },
+   "calls": 35,
+   "seconds": 0.0
+  },
+  {
+   "id": "trafficserver.keepalive-idle",
+   "version": "9.2.3",
+   "source": "ubuntu-24.04",
+   "max": 120.3,
+   "over": {
+    "kind": "disconnect",
+    "detail": "connection closed with no answer"
+   }
+  },
+  {
+   "id": "trafficserver.requests-per-connection",
+   "version": "9.2.3",
+   "source": "ubuntu-24.04",
+   "max": null,
+   "tested_to": 5000
+  },
+  {
+   "id": "trafficserver.response-header-count",
+   "version": "9.2.3",
+   "source": "ubuntu-24.04",
+   "max": 2111,
+   "over": {
+    "kind": "timeout",
+    "detail": "no answer with no HTTP answer"
+   },
+   "calls": 24,
+   "fuzzy": true,
+   "seconds": 867.5
+  },
+  {
+   "id": "trafficserver.response-header-size",
+   "version": "9.2.3",
+   "source": "ubuntu-24.04",
+   "max": 130992,
+   "over": {
+    "kind": "error",
+    "detail": "HTTP 502 Web Server Error Web Server Error Description: The host requested did not return the document correctly."
+   },
+   "calls": 40,
+   "seconds": 0.1
+  },
+  {
+   "id": "trafficserver.slow-request-headers",
+   "version": "9.2.3",
+   "source": "ubuntu-24.04",
+   "max": 30.8,
+   "over": {
+    "kind": "timeout",
+    "detail": "connection closed with no answer"
+   }
+  },
+  {
+   "id": "trafficserver.url-length",
+   "version": "9.2.3",
+   "source": "ubuntu-24.04",
+   "max": 65520,
+   "over": {
+    "kind": "error",
+    "detail": "HTTP 400 Bad Request Bad Request Description: Could not process this request."
+   },
+   "calls": 38,
+   "seconds": 0.0
+  },
+  {
+   "id": "varnish.app-response-wait",
+   "version": "7.1.1",
+   "source": "ubuntu-24.04",
+   "max": 60.1,
+   "over": {
+    "kind": "timeout",
+    "detail": "HTTP 503"
+   }
+  },
+  {
+   "id": "varnish.body-size",
+   "version": "7.1.1",
+   "source": "ubuntu-24.04",
+   "max": null,
+   "tested_to": 2147483648,
+   "calls": 32,
+   "seconds": 2.7
+  },
+  {
+   "id": "varnish.header-count",
+   "version": "7.1.1",
+   "source": "ubuntu-24.04",
+   "max": 58,
+   "over": {
+    "kind": "error",
+    "detail": "HTTP 500"
+   },
+   "calls": 17,
+   "seconds": 0.0
+  },
+  {
+   "id": "varnish.header-size",
+   "version": "7.1.1",
+   "source": "ubuntu-24.04",
+   "max": 8184,
+   "over": {
+    "kind": "error",
+    "detail": "HTTP 400"
+   },
+   "calls": 32,
+   "seconds": 0.0
+  },
+  {
+   "id": "varnish.headers-total",
+   "version": "7.1.1",
+   "source": "ubuntu-24.04",
+   "max": 32750,
+   "over": {
+    "kind": "disconnect",
+    "detail": "connection reset with no HTTP answer"
+   },
+   "calls": 30,
+   "seconds": 0.0
+  },
+  {
+   "id": "varnish.keepalive-idle",
+   "version": "7.1.1",
+   "source": "ubuntu-24.04",
+   "max": 5.0,
+   "over": {
+    "kind": "disconnect",
+    "detail": "connection closed with no answer"
+   }
+  },
+  {
+   "id": "varnish.requests-per-connection",
+   "version": "7.1.1",
+   "source": "ubuntu-24.04",
+   "max": null,
+   "tested_to": 5000
+  },
+  {
+   "id": "varnish.response-header-count",
+   "version": "7.1.1",
+   "source": "ubuntu-24.04",
+   "max": 54,
+   "over": {
+    "kind": "error",
+    "detail": "HTTP 500"
+   },
+   "calls": 17,
+   "seconds": 0.0,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "varnish.response-header-size",
+   "version": "7.1.1",
+   "source": "ubuntu-24.04",
+   "max": 8185,
+   "over": {
+    "kind": "error",
+    "detail": "HTTP 503 503 Backend fetch failed"
+   },
+   "calls": 32,
+   "seconds": 0.0
+  },
+  {
+   "id": "varnish.slow-request-headers",
+   "version": "7.1.1",
+   "source": "ubuntu-24.04",
+   "max": 5.0,
+   "over": {
+    "kind": "timeout",
+    "detail": "connection closed with no answer"
+   }
+  },
+  {
+   "id": "varnish.url-length",
+   "version": "7.1.1",
+   "source": "ubuntu-24.04",
+   "max": 32734,
+   "over": {
+    "kind": "disconnect",
+    "detail": "connection reset with no HTTP answer"
+   },
+   "calls": 36,
+   "seconds": 0.0
+  }
+ ]
+}

@@ -1,0 +1,60 @@
+{
+ "meta": {
+  "name": "Real Limits",
+  "about": "The limits software really has by default, found by running it until it breaks.",
+  "website": "https://navjotsingh-ca.github.io/real-limits",
+  "source": "https://github.com/NavjotSingh-ca/real-limits",
+  "license": "CC0-1.0 (data), MIT (code)",
+  "measured_on": "2026-12-21",
+  "limits": 692,
+  "measurements": 912,
+  "programs": 101,
+  "how_to_read": "max is the largest value that worked in the version named. The next larger whole value failed; what_happens says how. max null means nothing failed up to tested_to. silent true means there was no error, so data is lost or changed without warning. fix was tested: it made tested_with work."
+ },
+ "program": {
+  "id": "hapi",
+  "name": "hapi",
+  "group": "framework",
+  "also_called": [],
+  "setup": "A route with no payload options.",
+  "url": "https://navjotsingh-ca.github.io/real-limits/hapi/"
+ },
+ "limits": [
+  {
+   "id": "hapi.json-body-size",
+   "program": "hapi",
+   "program_name": "hapi",
+   "group": "framework",
+   "limit": "json-body-size",
+   "title": "Largest JSON body",
+   "counts": "Bytes in the whole JSON body.",
+   "unit": "bytes",
+   "version": "21.4.15",
+   "max": 1048576,
+   "silent": false,
+   "what_happens": "HTTP 413 {\"statusCode\":413,\"error\":\"Request Entity Too Large\",\"message\":\"Payload content length greater than maximum allowed: 104.",
+   "setting": "payload.maxBytes (1048576)",
+   "fix": {
+    "code": "options: { payload: { maxBytes: 10485760 } }  // on the route",
+    "language": "js",
+    "tested_with": 5242880
+   },
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "21.4.15",
+     "source": "npm",
+     "max": 1048576,
+     "past_it": {
+      "kind": "error",
+      "what_happens": "HTTP 413 {\"statusCode\":413,\"error\":\"Request Entity Too Large\",\"message\":\"Payload content length greater than maximum allowed: 104."
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "payload too large 413 request entity too large json limit",
+   "url": "https://navjotsingh-ca.github.io/real-limits/hapi/#json-body-size",
+   "summary": "hapi 21.4.15: largest JSON body: 1,048,576 bytes (1 MB). Past that: HTTP 413 {\"statusCode\":413,\"error\":\"Request Entity Too Large\",\"message\":\"Payload content length greater than maximum allowed: 104."
+  }
+ ]
+}

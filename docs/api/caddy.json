@@ -1,0 +1,477 @@
+{
+ "meta": {
+  "name": "Real Limits",
+  "about": "The limits software really has by default, found by running it until it breaks.",
+  "website": "https://navjotsingh-ca.github.io/real-limits",
+  "source": "https://github.com/NavjotSingh-ca/real-limits",
+  "license": "CC0-1.0 (data), MIT (code)",
+  "measured_on": "2026-12-21",
+  "limits": 692,
+  "measurements": 912,
+  "programs": 101,
+  "how_to_read": "max is the largest value that worked in the version named. The next larger whole value failed; what_happens says how. max null means nothing failed up to tested_to. silent true means there was no error, so data is lost or changed without warning. fix was tested: it made tested_with work."
+ },
+ "program": {
+  "id": "caddy",
+  "name": "Caddy",
+  "group": "web",
+  "also_called": [],
+  "setup": "Run as a reverse proxy in front of a small app, with no limits set in its configuration.",
+  "url": "https://navjotsingh-ca.github.io/real-limits/caddy/"
+ },
+ "limits": [
+  {
+   "id": "caddy.url-length",
+   "program": "caddy",
+   "program_name": "Caddy",
+   "group": "web",
+   "limit": "url-length",
+   "title": "Longest URL",
+   "counts": "Characters after the host name: path and query together, in one GET request.",
+   "unit": "characters",
+   "version": "2.11.9",
+   "max": 20460,
+   "silent": false,
+   "what_happens": "HTTP 431 Request Header Fields Too Large.",
+   "setting": "max_header_size",
+   "fix": {
+    "code": "{\n\tservers {\n\t\tmax_header_size 1MB\n\t}\n}",
+    "language": "caddyfile",
+    "tested_with": 100000
+   },
+   "note": "Changed: Caddy 2.6.2 accepted about 1 MB. Newer versions stop at about 20 KB (16 KB plus 4 KB of slack).",
+   "changed_between_versions": true,
+   "results": [
+    {
+     "version": "2.11.9",
+     "source": "conda-forge",
+     "max": 20460,
+     "past_it": {
+      "kind": "error",
+      "what_happens": "HTTP 431 Request Header Fields Too Large."
+     },
+     "measured_on": "2026-12-21"
+    },
+    {
+     "version": "2.6.2",
+     "source": "Ubuntu 24.04 package",
+     "max": 1052638,
+     "package": "2.6.2-6ubuntu0.24.04.3",
+     "past_it": {
+      "kind": "error",
+      "what_happens": "HTTP 431 Request Header Fields Too Large."
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "max url length uri too long 414 request line query string",
+   "url": "https://navjotsingh-ca.github.io/real-limits/caddy/#url-length",
+   "summary": "Caddy 2.11.9: longest URL: 20,460 characters (about 20 KB). Past that: HTTP 431 Request Header Fields Too Large."
+  },
+  {
+   "id": "caddy.header-size",
+   "program": "caddy",
+   "program_name": "Caddy",
+   "group": "web",
+   "limit": "header-size",
+   "title": "Largest single request header",
+   "counts": "Characters in one header's value (a cookie or token, for example). The whole request had only the usual few headers besides this.",
+   "unit": "characters",
+   "version": "2.11.9",
+   "max": 20449,
+   "silent": false,
+   "what_happens": "HTTP 431 Request Header Fields Too Large.",
+   "setting": "max_header_size",
+   "fix": {
+    "code": "{\n\tservers {\n\t\tmax_header_size 1MB\n\t}\n}",
+    "language": "caddyfile",
+    "tested_with": 100000
+   },
+   "note": "Changed: Caddy 2.6.2 accepted about 1 MB. Newer versions stop at about 20 KB (16 KB plus 4 KB of slack). A large cookie or token that worked before can now fail.",
+   "changed_between_versions": true,
+   "results": [
+    {
+     "version": "2.11.9",
+     "source": "conda-forge",
+     "max": 20449,
+     "past_it": {
+      "kind": "error",
+      "what_happens": "HTTP 431 Request Header Fields Too Large."
+     },
+     "measured_on": "2026-12-21"
+    },
+    {
+     "version": "2.6.2",
+     "source": "Ubuntu 24.04 package",
+     "max": 1052627,
+     "package": "2.6.2-6ubuntu0.24.04.3",
+     "past_it": {
+      "kind": "error",
+      "what_happens": "HTTP 431 Request Header Fields Too Large."
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "elsewhere": [
+    {
+     "who": "bdon.org (Jan 2025)",
+     "url": "https://bdon.org/2025/01/13/multiple-http-ranges",
+     "says": "1 MB",
+     "verdict": "out of date"
+    },
+    {
+     "who": "Caddy release notes",
+     "url": "https://github.com/caddyserver/caddy/releases",
+     "says": "16 KB, before it was 1 MB",
+     "verdict": "matches, apart from about 4 KB of slack"
+    }
+   ],
+   "search_words": "max header size cookie too large 431 400 bad request authorization jwt token",
+   "url": "https://navjotsingh-ca.github.io/real-limits/caddy/#header-size",
+   "summary": "Caddy 2.11.9: largest single request header: 20,449 characters (about 20 KB). Past that: HTTP 431 Request Header Fields Too Large."
+  },
+  {
+   "id": "caddy.headers-total",
+   "program": "caddy",
+   "program_name": "Caddy",
+   "group": "web",
+   "limit": "headers-total",
+   "title": "All request headers together",
+   "counts": "Bytes in all header lines, names and line endings included, sent as lines of up to 4,000 bytes.",
+   "unit": "bytes",
+   "version": "2.11.9",
+   "max": 20476,
+   "silent": false,
+   "what_happens": "HTTP 431 Request Header Fields Too Large.",
+   "setting": "max_header_size",
+   "fix": {
+    "code": "{\n\tservers {\n\t\tmax_header_size 1MB\n\t}\n}",
+    "language": "caddyfile",
+    "tested_with": 100000
+   },
+   "note": "Changed: Caddy 2.6.2 accepted about 1 MB. Newer versions stop at about 20 KB.",
+   "changed_between_versions": true,
+   "results": [
+    {
+     "version": "2.11.9",
+     "source": "conda-forge",
+     "max": 20476,
+     "past_it": {
+      "kind": "error",
+      "what_happens": "HTTP 431 Request Header Fields Too Large."
+     },
+     "measured_on": "2026-12-21"
+    },
+    {
+     "version": "2.6.2",
+     "source": "Ubuntu 24.04 package",
+     "max": 1052654,
+     "package": "2.6.2-6ubuntu0.24.04.3",
+     "past_it": {
+      "kind": "error",
+      "what_happens": "HTTP 431 Request Header Fields Too Large."
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "total header size limit 431 request header fields too large",
+   "url": "https://navjotsingh-ca.github.io/real-limits/caddy/#headers-total",
+   "summary": "Caddy 2.11.9: all request headers together: 20,476 bytes (20 KB). Past that: HTTP 431 Request Header Fields Too Large."
+  },
+  {
+   "id": "caddy.header-count",
+   "program": "caddy",
+   "program_name": "Caddy",
+   "group": "web",
+   "limit": "header-count",
+   "title": "Number of request headers",
+   "counts": "Header lines in one request, Host included.",
+   "unit": "headers",
+   "version": "2.11.9",
+   "max": 500,
+   "silent": false,
+   "what_happens": "HTTP 431 Request Header Fields Too Large.",
+   "note": "Changed: Caddy 2.6.2 had no limit we could find.",
+   "changed_between_versions": true,
+   "results": [
+    {
+     "version": "2.11.9",
+     "source": "conda-forge",
+     "max": 500,
+     "past_it": {
+      "kind": "error",
+      "what_happens": "HTTP 431 Request Header Fields Too Large."
+     },
+     "measured_on": "2026-12-21"
+    },
+    {
+     "version": "2.6.2",
+     "source": "Ubuntu 24.04 package",
+     "max": null,
+     "package": "2.6.2-6ubuntu0.24.04.3",
+     "tested_to": 20000,
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "max number of headers too many headers",
+   "url": "https://navjotsingh-ca.github.io/real-limits/caddy/#header-count",
+   "summary": "Caddy 2.11.9: number of request headers: 500 headers. Past that: HTTP 431 Request Header Fields Too Large."
+  },
+  {
+   "id": "caddy.body-size",
+   "program": "caddy",
+   "program_name": "Caddy",
+   "group": "web",
+   "limit": "body-size",
+   "title": "Largest request body",
+   "counts": "Bytes in one POST body.",
+   "unit": "bytes",
+   "version": "2.11.9",
+   "max": null,
+   "silent": false,
+   "tested_to": 2147483648,
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "2.11.9",
+     "source": "conda-forge",
+     "max": null,
+     "tested_to": 2147483648,
+     "measured_on": "2026-12-21"
+    },
+    {
+     "version": "2.6.2",
+     "source": "Ubuntu 24.04 package",
+     "max": null,
+     "package": "2.6.2-6ubuntu0.24.04.3",
+     "tested_to": 2147483648,
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "max upload size body too large 413 payload too large file upload",
+   "url": "https://navjotsingh-ca.github.io/real-limits/caddy/#body-size",
+   "summary": "Caddy 2.11.9: no limit found for \"largest request body\", tested up to 2,147,483,648 bytes."
+  },
+  {
+   "id": "caddy.response-header-size",
+   "program": "caddy",
+   "program_name": "Caddy",
+   "group": "web",
+   "limit": "response-header-size",
+   "title": "Largest response header",
+   "counts": "Characters in one header of the answer.",
+   "unit": "characters",
+   "version": "2.11.9",
+   "max": null,
+   "silent": false,
+   "tested_to": 4194304,
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "2.11.9",
+     "source": "conda-forge",
+     "max": null,
+     "tested_to": 4194304,
+     "measured_on": "2026-12-21"
+    },
+    {
+     "version": "2.6.2",
+     "source": "Ubuntu 24.04 package",
+     "max": null,
+     "package": "2.6.2-6ubuntu0.24.04.3",
+     "tested_to": 4194304,
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "upstream sent too big header 502 bad gateway set-cookie large response header overflow",
+   "url": "https://navjotsingh-ca.github.io/real-limits/caddy/#response-header-size",
+   "summary": "Caddy 2.11.9: no limit found for \"largest response header\", tested up to 4,194,304 characters."
+  },
+  {
+   "id": "caddy.response-header-count",
+   "program": "caddy",
+   "program_name": "Caddy",
+   "group": "web",
+   "limit": "response-header-count",
+   "title": "Number of response headers",
+   "counts": "Header lines in one answer.",
+   "unit": "headers",
+   "version": "2.11.9",
+   "max": null,
+   "silent": false,
+   "tested_to": 20000,
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "2.11.9",
+     "source": "conda-forge",
+     "max": null,
+     "tested_to": 20000,
+     "measured_on": "2026-12-21"
+    },
+    {
+     "version": "2.6.2",
+     "source": "Ubuntu 24.04 package",
+     "max": null,
+     "package": "2.6.2-6ubuntu0.24.04.3",
+     "tested_to": 20000,
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "too many response headers",
+   "url": "https://navjotsingh-ca.github.io/real-limits/caddy/#response-header-count",
+   "summary": "Caddy 2.11.9: no limit found for \"number of response headers\", tested up to 20,000 headers."
+  },
+  {
+   "id": "caddy.keepalive-idle",
+   "program": "caddy",
+   "program_name": "Caddy",
+   "group": "web",
+   "limit": "keepalive-idle",
+   "title": "Idle time before a connection is closed",
+   "counts": "Seconds an open connection may sit unused after a request.",
+   "unit": "seconds",
+   "version": "2.11.9",
+   "max": 300,
+   "silent": false,
+   "what_happens": "The connection is closed.",
+   "setting": "idle timeout (5m)",
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "2.11.9",
+     "source": "conda-forge",
+     "max": 300,
+     "past_it": {
+      "kind": "disconnect",
+      "what_happens": "The connection is closed."
+     },
+     "measured_on": "2026-12-21"
+    },
+    {
+     "version": "2.6.2",
+     "source": "Ubuntu 24.04 package",
+     "max": 300,
+     "package": "2.6.2-6ubuntu0.24.04.3",
+     "past_it": {
+      "kind": "disconnect",
+      "what_happens": "The connection is closed."
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "keep-alive timeout idle connection reset 502 econnreset",
+   "url": "https://navjotsingh-ca.github.io/real-limits/caddy/#keepalive-idle",
+   "summary": "Caddy 2.11.9: idle time before a connection is closed: about 300 seconds. Past that: The connection is closed."
+  },
+  {
+   "id": "caddy.slow-request-headers",
+   "program": "caddy",
+   "program_name": "Caddy",
+   "group": "web",
+   "limit": "slow-request-headers",
+   "title": "Time allowed to finish sending headers",
+   "counts": "Seconds from connecting until the server gives up on headers that never finish.",
+   "unit": "seconds",
+   "version": "2.11.9",
+   "max": 60,
+   "silent": false,
+   "what_happens": "The connection is closed.",
+   "setting": "read_header timeout (1m)",
+   "changed_between_versions": true,
+   "results": [
+    {
+     "version": "2.11.9",
+     "source": "conda-forge",
+     "max": 60,
+     "past_it": {
+      "kind": "timeout",
+      "what_happens": "The connection is closed."
+     },
+     "measured_on": "2026-12-21"
+    },
+    {
+     "version": "2.6.2",
+     "source": "Ubuntu 24.04 package",
+     "max": null,
+     "package": "2.6.2-6ubuntu0.24.04.3",
+     "tested_to": 400,
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "slowloris header timeout 408 request timeout",
+   "url": "https://navjotsingh-ca.github.io/real-limits/caddy/#slow-request-headers",
+   "summary": "Caddy 2.11.9: time allowed to finish sending headers: about 60 seconds. Past that: The connection is closed."
+  },
+  {
+   "id": "caddy.requests-per-connection",
+   "program": "caddy",
+   "program_name": "Caddy",
+   "group": "web",
+   "limit": "requests-per-connection",
+   "title": "Requests per connection",
+   "counts": "Requests one connection gets before the server closes it.",
+   "unit": "requests",
+   "version": "2.11.9",
+   "max": null,
+   "silent": false,
+   "tested_to": 5000,
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "2.11.9",
+     "source": "conda-forge",
+     "max": null,
+     "tested_to": 5000,
+     "measured_on": "2026-12-21"
+    },
+    {
+     "version": "2.6.2",
+     "source": "Ubuntu 24.04 package",
+     "max": null,
+     "package": "2.6.2-6ubuntu0.24.04.3",
+     "tested_to": 5000,
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "keepalive_requests max keep alive requests",
+   "url": "https://navjotsingh-ca.github.io/real-limits/caddy/#requests-per-connection",
+   "summary": "Caddy 2.11.9: no limit found for \"requests per connection\", tested up to 5,000 requests."
+  },
+  {
+   "id": "caddy.app-response-wait",
+   "program": "caddy",
+   "program_name": "Caddy",
+   "group": "web",
+   "limit": "app-response-wait",
+   "title": "Wait for a slow app",
+   "counts": "Seconds the proxy waits for the app behind it to start answering.",
+   "unit": "seconds",
+   "version": "2.11.9",
+   "max": null,
+   "silent": false,
+   "tested_to": 400,
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "2.11.9",
+     "source": "conda-forge",
+     "max": null,
+     "tested_to": 400,
+     "measured_on": "2026-12-21"
+    },
+    {
+     "version": "2.6.2",
+     "source": "Ubuntu 24.04 package",
+     "max": null,
+     "package": "2.6.2-6ubuntu0.24.04.3",
+     "tested_to": 400,
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "504 gateway timeout proxy_read_timeout slow backend upstream timed out",
+   "url": "https://navjotsingh-ca.github.io/real-limits/caddy/#app-response-wait",
+   "summary": "Caddy 2.11.9: no limit found for \"wait for a slow app\", tested up to 400 seconds."
+  }
+ ]
+}

@@ -1,0 +1,617 @@
+{
+ "meta": {
+  "name": "Real Limits",
+  "about": "The limits software really has by default, found by running it until it breaks.",
+  "website": "https://navjotsingh-ca.github.io/real-limits",
+  "source": "https://github.com/NavjotSingh-ca/real-limits",
+  "license": "CC0-1.0 (data), MIT (code)",
+  "measured_on": "2026-12-21",
+  "limits": 692,
+  "measurements": 912,
+  "programs": 101,
+  "how_to_read": "max is the largest value that worked in the version named. The next larger whole value failed; what_happens says how. max null means nothing failed up to tested_to. silent true means there was no error, so data is lost or changed without warning. fix was tested: it made tested_with work."
+ },
+ "program": {
+  "id": "mariadb",
+  "name": "MariaDB",
+  "group": "database",
+  "also_called": [
+   "mysql"
+  ],
+  "setup": "Fresh install with --no-defaults, InnoDB, default SQL mode.",
+  "url": "https://navjotsingh-ca.github.io/real-limits/mariadb/"
+ },
+ "limits": [
+  {
+   "id": "mariadb.identifier-length",
+   "program": "mariadb",
+   "program_name": "MariaDB",
+   "group": "database",
+   "limit": "identifier-length",
+   "title": "Longest table or column name",
+   "counts": "Characters (one byte each here).",
+   "unit": "characters",
+   "version": "10.11.14",
+   "max": 64,
+   "silent": false,
+   "what_happens": "Incorrect table name 'aaa…'.",
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "10.11.14",
+     "source": "Ubuntu 24.04 package",
+     "max": 64,
+     "package": "1:10.11.14-0ubuntu0.24.04.1",
+     "past_it": {
+      "kind": "error",
+      "what_happens": "Incorrect table name 'aaa…'."
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "identifier name too long truncated cut off 63 bytes shortened column index table",
+   "url": "https://navjotsingh-ca.github.io/real-limits/mariadb/#identifier-length",
+   "summary": "MariaDB 10.11.14: longest table or column name: 64 characters. Past that: Incorrect table name 'aaa…'."
+  },
+  {
+   "id": "mariadb.columns-per-table",
+   "program": "mariadb",
+   "program_name": "MariaDB",
+   "group": "database",
+   "limit": "columns-per-table",
+   "title": "Columns in a table",
+   "counts": "INT columns in one CREATE TABLE.",
+   "unit": "columns",
+   "version": "10.11.14",
+   "max": 1017,
+   "silent": false,
+   "what_happens": "Can't create table `lim`.`t` (errno: 185 \"Too many columns\")",
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "10.11.14",
+     "source": "Ubuntu 24.04 package",
+     "max": 1017,
+     "package": "1:10.11.14-0ubuntu0.24.04.1",
+     "past_it": {
+      "kind": "error",
+      "what_happens": "Can't create table `lim`.`t` (errno: 185 \"Too many columns\")"
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "too many columns",
+   "url": "https://navjotsingh-ca.github.io/real-limits/mariadb/#columns-per-table",
+   "summary": "MariaDB 10.11.14: columns in a table: 1,017 columns. Past that: Can't create table `lim`.`t` (errno: 185 \"Too many columns\")"
+  },
+  {
+   "id": "mariadb.index-columns",
+   "program": "mariadb",
+   "program_name": "MariaDB",
+   "group": "database",
+   "limit": "index-columns",
+   "title": "Columns in an index",
+   "counts": "Columns in one index.",
+   "unit": "columns",
+   "version": "10.11.14",
+   "max": 32,
+   "silent": false,
+   "what_happens": "Too many key parts specified; max 32 parts allowed.",
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "10.11.14",
+     "source": "Ubuntu 24.04 package",
+     "max": 32,
+     "package": "1:10.11.14-0ubuntu0.24.04.1",
+     "past_it": {
+      "kind": "error",
+      "what_happens": "Too many key parts specified; max 32 parts allowed."
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "too many key parts index columns",
+   "url": "https://navjotsingh-ca.github.io/real-limits/mariadb/#index-columns",
+   "summary": "MariaDB 10.11.14: columns in an index: 32 columns. Past that: Too many key parts specified; max 32 parts allowed."
+  },
+  {
+   "id": "mariadb.json-nesting",
+   "program": "mariadb",
+   "program_name": "MariaDB",
+   "group": "database",
+   "limit": "json-nesting",
+   "title": "JSON nesting",
+   "counts": "Arrays inside each other, with one number in the innermost.",
+   "unit": "levels",
+   "version": "10.11.14",
+   "max": 31,
+   "silent": false,
+   "what_happens": "json_valid() says the document is not valid.",
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "10.11.14",
+     "source": "Ubuntu 24.04 package",
+     "max": 31,
+     "package": "1:10.11.14-0ubuntu0.24.04.1",
+     "past_it": {
+      "kind": "error",
+      "what_happens": "json_valid() says the document is not valid."
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "json too deep nesting depth",
+   "url": "https://navjotsingh-ca.github.io/real-limits/mariadb/#json-nesting",
+   "summary": "MariaDB 10.11.14: JSON nesting: 31 levels. Past that: json_valid() says the document is not valid."
+  },
+  {
+   "id": "mariadb.connections",
+   "program": "mariadb",
+   "program_name": "MariaDB",
+   "group": "database",
+   "limit": "connections",
+   "title": "Connections at the same time",
+   "counts": "Open connections when a normal user is refused.",
+   "unit": "connections",
+   "version": "10.11.14",
+   "max": 151,
+   "silent": false,
+   "what_happens": "Too many connections.",
+   "setting": "max_connections (151)",
+   "note": "A normal user is refused after 151 connections.",
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "10.11.14",
+     "source": "Ubuntu 24.04 package",
+     "max": 151,
+     "package": "1:10.11.14-0ubuntu0.24.04.1",
+     "past_it": {
+      "kind": "error",
+      "what_happens": "Too many connections."
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "too many connections remaining connection slots are reserved",
+   "url": "https://navjotsingh-ca.github.io/real-limits/mariadb/#connections",
+   "summary": "MariaDB 10.11.14: connections at the same time: 151 connections. Past that: Too many connections."
+  },
+  {
+   "id": "mariadb.column-alias-length",
+   "program": "mariadb",
+   "program_name": "MariaDB",
+   "group": "database",
+   "limit": "column-alias-length",
+   "title": "Longest column alias",
+   "counts": "Characters in SELECT 1 AS alias.",
+   "unit": "characters",
+   "version": "10.11.14",
+   "max": 255,
+   "silent": true,
+   "what_happens": "No error. The name was cut to 255 characters.",
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "10.11.14",
+     "source": "Ubuntu 24.04 package",
+     "max": 255,
+     "package": "1:10.11.14-0ubuntu0.24.04.1",
+     "past_it": {
+      "kind": "silent",
+      "what_happens": "No error. The name was cut to 255 characters."
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "alias too long truncated",
+   "url": "https://navjotsingh-ca.github.io/real-limits/mariadb/#column-alias-length",
+   "summary": "MariaDB 10.11.14: longest column alias: 255 characters. Past that: No error. The name was cut to 255 characters."
+  },
+  {
+   "id": "mariadb.varchar-utf8mb4-declared",
+   "program": "mariadb",
+   "program_name": "MariaDB",
+   "group": "database",
+   "limit": "varchar-utf8mb4-declared",
+   "title": "Largest VARCHAR(n) in utf8mb4",
+   "counts": "The n, for a table with only this column.",
+   "unit": "characters",
+   "version": "10.11.14",
+   "max": 16383,
+   "silent": false,
+   "what_happens": "Column length too big for column 'x' (max = 16383); use BLOB or TEXT instead.",
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "10.11.14",
+     "source": "Ubuntu 24.04 package",
+     "max": 16383,
+     "package": "1:10.11.14-0ubuntu0.24.04.1",
+     "past_it": {
+      "kind": "error",
+      "what_happens": "Column length too big for column 'x' (max = 16383); use BLOB or TEXT instead."
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "varchar max length 16383 65535 column length too big",
+   "url": "https://navjotsingh-ca.github.io/real-limits/mariadb/#varchar-utf8mb4-declared",
+   "summary": "MariaDB 10.11.14: largest VARCHAR(n) in utf8mb4: 16,383 characters (16 KB). Past that: Column length too big for column 'x' (max = 16383); use BLOB or TEXT instead."
+  },
+  {
+   "id": "mariadb.varchar-latin1-declared",
+   "program": "mariadb",
+   "program_name": "MariaDB",
+   "group": "database",
+   "limit": "varchar-latin1-declared",
+   "title": "Largest VARCHAR(n) in latin1",
+   "counts": "The n, for a table with only this column that allows NULL.",
+   "unit": "characters",
+   "version": "10.11.14",
+   "max": 65532,
+   "silent": false,
+   "what_happens": "Column length too big for column 'x' (max = 65532); use BLOB or TEXT instead.",
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "10.11.14",
+     "source": "Ubuntu 24.04 package",
+     "max": 65532,
+     "package": "1:10.11.14-0ubuntu0.24.04.1",
+     "past_it": {
+      "kind": "error",
+      "what_happens": "Column length too big for column 'x' (max = 65532); use BLOB or TEXT instead."
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "varchar max length 65535 row size too large",
+   "url": "https://navjotsingh-ca.github.io/real-limits/mariadb/#varchar-latin1-declared",
+   "summary": "MariaDB 10.11.14: largest VARCHAR(n) in latin1: 65,532 characters (64 KB). Past that: Column length too big for column 'x' (max = 65532); use BLOB or TEXT instead."
+  },
+  {
+   "id": "mariadb.indexed-varchar-utf8mb4",
+   "program": "mariadb",
+   "program_name": "MariaDB",
+   "group": "database",
+   "limit": "indexed-varchar-utf8mb4",
+   "title": "Largest indexed VARCHAR(n) in utf8mb4",
+   "counts": "The n in a UNIQUE key.",
+   "unit": "characters",
+   "version": "10.11.14",
+   "max": null,
+   "silent": false,
+   "tested_to": 16000,
+   "note": "MariaDB quietly uses a hash index for long unique keys. A normal (not unique) index still stops at 3,072 bytes.",
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "10.11.14",
+     "source": "Ubuntu 24.04 package",
+     "max": null,
+     "package": "1:10.11.14-0ubuntu0.24.04.1",
+     "tested_to": 16000,
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "specified key was too long max key length is 3072 bytes 767 191",
+   "url": "https://navjotsingh-ca.github.io/real-limits/mariadb/#indexed-varchar-utf8mb4",
+   "summary": "MariaDB 10.11.14: no limit found for \"largest indexed VARCHAR(n) in utf8mb4\", tested up to 16,000 characters."
+  },
+  {
+   "id": "mariadb.text-column-size",
+   "program": "mariadb",
+   "program_name": "MariaDB",
+   "group": "database",
+   "limit": "text-column-size",
+   "title": "TEXT column size",
+   "counts": "Bytes in one TEXT value.",
+   "unit": "bytes",
+   "version": "10.11.14",
+   "max": 65535,
+   "silent": false,
+   "what_happens": "Data too long for column 'x' at row 1.",
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "10.11.14",
+     "source": "Ubuntu 24.04 package",
+     "max": 65535,
+     "package": "1:10.11.14-0ubuntu0.24.04.1",
+     "past_it": {
+      "kind": "error",
+      "what_happens": "Data too long for column 'x' at row 1."
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "data too long for column text 64kb",
+   "url": "https://navjotsingh-ca.github.io/real-limits/mariadb/#text-column-size",
+   "summary": "MariaDB 10.11.14: TEXT column size: 65,535 bytes (64 KB). Past that: Data too long for column 'x' at row 1."
+  },
+  {
+   "id": "mariadb.indexes-per-table",
+   "program": "mariadb",
+   "program_name": "MariaDB",
+   "group": "database",
+   "limit": "indexes-per-table",
+   "title": "Indexes per table",
+   "counts": "Secondary indexes on one table.",
+   "unit": "indexes",
+   "version": "10.11.14",
+   "max": 64,
+   "silent": false,
+   "what_happens": "Too many keys specified; max 64 keys allowed.",
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "10.11.14",
+     "source": "Ubuntu 24.04 package",
+     "max": 64,
+     "package": "1:10.11.14-0ubuntu0.24.04.1",
+     "past_it": {
+      "kind": "error",
+      "what_happens": "Too many keys specified; max 64 keys allowed."
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "too many keys specified max 64",
+   "url": "https://navjotsingh-ca.github.io/real-limits/mariadb/#indexes-per-table",
+   "summary": "MariaDB 10.11.14: indexes per table: 64 indexes. Past that: Too many keys specified; max 64 keys allowed."
+  },
+  {
+   "id": "mariadb.tables-per-join",
+   "program": "mariadb",
+   "program_name": "MariaDB",
+   "group": "database",
+   "limit": "tables-per-join",
+   "title": "Tables in a join",
+   "counts": "Tables in one query.",
+   "unit": "tables",
+   "version": "10.11.14",
+   "max": 61,
+   "silent": false,
+   "what_happens": "Too many tables; MariaDB can only use 61 tables in a join.",
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "10.11.14",
+     "source": "Ubuntu 24.04 package",
+     "max": 61,
+     "package": "1:10.11.14-0ubuntu0.24.04.1",
+     "past_it": {
+      "kind": "error",
+      "what_happens": "Too many tables; MariaDB can only use 61 tables in a join."
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "too many tables join limit 61 64",
+   "url": "https://navjotsingh-ca.github.io/real-limits/mariadb/#tables-per-join",
+   "summary": "MariaDB 10.11.14: tables in a join: 61 tables. Past that: Too many tables; MariaDB can only use 61 tables in a join."
+  },
+  {
+   "id": "mariadb.group-concat-length",
+   "program": "mariadb",
+   "program_name": "MariaDB",
+   "group": "database",
+   "limit": "group-concat-length",
+   "title": "GROUP_CONCAT() result",
+   "counts": "Bytes in the result.",
+   "unit": "bytes",
+   "version": "10.11.14",
+   "max": 1048576,
+   "silent": true,
+   "what_happens": "No error. The result was cut (Row 1 was cut by GROUP_CONCAT())",
+   "setting": "group_concat_max_len (1M)",
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "10.11.14",
+     "source": "Ubuntu 24.04 package",
+     "max": 1048576,
+     "package": "1:10.11.14-0ubuntu0.24.04.1",
+     "past_it": {
+      "kind": "silent",
+      "what_happens": "No error. The result was cut (Row 1 was cut by GROUP_CONCAT())"
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "group_concat truncated 1024 cut off",
+   "url": "https://navjotsingh-ca.github.io/real-limits/mariadb/#group-concat-length",
+   "summary": "MariaDB 10.11.14: GROUP_CONCAT() result: 1,048,576 bytes (1 MB). Past that: No error. The result was cut (Row 1 was cut by GROUP_CONCAT())"
+  },
+  {
+   "id": "mariadb.query-size",
+   "program": "mariadb",
+   "program_name": "MariaDB",
+   "group": "database",
+   "limit": "query-size",
+   "title": "Largest SQL statement",
+   "counts": "Bytes in one statement.",
+   "unit": "bytes",
+   "version": "10.11.14",
+   "max": 16777214,
+   "silent": false,
+   "what_happens": "Got a packet bigger than 'max_allowed_packet' bytes.",
+   "setting": "max_allowed_packet (16M)",
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "10.11.14",
+     "source": "Ubuntu 24.04 package",
+     "max": 16777214,
+     "package": "1:10.11.14-0ubuntu0.24.04.1",
+     "past_it": {
+      "kind": "error",
+      "what_happens": "Got a packet bigger than 'max_allowed_packet' bytes."
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "max_allowed_packet packet too large query too long",
+   "url": "https://navjotsingh-ca.github.io/real-limits/mariadb/#query-size",
+   "summary": "MariaDB 10.11.14: largest SQL statement: 16,777,214 bytes (16 MB). Past that: Got a packet bigger than 'max_allowed_packet' bytes."
+  },
+  {
+   "id": "mariadb.column-comment-length",
+   "program": "mariadb",
+   "program_name": "MariaDB",
+   "group": "database",
+   "limit": "column-comment-length",
+   "title": "Column comment",
+   "counts": "Characters.",
+   "unit": "characters",
+   "version": "10.11.14",
+   "max": 1024,
+   "silent": false,
+   "what_happens": "Comment for field 'x' is too long (max = 1024)",
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "10.11.14",
+     "source": "Ubuntu 24.04 package",
+     "max": 1024,
+     "package": "1:10.11.14-0ubuntu0.24.04.1",
+     "past_it": {
+      "kind": "error",
+      "what_happens": "Comment for field 'x' is too long (max = 1024)"
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "comment too long",
+   "url": "https://navjotsingh-ca.github.io/real-limits/mariadb/#column-comment-length",
+   "summary": "MariaDB 10.11.14: column comment: 1,024 characters. Past that: Comment for field 'x' is too long (max = 1024)"
+  },
+  {
+   "id": "mariadb.table-comment-length",
+   "program": "mariadb",
+   "program_name": "MariaDB",
+   "group": "database",
+   "limit": "table-comment-length",
+   "title": "Table comment",
+   "counts": "Characters.",
+   "unit": "characters",
+   "version": "10.11.14",
+   "max": 2048,
+   "silent": false,
+   "what_happens": "Comment for table 't' is too long (max = 2048)",
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "10.11.14",
+     "source": "Ubuntu 24.04 package",
+     "max": 2048,
+     "package": "1:10.11.14-0ubuntu0.24.04.1",
+     "past_it": {
+      "kind": "error",
+      "what_happens": "Comment for table 't' is too long (max = 2048)"
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "comment for table too long",
+   "url": "https://navjotsingh-ca.github.io/real-limits/mariadb/#table-comment-length",
+   "summary": "MariaDB 10.11.14: table comment: 2,048 characters. Past that: Comment for table 't' is too long (max = 2048)"
+  },
+  {
+   "id": "mariadb.user-name-length",
+   "program": "mariadb",
+   "program_name": "MariaDB",
+   "group": "database",
+   "limit": "user-name-length",
+   "title": "User name",
+   "counts": "Characters.",
+   "unit": "characters",
+   "version": "10.11.14",
+   "max": 128,
+   "silent": false,
+   "what_happens": "String 'aaa…...' is too long for user name (should be no longer than 128)",
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "10.11.14",
+     "source": "Ubuntu 24.04 package",
+     "max": 128,
+     "package": "1:10.11.14-0ubuntu0.24.04.1",
+     "past_it": {
+      "kind": "error",
+      "what_happens": "String 'aaa…...' is too long for user name (should be no longer than 128)"
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "user name too long",
+   "url": "https://navjotsingh-ca.github.io/real-limits/mariadb/#user-name-length",
+   "summary": "MariaDB 10.11.14: user name: 128 characters. Past that: String 'aaa…...' is too long for user name (should be no longer than 128)"
+  },
+  {
+   "id": "mariadb.prepared-placeholders",
+   "program": "mariadb",
+   "program_name": "MariaDB",
+   "group": "database",
+   "limit": "prepared-placeholders",
+   "title": "Placeholders in a prepared statement",
+   "counts": "? marks in one statement.",
+   "unit": "parameters",
+   "version": "10.11.14",
+   "max": 65535,
+   "silent": false,
+   "what_happens": "Prepared statement contains too many placeholders.",
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "10.11.14",
+     "source": "Ubuntu 24.04 package",
+     "max": 65535,
+     "package": "1:10.11.14-0ubuntu0.24.04.1",
+     "past_it": {
+      "kind": "error",
+      "what_happens": "Prepared statement contains too many placeholders."
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "prepared statement contains too many placeholders bulk insert",
+   "url": "https://navjotsingh-ca.github.io/real-limits/mariadb/#prepared-placeholders",
+   "summary": "MariaDB 10.11.14: placeholders in a prepared statement: 65,535 parameters. Past that: Prepared statement contains too many placeholders."
+  },
+  {
+   "id": "mariadb.decimal-digits",
+   "program": "mariadb",
+   "program_name": "MariaDB",
+   "group": "database",
+   "limit": "decimal-digits",
+   "title": "DECIMAL digits",
+   "counts": "Digits in DECIMAL(n,0).",
+   "unit": "digits",
+   "version": "10.11.14",
+   "max": 65,
+   "silent": false,
+   "what_happens": "Too big precision specified for 'x'. Maximum is 65.",
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "10.11.14",
+     "source": "Ubuntu 24.04 package",
+     "max": 65,
+     "package": "1:10.11.14-0ubuntu0.24.04.1",
+     "past_it": {
+      "kind": "error",
+      "what_happens": "Too big precision specified for 'x'. Maximum is 65."
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "too big precision maximum is 65",
+   "url": "https://navjotsingh-ca.github.io/real-limits/mariadb/#decimal-digits",
+   "summary": "MariaDB 10.11.14: DECIMAL digits: 65 digits. Past that: Too big precision specified for 'x'. Maximum is 65."
+  }
+ ]
+}

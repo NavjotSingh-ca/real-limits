@@ -1,0 +1,132 @@
+{
+ "meta": {
+  "name": "Real Limits",
+  "about": "The limits software really has by default, found by running it until it breaks.",
+  "website": "https://navjotsingh-ca.github.io/real-limits",
+  "source": "https://github.com/NavjotSingh-ca/real-limits",
+  "license": "CC0-1.0 (data), MIT (code)",
+  "measured_on": "2026-12-21",
+  "limits": 692,
+  "measurements": 912,
+  "programs": 101,
+  "how_to_read": "max is the largest value that worked in the version named. The next larger whole value failed; what_happens says how. max null means nothing failed up to tested_to. silent true means there was no error, so data is lost or changed without warning. fix was tested: it made tested_with work."
+ },
+ "program": {
+  "id": "formidable",
+  "name": "Formidable",
+  "group": "framework",
+  "also_called": [],
+  "setup": "formidable({}).",
+  "url": "https://navjotsingh-ca.github.io/real-limits/formidable/"
+ },
+ "limits": [
+  {
+   "id": "formidable.file-size",
+   "program": "formidable",
+   "program_name": "Formidable",
+   "group": "framework",
+   "limit": "file-size",
+   "title": "Largest file",
+   "counts": "Bytes in one uploaded file.",
+   "unit": "bytes",
+   "version": "3.5.4",
+   "max": 209715200,
+   "silent": false,
+   "what_happens": "HTTP 413 {\"error\":\"options.maxTotalFileSize (209715200 bytes) exceeded, received 209715201 bytes of file data\"}.",
+   "setting": "maxFileSize and maxTotalFileSize (200 MB)",
+   "fix": {
+    "code": "formidable({ maxFileSize: 500 * 1024 * 1024, maxTotalFileSize: 500 * 1024 * 1024 })",
+    "language": "js",
+    "tested_with": 262144000
+   },
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "3.5.4",
+     "source": "npm",
+     "max": 209715200,
+     "past_it": {
+      "kind": "error",
+      "what_happens": "HTTP 413 {\"error\":\"options.maxTotalFileSize (209715200 bytes) exceeded, received 209715201 bytes of file data\"}."
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "file too large upload limit",
+   "url": "https://navjotsingh-ca.github.io/real-limits/formidable/#file-size",
+   "summary": "Formidable 3.5.4: largest file: 209,715,200 bytes (200 MB). Past that: HTTP 413 {\"error\":\"options.maxTotalFileSize (209715200 bytes) exceeded, received 209715201 bytes of file data\"}."
+  },
+  {
+   "id": "formidable.field-total-size",
+   "program": "formidable",
+   "program_name": "Formidable",
+   "group": "framework",
+   "limit": "field-total-size",
+   "title": "All text fields together",
+   "counts": "Bytes in all non-file fields.",
+   "unit": "bytes",
+   "version": "3.5.4",
+   "max": 20971520,
+   "silent": false,
+   "what_happens": "HTTP 413 {\"error\":\"options.maxFieldsSize (20971520 bytes) exceeded, received 20971521 bytes of field data\"}.",
+   "setting": "maxFieldsSize (20 MB)",
+   "fix": {
+    "code": "formidable({ maxFieldsSize: 50 * 1024 * 1024 })",
+    "language": "js",
+    "tested_with": 31457280
+   },
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "3.5.4",
+     "source": "npm",
+     "max": 20971520,
+     "past_it": {
+      "kind": "error",
+      "what_happens": "HTTP 413 {\"error\":\"options.maxFieldsSize (20971520 bytes) exceeded, received 20971521 bytes of field data\"}."
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "maxFieldsSize exceeded",
+   "url": "https://navjotsingh-ca.github.io/real-limits/formidable/#field-total-size",
+   "summary": "Formidable 3.5.4: all text fields together: 20,971,520 bytes (20 MB). Past that: HTTP 413 {\"error\":\"options.maxFieldsSize (20971520 bytes) exceeded, received 20971521 bytes of field data\"}."
+  },
+  {
+   "id": "formidable.fields",
+   "program": "formidable",
+   "program_name": "Formidable",
+   "group": "framework",
+   "limit": "fields",
+   "title": "Form fields",
+   "counts": "Fields in one form.",
+   "unit": "fields",
+   "version": "3.5.4",
+   "max": 1000,
+   "silent": false,
+   "what_happens": "HTTP 413 {\"error\":\"options.maxFields (1000) exceeded\"}.",
+   "setting": "maxFields (1000)",
+   "fix": {
+    "code": "formidable({ maxFields: 10000 })",
+    "language": "js",
+    "tested_with": 5000
+   },
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "3.5.4",
+     "source": "npm",
+     "max": 1000,
+     "past_it": {
+      "kind": "error",
+      "what_happens": "HTTP 413 {\"error\":\"options.maxFields (1000) exceeded\"}."
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "maxFields exceeded",
+   "url": "https://navjotsingh-ca.github.io/real-limits/formidable/#fields",
+   "summary": "Formidable 3.5.4: form fields: 1,000 fields. Past that: HTTP 413 {\"error\":\"options.maxFields (1000) exceeded\"}."
+  }
+ ]
+}

@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Traefik limits: real default numbers, tested</title>
+<meta name="description" content="Traefik default limits found by testing. Longest URL: 1,052,652 characters; Largest single request header: 1,052,641 characters; All request headers together: 1,052,668 bytes; Number of reque">
+<link rel="canonical" href="https://navjotsingh-ca.github.io/real-limits/traefik/">
+<meta property="og:title" content="Traefik limits: real default numbers, tested">
+<meta property="og:description" content="Traefik default limits found by testing. Longest URL: 1,052,652 characters; Largest single request header: 1,052,641 characters; All request headers together: 1,052,668 bytes; Number of reque">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://navjotsingh-ca.github.io/real-limits/traefik/">
+<meta name="theme-color" content="#ffc800">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="preload" href="../overpass.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../style.css">
+<link rel="alternate" type="text/markdown" href="https://navjotsingh-ca.github.io/real-limits/traefik.md">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<header class="top small"><nav class="bar"><a href="../">Real Limits</a></nav><h1>Traefik limits</h1><p>Run as a reverse proxy in front of a small app, with no limits set in its configuration. Tested version 3.8.3 on <time datetime="2026-12-21">21 December 2026</time>.</p></header><main id="main" class="program"><ul class="toc"><li><a href="#url-length">Longest URL</a> <span>1,052,652 characters</span></li><li><a href="#header-size">Largest single request header</a> <span>1,052,641 characters</span></li><li><a href="#headers-total">All request headers together</a> <span>1,052,668 bytes</span></li><li><a href="#header-count">Number of request headers</a> <span>500 headers</span></li><li><a href="#body-size">Largest request body</a> <span>none found</span></li><li><a href="#response-header-size">Largest response header</a> <span>none found</span></li><li><a href="#response-header-count">Number of response headers</a> <span>none found</span></li><li><a href="#keepalive-idle">Idle time before a connection is closed</a> <span>180 seconds</span></li><li><a href="#slow-request-headers">Time allowed to finish sending headers</a> <span>60 seconds</span></li><li><a href="#requests-per-connection">Requests per connection</a> <span>none found</span></li><li><a href="#app-response-wait">Wait for a slow app</a> <span>none found</span></li></ul><article id="url-length"><h2><a href="#url-length">Longest URL</a></h2>
+<div class="plate loud"><div class="ok"><strong>1,052,652</strong><span>characters, 1 MB</span></div><div class="over"><b>At 1,052,653</b><span>HTTP 431 Request Header Fields Too Large.</span></div></div>
+<p>Characters after the host name: path and query together, in one GET request.</p>
+<div class="fix"><h3>Fix</h3><pre><code>entryPoints:
+  web:
+    address: &quot;:80&quot;
+    http:
+      maxHeaderBytes: 4194304</code></pre><p>We ran this, and 1,500,000 characters worked.</p></div>
+<p>Setting: <code>http.maxHeaderBytes (1048576)</code></p>
+</article><article id="header-size"><h2><a href="#header-size">Largest single request header</a></h2>
+<div class="plate loud"><div class="ok"><strong>1,052,641</strong><span>characters, 1 MB</span></div><div class="over"><b>At 1,052,642</b><span>HTTP 431 Request Header Fields Too Large.</span></div></div>
+<p>Characters in one header&#x27;s value (a cookie or token, for example). The whole request had only the usual few headers besides this.</p>
+<div class="fix"><h3>Fix</h3><pre><code>entryPoints:
+  web:
+    address: &quot;:80&quot;
+    http:
+      maxHeaderBytes: 4194304</code></pre><p>We ran this, and 1,500,000 characters worked.</p></div>
+<p>Setting: <code>http.maxHeaderBytes (1048576)</code></p>
+</article><article id="headers-total"><h2><a href="#headers-total">All request headers together</a></h2>
+<div class="plate loud"><div class="ok"><strong>1,052,668</strong><span>bytes, 1 MB</span></div><div class="over"><b>At 1,052,669</b><span>HTTP 431 Request Header Fields Too Large.</span></div></div>
+<p>Bytes in all header lines, names and line endings included, sent as lines of up to 4,000 bytes.</p>
+<div class="fix"><h3>Fix</h3><pre><code>entryPoints:
+  web:
+    address: &quot;:80&quot;
+    http:
+      maxHeaderBytes: 4194304</code></pre><p>We ran this, and 1,500,000 bytes worked.</p></div>
+<p>Setting: <code>http.maxHeaderBytes (1048576)</code></p>
+</article><article id="header-count"><h2><a href="#header-count">Number of request headers</a></h2>
+<div class="plate loud"><div class="ok"><strong>500</strong><span>headers</span></div><div class="over"><b>At 501</b><span>HTTP 431 Request Header Fields Too Large.</span></div></div>
+<p>Header lines in one request, Host included.</p>
+</article><article id="body-size"><h2><a href="#body-size">Largest request body</a></h2>
+<div class="plate open"><div class="ok"><strong>No limit found</strong><span>tested up to 2,147,483,648 bytes (2 GB)</span></div></div>
+<p>Bytes in one POST body.</p>
+</article><article id="response-header-size"><h2><a href="#response-header-size">Largest response header</a></h2>
+<div class="plate open"><div class="ok"><strong>No limit found</strong><span>tested up to 4,194,304 characters (4 MB)</span></div></div>
+<p>Characters in one header of the answer.</p>
+</article><article id="response-header-count"><h2><a href="#response-header-count">Number of response headers</a></h2>
+<div class="plate open"><div class="ok"><strong>No limit found</strong><span>tested up to 20,000 headers</span></div></div>
+<p>Header lines in one answer.</p>
+</article><article id="keepalive-idle"><h2><a href="#keepalive-idle">Idle time before a connection is closed</a></h2>
+<div class="plate loud"><div class="ok"><strong>180</strong><span>seconds</span></div><div class="over"><b>After that</b><span>The connection is closed.</span></div></div>
+<p>Seconds an open connection may sit unused after a request.</p>
+<p>Setting: <code>respondingTimeouts.idleTimeout (180s)</code></p>
+</article><article id="slow-request-headers"><h2><a href="#slow-request-headers">Time allowed to finish sending headers</a></h2>
+<div class="plate loud"><div class="ok"><strong>60</strong><span>seconds</span></div><div class="over"><b>After that</b><span>The connection is closed.</span></div></div>
+<p>Seconds from connecting until the server gives up on headers that never finish.</p>
+<p>Setting: <code>respondingTimeouts.readTimeout (60s)</code></p>
+</article><article id="requests-per-connection"><h2><a href="#requests-per-connection">Requests per connection</a></h2>
+<div class="plate open"><div class="ok"><strong>No limit found</strong><span>tested up to 5,000 requests</span></div></div>
+<p>Requests one connection gets before the server closes it.</p>
+</article><article id="app-response-wait"><h2><a href="#app-response-wait">Wait for a slow app</a></h2>
+<div class="plate open"><div class="ok"><strong>No limit found</strong><span>tested up to 400 seconds</span></div></div>
+<p>Seconds the proxy waits for the app behind it to start answering.</p>
+</article><p class="raw">Same data for programs: <a href="../api/traefik.json">JSON</a>, <a href="../traefik.md">Markdown</a></p></main>
+<footer>
+<p>Measured by running the software on Linux. Defaults change with versions, settings and hosting, so run the test yourself before you rely on a number.</p>
+<p>Built with Claude, an AI. <a href="https://github.com/NavjotSingh-ca/real-limits">Code and raw results on GitHub</a>. The data is free to use for anything (CC0).</p>
+</footer>
+</body>
+</html>

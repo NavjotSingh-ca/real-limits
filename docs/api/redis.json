@@ -1,0 +1,269 @@
+{
+ "meta": {
+  "name": "Real Limits",
+  "about": "The limits software really has by default, found by running it until it breaks.",
+  "website": "https://navjotsingh-ca.github.io/real-limits",
+  "source": "https://github.com/NavjotSingh-ca/real-limits",
+  "license": "CC0-1.0 (data), MIT (code)",
+  "measured_on": "2026-12-21",
+  "limits": 692,
+  "measurements": 912,
+  "programs": 101,
+  "how_to_read": "max is the largest value that worked in the version named. The next larger whole value failed; what_happens says how. max null means nothing failed up to tested_to. silent true means there was no error, so data is lost or changed without warning. fix was tested: it made tested_with work."
+ },
+ "program": {
+  "id": "redis",
+  "name": "Redis",
+  "group": "database",
+  "also_called": [],
+  "setup": "No config file.",
+  "url": "https://navjotsingh-ca.github.io/real-limits/redis/"
+ },
+ "limits": [
+  {
+   "id": "redis.value-size",
+   "program": "redis",
+   "program_name": "Redis",
+   "group": "database",
+   "limit": "value-size",
+   "title": "Largest value",
+   "counts": "Bytes in one value sent with SET.",
+   "unit": "bytes",
+   "version": "8.12.2",
+   "max": 536870912,
+   "silent": false,
+   "what_happens": "ERR Protocol error: invalid bulk length.",
+   "setting": "proto-max-bulk-len (512mb)",
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "8.12.2",
+     "source": "conda-forge",
+     "max": 536870912,
+     "past_it": {
+      "kind": "error",
+      "what_happens": "ERR Protocol error: invalid bulk length."
+     },
+     "measured_on": "2026-12-21"
+    },
+    {
+     "version": "7.0.15",
+     "source": "Ubuntu 24.04 package",
+     "max": 536870912,
+     "package": "5:7.0.15-1ubuntu0.24.04.6",
+     "past_it": {
+      "kind": "error",
+      "what_happens": "ERR Protocol error: invalid bulk length."
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "invalid bulk length proto-max-bulk-len 512mb invalid bulk length string exceeds maximum allowed size proto-max-bulk-len",
+   "url": "https://navjotsingh-ca.github.io/real-limits/redis/#value-size",
+   "summary": "Redis 8.12.2: largest value: 536,870,912 bytes (512 MB). Past that: ERR Protocol error: invalid bulk length."
+  },
+  {
+   "id": "redis.append-total-size",
+   "program": "redis",
+   "program_name": "Redis",
+   "group": "database",
+   "limit": "append-total-size",
+   "title": "Largest string built with SETRANGE or APPEND",
+   "counts": "Bytes in the final value.",
+   "unit": "bytes",
+   "version": "8.12.2",
+   "max": 536870912,
+   "silent": false,
+   "what_happens": "ERR string exceeds maximum allowed size (proto-max-bulk-len)",
+   "setting": "proto-max-bulk-len (512mb)",
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "8.12.2",
+     "source": "conda-forge",
+     "max": 536870912,
+     "past_it": {
+      "kind": "error",
+      "what_happens": "ERR string exceeds maximum allowed size (proto-max-bulk-len)"
+     },
+     "measured_on": "2026-12-21"
+    },
+    {
+     "version": "7.0.15",
+     "source": "Ubuntu 24.04 package",
+     "max": 536870912,
+     "package": "5:7.0.15-1ubuntu0.24.04.6",
+     "past_it": {
+      "kind": "error",
+      "what_happens": "ERR string exceeds maximum allowed size (proto-max-bulk-len)"
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "string exceeds maximum allowed size 512mb",
+   "url": "https://navjotsingh-ca.github.io/real-limits/redis/#append-total-size",
+   "summary": "Redis 8.12.2: largest string built with SETRANGE or APPEND: 536,870,912 bytes (512 MB). Past that: ERR string exceeds maximum allowed size (proto-max-bulk-len)"
+  },
+  {
+   "id": "redis.key-size",
+   "program": "redis",
+   "program_name": "Redis",
+   "group": "database",
+   "limit": "key-size",
+   "title": "Largest key",
+   "counts": "Bytes in one key.",
+   "unit": "bytes",
+   "version": "8.12.2",
+   "max": 536870912,
+   "silent": false,
+   "what_happens": "ERR Protocol error: invalid bulk length.",
+   "setting": "proto-max-bulk-len (512mb)",
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "8.12.2",
+     "source": "conda-forge",
+     "max": 536870912,
+     "past_it": {
+      "kind": "error",
+      "what_happens": "ERR Protocol error: invalid bulk length."
+     },
+     "measured_on": "2026-12-21"
+    },
+    {
+     "version": "7.0.15",
+     "source": "Ubuntu 24.04 package",
+     "max": 536870912,
+     "package": "5:7.0.15-1ubuntu0.24.04.6",
+     "past_it": {
+      "kind": "error",
+      "what_happens": "ERR Protocol error: invalid bulk length."
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "redis max key size",
+   "url": "https://navjotsingh-ca.github.io/real-limits/redis/#key-size",
+   "summary": "Redis 8.12.2: largest key: 536,870,912 bytes (512 MB). Past that: ERR Protocol error: invalid bulk length."
+  },
+  {
+   "id": "redis.inline-command-size",
+   "program": "redis",
+   "program_name": "Redis",
+   "group": "database",
+   "limit": "inline-command-size",
+   "title": "Inline command",
+   "counts": "Bytes in one plain text line (telnet style, not a normal client).",
+   "unit": "bytes",
+   "version": "8.12.2",
+   "max": 81910,
+   "silent": false,
+   "what_happens": "ERR Protocol error: too big inline request.",
+   "note": "The check runs after each 16 KB is read, so more than the 64 KB in the source code gets through.",
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "8.12.2",
+     "source": "conda-forge",
+     "max": 81910,
+     "past_it": {
+      "kind": "error",
+      "what_happens": "ERR Protocol error: too big inline request."
+     },
+     "measured_on": "2026-12-21"
+    },
+    {
+     "version": "7.0.15",
+     "source": "Ubuntu 24.04 package",
+     "max": 81910,
+     "package": "5:7.0.15-1ubuntu0.24.04.6",
+     "past_it": {
+      "kind": "error",
+      "what_happens": "ERR Protocol error: too big inline request."
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "too big inline request",
+   "url": "https://navjotsingh-ca.github.io/real-limits/redis/#inline-command-size",
+   "summary": "Redis 8.12.2: inline command: 81,910 bytes (about 80 KB). Past that: ERR Protocol error: too big inline request."
+  },
+  {
+   "id": "redis.arguments-per-command",
+   "program": "redis",
+   "program_name": "Redis",
+   "group": "database",
+   "limit": "arguments-per-command",
+   "title": "Arguments per command",
+   "counts": "Arguments in one command.",
+   "unit": "arguments",
+   "version": "8.12.2",
+   "max": null,
+   "silent": false,
+   "tested_to": 4194304,
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "8.12.2",
+     "source": "conda-forge",
+     "max": null,
+     "tested_to": 4194304,
+     "measured_on": "2026-12-21"
+    },
+    {
+     "version": "7.0.15",
+     "source": "Ubuntu 24.04 package",
+     "max": null,
+     "package": "5:7.0.15-1ubuntu0.24.04.6",
+     "tested_to": 4194304,
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "redis max arguments del mset",
+   "url": "https://navjotsingh-ca.github.io/real-limits/redis/#arguments-per-command",
+   "summary": "Redis 8.12.2: no limit found for \"arguments per command\", tested up to 4,194,304 arguments."
+  },
+  {
+   "id": "redis.databases",
+   "program": "redis",
+   "program_name": "Redis",
+   "group": "database",
+   "limit": "databases",
+   "title": "Databases",
+   "counts": "Numbered databases for SELECT.",
+   "unit": "databases",
+   "version": "8.12.2",
+   "max": 16,
+   "silent": false,
+   "what_happens": "ERR DB index is out of range.",
+   "setting": "databases (16)",
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "8.12.2",
+     "source": "conda-forge",
+     "max": 16,
+     "past_it": {
+      "kind": "error",
+      "what_happens": "ERR DB index is out of range."
+     },
+     "measured_on": "2026-12-21"
+    },
+    {
+     "version": "7.0.15",
+     "source": "Ubuntu 24.04 package",
+     "max": 16,
+     "package": "5:7.0.15-1ubuntu0.24.04.6",
+     "past_it": {
+      "kind": "error",
+      "what_happens": "ERR DB index is out of range."
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "db index is out of range",
+   "url": "https://navjotsingh-ca.github.io/real-limits/redis/#databases",
+   "summary": "Redis 8.12.2: databases: 16 databases. Past that: ERR DB index is out of range."
+  }
+ ]
+}

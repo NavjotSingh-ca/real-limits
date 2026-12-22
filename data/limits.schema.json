@@ -1,0 +1,340 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://navjotsingh-ca.github.io/real-limits/limits.schema.json",
+ "title": "Real Limits",
+ "type": "object",
+ "required": [
+  "meta",
+  "programs",
+  "limits"
+ ],
+ "properties": {
+  "$schema": {
+   "type": "string"
+  },
+  "meta": {
+   "type": "object",
+   "required": [
+    "name",
+    "measured_on",
+    "limits",
+    "measurements",
+    "programs",
+    "how_to_read"
+   ],
+   "properties": {
+    "name": {
+     "type": "string"
+    },
+    "about": {
+     "type": "string"
+    },
+    "website": {
+     "type": "string"
+    },
+    "source": {
+     "type": "string"
+    },
+    "license": {
+     "type": "string"
+    },
+    "measured_on": {
+     "type": "string"
+    },
+    "how_to_read": {
+     "type": "string"
+    },
+    "limits": {
+     "type": "integer"
+    },
+    "measurements": {
+     "type": "integer"
+    },
+    "programs": {
+     "type": "integer"
+    }
+   }
+  },
+  "programs": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "id",
+     "name",
+     "group",
+     "also_called",
+     "setup",
+     "url"
+    ],
+    "additionalProperties": false,
+    "properties": {
+     "id": {
+      "type": "string"
+     },
+     "name": {
+      "type": "string"
+     },
+     "group": {
+      "enum": [
+       "web",
+       "app",
+       "framework",
+       "browser",
+       "database",
+       "broker",
+       "client",
+       "language",
+       "password",
+       "system"
+      ]
+     },
+     "also_called": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "setup": {
+      "type": "string",
+      "description": "How the program was run"
+     },
+     "url": {
+      "type": "string",
+      "format": "uri"
+     }
+    }
+   }
+  },
+  "limits": {
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/limit"
+   }
+  }
+ },
+ "$defs": {
+  "limit": {
+   "type": "object",
+   "required": [
+    "id",
+    "program",
+    "program_name",
+    "group",
+    "limit",
+    "title",
+    "counts",
+    "unit",
+    "version",
+    "max",
+    "silent",
+    "changed_between_versions",
+    "results",
+    "search_words",
+    "url",
+    "summary"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "id": {
+     "type": "string",
+     "description": "program.limit. Stays the same between releases"
+    },
+    "program": {
+     "type": "string"
+    },
+    "program_name": {
+     "type": "string"
+    },
+    "group": {
+     "type": "string"
+    },
+    "limit": {
+     "type": "string"
+    },
+    "title": {
+     "type": "string"
+    },
+    "counts": {
+     "type": "string",
+     "description": "Exactly what is counted"
+    },
+    "unit": {
+     "type": "string"
+    },
+    "version": {
+     "type": "string",
+     "description": "The newest version tested. max, silent and what_happens are about this one"
+    },
+    "max": {
+     "type": [
+      "integer",
+      "null"
+     ],
+     "description": "The largest value that worked. null: nothing failed up to tested_to"
+    },
+    "tested_to": {
+     "type": "integer"
+    },
+    "silent": {
+     "type": "boolean",
+     "description": "true: going over the limit gives no error"
+    },
+    "what_happens": {
+     "type": "string",
+     "description": "One step past max"
+    },
+    "setting": {
+     "type": "string",
+     "description": "The setting behind the limit, with its default"
+    },
+    "fix": {
+     "type": "object",
+     "description": "Was run, and made tested_with work",
+     "required": [
+      "code",
+      "language",
+      "tested_with"
+     ],
+     "additionalProperties": false,
+     "properties": {
+      "code": {
+       "type": "string"
+      },
+      "language": {
+       "type": "string"
+      },
+      "tested_with": {
+       "type": "integer"
+      }
+     }
+    },
+    "note": {
+     "type": "string"
+    },
+    "changed_between_versions": {
+     "type": "boolean"
+    },
+    "results": {
+     "type": "array",
+     "description": "Newest version first",
+     "minItems": 1,
+     "items": {
+      "$ref": "#/$defs/result"
+     }
+    },
+    "elsewhere": {
+     "type": "array",
+     "description": "What other pages say",
+     "items": {
+      "type": "object",
+      "required": [
+       "who",
+       "url",
+       "says",
+       "verdict"
+      ],
+      "properties": {
+       "who": {
+        "type": "string"
+       },
+       "url": {
+        "type": "string"
+       },
+       "says": {
+        "type": "string"
+       },
+       "verdict": {
+        "type": "string"
+       }
+      }
+     }
+    },
+    "search_words": {
+     "type": "string"
+    },
+    "url": {
+     "type": "string",
+     "format": "uri"
+    },
+    "summary": {
+     "type": "string",
+     "description": "Everything important in one line"
+    }
+   }
+  },
+  "result": {
+   "type": "object",
+   "required": [
+    "version",
+    "source",
+    "max",
+    "measured_on"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "version": {
+     "type": "string"
+    },
+    "source": {
+     "type": "string"
+    },
+    "package": {
+     "type": "string",
+     "description": "Exact package version"
+    },
+    "max": {
+     "type": [
+      "integer",
+      "null"
+     ]
+    },
+    "tested_to": {
+     "type": "integer"
+    },
+    "past_it": {
+     "type": "object",
+     "required": [
+      "kind",
+      "what_happens"
+     ],
+     "additionalProperties": false,
+     "properties": {
+      "kind": {
+       "enum": [
+        "error",
+        "silent",
+        "disconnect",
+        "timeout",
+        "crash"
+       ]
+      },
+      "what_happens": {
+       "type": "string"
+      },
+      "further_on": {
+       "type": "string",
+       "description": "When a much larger value fails in another way"
+      }
+     }
+    },
+    "max_when_sent_in_one_go": {
+     "type": "integer",
+     "description": "Larger than max: works only when the data arrives in one go"
+    },
+    "edge_moves": {
+     "const": true,
+     "description": "The exact edge differs from try to try. max worked 8 times out of 8"
+    },
+    "measured_on": {
+     "type": "string",
+     "format": "date"
+    },
+    "other_run": {
+     "type": "integer",
+     "description": "What the other full run gave, when it was different. max is the lower of the two"
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,345 @@
+{
+ "meta": {
+  "name": "Real Limits",
+  "about": "The limits software really has by default, found by running it until it breaks.",
+  "website": "https://navjotsingh-ca.github.io/real-limits",
+  "source": "https://github.com/NavjotSingh-ca/real-limits",
+  "license": "CC0-1.0 (data), MIT (code)",
+  "measured_on": "2026-12-21",
+  "limits": 692,
+  "measurements": 912,
+  "programs": 101,
+  "how_to_read": "max is the largest value that worked in the version named. The next larger whole value failed; what_happens says how. max null means nothing failed up to tested_to. silent true means there was no error, so data is lost or changed without warning. fix was tested: it made tested_with work."
+ },
+ "program": {
+  "id": "aiohttp",
+  "name": "aiohttp (server)",
+  "group": "framework",
+  "also_called": [
+   "python"
+  ],
+  "setup": "Serving a small app directly, with default settings.",
+  "url": "https://navjotsingh-ca.github.io/real-limits/aiohttp/"
+ },
+ "limits": [
+  {
+   "id": "aiohttp.url-length",
+   "program": "aiohttp",
+   "program_name": "aiohttp (server)",
+   "group": "framework",
+   "limit": "url-length",
+   "title": "Longest URL",
+   "counts": "Characters after the host name: path and query together, in one GET request.",
+   "unit": "characters",
+   "version": "3.14.5",
+   "max": 8190,
+   "silent": false,
+   "what_happens": "HTTP 400 Got more than 8190 bytes when reading: bytearray(b'/aaa…",
+   "setting": "max_line_size (8190)",
+   "fix": {
+    "code": "web.run_app(app, max_line_size=65536)",
+    "language": "python",
+    "tested_with": 50000
+   },
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "3.14.5",
+     "source": "PyPI",
+     "max": 8190,
+     "past_it": {
+      "kind": "error",
+      "what_happens": "HTTP 400 Got more than 8190 bytes when reading: bytearray(b'/aaa…"
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "max url length uri too long 414 request line query string",
+   "url": "https://navjotsingh-ca.github.io/real-limits/aiohttp/#url-length",
+   "summary": "aiohttp (server) 3.14.5: longest URL: 8,190 characters. Past that: HTTP 400 Got more than 8190 bytes when reading: bytearray(b'/aaa…"
+  },
+  {
+   "id": "aiohttp.header-size",
+   "program": "aiohttp",
+   "program_name": "aiohttp (server)",
+   "group": "framework",
+   "limit": "header-size",
+   "title": "Largest single request header",
+   "counts": "Characters in one header's value (a cookie or token, for example). The whole request had only the usual few headers besides this.",
+   "unit": "characters",
+   "version": "3.14.5",
+   "max": 8190,
+   "silent": false,
+   "what_happens": "HTTP 400 Got more than 8190 bytes when reading: b'aaa…",
+   "setting": "max_field_size (8190)",
+   "fix": {
+    "code": "web.run_app(app, max_field_size=65536)",
+    "language": "python",
+    "tested_with": 50000
+   },
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "3.14.5",
+     "source": "PyPI",
+     "max": 8190,
+     "past_it": {
+      "kind": "error",
+      "what_happens": "HTTP 400 Got more than 8190 bytes when reading: b'aaa…"
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "max header size cookie too large 431 400 bad request authorization jwt token",
+   "url": "https://navjotsingh-ca.github.io/real-limits/aiohttp/#header-size",
+   "summary": "aiohttp (server) 3.14.5: largest single request header: 8,190 characters. Past that: HTTP 400 Got more than 8190 bytes when reading: b'aaa…"
+  },
+  {
+   "id": "aiohttp.headers-total",
+   "program": "aiohttp",
+   "program_name": "aiohttp (server)",
+   "group": "framework",
+   "limit": "headers-total",
+   "title": "All request headers together",
+   "counts": "Bytes in all header lines, names and line endings included, sent as lines of up to 4,000 bytes.",
+   "unit": "bytes",
+   "version": "3.14.5",
+   "max": 508017,
+   "silent": false,
+   "what_happens": "HTTP 400 Too many headers received.",
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "3.14.5",
+     "source": "PyPI",
+     "max": 508017,
+     "past_it": {
+      "kind": "error",
+      "what_happens": "HTTP 400 Too many headers received."
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "total header size limit 431 request header fields too large",
+   "url": "https://navjotsingh-ca.github.io/real-limits/aiohttp/#headers-total",
+   "summary": "aiohttp (server) 3.14.5: all request headers together: 508,017 bytes (about 496.1 KB). Past that: HTTP 400 Too many headers received."
+  },
+  {
+   "id": "aiohttp.header-count",
+   "program": "aiohttp",
+   "program_name": "aiohttp (server)",
+   "group": "framework",
+   "limit": "header-count",
+   "title": "Number of request headers",
+   "counts": "Header lines in one request, Host included.",
+   "unit": "headers",
+   "version": "3.14.5",
+   "max": 128,
+   "silent": false,
+   "what_happens": "HTTP 400 Too many headers received.",
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "3.14.5",
+     "source": "PyPI",
+     "max": 128,
+     "past_it": {
+      "kind": "error",
+      "what_happens": "HTTP 400 Too many headers received."
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "max number of headers too many headers",
+   "url": "https://navjotsingh-ca.github.io/real-limits/aiohttp/#header-count",
+   "summary": "aiohttp (server) 3.14.5: number of request headers: 128 headers. Past that: HTTP 400 Too many headers received."
+  },
+  {
+   "id": "aiohttp.body-size",
+   "program": "aiohttp",
+   "program_name": "aiohttp (server)",
+   "group": "framework",
+   "limit": "body-size",
+   "title": "Largest request body",
+   "counts": "Bytes in one POST body.",
+   "unit": "bytes",
+   "version": "3.14.5",
+   "max": null,
+   "silent": false,
+   "tested_to": 2147483648,
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "3.14.5",
+     "source": "PyPI",
+     "max": null,
+     "tested_to": 2147483648,
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "max upload size body too large 413 payload too large file upload",
+   "url": "https://navjotsingh-ca.github.io/real-limits/aiohttp/#body-size",
+   "summary": "aiohttp (server) 3.14.5: no limit found for \"largest request body\", tested up to 2,147,483,648 bytes."
+  },
+  {
+   "id": "aiohttp.keepalive-idle",
+   "program": "aiohttp",
+   "program_name": "aiohttp (server)",
+   "group": "framework",
+   "limit": "keepalive-idle",
+   "title": "Idle time before a connection is closed",
+   "counts": "Seconds an open connection may sit unused after a request.",
+   "unit": "seconds",
+   "version": "3.14.5",
+   "max": 75,
+   "silent": false,
+   "what_happens": "The connection is closed.",
+   "setting": "keepalive_timeout",
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "3.14.5",
+     "source": "PyPI",
+     "max": 75,
+     "past_it": {
+      "kind": "disconnect",
+      "what_happens": "The connection is closed."
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "keep-alive timeout idle connection reset 502 econnreset",
+   "url": "https://navjotsingh-ca.github.io/real-limits/aiohttp/#keepalive-idle",
+   "summary": "aiohttp (server) 3.14.5: idle time before a connection is closed: about 75 seconds. Past that: The connection is closed."
+  },
+  {
+   "id": "aiohttp.slow-request-headers",
+   "program": "aiohttp",
+   "program_name": "aiohttp (server)",
+   "group": "framework",
+   "limit": "slow-request-headers",
+   "title": "Time allowed to finish sending headers",
+   "counts": "Seconds from connecting until the server gives up on headers that never finish.",
+   "unit": "seconds",
+   "version": "3.14.5",
+   "max": 75,
+   "silent": false,
+   "what_happens": "The connection is closed.",
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "3.14.5",
+     "source": "PyPI",
+     "max": 75,
+     "past_it": {
+      "kind": "timeout",
+      "what_happens": "The connection is closed."
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "slowloris header timeout 408 request timeout",
+   "url": "https://navjotsingh-ca.github.io/real-limits/aiohttp/#slow-request-headers",
+   "summary": "aiohttp (server) 3.14.5: time allowed to finish sending headers: about 75 seconds. Past that: The connection is closed."
+  },
+  {
+   "id": "aiohttp.requests-per-connection",
+   "program": "aiohttp",
+   "program_name": "aiohttp (server)",
+   "group": "framework",
+   "limit": "requests-per-connection",
+   "title": "Requests per connection",
+   "counts": "Requests one connection gets before the server closes it.",
+   "unit": "requests",
+   "version": "3.14.5",
+   "max": null,
+   "silent": false,
+   "tested_to": 5000,
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "3.14.5",
+     "source": "PyPI",
+     "max": null,
+     "tested_to": 5000,
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "keepalive_requests max keep alive requests",
+   "url": "https://navjotsingh-ca.github.io/real-limits/aiohttp/#requests-per-connection",
+   "summary": "aiohttp (server) 3.14.5: no limit found for \"requests per connection\", tested up to 5,000 requests."
+  },
+  {
+   "id": "aiohttp.json-body-size",
+   "program": "aiohttp",
+   "program_name": "aiohttp (server)",
+   "group": "framework",
+   "limit": "json-body-size",
+   "title": "Largest JSON body",
+   "counts": "Bytes in the whole JSON body.",
+   "unit": "bytes",
+   "version": "3.14.5",
+   "max": 1048576,
+   "silent": false,
+   "what_happens": "HTTP 413 Maximum request body size 1048576 exceeded.",
+   "setting": "client_max_size (1 MB)",
+   "fix": {
+    "code": "app = web.Application(client_max_size=10 * 1024 * 1024)",
+    "language": "python",
+    "tested_with": 5242880
+   },
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "3.14.5",
+     "source": "PyPI",
+     "max": 1048576,
+     "past_it": {
+      "kind": "error",
+      "what_happens": "HTTP 413 Maximum request body size 1048576 exceeded."
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "payload too large 413 request entity too large json limit",
+   "url": "https://navjotsingh-ca.github.io/real-limits/aiohttp/#json-body-size",
+   "summary": "aiohttp (server) 3.14.5: largest JSON body: 1,048,576 bytes (1 MB). Past that: HTTP 413 Maximum request body size 1048576 exceeded."
+  },
+  {
+   "id": "aiohttp.form-text-field-size",
+   "program": "aiohttp",
+   "program_name": "aiohttp (server)",
+   "group": "framework",
+   "limit": "form-text-field-size",
+   "title": "Largest text field in a multipart form",
+   "counts": "Bytes in one non-file field.",
+   "unit": "bytes",
+   "version": "3.14.5",
+   "max": 1048494,
+   "silent": false,
+   "what_happens": "HTTP 413 Maximum request body size 1048576 exceeded.",
+   "setting": "client_max_size (1 MB)",
+   "fix": {
+    "code": "app = web.Application(client_max_size=10 * 1024 * 1024)",
+    "language": "python",
+    "tested_with": 5242880
+   },
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "3.14.5",
+     "source": "PyPI",
+     "max": 1048494,
+     "past_it": {
+      "kind": "error",
+      "what_happens": "HTTP 413 Maximum request body size 1048576 exceeded."
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "form field too large textarea base64 413",
+   "url": "https://navjotsingh-ca.github.io/real-limits/aiohttp/#form-text-field-size",
+   "summary": "aiohttp (server) 3.14.5: largest text field in a multipart form: 1,048,494 bytes (about 1023.9 KB). Past that: HTTP 413 Maximum request body size 1048576 exceeded."
+  }
+ ]
+}

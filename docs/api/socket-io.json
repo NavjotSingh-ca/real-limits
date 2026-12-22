@@ -1,0 +1,63 @@
+{
+ "meta": {
+  "name": "Real Limits",
+  "about": "The limits software really has by default, found by running it until it breaks.",
+  "website": "https://navjotsingh-ca.github.io/real-limits",
+  "source": "https://github.com/NavjotSingh-ca/real-limits",
+  "license": "CC0-1.0 (data), MIT (code)",
+  "measured_on": "2026-12-21",
+  "limits": 692,
+  "measurements": 912,
+  "programs": 101,
+  "how_to_read": "max is the largest value that worked in the version named. The next larger whole value failed; what_happens says how. max null means nothing failed up to tested_to. silent true means there was no error, so data is lost or changed without warning. fix was tested: it made tested_with work."
+ },
+ "program": {
+  "id": "socket.io",
+  "name": "Socket.IO",
+  "group": "framework",
+  "also_called": [
+   "socketio",
+   "websocket"
+  ],
+  "setup": "Default server, WebSocket transport.",
+  "url": "https://navjotsingh-ca.github.io/real-limits/socket-io/"
+ },
+ "limits": [
+  {
+   "id": "socket.io.message-size",
+   "program": "socket.io",
+   "program_name": "Socket.IO",
+   "group": "framework",
+   "limit": "message-size",
+   "title": "Largest message the server accepts",
+   "counts": "Characters of text in one event with a 1 letter name.",
+   "unit": "characters",
+   "version": "4.8.4",
+   "max": 999990,
+   "silent": false,
+   "what_happens": "disconnected: transport close.",
+   "setting": "maxHttpBufferSize (1e6)",
+   "fix": {
+    "code": "const io = new Server(server, { maxHttpBufferSize: 1e8 });",
+    "language": "js",
+    "tested_with": 5000000
+   },
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "4.8.4",
+     "source": "npm",
+     "max": 999990,
+     "past_it": {
+      "kind": "error",
+      "what_happens": "disconnected: transport close."
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "socket.io disconnects transport close maxhttpbuffersize 1mb",
+   "url": "https://navjotsingh-ca.github.io/real-limits/socket-io/#message-size",
+   "summary": "Socket.IO 4.8.4: largest message the server accepts: 999,990 characters (about 976.6 KB). Past that: disconnected: transport close."
+  }
+ ]
+}

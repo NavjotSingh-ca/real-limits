@@ -1,0 +1,1197 @@
+{
+ "meta": {
+  "name": "Real Limits",
+  "about": "The limits software really has by default, found by running it until it breaks.",
+  "website": "https://navjotsingh-ca.github.io/real-limits",
+  "source": "https://github.com/NavjotSingh-ca/real-limits",
+  "license": "CC0-1.0 (data), MIT (code)",
+  "measured_on": "2026-12-21",
+  "limits": 692,
+  "measurements": 912,
+  "programs": 101,
+  "how_to_read": "max is the largest value that worked in the version named. The next larger whole value failed; what_happens says how. max null means nothing failed up to tested_to. silent true means there was no error, so data is lost or changed without warning. fix was tested: it made tested_with work."
+ },
+ "programs": [
+  {
+   "id": "nginx",
+   "name": "nginx",
+   "group": "web",
+   "also_called": [],
+   "setup": "Run as a reverse proxy in front of a small app, with no limits set in its configuration.",
+   "url": "https://navjotsingh-ca.github.io/real-limits/nginx/",
+   "api": "https://navjotsingh-ca.github.io/real-limits/api/nginx.json",
+   "limits": 11
+  },
+  {
+   "id": "apache",
+   "name": "Apache httpd",
+   "group": "web",
+   "also_called": [
+    "httpd",
+    "apache2"
+   ],
+   "setup": "Run as a reverse proxy in front of a small app, with no limits set in its configuration. Your distribution's own config files may set more limits.",
+   "url": "https://navjotsingh-ca.github.io/real-limits/apache/",
+   "api": "https://navjotsingh-ca.github.io/real-limits/api/apache.json",
+   "limits": 11
+  },
+  {
+   "id": "haproxy",
+   "name": "HAProxy",
+   "group": "web",
+   "also_called": [],
+   "setup": "Run as a reverse proxy. HAProxy needs timeouts in its config, so its three time limits are the 60 seconds set for this test, not defaults.",
+   "url": "https://navjotsingh-ca.github.io/real-limits/haproxy/",
+   "api": "https://navjotsingh-ca.github.io/real-limits/api/haproxy.json",
+   "limits": 11
+  },
+  {
+   "id": "caddy",
+   "name": "Caddy",
+   "group": "web",
+   "also_called": [],
+   "setup": "Run as a reverse proxy in front of a small app, with no limits set in its configuration.",
+   "url": "https://navjotsingh-ca.github.io/real-limits/caddy/",
+   "api": "https://navjotsingh-ca.github.io/real-limits/api/caddy.json",
+   "limits": 11
+  },
+  {
+   "id": "traefik",
+   "name": "Traefik",
+   "group": "web",
+   "also_called": [],
+   "setup": "Run as a reverse proxy in front of a small app, with no limits set in its configuration.",
+   "url": "https://navjotsingh-ca.github.io/real-limits/traefik/",
+   "api": "https://navjotsingh-ca.github.io/real-limits/api/traefik.json",
+   "limits": 11
+  },
+  {
+   "id": "lighttpd",
+   "name": "lighttpd",
+   "group": "web",
+   "also_called": [],
+   "setup": "Run as a reverse proxy in front of a small app, with no limits set in its configuration.",
+   "url": "https://navjotsingh-ca.github.io/real-limits/lighttpd/",
+   "api": "https://navjotsingh-ca.github.io/real-limits/api/lighttpd.json",
+   "limits": 11
+  },
+  {
+   "id": "varnish",
+   "name": "Varnish",
+   "group": "web",
+   "also_called": [],
+   "setup": "Run as a reverse proxy in front of a small app, with no limits set in its configuration. Caching was off.",
+   "url": "https://navjotsingh-ca.github.io/real-limits/varnish/",
+   "api": "https://navjotsingh-ca.github.io/real-limits/api/varnish.json",
+   "limits": 11
+  },
+  {
+   "id": "squid",
+   "name": "Squid",
+   "group": "web",
+   "also_called": [],
+   "setup": "Run as a reverse proxy (accelerator) with caching off.",
+   "url": "https://navjotsingh-ca.github.io/real-limits/squid/",
+   "api": "https://navjotsingh-ca.github.io/real-limits/api/squid.json",
+   "limits": 11
+  },
+  {
+   "id": "h2o",
+   "name": "H2O",
+   "group": "web",
+   "also_called": [],
+   "setup": "Run as a reverse proxy in front of a small app, with no limits set in its configuration.",
+   "url": "https://navjotsingh-ca.github.io/real-limits/h2o/",
+   "api": "https://navjotsingh-ca.github.io/real-limits/api/h2o.json",
+   "limits": 11
+  },
+  {
+   "id": "trafficserver",
+   "name": "Apache Traffic Server",
+   "group": "web",
+   "also_called": [
+    "ats",
+    "apache traffic server"
+   ],
+   "setup": "Run as a reverse proxy in front of a small app, with no limits set in its configuration. Caching was off.",
+   "url": "https://navjotsingh-ca.github.io/real-limits/trafficserver/",
+   "api": "https://navjotsingh-ca.github.io/real-limits/api/trafficserver.json",
+   "limits": 11
+  },
+  {
+   "id": "node",
+   "name": "Node.js",
+   "group": "app",
+   "also_called": [
+    "nodejs",
+    "node.js",
+    "javascript",
+    "js"
+   ],
+   "setup": "Built-in http server and runtime, no flags.",
+   "url": "https://navjotsingh-ca.github.io/real-limits/node/",
+   "api": "https://navjotsingh-ca.github.io/real-limits/api/node.json",
+   "limits": 18
+  },
+  {
+   "id": "bun",
+   "name": "Bun",
+   "group": "app",
+   "also_called": [],
+   "setup": "Bun.serve() and runtime, no flags.",
+   "url": "https://navjotsingh-ca.github.io/real-limits/bun/",
+   "api": "https://navjotsingh-ca.github.io/real-limits/api/bun.json",
+   "limits": 17
+  },
+  {
+   "id": "deno",
+   "name": "Deno",
+   "group": "app",
+   "also_called": [],
+   "setup": "Deno.serve() and runtime, no flags.",
+   "url": "https://navjotsingh-ca.github.io/real-limits/deno/",
+   "api": "https://navjotsingh-ca.github.io/real-limits/api/deno.json",
+   "limits": 17
+  },
+  {
+   "id": "go",
+   "name": "Go",
+   "group": "app",
+   "also_called": [
+    "golang"
+   ],
+   "setup": "net/http's ListenAndServe and the standard library.",
+   "url": "https://navjotsingh-ca.github.io/real-limits/go/",
+   "api": "https://navjotsingh-ca.github.io/real-limits/api/go.json",
+   "limits": 11
+  },
+  {
+   "id": "java-httpserver",
+   "name": "Java HttpServer (com.sun.net.httpserver)",
+   "group": "app",
+   "also_called": [
+    "java"
+   ],
+   "setup": "Serving a small app directly, with default settings.",
+   "url": "https://navjotsingh-ca.github.io/real-limits/java-httpserver/",
+   "api": "https://navjotsingh-ca.github.io/real-limits/api/java-httpserver.json",
+   "limits": 8
+  },
+  {
+   "id": "tomcat",
+   "name": "Tomcat",
+   "group": "app",
+   "also_called": [
+    "java",
+    "spring boot"
+   ],
+   "setup": "One plain HTTP connector with no attributes set.",
+   "url": "https://navjotsingh-ca.github.io/real-limits/tomcat/",
+   "api": "https://navjotsingh-ca.github.io/real-limits/api/tomcat.json",
+   "limits": 10
+  },
+  {
+   "id": "jetty",
+   "name": "Jetty",
+   "group": "app",
+   "also_called": [
+    "java"
+   ],
+   "setup": "The http module with default settings.",
+   "url": "https://navjotsingh-ca.github.io/real-limits/jetty/",
+   "api": "https://navjotsingh-ca.github.io/real-limits/api/jetty.json",
+   "limits": 10
+  },
+  {
+   "id": "kestrel",
+   "name": "ASP.NET Core (Kestrel)",
+   "group": "app",
+   "also_called": [
+    "asp.net",
+    "aspnet",
+    "dotnet",
+    ".net",
+    "c#"
+   ],
+   "setup": "Serving a small app directly, with default settings.",
+   "url": "https://navjotsingh-ca.github.io/real-limits/kestrel/",
+   "api": "https://navjotsingh-ca.github.io/real-limits/api/kestrel.json",
+   "limits": 12
+  },
+  {
+   "id": "puma",
+   "name": "Puma",
+   "group": "app",
+   "also_called": [
+    "ruby",
+    "rails"
+   ],
+   "setup": "Serving a small app directly, with default settings.",
+   "url": "https://navjotsingh-ca.github.io/real-limits/puma/",
+   "api": "https://navjotsingh-ca.github.io/real-limits/api/puma.json",
+   "limits": 8
+  },
+  {
+   "id": "php-builtin",
+   "name": "PHP built-in server (php -S)",
+   "group": "app",
+   "also_called": [
+    "php"
+   ],
+   "setup": "php -n -S, so no php.ini. Meant for development.",
+   "url": "https://navjotsingh-ca.github.io/real-limits/php-builtin/",
+   "api": "https://navjotsingh-ca.github.io/real-limits/api/php-builtin.json",
+   "limits": 8
+  },
+  {
+   "id": "python-http.server",
+   "name": "Python http.server",
+   "group": "app",
+   "also_called": [
+    "python"
+   ],
+   "setup": "ThreadingHTTPServer. Meant for development.",
+   "url": "https://navjotsingh-ca.github.io/real-limits/python-http-server/",
+   "api": "https://navjotsingh-ca.github.io/real-limits/api/python-http-server.json",
+   "limits": 8
+  },
+  {
+   "id": "uwsgi",
+   "name": "uWSGI",
+   "group": "app",
+   "also_called": [],
+   "setup": "--http-socket with a WSGI app.",
+   "url": "https://navjotsingh-ca.github.io/real-limits/uwsgi/",
+   "api": "https://navjotsingh-ca.github.io/real-limits/api/uwsgi.json",
+   "limits": 8
+  },
+  {
+   "id": "gunicorn",
+   "name": "Gunicorn",
+   "group": "app",
+   "also_called": [],
+   "setup": "Default sync workers.",
+   "url": "https://navjotsingh-ca.github.io/real-limits/gunicorn/",
+   "api": "https://navjotsingh-ca.github.io/real-limits/api/gunicorn.json",
+   "limits": 8
+  },
+  {
+   "id": "gunicorn-gthread",
+   "name": "Gunicorn (gthread workers)",
+   "group": "app",
+   "also_called": [
+    "gunicorn"
+   ],
+   "setup": "-k gthread --threads 8.",
+   "url": "https://navjotsingh-ca.github.io/real-limits/gunicorn-gthread/",
+   "api": "https://navjotsingh-ca.github.io/real-limits/api/gunicorn-gthread.json",
+   "limits": 8
+  },
+  {
+   "id": "uvicorn",
+   "name": "Uvicorn",
+   "group": "app",
+   "also_called": [],
+   "setup": "Installed as uvicorn[standard], which uses httptools.",
+   "url": "https://navjotsingh-ca.github.io/real-limits/uvicorn/",
+   "api": "https://navjotsingh-ca.github.io/real-limits/api/uvicorn.json",
+   "limits": 8
+  },
+  {
+   "id": "uvicorn-h11",
+   "name": "Uvicorn (h11 parser)",
+   "group": "app",
+   "also_called": [
+    "uvicorn",
+    "h11"
+   ],
+   "setup": "--http h11. This is what you get when you install plain uvicorn without [standard].",
+   "url": "https://navjotsingh-ca.github.io/real-limits/uvicorn-h11/",
+   "api": "https://navjotsingh-ca.github.io/real-limits/api/uvicorn-h11.json",
+   "limits": 8
+  },
+  {
+   "id": "hypercorn",
+   "name": "Hypercorn",
+   "group": "app",
+   "also_called": [],
+   "setup": "Serving a small app directly, with default settings.",
+   "url": "https://navjotsingh-ca.github.io/real-limits/hypercorn/",
+   "api": "https://navjotsingh-ca.github.io/real-limits/api/hypercorn.json",
+   "limits": 8
+  },
+  {
+   "id": "daphne",
+   "name": "Daphne",
+   "group": "app",
+   "also_called": [],
+   "setup": "Serving a small app directly, with default settings.",
+   "url": "https://navjotsingh-ca.github.io/real-limits/daphne/",
+   "api": "https://navjotsingh-ca.github.io/real-limits/api/daphne.json",
+   "limits": 8
+  },
+  {
+   "id": "granian",
+   "name": "Granian",
+   "group": "app",
+   "also_called": [],
+   "setup": "--interface asgi.",
+   "url": "https://navjotsingh-ca.github.io/real-limits/granian/",
+   "api": "https://navjotsingh-ca.github.io/real-limits/api/granian.json",
+   "limits": 8
+  },
+  {
+   "id": "waitress",
+   "name": "Waitress",
+   "group": "app",
+   "also_called": [],
+   "setup": "Serving a small app directly, with default settings.",
+   "url": "https://navjotsingh-ca.github.io/real-limits/waitress/",
+   "api": "https://navjotsingh-ca.github.io/real-limits/api/waitress.json",
+   "limits": 8
+  },
+  {
+   "id": "cheroot",
+   "name": "Cheroot",
+   "group": "app",
+   "also_called": [],
+   "setup": "Serving a small app directly, with default settings.",
+   "url": "https://navjotsingh-ca.github.io/real-limits/cheroot/",
+   "api": "https://navjotsingh-ca.github.io/real-limits/api/cheroot.json",
+   "limits": 8
+  },
+  {
+   "id": "werkzeug",
+   "name": "Werkzeug dev server",
+   "group": "app",
+   "also_called": [
+    "flask run",
+    "flask"
+   ],
+   "setup": "run_simple(), the server behind flask run. Meant for development.",
+   "url": "https://navjotsingh-ca.github.io/real-limits/werkzeug/",
+   "api": "https://navjotsingh-ca.github.io/real-limits/api/werkzeug.json",
+   "limits": 8
+  },
+  {
+   "id": "tornado",
+   "name": "Tornado",
+   "group": "app",
+   "also_called": [],
+   "setup": "Serving a small app directly, with default settings.",
+   "url": "https://navjotsingh-ca.github.io/real-limits/tornado/",
+   "api": "https://navjotsingh-ca.github.io/real-limits/api/tornado.json",
+   "limits": 8
+  },
+  {
+   "id": "aiohttp",
+   "name": "aiohttp (server)",
+   "group": "framework",
+   "also_called": [
+    "python"
+   ],
+   "setup": "Serving a small app directly, with default settings.",
+   "url": "https://navjotsingh-ca.github.io/real-limits/aiohttp/",
+   "api": "https://navjotsingh-ca.github.io/real-limits/api/aiohttp.json",
+   "limits": 10
+  },
+  {
+   "id": "express",
+   "name": "Express",
+   "group": "framework",
+   "also_called": [],
+   "setup": "express.json(), express.urlencoded() and friends with no options.",
+   "url": "https://navjotsingh-ca.github.io/real-limits/express/",
+   "api": "https://navjotsingh-ca.github.io/real-limits/api/express.json",
+   "limits": 5
+  },
+  {
+   "id": "fastify",
+   "name": "Fastify",
+   "group": "framework",
+   "also_called": [],
+   "setup": "fastify() with no options.",
+   "url": "https://navjotsingh-ca.github.io/real-limits/fastify/",
+   "api": "https://navjotsingh-ca.github.io/real-limits/api/fastify.json",
+   "limits": 2
+  },
+  {
+   "id": "koa-bodyparser",
+   "name": "koa-bodyparser",
+   "group": "framework",
+   "also_called": [
+    "koa"
+   ],
+   "setup": "bodyParser() with no options.",
+   "url": "https://navjotsingh-ca.github.io/real-limits/koa-bodyparser/",
+   "api": "https://navjotsingh-ca.github.io/real-limits/api/koa-bodyparser.json",
+   "limits": 2
+  },
+  {
+   "id": "hapi",
+   "name": "hapi",
+   "group": "framework",
+   "also_called": [],
+   "setup": "A route with no payload options.",
+   "url": "https://navjotsingh-ca.github.io/real-limits/hapi/",
+   "api": "https://navjotsingh-ca.github.io/real-limits/api/hapi.json",
+   "limits": 1
+  },
+  {
+   "id": "multer",
+   "name": "Multer",
+   "group": "framework",
+   "also_called": [],
+   "setup": "multer() with memory storage and no limits option.",
+   "url": "https://navjotsingh-ca.github.io/real-limits/multer/",
+   "api": "https://navjotsingh-ca.github.io/real-limits/api/multer.json",
+   "limits": 3
+  },
+  {
+   "id": "busboy",
+   "name": "Busboy",
+   "group": "framework",
+   "also_called": [],
+   "setup": "busboy() with only headers.",
+   "url": "https://navjotsingh-ca.github.io/real-limits/busboy/",
+   "api": "https://navjotsingh-ca.github.io/real-limits/api/busboy.json",
+   "limits": 2
+  },
+  {
+   "id": "formidable",
+   "name": "Formidable",
+   "group": "framework",
+   "also_called": [],
+   "setup": "formidable({}).",
+   "url": "https://navjotsingh-ca.github.io/real-limits/formidable/",
+   "api": "https://navjotsingh-ca.github.io/real-limits/api/formidable.json",
+   "limits": 3
+  },
+  {
+   "id": "nextjs",
+   "name": "Next.js",
+   "group": "framework",
+   "also_called": [
+    "next",
+    "next.js"
+   ],
+   "setup": "A production build served with next start.",
+   "url": "https://navjotsingh-ca.github.io/real-limits/nextjs/",
+   "api": "https://navjotsingh-ca.github.io/real-limits/api/nextjs.json",
+   "limits": 3
+  },
+  {
+   "id": "flask",
+   "name": "Flask",
+   "group": "framework",
+   "also_called": [
+    "python",
+    "werkzeug"
+   ],
+   "setup": "Served by Waitress. No config set.",
+   "url": "https://navjotsingh-ca.github.io/real-limits/flask/",
+   "api": "https://navjotsingh-ca.github.io/real-limits/api/flask.json",
+   "limits": 4
+  },
+  {
+   "id": "django",
+   "name": "Django",
+   "group": "framework",
+   "also_called": [
+    "python"
+   ],
+   "setup": "Served by Waitress. No upload settings changed.",
+   "url": "https://navjotsingh-ca.github.io/real-limits/django/",
+   "api": "https://navjotsingh-ca.github.io/real-limits/api/django.json",
+   "limits": 3
+  },
+  {
+   "id": "fastapi",
+   "name": "FastAPI / Starlette",
+   "group": "framework",
+   "also_called": [
+    "starlette"
+   ],
+   "setup": "Served by Uvicorn. request.form() with no arguments.",
+   "url": "https://navjotsingh-ca.github.io/real-limits/fastapi/",
+   "api": "https://navjotsingh-ca.github.io/real-limits/api/fastapi.json",
+   "limits": 4
+  },
+  {
+   "id": "bottle",
+   "name": "Bottle",
+   "group": "framework",
+   "also_called": [],
+   "setup": "Served by Waitress.",
+   "url": "https://navjotsingh-ca.github.io/real-limits/bottle/",
+   "api": "https://navjotsingh-ca.github.io/real-limits/api/bottle.json",
+   "limits": 2
+  },
+  {
+   "id": "quart",
+   "name": "Quart",
+   "group": "framework",
+   "also_called": [],
+   "setup": "Served by Uvicorn.",
+   "url": "https://navjotsingh-ca.github.io/real-limits/quart/",
+   "api": "https://navjotsingh-ca.github.io/real-limits/api/quart.json",
+   "limits": 1
+  },
+  {
+   "id": "php",
+   "name": "PHP",
+   "group": "framework",
+   "also_called": [],
+   "setup": "php -n, so PHP's own defaults with no php.ini. A php.ini from your system may differ.",
+   "url": "https://navjotsingh-ca.github.io/real-limits/php/",
+   "api": "https://navjotsingh-ca.github.io/real-limits/api/php.json",
+   "limits": 9
+  },
+  {
+   "id": "qs",
+   "name": "qs (query string parser)",
+   "group": "framework",
+   "also_called": [
+    "query string",
+    "express"
+   ],
+   "setup": "qs.parse() with no options. Express uses it for extended forms.",
+   "url": "https://navjotsingh-ca.github.io/real-limits/qs/",
+   "api": "https://navjotsingh-ca.github.io/real-limits/api/qs.json",
+   "limits": 4
+  },
+  {
+   "id": "semver",
+   "name": "semver (npm)",
+   "group": "framework",
+   "also_called": [],
+   "setup": "semver.valid().",
+   "url": "https://navjotsingh-ca.github.io/real-limits/semver/",
+   "api": "https://navjotsingh-ca.github.io/real-limits/api/semver.json",
+   "limits": 1
+  },
+  {
+   "id": "ws",
+   "name": "ws (WebSocket library)",
+   "group": "framework",
+   "also_called": [
+    "websocket"
+   ],
+   "setup": "WebSocketServer with no limits set.",
+   "url": "https://navjotsingh-ca.github.io/real-limits/ws/",
+   "api": "https://navjotsingh-ca.github.io/real-limits/api/ws.json",
+   "limits": 1
+  },
+  {
+   "id": "socket.io",
+   "name": "Socket.IO",
+   "group": "framework",
+   "also_called": [
+    "socketio",
+    "websocket"
+   ],
+   "setup": "Default server, WebSocket transport.",
+   "url": "https://navjotsingh-ca.github.io/real-limits/socket-io/",
+   "api": "https://navjotsingh-ca.github.io/real-limits/api/socket-io.json",
+   "limits": 1
+  },
+  {
+   "id": "chromium",
+   "name": "Chromium",
+   "group": "browser",
+   "also_called": [
+    "chrome",
+    "edge",
+    "brave",
+    "opera",
+    "browser"
+   ],
+   "setup": "Headless, fresh profile. Chrome, Edge, Brave and Opera are built on it.",
+   "url": "https://navjotsingh-ca.github.io/real-limits/chromium/",
+   "api": "https://navjotsingh-ca.github.io/real-limits/api/chromium.json",
+   "limits": 34
+  },
+  {
+   "id": "firefox",
+   "name": "Firefox",
+   "group": "browser",
+   "also_called": [
+    "mozilla",
+    "browser"
+   ],
+   "setup": "Headless, fresh profile.",
+   "url": "https://navjotsingh-ca.github.io/real-limits/firefox/",
+   "api": "https://navjotsingh-ca.github.io/real-limits/api/firefox.json",
+   "limits": 34
+  },
+  {
+   "id": "postgresql",
+   "name": "PostgreSQL",
+   "group": "database",
+   "also_called": [
+    "postgres",
+    "pg",
+    "psql"
+   ],
+   "setup": "A fresh database made by initdb, no settings changed.",
+   "url": "https://navjotsingh-ca.github.io/real-limits/postgresql/",
+   "api": "https://navjotsingh-ca.github.io/real-limits/api/postgresql.json",
+   "limits": 20
+  },
+  {
+   "id": "mysql",
+   "name": "MySQL",
+   "group": "database",
+   "also_called": [],
+   "setup": "Fresh install with --no-defaults, InnoDB, default SQL mode.",
+   "url": "https://navjotsingh-ca.github.io/real-limits/mysql/",
+   "api": "https://navjotsingh-ca.github.io/real-limits/api/mysql.json",
+   "limits": 20
+  },
+  {
+   "id": "mariadb",
+   "name": "MariaDB",
+   "group": "database",
+   "also_called": [
+    "mysql"
+   ],
+   "setup": "Fresh install with --no-defaults, InnoDB, default SQL mode.",
+   "url": "https://navjotsingh-ca.github.io/real-limits/mariadb/",
+   "api": "https://navjotsingh-ca.github.io/real-limits/api/mariadb.json",
+   "limits": 19
+  },
+  {
+   "id": "sqlite",
+   "name": "SQLite",
+   "group": "database",
+   "also_called": [
+    "sqlite3"
+   ],
+   "setup": "The sqlite3 command line program. SQLite's limits are chosen when it is compiled, so the copy inside your language or phone can differ.",
+   "url": "https://navjotsingh-ca.github.io/real-limits/sqlite/",
+   "api": "https://navjotsingh-ca.github.io/real-limits/api/sqlite.json",
+   "limits": 13
+  },
+  {
+   "id": "redis",
+   "name": "Redis",
+   "group": "database",
+   "also_called": [],
+   "setup": "No config file.",
+   "url": "https://navjotsingh-ca.github.io/real-limits/redis/",
+   "api": "https://navjotsingh-ca.github.io/real-limits/api/redis.json",
+   "limits": 6
+  },
+  {
+   "id": "memcached",
+   "name": "Memcached",
+   "group": "database",
+   "also_called": [],
+   "setup": "No options.",
+   "url": "https://navjotsingh-ca.github.io/real-limits/memcached/",
+   "api": "https://navjotsingh-ca.github.io/real-limits/api/memcached.json",
+   "limits": 3
+  },
+  {
+   "id": "mongodb",
+   "name": "MongoDB",
+   "group": "database",
+   "also_called": [
+    "mongo"
+   ],
+   "setup": "A single server with no config. This package is a debug build; a limit known to differ in debug builds was left out.",
+   "url": "https://navjotsingh-ca.github.io/real-limits/mongodb/",
+   "api": "https://navjotsingh-ca.github.io/real-limits/api/mongodb.json",
+   "limits": 8
+  },
+  {
+   "id": "rabbitmq",
+   "name": "RabbitMQ",
+   "group": "broker",
+   "also_called": [
+    "amqp"
+   ],
+   "setup": "No config file, one node, classic queues.",
+   "url": "https://navjotsingh-ca.github.io/real-limits/rabbitmq/",
+   "api": "https://navjotsingh-ca.github.io/real-limits/api/rabbitmq.json",
+   "limits": 4
+  },
+  {
+   "id": "nats",
+   "name": "NATS",
+   "group": "broker",
+   "also_called": [],
+   "setup": "No config file.",
+   "url": "https://navjotsingh-ca.github.io/real-limits/nats/",
+   "api": "https://navjotsingh-ca.github.io/real-limits/api/nats.json",
+   "limits": 2
+  },
+  {
+   "id": "mosquitto",
+   "name": "Mosquitto (MQTT)",
+   "group": "broker",
+   "also_called": [
+    "mqtt"
+   ],
+   "setup": "Only a listener and anonymous access set.",
+   "url": "https://navjotsingh-ca.github.io/real-limits/mosquitto/",
+   "api": "https://navjotsingh-ca.github.io/real-limits/api/mosquitto.json",
+   "limits": 4
+  },
+  {
+   "id": "etcd",
+   "name": "etcd",
+   "group": "broker",
+   "also_called": [],
+   "setup": "One node, default flags.",
+   "url": "https://navjotsingh-ca.github.io/real-limits/etcd/",
+   "api": "https://navjotsingh-ca.github.io/real-limits/api/etcd.json",
+   "limits": 2
+  },
+  {
+   "id": "minio",
+   "name": "MinIO (S3 API)",
+   "group": "broker",
+   "also_called": [
+    "s3",
+    "amazon s3",
+    "aws",
+    "object storage"
+   ],
+   "setup": "One node, default settings. MinIO follows Amazon S3's documented limits, but this is not a test of Amazon S3.",
+   "url": "https://navjotsingh-ca.github.io/real-limits/minio/",
+   "api": "https://navjotsingh-ca.github.io/real-limits/api/minio.json",
+   "limits": 10
+  },
+  {
+   "id": "python",
+   "name": "Python",
+   "group": "language",
+   "also_called": [],
+   "setup": "CPython, no flags.",
+   "url": "https://navjotsingh-ca.github.io/real-limits/python/",
+   "api": "https://navjotsingh-ca.github.io/real-limits/api/python.json",
+   "limits": 9
+  },
+  {
+   "id": "java",
+   "name": "Java (javac)",
+   "group": "language",
+   "also_called": [],
+   "setup": "Small generated classes compiled with javac.",
+   "url": "https://navjotsingh-ca.github.io/real-limits/java/",
+   "api": "https://navjotsingh-ca.github.io/real-limits/api/java.json",
+   "limits": 6
+  },
+  {
+   "id": "ruby",
+   "name": "Ruby",
+   "group": "language",
+   "also_called": [],
+   "setup": "No flags.",
+   "url": "https://navjotsingh-ca.github.io/real-limits/ruby/",
+   "api": "https://navjotsingh-ca.github.io/real-limits/api/ruby.json",
+   "limits": 3
+  },
+  {
+   "id": "bcrypt-npm",
+   "name": "bcrypt (npm)",
+   "group": "password",
+   "also_called": [
+    "bcrypt",
+    "node",
+    "password"
+   ],
+   "setup": "compareSync() against a hash of a longer password.",
+   "url": "https://navjotsingh-ca.github.io/real-limits/bcrypt-npm/",
+   "api": "https://navjotsingh-ca.github.io/real-limits/api/bcrypt-npm.json",
+   "limits": 1
+  },
+  {
+   "id": "bcryptjs-npm",
+   "name": "bcryptjs (npm)",
+   "group": "password",
+   "also_called": [
+    "bcrypt",
+    "node",
+    "password"
+   ],
+   "setup": "compareSync() against a hash of a longer password.",
+   "url": "https://navjotsingh-ca.github.io/real-limits/bcryptjs-npm/",
+   "api": "https://navjotsingh-ca.github.io/real-limits/api/bcryptjs-npm.json",
+   "limits": 1
+  },
+  {
+   "id": "bcrypt-pypi",
+   "name": "bcrypt (Python)",
+   "group": "password",
+   "also_called": [
+    "bcrypt",
+    "python",
+    "password"
+   ],
+   "setup": "hashpw() and checkpw().",
+   "url": "https://navjotsingh-ca.github.io/real-limits/bcrypt-pypi/",
+   "api": "https://navjotsingh-ca.github.io/real-limits/api/bcrypt-pypi.json",
+   "limits": 1
+  },
+  {
+   "id": "curl",
+   "name": "curl",
+   "group": "client",
+   "also_called": [],
+   "setup": "curl -sSL, no config file.",
+   "url": "https://navjotsingh-ca.github.io/real-limits/curl/",
+   "api": "https://navjotsingh-ca.github.io/real-limits/api/curl.json",
+   "limits": 5
+  },
+  {
+   "id": "wget",
+   "name": "Wget",
+   "group": "client",
+   "also_called": [],
+   "setup": "wget -t 1.",
+   "url": "https://navjotsingh-ca.github.io/real-limits/wget/",
+   "api": "https://navjotsingh-ca.github.io/real-limits/api/wget.json",
+   "limits": 4
+  },
+  {
+   "id": "node-fetch-builtin",
+   "name": "fetch() in Node.js",
+   "group": "client",
+   "also_called": [
+    "node",
+    "nodejs",
+    "fetch",
+    "undici"
+   ],
+   "setup": "The built-in fetch, no options.",
+   "url": "https://navjotsingh-ca.github.io/real-limits/node-fetch-builtin/",
+   "api": "https://navjotsingh-ca.github.io/real-limits/api/node-fetch-builtin.json",
+   "limits": 4
+  },
+  {
+   "id": "node-http-get",
+   "name": "http.get in Node.js",
+   "group": "client",
+   "also_called": [
+    "node",
+    "nodejs"
+   ],
+   "setup": "No options.",
+   "url": "https://navjotsingh-ca.github.io/real-limits/node-http-get/",
+   "api": "https://navjotsingh-ca.github.io/real-limits/api/node-http-get.json",
+   "limits": 3
+  },
+  {
+   "id": "bun-fetch",
+   "name": "fetch() in Bun",
+   "group": "client",
+   "also_called": [
+    "bun",
+    "fetch"
+   ],
+   "setup": "No options.",
+   "url": "https://navjotsingh-ca.github.io/real-limits/bun-fetch/",
+   "api": "https://navjotsingh-ca.github.io/real-limits/api/bun-fetch.json",
+   "limits": 4
+  },
+  {
+   "id": "deno-fetch",
+   "name": "fetch() in Deno",
+   "group": "client",
+   "also_called": [
+    "deno",
+    "fetch"
+   ],
+   "setup": "No options.",
+   "url": "https://navjotsingh-ca.github.io/real-limits/deno-fetch/",
+   "api": "https://navjotsingh-ca.github.io/real-limits/api/deno-fetch.json",
+   "limits": 4
+  },
+  {
+   "id": "python-urllib",
+   "name": "urllib (Python)",
+   "group": "client",
+   "also_called": [
+    "python",
+    "urllib"
+   ],
+   "setup": "urllib.request.urlopen(url).",
+   "url": "https://navjotsingh-ca.github.io/real-limits/python-urllib/",
+   "api": "https://navjotsingh-ca.github.io/real-limits/api/python-urllib.json",
+   "limits": 4
+  },
+  {
+   "id": "axios",
+   "name": "axios",
+   "group": "client",
+   "also_called": [
+    "node",
+    "javascript"
+   ],
+   "setup": "axios.get(url) in Node.js.",
+   "url": "https://navjotsingh-ca.github.io/real-limits/axios/",
+   "api": "https://navjotsingh-ca.github.io/real-limits/api/axios.json",
+   "limits": 4
+  },
+  {
+   "id": "got",
+   "name": "got",
+   "group": "client",
+   "also_called": [
+    "node"
+   ],
+   "setup": "Retries off, otherwise defaults.",
+   "url": "https://navjotsingh-ca.github.io/real-limits/got/",
+   "api": "https://navjotsingh-ca.github.io/real-limits/api/got.json",
+   "limits": 4
+  },
+  {
+   "id": "node-fetch",
+   "name": "node-fetch (npm)",
+   "group": "client",
+   "also_called": [
+    "fetch"
+   ],
+   "setup": "No options.",
+   "url": "https://navjotsingh-ca.github.io/real-limits/node-fetch/",
+   "api": "https://navjotsingh-ca.github.io/real-limits/api/node-fetch.json",
+   "limits": 4
+  },
+  {
+   "id": "superagent",
+   "name": "superagent",
+   "group": "client",
+   "also_called": [
+    "node"
+   ],
+   "setup": "No options.",
+   "url": "https://navjotsingh-ca.github.io/real-limits/superagent/",
+   "api": "https://navjotsingh-ca.github.io/real-limits/api/superagent.json",
+   "limits": 4
+  },
+  {
+   "id": "requests",
+   "name": "requests",
+   "group": "client",
+   "also_called": [
+    "python"
+   ],
+   "setup": "requests.get(url).",
+   "url": "https://navjotsingh-ca.github.io/real-limits/requests/",
+   "api": "https://navjotsingh-ca.github.io/real-limits/api/requests.json",
+   "limits": 4
+  },
+  {
+   "id": "httpx",
+   "name": "httpx",
+   "group": "client",
+   "also_called": [
+    "python"
+   ],
+   "setup": "httpx.get(url, follow_redirects=True).",
+   "url": "https://navjotsingh-ca.github.io/real-limits/httpx/",
+   "api": "https://navjotsingh-ca.github.io/real-limits/api/httpx.json",
+   "limits": 4
+  },
+  {
+   "id": "urllib3",
+   "name": "urllib3",
+   "group": "client",
+   "also_called": [
+    "python"
+   ],
+   "setup": "urllib3.request('GET', url).",
+   "url": "https://navjotsingh-ca.github.io/real-limits/urllib3/",
+   "api": "https://navjotsingh-ca.github.io/real-limits/api/urllib3.json",
+   "limits": 4
+  },
+  {
+   "id": "aiohttp-client",
+   "name": "aiohttp (client)",
+   "group": "client",
+   "also_called": [
+    "python",
+    "aiohttp"
+   ],
+   "setup": "A plain ClientSession.",
+   "url": "https://navjotsingh-ca.github.io/real-limits/aiohttp-client/",
+   "api": "https://navjotsingh-ca.github.io/real-limits/api/aiohttp-client.json",
+   "limits": 4
+  },
+  {
+   "id": "go-http-get",
+   "name": "http.Get in Go",
+   "group": "client",
+   "also_called": [
+    "golang",
+    "go"
+   ],
+   "setup": "The default client.",
+   "url": "https://navjotsingh-ca.github.io/real-limits/go-http-get/",
+   "api": "https://navjotsingh-ca.github.io/real-limits/api/go-http-get.json",
+   "limits": 4
+  },
+  {
+   "id": "java-httpclient",
+   "name": "HttpClient in Java",
+   "group": "client",
+   "also_called": [
+    "java"
+   ],
+   "setup": "followRedirects(NORMAL), otherwise defaults.",
+   "url": "https://navjotsingh-ca.github.io/real-limits/java-httpclient/",
+   "api": "https://navjotsingh-ca.github.io/real-limits/api/java-httpclient.json",
+   "limits": 4
+  },
+  {
+   "id": "java-urlconnection",
+   "name": "HttpURLConnection in Java",
+   "group": "client",
+   "also_called": [
+    "java"
+   ],
+   "setup": "Defaults.",
+   "url": "https://navjotsingh-ca.github.io/real-limits/java-urlconnection/",
+   "api": "https://navjotsingh-ca.github.io/real-limits/api/java-urlconnection.json",
+   "limits": 4
+  },
+  {
+   "id": "php-file-get-contents",
+   "name": "file_get_contents in PHP",
+   "group": "client",
+   "also_called": [
+    "php"
+   ],
+   "setup": "php -n, so no php.ini.",
+   "url": "https://navjotsingh-ca.github.io/real-limits/php-file-get-contents/",
+   "api": "https://navjotsingh-ca.github.io/real-limits/api/php-file-get-contents.json",
+   "limits": 4
+  },
+  {
+   "id": "linux",
+   "name": "Linux",
+   "group": "system",
+   "also_called": [
+    "kernel",
+    "ubuntu",
+    "debian"
+   ],
+   "setup": "Plain system calls on an ext4 disk.",
+   "url": "https://navjotsingh-ca.github.io/real-limits/linux/",
+   "api": "https://navjotsingh-ca.github.io/real-limits/api/linux.json",
+   "limits": 12
+  },
+  {
+   "id": "bash",
+   "name": "Bash",
+   "group": "system",
+   "also_called": [
+    "shell"
+   ],
+   "setup": "bash -c 'exit N'.",
+   "url": "https://navjotsingh-ca.github.io/real-limits/bash/",
+   "api": "https://navjotsingh-ca.github.io/real-limits/api/bash.json",
+   "limits": 1
+  },
+  {
+   "id": "dash",
+   "name": "dash (sh on Debian and Ubuntu)",
+   "group": "system",
+   "also_called": [
+    "sh",
+    "shell"
+   ],
+   "setup": "sh -c 'exit N'.",
+   "url": "https://navjotsingh-ca.github.io/real-limits/dash/",
+   "api": "https://navjotsingh-ca.github.io/real-limits/api/dash.json",
+   "limits": 1
+  },
+  {
+   "id": "zsh",
+   "name": "Zsh",
+   "group": "system",
+   "also_called": [
+    "shell"
+   ],
+   "setup": "zsh -c 'exit N'.",
+   "url": "https://navjotsingh-ca.github.io/real-limits/zsh/",
+   "api": "https://navjotsingh-ca.github.io/real-limits/api/zsh.json",
+   "limits": 1
+  },
+  {
+   "id": "mawk",
+   "name": "mawk (awk on Debian and Ubuntu)",
+   "group": "system",
+   "also_called": [
+    "awk"
+   ],
+   "setup": "No options.",
+   "url": "https://navjotsingh-ca.github.io/real-limits/mawk/",
+   "api": "https://navjotsingh-ca.github.io/real-limits/api/mawk.json",
+   "limits": 1
+  },
+  {
+   "id": "git",
+   "name": "Git",
+   "group": "system",
+   "also_called": [],
+   "setup": "A new repository on ext4.",
+   "url": "https://navjotsingh-ca.github.io/real-limits/git/",
+   "api": "https://navjotsingh-ca.github.io/real-limits/api/git.json",
+   "limits": 1
+  },
+  {
+   "id": "openssl",
+   "name": "OpenSSL",
+   "group": "system",
+   "also_called": [
+    "ssl",
+    "tls",
+    "certificate"
+   ],
+   "setup": "openssl req -x509.",
+   "url": "https://navjotsingh-ca.github.io/real-limits/openssl/",
+   "api": "https://navjotsingh-ca.github.io/real-limits/api/openssl.json",
+   "limits": 1
+  },
+  {
+   "id": "dns",
+   "name": "DNS names",
+   "group": "system",
+   "also_called": [
+    "domain",
+    "subdomain",
+    "dig"
+   ],
+   "setup": "As checked by dig before it sends anything.",
+   "url": "https://navjotsingh-ca.github.io/real-limits/dns/",
+   "api": "https://navjotsingh-ca.github.io/real-limits/api/dns.json",
+   "limits": 2
+  },
+  {
+   "id": "npm",
+   "name": "npm",
+   "group": "system",
+   "also_called": [],
+   "setup": "npm's own package name check.",
+   "url": "https://navjotsingh-ca.github.io/real-limits/npm/",
+   "api": "https://navjotsingh-ca.github.io/real-limits/api/npm.json",
+   "limits": 1
+  },
+  {
+   "id": "sshd",
+   "name": "OpenSSH server",
+   "group": "system",
+   "also_called": [
+    "ssh",
+    "openssh"
+   ],
+   "setup": "sshd with an empty config.",
+   "url": "https://navjotsingh-ca.github.io/real-limits/sshd/",
+   "api": "https://navjotsingh-ca.github.io/real-limits/api/sshd.json",
+   "limits": 1
+  }
+ ]
+}

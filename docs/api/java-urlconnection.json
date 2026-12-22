@@ -1,0 +1,143 @@
+{
+ "meta": {
+  "name": "Real Limits",
+  "about": "The limits software really has by default, found by running it until it breaks.",
+  "website": "https://navjotsingh-ca.github.io/real-limits",
+  "source": "https://github.com/NavjotSingh-ca/real-limits",
+  "license": "CC0-1.0 (data), MIT (code)",
+  "measured_on": "2026-12-21",
+  "limits": 692,
+  "measurements": 912,
+  "programs": 101,
+  "how_to_read": "max is the largest value that worked in the version named. The next larger whole value failed; what_happens says how. max null means nothing failed up to tested_to. silent true means there was no error, so data is lost or changed without warning. fix was tested: it made tested_with work."
+ },
+ "program": {
+  "id": "java-urlconnection",
+  "name": "HttpURLConnection in Java",
+  "group": "client",
+  "also_called": [
+   "java"
+  ],
+  "setup": "Defaults.",
+  "url": "https://navjotsingh-ca.github.io/real-limits/java-urlconnection/"
+ },
+ "limits": [
+  {
+   "id": "java-urlconnection.response-header-size",
+   "program": "java-urlconnection",
+   "program_name": "HttpURLConnection in Java",
+   "group": "client",
+   "limit": "response-header-size",
+   "title": "Largest response header",
+   "counts": "Characters in one header of the answer.",
+   "unit": "characters",
+   "version": "27.0.1.1",
+   "max": 393083,
+   "silent": false,
+   "what_happens": "java.net.ProtocolException: Header size too big: 393217 > 393216.",
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "27.0.1.1",
+     "source": "conda-forge",
+     "max": 393083,
+     "past_it": {
+      "kind": "error",
+      "what_happens": "java.net.ProtocolException: Header size too big: 393217 > 393216."
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "upstream sent too big header 502 bad gateway set-cookie large response header overflow",
+   "url": "https://navjotsingh-ca.github.io/real-limits/java-urlconnection/#response-header-size",
+   "summary": "HttpURLConnection in Java 27.0.1.1: largest response header: 393,083 characters (about 383.9 KB). Past that: java.net.ProtocolException: Header size too big: 393217 > 393216."
+  },
+  {
+   "id": "java-urlconnection.response-header-count",
+   "program": "java-urlconnection",
+   "program_name": "HttpURLConnection in Java",
+   "group": "client",
+   "limit": "response-header-count",
+   "title": "Number of response headers",
+   "counts": "Header lines in one answer.",
+   "unit": "headers",
+   "version": "27.0.1.1",
+   "max": 9856,
+   "silent": false,
+   "what_happens": "java.net.ProtocolException: Header size too big: 393217 > 393216.",
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "27.0.1.1",
+     "source": "conda-forge",
+     "max": 9856,
+     "past_it": {
+      "kind": "error",
+      "what_happens": "java.net.ProtocolException: Header size too big: 393217 > 393216."
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "too many response headers",
+   "url": "https://navjotsingh-ca.github.io/real-limits/java-urlconnection/#response-header-count",
+   "summary": "HttpURLConnection in Java 27.0.1.1: number of response headers: 9,856 headers. Past that: java.net.ProtocolException: Header size too big: 393217 > 393216."
+  },
+  {
+   "id": "java-urlconnection.redirects",
+   "program": "java-urlconnection",
+   "program_name": "HttpURLConnection in Java",
+   "group": "client",
+   "limit": "redirects",
+   "title": "Redirects followed",
+   "counts": "Redirects in a row that still end in a normal answer.",
+   "unit": "redirects",
+   "version": "27.0.1.1",
+   "max": 19,
+   "silent": false,
+   "what_happens": "java.net.ProtocolException: Server redirected too many times (20)",
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "27.0.1.1",
+     "source": "conda-forge",
+     "max": 19,
+     "past_it": {
+      "kind": "error",
+      "what_happens": "java.net.ProtocolException: Server redirected too many times (20)"
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "too many redirects max redirects",
+   "url": "https://navjotsingh-ca.github.io/real-limits/java-urlconnection/#redirects",
+   "summary": "HttpURLConnection in Java 27.0.1.1: redirects followed: 19 redirects. Past that: java.net.ProtocolException: Server redirected too many times (20)"
+  },
+  {
+   "id": "java-urlconnection.wait-for-response",
+   "program": "java-urlconnection",
+   "program_name": "HttpURLConnection in Java",
+   "group": "client",
+   "limit": "wait-for-response",
+   "title": "Wait for a response",
+   "counts": "Seconds the client waits for a server that accepted the request but has not answered.",
+   "unit": "seconds",
+   "version": "27.0.1.1",
+   "max": null,
+   "silent": false,
+   "tested_to": 400,
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "27.0.1.1",
+     "source": "conda-forge",
+     "max": null,
+     "tested_to": 400,
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "default timeout request hangs forever",
+   "url": "https://navjotsingh-ca.github.io/real-limits/java-urlconnection/#wait-for-response",
+   "summary": "HttpURLConnection in Java 27.0.1.1: no limit found for \"wait for a response\", tested up to 400 seconds."
+  }
+ ]
+}

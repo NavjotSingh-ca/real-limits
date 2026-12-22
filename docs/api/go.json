@@ -1,0 +1,358 @@
+{
+ "meta": {
+  "name": "Real Limits",
+  "about": "The limits software really has by default, found by running it until it breaks.",
+  "website": "https://navjotsingh-ca.github.io/real-limits",
+  "source": "https://github.com/NavjotSingh-ca/real-limits",
+  "license": "CC0-1.0 (data), MIT (code)",
+  "measured_on": "2026-12-21",
+  "limits": 692,
+  "measurements": 912,
+  "programs": 101,
+  "how_to_read": "max is the largest value that worked in the version named. The next larger whole value failed; what_happens says how. max null means nothing failed up to tested_to. silent true means there was no error, so data is lost or changed without warning. fix was tested: it made tested_with work."
+ },
+ "program": {
+  "id": "go",
+  "name": "Go",
+  "group": "app",
+  "also_called": [
+   "golang"
+  ],
+  "setup": "net/http's ListenAndServe and the standard library.",
+  "url": "https://navjotsingh-ca.github.io/real-limits/go/"
+ },
+ "limits": [
+  {
+   "id": "go.url-length",
+   "program": "go",
+   "program_name": "Go",
+   "group": "app",
+   "limit": "url-length",
+   "title": "Longest URL",
+   "counts": "Characters after the host name: path and query together, in one GET request.",
+   "unit": "characters",
+   "version": "1.27.5",
+   "max": 1052638,
+   "silent": false,
+   "what_happens": "HTTP 431 Request Header Fields Too Large.",
+   "setting": "Server.MaxHeaderBytes (1 MB)",
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "1.27.5",
+     "source": "conda-forge",
+     "max": 1052638,
+     "past_it": {
+      "kind": "error",
+      "what_happens": "HTTP 431 Request Header Fields Too Large."
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "max url length uri too long 414 request line query string",
+   "url": "https://navjotsingh-ca.github.io/real-limits/go/#url-length",
+   "summary": "Go 1.27.5: longest URL: 1,052,638 characters (1 MB). Past that: HTTP 431 Request Header Fields Too Large."
+  },
+  {
+   "id": "go.header-size",
+   "program": "go",
+   "program_name": "Go",
+   "group": "app",
+   "limit": "header-size",
+   "title": "Largest single request header",
+   "counts": "Characters in one header's value (a cookie or token, for example). The whole request had only the usual few headers besides this.",
+   "unit": "characters",
+   "version": "1.27.5",
+   "max": 1052627,
+   "silent": false,
+   "what_happens": "HTTP 431 Request Header Fields Too Large.",
+   "setting": "Server.MaxHeaderBytes (1 MB)",
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "1.27.5",
+     "source": "conda-forge",
+     "max": 1052627,
+     "past_it": {
+      "kind": "error",
+      "what_happens": "HTTP 431 Request Header Fields Too Large."
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "max header size cookie too large 431 400 bad request authorization jwt token",
+   "url": "https://navjotsingh-ca.github.io/real-limits/go/#header-size",
+   "summary": "Go 1.27.5: largest single request header: 1,052,627 characters (1 MB). Past that: HTTP 431 Request Header Fields Too Large."
+  },
+  {
+   "id": "go.headers-total",
+   "program": "go",
+   "program_name": "Go",
+   "group": "app",
+   "limit": "headers-total",
+   "title": "All request headers together",
+   "counts": "Bytes in all header lines, names and line endings included, sent as lines of up to 4,000 bytes.",
+   "unit": "bytes",
+   "version": "1.27.5",
+   "max": 1052654,
+   "silent": false,
+   "what_happens": "HTTP 431 Request Header Fields Too Large.",
+   "setting": "Server.MaxHeaderBytes (1 MB)",
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "1.27.5",
+     "source": "conda-forge",
+     "max": 1052654,
+     "past_it": {
+      "kind": "error",
+      "what_happens": "HTTP 431 Request Header Fields Too Large."
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "total header size limit 431 request header fields too large",
+   "url": "https://navjotsingh-ca.github.io/real-limits/go/#headers-total",
+   "summary": "Go 1.27.5: all request headers together: 1,052,654 bytes (1 MB). Past that: HTTP 431 Request Header Fields Too Large."
+  },
+  {
+   "id": "go.header-count",
+   "program": "go",
+   "program_name": "Go",
+   "group": "app",
+   "limit": "header-count",
+   "title": "Number of request headers",
+   "counts": "Header lines in one request, Host included.",
+   "unit": "headers",
+   "version": "1.27.5",
+   "max": 500,
+   "silent": false,
+   "what_happens": "HTTP 431 Request Header Fields Too Large.",
+   "note": "Programs built with this Go version refuse more than 500 headers. Traefik and new Caddy versions show the same number.",
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "1.27.5",
+     "source": "conda-forge",
+     "max": 500,
+     "past_it": {
+      "kind": "error",
+      "what_happens": "HTTP 431 Request Header Fields Too Large."
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "max number of headers too many headers",
+   "url": "https://navjotsingh-ca.github.io/real-limits/go/#header-count",
+   "summary": "Go 1.27.5: number of request headers: 500 headers. Past that: HTTP 431 Request Header Fields Too Large."
+  },
+  {
+   "id": "go.body-size",
+   "program": "go",
+   "program_name": "Go",
+   "group": "app",
+   "limit": "body-size",
+   "title": "Largest request body",
+   "counts": "Bytes in one POST body.",
+   "unit": "bytes",
+   "version": "1.27.5",
+   "max": null,
+   "silent": false,
+   "tested_to": 2147483648,
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "1.27.5",
+     "source": "conda-forge",
+     "max": null,
+     "tested_to": 2147483648,
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "max upload size body too large 413 payload too large file upload",
+   "url": "https://navjotsingh-ca.github.io/real-limits/go/#body-size",
+   "summary": "Go 1.27.5: no limit found for \"largest request body\", tested up to 2,147,483,648 bytes."
+  },
+  {
+   "id": "go.keepalive-idle",
+   "program": "go",
+   "program_name": "Go",
+   "group": "app",
+   "limit": "keepalive-idle",
+   "title": "Idle time before a connection is closed",
+   "counts": "Seconds an open connection may sit unused after a request.",
+   "unit": "seconds",
+   "version": "1.27.5",
+   "max": null,
+   "silent": false,
+   "tested_to": 400,
+   "setting": "Server.IdleTimeout (none)",
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "1.27.5",
+     "source": "conda-forge",
+     "max": null,
+     "tested_to": 400,
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "keep-alive timeout idle connection reset 502 econnreset",
+   "url": "https://navjotsingh-ca.github.io/real-limits/go/#keepalive-idle",
+   "summary": "Go 1.27.5: no limit found for \"idle time before a connection is closed\", tested up to 400 seconds."
+  },
+  {
+   "id": "go.slow-request-headers",
+   "program": "go",
+   "program_name": "Go",
+   "group": "app",
+   "limit": "slow-request-headers",
+   "title": "Time allowed to finish sending headers",
+   "counts": "Seconds from connecting until the server gives up on headers that never finish.",
+   "unit": "seconds",
+   "version": "1.27.5",
+   "max": null,
+   "silent": false,
+   "tested_to": 400,
+   "setting": "Server.ReadHeaderTimeout (none)",
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "1.27.5",
+     "source": "conda-forge",
+     "max": null,
+     "tested_to": 400,
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "slowloris header timeout 408 request timeout",
+   "url": "https://navjotsingh-ca.github.io/real-limits/go/#slow-request-headers",
+   "summary": "Go 1.27.5: no limit found for \"time allowed to finish sending headers\", tested up to 400 seconds."
+  },
+  {
+   "id": "go.requests-per-connection",
+   "program": "go",
+   "program_name": "Go",
+   "group": "app",
+   "limit": "requests-per-connection",
+   "title": "Requests per connection",
+   "counts": "Requests one connection gets before the server closes it.",
+   "unit": "requests",
+   "version": "1.27.5",
+   "max": null,
+   "silent": false,
+   "tested_to": 5000,
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "1.27.5",
+     "source": "conda-forge",
+     "max": null,
+     "tested_to": 5000,
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "keepalive_requests max keep alive requests",
+   "url": "https://navjotsingh-ca.github.io/real-limits/go/#requests-per-connection",
+   "summary": "Go 1.27.5: no limit found for \"requests per connection\", tested up to 5,000 requests."
+  },
+  {
+   "id": "go.form-body-size",
+   "program": "go",
+   "program_name": "Go",
+   "group": "app",
+   "limit": "form-body-size",
+   "title": "Largest form body (urlencoded)",
+   "counts": "Bytes in the whole form body.",
+   "unit": "bytes",
+   "version": "1.27.5",
+   "max": 10485760,
+   "silent": true,
+   "what_happens": "No error. r.FormValue() returns an empty string.",
+   "setting": "a fixed 10 MB cap in ParseForm, unless you use http.MaxBytesReader",
+   "note": "FormValue() ignores the error. Call r.ParseForm() yourself and check what it returns.",
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "1.27.5",
+     "source": "conda-forge",
+     "max": 10485760,
+     "past_it": {
+      "kind": "silent",
+      "what_happens": "No error. r.FormValue() returns an empty string."
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "form post too large empty parameters",
+   "url": "https://navjotsingh-ca.github.io/real-limits/go/#form-body-size",
+   "summary": "Go 1.27.5: largest form body (urlencoded): 10,485,760 bytes (10 MB). Past that: No error. r.FormValue() returns an empty string."
+  },
+  {
+   "id": "go.json-nesting",
+   "program": "go",
+   "program_name": "Go",
+   "group": "app",
+   "limit": "json-nesting",
+   "title": "JSON nesting",
+   "counts": "Arrays inside each other, with one number in the innermost.",
+   "unit": "levels",
+   "version": "1.27.5",
+   "max": 10000,
+   "silent": false,
+   "what_happens": "exceeded max depth.",
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "1.27.5",
+     "source": "conda-forge",
+     "max": 10000,
+     "past_it": {
+      "kind": "error",
+      "what_happens": "exceeded max depth."
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "json too deep nesting depth",
+   "url": "https://navjotsingh-ca.github.io/real-limits/go/#json-nesting",
+   "summary": "Go 1.27.5: JSON nesting: 10,000 levels. Past that: exceeded max depth."
+  },
+  {
+   "id": "go.scanner-line-bytes",
+   "program": "go",
+   "program_name": "Go",
+   "group": "app",
+   "limit": "scanner-line-bytes",
+   "title": "bufio.Scanner line",
+   "counts": "Bytes in one line.",
+   "unit": "bytes",
+   "version": "1.27.5",
+   "max": 65535,
+   "silent": true,
+   "what_happens": "No error. Scan() returns false. The reason is only in s.Err(): bufio.Scanner: token too long.",
+   "setting": "bufio.MaxScanTokenSize (64 * 1024)",
+   "fix": {
+    "code": "scanner.Buffer(nil, 10*1024*1024)  // before the first Scan()",
+    "language": "go",
+    "tested_with": 5242880
+   },
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "1.27.5",
+     "source": "conda-forge",
+     "max": 65535,
+     "past_it": {
+      "kind": "silent",
+      "what_happens": "No error. Scan() returns false. The reason is only in s.Err(): bufio.Scanner: token too long."
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "bufio.scanner token too long 65536",
+   "url": "https://navjotsingh-ca.github.io/real-limits/go/#scanner-line-bytes",
+   "summary": "Go 1.27.5: bufio.Scanner line: 65,535 bytes (64 KB). Past that: No error. Scan() returns false. The reason is only in s.Err(): bufio.Scanner: token too long."
+  }
+ ]
+}

@@ -1,0 +1,281 @@
+{
+ "meta": {
+  "name": "Real Limits",
+  "about": "The limits software really has by default, found by running it until it breaks.",
+  "website": "https://navjotsingh-ca.github.io/real-limits",
+  "source": "https://github.com/NavjotSingh-ca/real-limits",
+  "license": "CC0-1.0 (data), MIT (code)",
+  "measured_on": "2026-12-21",
+  "limits": 692,
+  "measurements": 912,
+  "programs": 101,
+  "how_to_read": "max is the largest value that worked in the version named. The next larger whole value failed; what_happens says how. max null means nothing failed up to tested_to. silent true means there was no error, so data is lost or changed without warning. fix was tested: it made tested_with work."
+ },
+ "program": {
+  "id": "gunicorn",
+  "name": "Gunicorn",
+  "group": "app",
+  "also_called": [],
+  "setup": "Default sync workers.",
+  "url": "https://navjotsingh-ca.github.io/real-limits/gunicorn/"
+ },
+ "limits": [
+  {
+   "id": "gunicorn.url-length",
+   "program": "gunicorn",
+   "program_name": "Gunicorn",
+   "group": "app",
+   "limit": "url-length",
+   "title": "Longest URL",
+   "counts": "Characters after the host name: path and query together, in one GET request.",
+   "unit": "characters",
+   "version": "27.0.1",
+   "max": 4081,
+   "silent": false,
+   "what_happens": "HTTP 414 URI Too Long.",
+   "setting": "--limit-request-line (4094)",
+   "fix": {
+    "code": "gunicorn --limit-request-line 0 app:app  # 0 means no limit",
+    "language": "sh",
+    "tested_with": 60000
+   },
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "27.0.1",
+     "source": "PyPI",
+     "max": 4081,
+     "past_it": {
+      "kind": "error",
+      "what_happens": "HTTP 414 URI Too Long."
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "max url length uri too long 414 request line query string Request Line is too large",
+   "url": "https://navjotsingh-ca.github.io/real-limits/gunicorn/#url-length",
+   "summary": "Gunicorn 27.0.1: longest URL: 4,081 characters. Past that: HTTP 414 URI Too Long."
+  },
+  {
+   "id": "gunicorn.header-size",
+   "program": "gunicorn",
+   "program_name": "Gunicorn",
+   "group": "app",
+   "limit": "header-size",
+   "title": "Largest single request header",
+   "counts": "Characters in one header's value (a cookie or token, for example). The whole request had only the usual few headers besides this.",
+   "unit": "characters",
+   "version": "27.0.1",
+   "max": 8180,
+   "silent": false,
+   "what_happens": "HTTP 431 Request Header Fields Too Large.",
+   "setting": "--limit-request-field_size (8190)",
+   "fix": {
+    "code": "gunicorn --limit-request-field_size 65536 app:app",
+    "language": "sh",
+    "tested_with": 60000
+   },
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "27.0.1",
+     "source": "PyPI",
+     "max": 8180,
+     "past_it": {
+      "kind": "error",
+      "what_happens": "HTTP 431 Request Header Fields Too Large."
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "max header size cookie too large 431 400 bad request authorization jwt token Error parsing headers limit request headers fields size",
+   "url": "https://navjotsingh-ca.github.io/real-limits/gunicorn/#header-size",
+   "summary": "Gunicorn 27.0.1: largest single request header: 8,180 characters. Past that: HTTP 431 Request Header Fields Too Large."
+  },
+  {
+   "id": "gunicorn.headers-total",
+   "program": "gunicorn",
+   "program_name": "Gunicorn",
+   "group": "app",
+   "limit": "headers-total",
+   "title": "All request headers together",
+   "counts": "Bytes in all header lines, names and line endings included, sent as lines of up to 4,000 bytes.",
+   "unit": "bytes",
+   "version": "27.0.1",
+   "max": 396017,
+   "silent": false,
+   "what_happens": "HTTP 431 Request Header Fields Too Large.",
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "27.0.1",
+     "source": "PyPI",
+     "max": 396017,
+     "past_it": {
+      "kind": "error",
+      "what_happens": "HTTP 431 Request Header Fields Too Large."
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "total header size limit 431 request header fields too large",
+   "url": "https://navjotsingh-ca.github.io/real-limits/gunicorn/#headers-total",
+   "summary": "Gunicorn 27.0.1: all request headers together: 396,017 bytes (about 386.7 KB). Past that: HTTP 431 Request Header Fields Too Large."
+  },
+  {
+   "id": "gunicorn.header-count",
+   "program": "gunicorn",
+   "program_name": "Gunicorn",
+   "group": "app",
+   "limit": "header-count",
+   "title": "Number of request headers",
+   "counts": "Header lines in one request, Host included.",
+   "unit": "headers",
+   "version": "27.0.1",
+   "max": 100,
+   "silent": false,
+   "what_happens": "HTTP 431 Request Header Fields Too Large.",
+   "setting": "--limit-request-fields (100)",
+   "fix": {
+    "code": "gunicorn --limit-request-fields 1000 app:app",
+    "language": "sh",
+    "tested_with": 500
+   },
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "27.0.1",
+     "source": "PyPI",
+     "max": 100,
+     "past_it": {
+      "kind": "error",
+      "what_happens": "HTTP 431 Request Header Fields Too Large."
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "max number of headers too many headers",
+   "url": "https://navjotsingh-ca.github.io/real-limits/gunicorn/#header-count",
+   "summary": "Gunicorn 27.0.1: number of request headers: 100 headers. Past that: HTTP 431 Request Header Fields Too Large."
+  },
+  {
+   "id": "gunicorn.body-size",
+   "program": "gunicorn",
+   "program_name": "Gunicorn",
+   "group": "app",
+   "limit": "body-size",
+   "title": "Largest request body",
+   "counts": "Bytes in one POST body.",
+   "unit": "bytes",
+   "version": "27.0.1",
+   "max": null,
+   "silent": false,
+   "tested_to": 2147483648,
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "27.0.1",
+     "source": "PyPI",
+     "max": null,
+     "tested_to": 2147483648,
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "max upload size body too large 413 payload too large file upload",
+   "url": "https://navjotsingh-ca.github.io/real-limits/gunicorn/#body-size",
+   "summary": "Gunicorn 27.0.1: no limit found for \"largest request body\", tested up to 2,147,483,648 bytes."
+  },
+  {
+   "id": "gunicorn.keepalive-idle",
+   "program": "gunicorn",
+   "program_name": "Gunicorn",
+   "group": "app",
+   "limit": "keepalive-idle",
+   "title": "Idle time before a connection is closed",
+   "counts": "Seconds an open connection may sit unused after a request.",
+   "unit": "seconds",
+   "version": "27.0.1",
+   "max": 0,
+   "silent": false,
+   "what_happens": "The connection is closed.",
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "27.0.1",
+     "source": "PyPI",
+     "max": 0,
+     "past_it": {
+      "kind": "disconnect",
+      "what_happens": "The connection is closed."
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "keep-alive timeout idle connection reset 502 econnreset",
+   "url": "https://navjotsingh-ca.github.io/real-limits/gunicorn/#keepalive-idle",
+   "summary": "Gunicorn 27.0.1: idle time before a connection is closed: less than 1 second. Past that: The connection is closed."
+  },
+  {
+   "id": "gunicorn.slow-request-headers",
+   "program": "gunicorn",
+   "program_name": "Gunicorn",
+   "group": "app",
+   "limit": "slow-request-headers",
+   "title": "Time allowed to finish sending headers",
+   "counts": "Seconds from connecting until the server gives up on headers that never finish.",
+   "unit": "seconds",
+   "version": "27.0.1",
+   "max": 31,
+   "silent": false,
+   "what_happens": "HTTP/1.1 500 Internal Server Error.",
+   "setting": "--timeout (30), which kills the whole worker",
+   "note": "One client that never finishes its headers blocks a whole sync worker until it is killed. Put a buffering proxy such as nginx in front.",
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "27.0.1",
+     "source": "PyPI",
+     "max": 31,
+     "past_it": {
+      "kind": "timeout",
+      "what_happens": "HTTP/1.1 500 Internal Server Error."
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "slowloris header timeout 408 request timeout WORKER TIMEOUT critical",
+   "url": "https://navjotsingh-ca.github.io/real-limits/gunicorn/#slow-request-headers",
+   "summary": "Gunicorn 27.0.1: time allowed to finish sending headers: about 31 seconds. Past that: HTTP/1.1 500 Internal Server Error."
+  },
+  {
+   "id": "gunicorn.requests-per-connection",
+   "program": "gunicorn",
+   "program_name": "Gunicorn",
+   "group": "app",
+   "limit": "requests-per-connection",
+   "title": "Requests per connection",
+   "counts": "Requests one connection gets before the server closes it.",
+   "unit": "requests",
+   "version": "27.0.1",
+   "max": 1,
+   "silent": false,
+   "what_happens": "The connection is closed after the answer.",
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "27.0.1",
+     "source": "PyPI",
+     "max": 1,
+     "past_it": {
+      "kind": "disconnect",
+      "what_happens": "The connection is closed after the answer."
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "keepalive_requests max keep alive requests",
+   "url": "https://navjotsingh-ca.github.io/real-limits/gunicorn/#requests-per-connection",
+   "summary": "Gunicorn 27.0.1: requests per connection: 1 request. Past that: The connection is closed after the answer."
+  }
+ ]
+}

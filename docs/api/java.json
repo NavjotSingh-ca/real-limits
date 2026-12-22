@@ -1,0 +1,206 @@
+{
+ "meta": {
+  "name": "Real Limits",
+  "about": "The limits software really has by default, found by running it until it breaks.",
+  "website": "https://navjotsingh-ca.github.io/real-limits",
+  "source": "https://github.com/NavjotSingh-ca/real-limits",
+  "license": "CC0-1.0 (data), MIT (code)",
+  "measured_on": "2026-12-21",
+  "limits": 692,
+  "measurements": 912,
+  "programs": 101,
+  "how_to_read": "max is the largest value that worked in the version named. The next larger whole value failed; what_happens says how. max null means nothing failed up to tested_to. silent true means there was no error, so data is lost or changed without warning. fix was tested: it made tested_with work."
+ },
+ "program": {
+  "id": "java",
+  "name": "Java (javac)",
+  "group": "language",
+  "also_called": [],
+  "setup": "Small generated classes compiled with javac.",
+  "url": "https://navjotsingh-ca.github.io/real-limits/java/"
+ },
+ "limits": [
+  {
+   "id": "java.array-dimensions",
+   "program": "java",
+   "program_name": "Java (javac)",
+   "group": "language",
+   "limit": "array-dimensions",
+   "title": "Array dimensions",
+   "counts": "Pairs of [] in one type.",
+   "unit": "dimensions",
+   "version": "27.0.1.1",
+   "max": 255,
+   "silent": false,
+   "what_happens": "array type has too many dimensions.",
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "27.0.1.1",
+     "source": "conda-forge",
+     "max": 255,
+     "past_it": {
+      "kind": "error",
+      "what_happens": "array type has too many dimensions."
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "array type has too many dimensions 255",
+   "url": "https://navjotsingh-ca.github.io/real-limits/java/#array-dimensions",
+   "summary": "Java (javac) 27.0.1.1: array dimensions: 255 dimensions. Past that: array type has too many dimensions."
+  },
+  {
+   "id": "java.string-literal-bytes",
+   "program": "java",
+   "program_name": "Java (javac)",
+   "group": "language",
+   "limit": "string-literal-bytes",
+   "title": "Longest string literal",
+   "counts": "Bytes in one constant.",
+   "unit": "bytes",
+   "version": "27.0.1.1",
+   "max": 65534,
+   "silent": false,
+   "what_happens": "constant string too long.",
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "27.0.1.1",
+     "source": "conda-forge",
+     "max": 65534,
+     "past_it": {
+      "kind": "error",
+      "what_happens": "constant string too long."
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "constant string too long constant string too long",
+   "url": "https://navjotsingh-ca.github.io/real-limits/java/#string-literal-bytes",
+   "summary": "Java (javac) 27.0.1.1: longest string literal: 65,534 bytes (64 KB). Past that: constant string too long."
+  },
+  {
+   "id": "java.method-parameters",
+   "program": "java",
+   "program_name": "Java (javac)",
+   "group": "language",
+   "limit": "method-parameters",
+   "title": "Method parameters",
+   "counts": "int parameters of a static method.",
+   "unit": "parameters",
+   "version": "27.0.1.1",
+   "max": 255,
+   "silent": false,
+   "what_happens": "too many parameters.",
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "27.0.1.1",
+     "source": "conda-forge",
+     "max": 255,
+     "past_it": {
+      "kind": "error",
+      "what_happens": "too many parameters."
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "too many parameters 255",
+   "url": "https://navjotsingh-ca.github.io/real-limits/java/#method-parameters",
+   "summary": "Java (javac) 27.0.1.1: method parameters: 255 parameters. Past that: too many parameters."
+  },
+  {
+   "id": "java.array-literal-ints",
+   "program": "java",
+   "program_name": "Java (javac)",
+   "group": "language",
+   "limit": "array-literal-ints",
+   "title": "Items in an int array literal",
+   "counts": "Numbers in one static int[] = {…}.",
+   "unit": "items",
+   "version": "27.0.1.1",
+   "max": 10943,
+   "silent": false,
+   "what_happens": "code too large.",
+   "note": "A method may be 64 KB of bytecode, and each number costs a few bytes. Bigger numbers mean fewer items.",
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "27.0.1.1",
+     "source": "conda-forge",
+     "max": 10943,
+     "past_it": {
+      "kind": "error",
+      "what_happens": "code too large."
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "code too large static initializer 64kb code too large",
+   "url": "https://navjotsingh-ca.github.io/real-limits/java/#array-literal-ints",
+   "summary": "Java (javac) 27.0.1.1: items in an int array literal: 10,943 items. Past that: code too large."
+  },
+  {
+   "id": "java.enum-constants",
+   "program": "java",
+   "program_name": "Java (javac)",
+   "group": "language",
+   "limit": "enum-constants",
+   "title": "Enum constants",
+   "counts": "Constants with short names in one enum.",
+   "unit": "constants",
+   "version": "27.0.1.1",
+   "max": 4103,
+   "silent": false,
+   "what_happens": "code too large.",
+   "note": "The same 64 KB method limit. Longer names or constructor arguments mean fewer constants.",
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "27.0.1.1",
+     "source": "conda-forge",
+     "max": 4103,
+     "past_it": {
+      "kind": "error",
+      "what_happens": "code too large."
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "code too large enum too many constants",
+   "url": "https://navjotsingh-ca.github.io/real-limits/java/#enum-constants",
+   "summary": "Java (javac) 27.0.1.1: enum constants: 4,103 constants. Past that: code too large."
+  },
+  {
+   "id": "java.fields-per-class",
+   "program": "java",
+   "program_name": "Java (javac)",
+   "group": "language",
+   "limit": "fields-per-class",
+   "title": "Fields in a class",
+   "counts": "Static int fields with short names.",
+   "unit": "fields",
+   "version": "27.0.1.1",
+   "max": 65521,
+   "silent": false,
+   "what_happens": "too many constants.",
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "27.0.1.1",
+     "source": "conda-forge",
+     "max": 65521,
+     "past_it": {
+      "kind": "error",
+      "what_happens": "too many constants."
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "too many constants constant pool",
+   "url": "https://navjotsingh-ca.github.io/real-limits/java/#fields-per-class",
+   "summary": "Java (javac) 27.0.1.1: fields in a class: 65,521 fields. Past that: too many constants."
+  }
+ ]
+}

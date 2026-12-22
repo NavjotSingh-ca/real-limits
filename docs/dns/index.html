@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DNS names limits: real default numbers, tested</title>
+<meta name="description" content="DNS names default limits found by testing. One part of a domain name: 63 characters; Whole domain name: 253 characters">
+<link rel="canonical" href="https://navjotsingh-ca.github.io/real-limits/dns/">
+<meta property="og:title" content="DNS names limits: real default numbers, tested">
+<meta property="og:description" content="DNS names default limits found by testing. One part of a domain name: 63 characters; Whole domain name: 253 characters">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://navjotsingh-ca.github.io/real-limits/dns/">
+<meta name="theme-color" content="#ffc800">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="preload" href="../overpass.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../style.css">
+<link rel="alternate" type="text/markdown" href="https://navjotsingh-ca.github.io/real-limits/dns.md">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<header class="top small"><nav class="bar"><a href="../">Real Limits</a></nav><h1>DNS names limits</h1><p>As checked by dig before it sends anything. Tested version dig 9.18.39 on <time datetime="2026-12-21">21 December 2026</time>.</p></header><main id="main" class="program"><ul class="toc"><li><a href="#label-characters">One part of a domain name</a> <span>63 characters</span></li><li><a href="#name-characters">Whole domain name</a> <span>253 characters</span></li></ul><article id="label-characters"><h2><a href="#label-characters">One part of a domain name</a></h2>
+<div class="plate loud"><div class="ok"><strong>63</strong><span>characters</span></div><div class="over"><b>At 64</b><span>the name is not a legal name (label too long)</span></div></div>
+<p>Characters between two dots.</p>
+<details><summary>Versions tested</summary><div class="scroll"><table><tr><th>Version</th><th class="n">Limit</th><th>Installed from</th></tr><tr><td>dig 9.18.39</td><td class="n">63</td><td>Ubuntu 24.04 package (1:9.18.39-0ubuntu0.24.04.9)</td></tr></table></div></details>
+</article><article id="name-characters"><h2><a href="#name-characters">Whole domain name</a></h2>
+<div class="plate loud"><div class="ok"><strong>253</strong><span>characters</span></div><div class="over"><b>At 254</b><span>the name is not a legal name (ran out of space)</span></div></div>
+<p>Characters, dots included, without a final dot.</p>
+<details><summary>Versions tested</summary><div class="scroll"><table><tr><th>Version</th><th class="n">Limit</th><th>Installed from</th></tr><tr><td>dig 9.18.39</td><td class="n">253</td><td>Ubuntu 24.04 package (1:9.18.39-0ubuntu0.24.04.9)</td></tr></table></div></details>
+</article><p class="raw">Same data for programs: <a href="../api/dns.json">JSON</a>, <a href="../dns.md">Markdown</a></p></main>
+<footer>
+<p>Measured by running the software on Linux. Defaults change with versions, settings and hosting, so run the test yourself before you rely on a number.</p>
+<p>Built with Claude, an AI. <a href="https://github.com/NavjotSingh-ca/real-limits">Code and raw results on GitHub</a>. The data is free to use for anything (CC0).</p>
+</footer>
+</body>
+</html>

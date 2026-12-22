@@ -1,0 +1,2471 @@
+{
+ "machine": "Linux 6.18.44-fc-v3140 x86_64",
+ "results": [
+  {
+   "id": "aiohttp.body-size",
+   "version": "3.14.5",
+   "source": "pypi",
+   "max": null,
+   "tested_to": 2147483648,
+   "calls": 32,
+   "seconds": 2.8,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "aiohttp.header-count",
+   "version": "3.14.5",
+   "source": "pypi",
+   "max": 128,
+   "over": {
+    "kind": "error",
+    "detail": "HTTP 400 Too many headers received"
+   },
+   "calls": 21,
+   "seconds": 0.0,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "aiohttp.header-size",
+   "version": "3.14.5",
+   "source": "pypi",
+   "max": 8190,
+   "over": {
+    "kind": "error",
+    "detail": "HTTP 400 Got more than 8190 bytes when reading: b'aaa…"
+   },
+   "calls": 32,
+   "seconds": 0.0,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "aiohttp.headers-total",
+   "version": "3.14.5",
+   "source": "pypi",
+   "max": 508017,
+   "over": {
+    "kind": "error",
+    "detail": "HTTP 400 Too many headers received"
+   },
+   "calls": 39,
+   "seconds": 0.1,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "aiohttp.keepalive-idle",
+   "version": "3.14.5",
+   "source": "pypi",
+   "max": 75.1,
+   "over": {
+    "kind": "disconnect",
+    "detail": "connection closed with no answer"
+   },
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "aiohttp.requests-per-connection",
+   "version": "3.14.5",
+   "source": "pypi",
+   "max": null,
+   "tested_to": 5000,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "aiohttp.slow-request-headers",
+   "version": "3.14.5",
+   "source": "pypi",
+   "max": 75.0,
+   "over": {
+    "kind": "timeout",
+    "detail": "connection closed with no answer"
+   },
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "aiohttp.url-length",
+   "version": "3.14.5",
+   "source": "pypi",
+   "max": 8190,
+   "over": {
+    "kind": "error",
+    "detail": "HTTP 400 Got more than 8190 bytes when reading: bytearray(b'/aaa…"
+   },
+   "calls": 32,
+   "seconds": 0.0,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "bun.body-size",
+   "version": "1.4.5",
+   "source": "conda-forge",
+   "max": 134217728,
+   "over": {
+    "kind": "error",
+    "detail": "HTTP 413"
+   },
+   "calls": 58,
+   "seconds": 0.4,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "bun.header-count",
+   "version": "1.4.5",
+   "source": "conda-forge",
+   "max": 198,
+   "over": {
+    "kind": "error",
+    "detail": "HTTP 431"
+   },
+   "calls": 21,
+   "seconds": 0.0,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "bun.header-size",
+   "version": "1.4.5",
+   "source": "conda-forge",
+   "max": 16339,
+   "over": {
+    "kind": "error",
+    "detail": "HTTP 431"
+   },
+   "calls": 34,
+   "seconds": 0.0,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "bun.headers-total",
+   "version": "1.4.5",
+   "source": "conda-forge",
+   "max": 16366,
+   "over": {
+    "kind": "error",
+    "detail": "HTTP 431"
+   },
+   "calls": 29,
+   "seconds": 0.0,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "bun.keepalive-idle",
+   "version": "1.4.5",
+   "source": "conda-forge",
+   "max": 12.0,
+   "over": {
+    "kind": "disconnect",
+    "detail": "connection closed with no answer"
+   },
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "bun.requests-per-connection",
+   "version": "1.4.5",
+   "source": "conda-forge",
+   "max": null,
+   "tested_to": 5000,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "bun.slow-request-headers",
+   "version": "1.4.5",
+   "source": "conda-forge",
+   "max": 12.0,
+   "over": {
+    "kind": "timeout",
+    "detail": "connection closed with no answer"
+   },
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "bun.url-length",
+   "version": "1.4.5",
+   "source": "conda-forge",
+   "max": 16350,
+   "over": {
+    "kind": "error",
+    "detail": "HTTP 431"
+   },
+   "calls": 34,
+   "seconds": 0.0,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "cheroot.body-size",
+   "version": "11.1.2",
+   "source": "pypi",
+   "max": null,
+   "tested_to": 2147483648,
+   "calls": 32,
+   "seconds": 4.0,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "cheroot.header-count",
+   "version": "11.1.2",
+   "source": "pypi",
+   "max": null,
+   "tested_to": 20000,
+   "calls": 15,
+   "seconds": 0.3,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "cheroot.header-size",
+   "version": "11.1.2",
+   "source": "pypi",
+   "max": null,
+   "tested_to": 4194304,
+   "calls": 23,
+   "seconds": 0.2,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "cheroot.headers-total",
+   "version": "11.1.2",
+   "source": "pypi",
+   "max": null,
+   "tested_to": 4194304,
+   "calls": 17,
+   "seconds": 0.2,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "cheroot.keepalive-idle",
+   "version": "11.1.2",
+   "source": "pypi",
+   "max": 10.1,
+   "over": {
+    "kind": "disconnect",
+    "detail": "connection closed with no answer"
+   },
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "cheroot.requests-per-connection",
+   "version": "11.1.2",
+   "source": "pypi",
+   "max": null,
+   "tested_to": 5000,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "cheroot.slow-request-headers",
+   "version": "11.1.2",
+   "source": "pypi",
+   "max": 10.0,
+   "over": {
+    "kind": "timeout",
+    "detail": "HTTP/1.1 408 Request Timeout"
+   },
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "cheroot.url-length",
+   "version": "11.1.2",
+   "source": "pypi",
+   "max": null,
+   "tested_to": 4194304,
+   "calls": 23,
+   "seconds": 0.3,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "daphne.body-size",
+   "version": "4.2.3",
+   "source": "pypi",
+   "max": null,
+   "tested_to": 2147483648,
+   "calls": 32,
+   "seconds": 9.3,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "daphne.header-count",
+   "version": "4.2.3",
+   "source": "pypi",
+   "max": 500,
+   "over": {
+    "kind": "error",
+    "detail": "HTTP 400"
+   },
+   "calls": 23,
+   "seconds": 0.0,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "daphne.header-size",
+   "version": "4.2.3",
+   "source": "pypi",
+   "max": 16347,
+   "over": {
+    "kind": "error",
+    "detail": "HTTP 400"
+   },
+   "calls": 34,
+   "far_over": {
+    "at": 32697,
+    "kind": "disconnect",
+    "detail": "connection closed with no HTTP answer"
+   },
+   "seconds": 0.0,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "daphne.headers-total",
+   "version": "4.2.3",
+   "source": "pypi",
+   "max": 16382,
+   "over": {
+    "kind": "error",
+    "detail": "HTTP 400"
+   },
+   "calls": 29,
+   "seconds": 0.0,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "daphne.keepalive-idle",
+   "version": "4.2.3",
+   "source": "pypi",
+   "max": 60.0,
+   "over": {
+    "kind": "disconnect",
+    "detail": "connection closed with no answer"
+   },
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "daphne.requests-per-connection",
+   "version": "4.2.3",
+   "source": "pypi",
+   "max": null,
+   "tested_to": 5000,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "daphne.slow-request-headers",
+   "version": "4.2.3",
+   "source": "pypi",
+   "max": 60.0,
+   "over": {
+    "kind": "timeout",
+    "detail": "connection closed with no answer"
+   },
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "daphne.url-length",
+   "version": "4.2.3",
+   "source": "pypi",
+   "max": 16356,
+   "over": {
+    "kind": "error",
+    "detail": "HTTP 400"
+   },
+   "calls": 34,
+   "far_over": {
+    "at": 32715,
+    "kind": "disconnect",
+    "detail": "connection closed with no HTTP answer"
+   },
+   "seconds": 0.0,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "deno.body-size",
+   "version": "2.9.8",
+   "source": "conda-forge",
+   "max": null,
+   "tested_to": 2147483648,
+   "calls": 32,
+   "seconds": 4.2,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "deno.header-count",
+   "version": "2.9.8",
+   "source": "conda-forge",
+   "max": 128,
+   "over": {
+    "kind": "error",
+    "detail": "HTTP 400"
+   },
+   "calls": 21,
+   "seconds": 0.0,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "deno.header-size",
+   "version": "2.9.8",
+   "source": "conda-forge",
+   "max": 65495,
+   "over": {
+    "kind": "error",
+    "detail": "HTTP 400"
+   },
+   "calls": 38,
+   "seconds": 0.0,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "deno.headers-total",
+   "version": "2.9.8",
+   "source": "conda-forge",
+   "max": 65522,
+   "over": {
+    "kind": "error",
+    "detail": "HTTP 400"
+   },
+   "calls": 33,
+   "seconds": 0.0,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "deno.keepalive-idle",
+   "version": "2.9.8",
+   "source": "conda-forge",
+   "max": null,
+   "tested_to": 400,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "deno.requests-per-connection",
+   "version": "2.9.8",
+   "source": "conda-forge",
+   "max": null,
+   "tested_to": 5000,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "deno.slow-request-headers",
+   "version": "2.9.8",
+   "source": "conda-forge",
+   "max": null,
+   "tested_to": 400,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "deno.url-length",
+   "version": "2.9.8",
+   "source": "conda-forge",
+   "max": 65506,
+   "over": {
+    "kind": "error",
+    "detail": "HTTP 400"
+   },
+   "calls": 38,
+   "seconds": 0.0,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "go.body-size",
+   "version": "1.27.5",
+   "source": "conda-forge",
+   "max": null,
+   "tested_to": 2147483648,
+   "calls": 32,
+   "seconds": 2.4,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "go.header-count",
+   "version": "1.27.5",
+   "source": "conda-forge",
+   "max": 500,
+   "over": {
+    "kind": "error",
+    "detail": "HTTP 431 431 Request Header Fields Too Large"
+   },
+   "calls": 23,
+   "seconds": 0.0,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "go.header-size",
+   "version": "1.27.5",
+   "source": "conda-forge",
+   "max": 1052627,
+   "over": {
+    "kind": "error",
+    "detail": "HTTP 431 431 Request Header Fields Too Large"
+   },
+   "calls": 48,
+   "seconds": 0.4,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "go.headers-total",
+   "version": "1.27.5",
+   "source": "conda-forge",
+   "max": 1052654,
+   "over": {
+    "kind": "error",
+    "detail": "HTTP 431 431 Request Header Fields Too Large"
+   },
+   "calls": 41,
+   "seconds": 0.2,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "go.keepalive-idle",
+   "version": "1.27.5",
+   "source": "conda-forge",
+   "max": null,
+   "tested_to": 400,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "go.requests-per-connection",
+   "version": "1.27.5",
+   "source": "conda-forge",
+   "max": null,
+   "tested_to": 5000,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "go.slow-request-headers",
+   "version": "1.27.5",
+   "source": "conda-forge",
+   "max": null,
+   "tested_to": 400,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "go.url-length",
+   "version": "1.27.5",
+   "source": "conda-forge",
+   "max": 1052638,
+   "over": {
+    "kind": "error",
+    "detail": "HTTP 431 431 Request Header Fields Too Large"
+   },
+   "calls": 48,
+   "seconds": 0.5,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "granian.body-size",
+   "version": "2.8.10",
+   "source": "pypi",
+   "max": null,
+   "tested_to": 2147483648,
+   "calls": 32,
+   "seconds": 2.2,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "granian.header-count",
+   "version": "2.8.10",
+   "source": "pypi",
+   "max": 100,
+   "over": {
+    "kind": "error",
+    "detail": "HTTP 431"
+   },
+   "calls": 19,
+   "seconds": 0.0,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "granian.header-size",
+   "version": "2.8.10",
+   "source": "pypi",
+   "max": 524243,
+   "over": {
+    "kind": "error",
+    "detail": "HTTP 431"
+   },
+   "calls": 44,
+   "seconds": 0.0,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "granian.headers-total",
+   "version": "2.8.10",
+   "source": "pypi",
+   "max": 396017,
+   "over": {
+    "kind": "error",
+    "detail": "HTTP 431"
+   },
+   "calls": 37,
+   "seconds": 0.0,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "granian.keepalive-idle",
+   "version": "2.8.10",
+   "source": "pypi",
+   "max": 30.0,
+   "over": {
+    "kind": "disconnect",
+    "detail": "connection closed with no answer"
+   },
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "granian.requests-per-connection",
+   "version": "2.8.10",
+   "source": "pypi",
+   "max": null,
+   "tested_to": 5000,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "granian.slow-request-headers",
+   "version": "2.8.10",
+   "source": "pypi",
+   "max": 30.0,
+   "over": {
+    "kind": "timeout",
+    "detail": "connection closed with no answer"
+   },
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "granian.url-length",
+   "version": "2.8.10",
+   "source": "pypi",
+   "max": 65534,
+   "over": {
+    "kind": "error",
+    "detail": "HTTP 414"
+   },
+   "calls": 38,
+   "seconds": 0.0,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "gunicorn-gthread.body-size",
+   "version": "27.0.1",
+   "source": "pypi",
+   "max": null,
+   "tested_to": 2147483648,
+   "calls": 32,
+   "seconds": 3.9,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "gunicorn-gthread.header-count",
+   "version": "27.0.1",
+   "source": "pypi",
+   "max": 100,
+   "over": {
+    "kind": "error",
+    "detail": "HTTP 431 Request Header Fields Too Large"
+   },
+   "calls": 19,
+   "seconds": 0.0,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "gunicorn-gthread.header-size",
+   "version": "27.0.1",
+   "source": "pypi",
+   "max": 8180,
+   "over": {
+    "kind": "error",
+    "detail": "HTTP 431 Request Header Fields Too Large"
+   },
+   "calls": 32,
+   "seconds": 0.0,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "gunicorn-gthread.headers-total",
+   "version": "27.0.1",
+   "source": "pypi",
+   "max": 396017,
+   "over": {
+    "kind": "error",
+    "detail": "HTTP 431 Request Header Fields Too Large"
+   },
+   "calls": 37,
+   "seconds": 0.8,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "gunicorn-gthread.keepalive-idle",
+   "version": "27.0.1",
+   "source": "pypi",
+   "max": 2.0,
+   "over": {
+    "kind": "disconnect",
+    "detail": "connection closed with no answer"
+   },
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "gunicorn-gthread.requests-per-connection",
+   "version": "27.0.1",
+   "source": "pypi",
+   "max": null,
+   "tested_to": 5000,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "gunicorn-gthread.slow-request-headers",
+   "version": "27.0.1",
+   "source": "pypi",
+   "max": null,
+   "tested_to": 400,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "gunicorn-gthread.url-length",
+   "version": "27.0.1",
+   "source": "pypi",
+   "max": 4081,
+   "over": {
+    "kind": "error",
+    "detail": "HTTP 414 URI Too Long"
+   },
+   "calls": 30,
+   "seconds": 0.1,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "gunicorn.body-size",
+   "version": "27.0.1",
+   "source": "pypi",
+   "max": null,
+   "tested_to": 2147483648,
+   "calls": 32,
+   "seconds": 4.4,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "gunicorn.header-count",
+   "version": "27.0.1",
+   "source": "pypi",
+   "max": 100,
+   "over": {
+    "kind": "error",
+    "detail": "HTTP 431 Request Header Fields Too Large"
+   },
+   "calls": 19,
+   "seconds": 0.0,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "gunicorn.header-size",
+   "version": "27.0.1",
+   "source": "pypi",
+   "max": 8180,
+   "over": {
+    "kind": "error",
+    "detail": "HTTP 431 Request Header Fields Too Large"
+   },
+   "calls": 32,
+   "seconds": 0.0,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "gunicorn.headers-total",
+   "version": "27.0.1",
+   "source": "pypi",
+   "max": 396017,
+   "over": {
+    "kind": "error",
+    "detail": "HTTP 431 Request Header Fields Too Large"
+   },
+   "calls": 37,
+   "seconds": 0.8,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "gunicorn.keepalive-idle",
+   "version": "27.0.1",
+   "source": "pypi",
+   "max": 0.0,
+   "over": {
+    "kind": "disconnect",
+    "detail": "connection closed with no answer"
+   },
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "gunicorn.requests-per-connection",
+   "version": "27.0.1",
+   "source": "pypi",
+   "max": 1,
+   "over": {
+    "kind": "disconnect",
+    "detail": "answers with Connection: close, then closes"
+   },
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "gunicorn.slow-request-headers",
+   "version": "27.0.1",
+   "source": "pypi",
+   "max": 30.6,
+   "over": {
+    "kind": "timeout",
+    "detail": "HTTP/1.1 500 Internal Server Error"
+   },
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "gunicorn.url-length",
+   "version": "27.0.1",
+   "source": "pypi",
+   "max": 4081,
+   "over": {
+    "kind": "error",
+    "detail": "HTTP 414 URI Too Long"
+   },
+   "calls": 30,
+   "seconds": 0.0,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "hypercorn.body-size",
+   "version": "0.18.0",
+   "source": "pypi",
+   "max": null,
+   "tested_to": 2147483648,
+   "calls": 32,
+   "seconds": 3.9,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "hypercorn.header-count",
+   "version": "0.18.0",
+   "source": "pypi",
+   "max": 5551,
+   "over": {
+    "kind": "error",
+    "detail": "HTTP 431"
+   },
+   "calls": 31,
+   "seconds": 0.1,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "hypercorn.header-size",
+   "version": "0.18.0",
+   "source": "pypi",
+   "max": 65491,
+   "over": {
+    "kind": "error",
+    "detail": "HTTP 431"
+   },
+   "calls": 38,
+   "seconds": 0.0,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "hypercorn.headers-total",
+   "version": "0.18.0",
+   "source": "pypi",
+   "max": 65518,
+   "over": {
+    "kind": "error",
+    "detail": "HTTP 431"
+   },
+   "calls": 32,
+   "seconds": 0.0,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "hypercorn.keepalive-idle",
+   "version": "0.18.0",
+   "source": "pypi",
+   "max": 5.0,
+   "over": {
+    "kind": "disconnect",
+    "detail": "connection closed with no answer"
+   },
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "hypercorn.requests-per-connection",
+   "version": "0.18.0",
+   "source": "pypi",
+   "max": 1000,
+   "over": {
+    "kind": "disconnect",
+    "detail": "answers with Connection: close, then closes"
+   },
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "hypercorn.slow-request-headers",
+   "version": "0.18.0",
+   "source": "pypi",
+   "max": 5.0,
+   "over": {
+    "kind": "timeout",
+    "detail": "connection closed with no answer"
+   },
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "hypercorn.url-length",
+   "version": "0.18.0",
+   "source": "pypi",
+   "max": 65502,
+   "over": {
+    "kind": "error",
+    "detail": "HTTP 431"
+   },
+   "calls": 38,
+   "seconds": 0.0,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "java-httpserver.body-size",
+   "version": "27.0.1.1",
+   "source": "conda-forge",
+   "max": null,
+   "tested_to": 2147483648,
+   "calls": 32,
+   "seconds": 2.4,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "java-httpserver.header-count",
+   "version": "27.0.1.1",
+   "source": "conda-forge",
+   "max": 200,
+   "over": {
+    "kind": "disconnect",
+    "detail": "connection closed with no HTTP answer"
+   },
+   "calls": 21,
+   "seconds": 0.1,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "java-httpserver.header-size",
+   "version": "27.0.1.1",
+   "source": "conda-forge",
+   "max": 388985,
+   "over": {
+    "kind": "disconnect",
+    "detail": "connection closed with no HTTP answer"
+   },
+   "calls": 44,
+   "seconds": 0.7,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "java-httpserver.headers-total",
+   "version": "27.0.1.1",
+   "source": "conda-forge",
+   "max": 386036,
+   "over": {
+    "kind": "disconnect",
+    "detail": "connection closed with no HTTP answer"
+   },
+   "calls": 37,
+   "seconds": 0.5,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "java-httpserver.keepalive-idle",
+   "version": "27.0.1.1",
+   "source": "conda-forge",
+   "max": 39.5,
+   "over": {
+    "kind": "disconnect",
+    "detail": "connection closed with no answer"
+   },
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "java-httpserver.requests-per-connection",
+   "version": "27.0.1.1",
+   "source": "conda-forge",
+   "max": null,
+   "tested_to": 5000,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "java-httpserver.slow-request-headers",
+   "version": "27.0.1.1",
+   "source": "conda-forge",
+   "max": null,
+   "tested_to": 400,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "java-httpserver.url-length",
+   "version": "27.0.1.1",
+   "source": "conda-forge",
+   "max": 389027,
+   "over": {
+    "kind": "disconnect",
+    "detail": "connection closed with no HTTP answer"
+   },
+   "calls": 44,
+   "seconds": 0.7,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "jetty.body-size",
+   "version": "9.4.53",
+   "source": "ubuntu-24.04",
+   "max": null,
+   "tested_to": 2147483648,
+   "calls": 32,
+   "seconds": 3.8,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "jetty.header-count",
+   "version": "9.4.53",
+   "source": "ubuntu-24.04",
+   "max": 754,
+   "over": {
+    "kind": "error",
+    "detail": "HTTP 431 Bad Message 431 reason: Request Header Fields Too Large"
+   },
+   "calls": 25,
+   "seconds": 0.3,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "jetty.header-size",
+   "version": "9.4.53",
+   "source": "ubuntu-24.04",
+   "max": 8163,
+   "over": {
+    "kind": "error",
+    "detail": "HTTP 431 Bad Message 431 reason: Request Header Fields Too Large"
+   },
+   "calls": 32,
+   "seconds": 0.1,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "jetty.headers-total",
+   "version": "9.4.53",
+   "source": "ubuntu-24.04",
+   "max": 8190,
+   "over": {
+    "kind": "error",
+    "detail": "HTTP 431 Bad Message 431 reason: Request Header Fields Too Large"
+   },
+   "calls": 26,
+   "seconds": 0.1,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "jetty.keepalive-idle",
+   "version": "9.4.53",
+   "source": "ubuntu-24.04",
+   "max": 30.0,
+   "over": {
+    "kind": "disconnect",
+    "detail": "connection closed with no answer"
+   },
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "jetty.requests-per-connection",
+   "version": "9.4.53",
+   "source": "ubuntu-24.04",
+   "max": null,
+   "tested_to": 5000,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "jetty.slow-request-headers",
+   "version": "9.4.53",
+   "source": "ubuntu-24.04",
+   "max": 30.0,
+   "over": {
+    "kind": "timeout",
+    "detail": "connection closed with no answer"
+   },
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "jetty.url-length",
+   "version": "9.4.53",
+   "source": "ubuntu-24.04",
+   "max": 8170,
+   "over": {
+    "kind": "error",
+    "detail": "HTTP 431 Bad Message 431 reason: Request Header Fields Too Large"
+   },
+   "calls": 32,
+   "seconds": 0.2,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "kestrel.body-size",
+   "version": "11.0.0",
+   "source": "conda-forge",
+   "max": 30000000,
+   "over": {
+    "kind": "error",
+    "detail": "HTTP 413"
+   },
+   "calls": 52,
+   "seconds": 0.9,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "kestrel.header-count",
+   "version": "11.0.0",
+   "source": "conda-forge",
+   "max": 100,
+   "over": {
+    "kind": "error",
+    "detail": "HTTP 431"
+   },
+   "calls": 19,
+   "seconds": 0.0,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "kestrel.header-size",
+   "version": "11.0.0",
+   "source": "conda-forge",
+   "max": 32741,
+   "over": {
+    "kind": "error",
+    "detail": "HTTP 431"
+   },
+   "calls": 36,
+   "seconds": 0.0,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "kestrel.headers-total",
+   "version": "11.0.0",
+   "source": "conda-forge",
+   "max": 32768,
+   "over": {
+    "kind": "error",
+    "detail": "HTTP 431"
+   },
+   "calls": 30,
+   "seconds": 0.0,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "kestrel.keepalive-idle",
+   "version": "11.0.0",
+   "source": "conda-forge",
+   "max": 131.8,
+   "over": {
+    "kind": "disconnect",
+    "detail": "connection closed with no answer"
+   },
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "kestrel.requests-per-connection",
+   "version": "11.0.0",
+   "source": "conda-forge",
+   "max": null,
+   "tested_to": 5000,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "kestrel.slow-request-headers",
+   "version": "11.0.0",
+   "source": "conda-forge",
+   "max": 31.8,
+   "over": {
+    "kind": "timeout",
+    "detail": "HTTP/1.1 408 Request Timeout"
+   },
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "kestrel.url-length",
+   "version": "11.0.0",
+   "source": "conda-forge",
+   "max": 8177,
+   "over": {
+    "kind": "error",
+    "detail": "HTTP 414"
+   },
+   "calls": 32,
+   "seconds": 0.1,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "node.body-size",
+   "version": "18.20.5",
+   "source": "conda-forge",
+   "max": null,
+   "tested_to": 2147483648,
+   "calls": 32,
+   "seconds": 3.1,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "node.body-size",
+   "version": "20.20.2",
+   "source": "conda-forge",
+   "max": null,
+   "tested_to": 2147483648,
+   "calls": 32,
+   "seconds": 2.9,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "node.body-size",
+   "version": "24.24.0",
+   "source": "conda-forge",
+   "max": null,
+   "tested_to": 2147483648,
+   "calls": 32,
+   "seconds": 4.2,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "node.body-size",
+   "version": "26.15.1",
+   "source": "conda-forge",
+   "max": null,
+   "tested_to": 2147483648,
+   "calls": 32,
+   "seconds": 3.8,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "node.header-count",
+   "version": "18.20.5",
+   "source": "conda-forge",
+   "max": 1023,
+   "over": {
+    "kind": "silent",
+    "detail": "HTTP 200, but the app saw 1022 of 1023"
+   },
+   "calls": 25,
+   "seconds": 0.1,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "node.header-count",
+   "version": "20.20.2",
+   "source": "conda-forge",
+   "max": 1023,
+   "over": {
+    "kind": "silent",
+    "detail": "HTTP 200, but the app saw 1022 of 1023"
+   },
+   "calls": 25,
+   "seconds": 0.1,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "node.header-count",
+   "version": "24.24.0",
+   "source": "conda-forge",
+   "max": 1000,
+   "over": {
+    "kind": "error",
+    "detail": "HTTP 431"
+   },
+   "calls": 25,
+   "seconds": 0.1,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "node.header-count",
+   "version": "26.15.1",
+   "source": "conda-forge",
+   "max": 1000,
+   "over": {
+    "kind": "error",
+    "detail": "HTTP 431"
+   },
+   "calls": 25,
+   "seconds": 0.0,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "node.header-size",
+   "version": "18.20.5",
+   "source": "conda-forge",
+   "max": 16363,
+   "over": {
+    "kind": "error",
+    "detail": "HTTP 431"
+   },
+   "calls": 34,
+   "seconds": 0.0,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "node.header-size",
+   "version": "20.20.2",
+   "source": "conda-forge",
+   "max": 16363,
+   "over": {
+    "kind": "error",
+    "detail": "HTTP 431"
+   },
+   "calls": 34,
+   "seconds": 0.0,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "node.header-size",
+   "version": "24.24.0",
+   "source": "conda-forge",
+   "max": 16363,
+   "over": {
+    "kind": "error",
+    "detail": "HTTP 431"
+   },
+   "calls": 34,
+   "seconds": 0.0,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "node.header-size",
+   "version": "26.15.1",
+   "source": "conda-forge",
+   "max": 16363,
+   "over": {
+    "kind": "error",
+    "detail": "HTTP 431"
+   },
+   "calls": 34,
+   "seconds": 0.0,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "node.headers-total",
+   "version": "18.20.5",
+   "source": "conda-forge",
+   "max": 16406,
+   "over": {
+    "kind": "error",
+    "detail": "HTTP 431"
+   },
+   "calls": 28,
+   "seconds": 0.0,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "node.headers-total",
+   "version": "20.20.2",
+   "source": "conda-forge",
+   "max": 16406,
+   "over": {
+    "kind": "error",
+    "detail": "HTTP 431"
+   },
+   "calls": 28,
+   "seconds": 0.0,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "node.headers-total",
+   "version": "24.24.0",
+   "source": "conda-forge",
+   "max": 16406,
+   "over": {
+    "kind": "error",
+    "detail": "HTTP 431"
+   },
+   "calls": 28,
+   "seconds": 0.0,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "node.headers-total",
+   "version": "26.15.1",
+   "source": "conda-forge",
+   "max": 16406,
+   "over": {
+    "kind": "error",
+    "detail": "HTTP 431"
+   },
+   "calls": 28,
+   "seconds": 0.0,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "node.keepalive-idle",
+   "version": "18.20.5",
+   "source": "conda-forge",
+   "max": 5.0,
+   "over": {
+    "kind": "disconnect",
+    "detail": "connection closed with no answer"
+   },
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "node.keepalive-idle",
+   "version": "20.20.2",
+   "source": "conda-forge",
+   "max": 6.0,
+   "over": {
+    "kind": "disconnect",
+    "detail": "connection closed with no answer"
+   },
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "node.keepalive-idle",
+   "version": "24.24.0",
+   "source": "conda-forge",
+   "max": 6.0,
+   "over": {
+    "kind": "disconnect",
+    "detail": "connection closed with no answer"
+   },
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "node.keepalive-idle",
+   "version": "26.15.1",
+   "source": "conda-forge",
+   "max": 6.0,
+   "over": {
+    "kind": "disconnect",
+    "detail": "connection closed with no answer"
+   },
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "node.requests-per-connection",
+   "version": "18.20.5",
+   "source": "conda-forge",
+   "max": null,
+   "tested_to": 5000,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "node.requests-per-connection",
+   "version": "20.20.2",
+   "source": "conda-forge",
+   "max": null,
+   "tested_to": 5000,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "node.requests-per-connection",
+   "version": "24.24.0",
+   "source": "conda-forge",
+   "max": null,
+   "tested_to": 5000,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "node.requests-per-connection",
+   "version": "26.15.1",
+   "source": "conda-forge",
+   "max": null,
+   "tested_to": 5000,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "node.slow-request-headers",
+   "version": "18.20.5",
+   "source": "conda-forge",
+   "max": 64.9,
+   "over": {
+    "kind": "timeout",
+    "detail": "HTTP/1.1 408 Request Timeout"
+   },
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "node.slow-request-headers",
+   "version": "20.20.2",
+   "source": "conda-forge",
+   "max": 68.3,
+   "over": {
+    "kind": "timeout",
+    "detail": "HTTP/1.1 408 Request Timeout"
+   },
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "node.slow-request-headers",
+   "version": "24.24.0",
+   "source": "conda-forge",
+   "max": 73.4,
+   "over": {
+    "kind": "timeout",
+    "detail": "HTTP/1.1 408 Request Timeout"
+   },
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "node.slow-request-headers",
+   "version": "26.15.1",
+   "source": "conda-forge",
+   "max": 77.0,
+   "over": {
+    "kind": "timeout",
+    "detail": "HTTP/1.1 408 Request Timeout"
+   },
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "node.url-length",
+   "version": "18.20.5",
+   "source": "conda-forge",
+   "max": 16370,
+   "over": {
+    "kind": "error",
+    "detail": "HTTP 431"
+   },
+   "calls": 34,
+   "seconds": 0.0,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "node.url-length",
+   "version": "20.20.2",
+   "source": "conda-forge",
+   "max": 16370,
+   "over": {
+    "kind": "error",
+    "detail": "HTTP 431"
+   },
+   "calls": 34,
+   "seconds": 0.0,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "node.url-length",
+   "version": "24.24.0",
+   "source": "conda-forge",
+   "max": 16370,
+   "over": {
+    "kind": "error",
+    "detail": "HTTP 431"
+   },
+   "calls": 34,
+   "seconds": 0.0,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "node.url-length",
+   "version": "26.15.1",
+   "source": "conda-forge",
+   "max": 16370,
+   "over": {
+    "kind": "error",
+    "detail": "HTTP 431"
+   },
+   "calls": 34,
+   "seconds": 0.0,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "php-builtin.body-size",
+   "version": "8.6.1",
+   "source": "conda-forge",
+   "max": 8388608,
+   "over": {
+    "kind": "error",
+    "detail": "HTTP 413 413 Request Entity Too Large"
+   },
+   "calls": 50,
+   "seconds": 0.1,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "php-builtin.header-count",
+   "version": "8.6.1",
+   "source": "conda-forge",
+   "max": 6917,
+   "over": {
+    "kind": "disconnect",
+    "detail": "connection closed with no HTTP answer"
+   },
+   "calls": 31,
+   "seconds": 0.1,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "php-builtin.header-size",
+   "version": "8.6.1",
+   "source": "conda-forge",
+   "max": 81875,
+   "over": {
+    "kind": "disconnect",
+    "detail": "connection closed with no HTTP answer"
+   },
+   "calls": 40,
+   "seconds": 0.0,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "php-builtin.headers-total",
+   "version": "8.6.1",
+   "source": "conda-forge",
+   "max": 81902,
+   "over": {
+    "kind": "disconnect",
+    "detail": "connection closed with no HTTP answer"
+   },
+   "calls": 33,
+   "seconds": 0.0,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "php-builtin.keepalive-idle",
+   "version": "8.6.1",
+   "source": "conda-forge",
+   "max": 0.0,
+   "over": {
+    "kind": "disconnect",
+    "detail": "connection closed with no answer"
+   },
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "php-builtin.requests-per-connection",
+   "version": "8.6.1",
+   "source": "conda-forge",
+   "max": 1,
+   "over": {
+    "kind": "disconnect",
+    "detail": "answers with Connection: close, then closes"
+   },
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "php-builtin.slow-request-headers",
+   "version": "8.6.1",
+   "source": "conda-forge",
+   "max": null,
+   "tested_to": 400,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "php-builtin.url-length",
+   "version": "8.6.1",
+   "source": "conda-forge",
+   "max": 81886,
+   "over": {
+    "kind": "disconnect",
+    "detail": "connection closed with no HTTP answer"
+   },
+   "calls": 40,
+   "seconds": 0.0,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "puma.body-size",
+   "version": "6.4.2",
+   "source": "ubuntu-24.04",
+   "max": null,
+   "tested_to": 2147483648,
+   "calls": 32,
+   "seconds": 9.8,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "puma.header-count",
+   "version": "6.4.2",
+   "source": "ubuntu-24.04",
+   "max": 9647,
+   "over": {
+    "kind": "disconnect",
+    "detail": "connection reset with no HTTP answer"
+   },
+   "calls": 33,
+   "seconds": 0.5,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "puma.header-size",
+   "version": "6.4.2",
+   "source": "ubuntu-24.04",
+   "max": 81920,
+   "over": {
+    "kind": "error",
+    "detail": "HTTP 400 Puma caught this error: HTTP element FIELD_VALUE is longer than the 80 * 1024 allowed length (was 81921) (Puma::HttpPars"
+   },
+   "calls": 40,
+   "far_over": {
+    "at": 163843,
+    "kind": "disconnect",
+    "detail": "connection reset with no HTTP answer"
+   },
+   "seconds": 0.0,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "puma.headers-total",
+   "version": "6.4.2",
+   "source": "ubuntu-24.04",
+   "max": 114670,
+   "over": {
+    "kind": "disconnect",
+    "detail": "connection reset with no HTTP answer"
+   },
+   "calls": 35,
+   "seconds": 0.0,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "puma.keepalive-idle",
+   "version": "6.4.2",
+   "source": "ubuntu-24.04",
+   "max": 20.2,
+   "over": {
+    "kind": "disconnect",
+    "detail": "connection closed with no answer"
+   },
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "puma.requests-per-connection",
+   "version": "6.4.2",
+   "source": "ubuntu-24.04",
+   "max": null,
+   "tested_to": 5000,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "puma.slow-request-headers",
+   "version": "6.4.2",
+   "source": "ubuntu-24.04",
+   "max": 30.0,
+   "over": {
+    "kind": "timeout",
+    "detail": "connection closed with no answer"
+   },
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "puma.url-length",
+   "version": "6.4.2",
+   "source": "ubuntu-24.04",
+   "max": 8192,
+   "over": {
+    "kind": "error",
+    "detail": "HTTP 400 Puma caught this error: HTTP element REQUEST_PATH is longer than the (8192) allowed length (was 8193) (Puma::HttpParserE"
+   },
+   "calls": 34,
+   "seconds": 0.0,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "python-http.server.body-size",
+   "version": "3.15.3",
+   "source": "conda-forge",
+   "max": null,
+   "tested_to": 2147483648,
+   "calls": 32,
+   "seconds": 2.1,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "python-http.server.header-count",
+   "version": "3.15.3",
+   "source": "conda-forge",
+   "max": 100,
+   "over": {
+    "kind": "error",
+    "detail": "HTTP 431 Error response"
+   },
+   "calls": 19,
+   "seconds": 0.0,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "python-http.server.header-size",
+   "version": "3.15.3",
+   "source": "conda-forge",
+   "max": 65526,
+   "over": {
+    "kind": "error",
+    "detail": "HTTP 431 Error response"
+   },
+   "calls": 38,
+   "seconds": 0.1,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "python-http.server.headers-total",
+   "version": "3.15.3",
+   "source": "conda-forge",
+   "max": 396017,
+   "over": {
+    "kind": "error",
+    "detail": "HTTP 431 Error response"
+   },
+   "calls": 37,
+   "seconds": 0.1,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "python-http.server.keepalive-idle",
+   "version": "3.15.3",
+   "source": "conda-forge",
+   "max": null,
+   "tested_to": 400,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "python-http.server.requests-per-connection",
+   "version": "3.15.3",
+   "source": "conda-forge",
+   "max": null,
+   "tested_to": 5000,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "python-http.server.slow-request-headers",
+   "version": "3.15.3",
+   "source": "conda-forge",
+   "max": null,
+   "tested_to": 400,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "python-http.server.url-length",
+   "version": "3.15.3",
+   "source": "conda-forge",
+   "max": 65521,
+   "over": {
+    "kind": "error",
+    "detail": "HTTP 414 Error response"
+   },
+   "calls": 38,
+   "seconds": 0.0,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "tomcat.body-size",
+   "version": "10.1.63",
+   "source": "ubuntu-24.04",
+   "max": null,
+   "tested_to": 2147483648,
+   "calls": 32,
+   "seconds": 2.6,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "tomcat.header-count",
+   "version": "10.1.63",
+   "source": "ubuntu-24.04",
+   "max": 100,
+   "over": {
+    "kind": "error",
+    "detail": "HTTP 400 HTTP Status 400 – Bad Request"
+   },
+   "calls": 19,
+   "seconds": 0.1,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "tomcat.header-size",
+   "version": "10.1.63",
+   "source": "ubuntu-24.04",
+   "max": 8147,
+   "over": {
+    "kind": "error",
+    "detail": "HTTP 400 HTTP Status 400 – Bad Request"
+   },
+   "calls": 32,
+   "seconds": 0.1,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "tomcat.headers-total",
+   "version": "10.1.63",
+   "source": "ubuntu-24.04",
+   "max": 8174,
+   "over": {
+    "kind": "error",
+    "detail": "HTTP 400 HTTP Status 400 – Bad Request"
+   },
+   "calls": 27,
+   "seconds": 0.1,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "tomcat.keepalive-idle",
+   "version": "10.1.63",
+   "source": "ubuntu-24.04",
+   "max": 60.0,
+   "over": {
+    "kind": "disconnect",
+    "detail": "connection closed with no answer"
+   },
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "tomcat.requests-per-connection",
+   "version": "10.1.63",
+   "source": "ubuntu-24.04",
+   "max": 100,
+   "over": {
+    "kind": "disconnect",
+    "detail": "answers with Connection: close, then closes"
+   },
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "tomcat.slow-request-headers",
+   "version": "10.1.63",
+   "source": "ubuntu-24.04",
+   "max": 60.1,
+   "over": {
+    "kind": "timeout",
+    "detail": "connection closed with no answer"
+   },
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "tomcat.url-length",
+   "version": "10.1.63",
+   "source": "ubuntu-24.04",
+   "max": 8158,
+   "over": {
+    "kind": "error",
+    "detail": "HTTP 400 HTTP Status 400 – Bad Request"
+   },
+   "calls": 32,
+   "seconds": 0.2,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "tornado.body-size",
+   "version": "6.6.2",
+   "source": "pypi",
+   "max": 104857600,
+   "over": {
+    "kind": "error",
+    "detail": "HTTP 400"
+   },
+   "calls": 56,
+   "seconds": 1.5,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "tornado.header-count",
+   "version": "6.6.2",
+   "source": "pypi",
+   "max": 5551,
+   "over": {
+    "kind": "disconnect",
+    "detail": "connection closed with no HTTP answer"
+   },
+   "calls": 31,
+   "seconds": 0.3,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "tornado.header-size",
+   "version": "6.6.2",
+   "source": "pypi",
+   "max": 65491,
+   "over": {
+    "kind": "disconnect",
+    "detail": "connection closed with no HTTP answer"
+   },
+   "calls": 38,
+   "seconds": 0.0,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "tornado.headers-total",
+   "version": "6.6.2",
+   "source": "pypi",
+   "max": 65518,
+   "over": {
+    "kind": "disconnect",
+    "detail": "connection closed with no HTTP answer"
+   },
+   "calls": 32,
+   "seconds": 0.0,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "tornado.keepalive-idle",
+   "version": "6.6.2",
+   "source": "pypi",
+   "max": null,
+   "tested_to": 400,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "tornado.requests-per-connection",
+   "version": "6.6.2",
+   "source": "pypi",
+   "max": null,
+   "tested_to": 5000,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "tornado.slow-request-headers",
+   "version": "6.6.2",
+   "source": "pypi",
+   "max": null,
+   "tested_to": 400,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "tornado.url-length",
+   "version": "6.6.2",
+   "source": "pypi",
+   "max": 65502,
+   "over": {
+    "kind": "disconnect",
+    "detail": "connection closed with no HTTP answer"
+   },
+   "calls": 38,
+   "seconds": 0.1,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "uvicorn-h11.body-size",
+   "version": "0.58.0",
+   "source": "pypi",
+   "max": null,
+   "tested_to": 2147483648,
+   "calls": 32,
+   "seconds": 3.1,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "uvicorn-h11.header-count",
+   "version": "0.58.0",
+   "source": "pypi",
+   "max": 10697,
+   "over": {
+    "kind": "error",
+    "detail": "HTTP 400 Invalid HTTP request received."
+   },
+   "calls": 32,
+   "seconds": 0.2,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "uvicorn-h11.header-size",
+   "version": "0.58.0",
+   "source": "pypi",
+   "max": 127928,
+   "over": {
+    "kind": "error",
+    "detail": "HTTP 400 Invalid HTTP request received."
+   },
+   "calls": 40,
+   "seconds": 0.0,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "uvicorn-h11.headers-total",
+   "version": "0.58.0",
+   "source": "pypi",
+   "max": 127955,
+   "over": {
+    "kind": "error",
+    "detail": "HTTP 400 Invalid HTTP request received."
+   },
+   "calls": 35,
+   "seconds": 0.0,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "uvicorn-h11.keepalive-idle",
+   "version": "0.58.0",
+   "source": "pypi",
+   "max": 5.0,
+   "over": {
+    "kind": "disconnect",
+    "detail": "connection closed with no answer"
+   },
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "uvicorn-h11.requests-per-connection",
+   "version": "0.58.0",
+   "source": "pypi",
+   "max": null,
+   "tested_to": 5000,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "uvicorn-h11.slow-request-headers",
+   "version": "0.58.0",
+   "source": "pypi",
+   "max": null,
+   "tested_to": 400,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "uvicorn-h11.url-length",
+   "version": "0.58.0",
+   "source": "pypi",
+   "max": 127939,
+   "over": {
+    "kind": "error",
+    "detail": "HTTP 400 Invalid HTTP request received."
+   },
+   "calls": 40,
+   "seconds": 0.0,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "uvicorn.body-size",
+   "version": "0.58.0",
+   "source": "pypi",
+   "max": null,
+   "tested_to": 2147483648,
+   "calls": 32,
+   "seconds": 3.1,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "uvicorn.header-count",
+   "version": "0.58.0",
+   "source": "pypi",
+   "max": null,
+   "tested_to": 20000,
+   "calls": 15,
+   "seconds": 0.0,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "uvicorn.header-size",
+   "version": "0.58.0",
+   "source": "pypi",
+   "max": null,
+   "tested_to": 4194304,
+   "calls": 23,
+   "seconds": 0.0,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "uvicorn.headers-total",
+   "version": "0.58.0",
+   "source": "pypi",
+   "max": null,
+   "tested_to": 4194304,
+   "calls": 17,
+   "seconds": 0.0,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "uvicorn.keepalive-idle",
+   "version": "0.58.0",
+   "source": "pypi",
+   "max": 5.0,
+   "over": {
+    "kind": "disconnect",
+    "detail": "connection closed with no answer"
+   },
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "uvicorn.requests-per-connection",
+   "version": "0.58.0",
+   "source": "pypi",
+   "max": null,
+   "tested_to": 5000,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "uvicorn.slow-request-headers",
+   "version": "0.58.0",
+   "source": "pypi",
+   "max": null,
+   "tested_to": 400,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "uvicorn.url-length",
+   "version": "0.58.0",
+   "source": "pypi",
+   "max": 65535,
+   "over": {
+    "kind": "error",
+    "detail": "HTTP 400 Invalid HTTP request received."
+   },
+   "calls": 38,
+   "seconds": 0.0,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "uwsgi.body-size",
+   "version": "2.0.24",
+   "source": "ubuntu-24.04",
+   "max": null,
+   "tested_to": 2147483648,
+   "calls": 32,
+   "seconds": 2.3,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "uwsgi.header-count",
+   "version": "2.0.24",
+   "source": "ubuntu-24.04",
+   "max": 119,
+   "over": {
+    "kind": "disconnect",
+    "detail": "connection closed with no HTTP answer"
+   },
+   "calls": 19,
+   "seconds": 0.0,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "uwsgi.header-size",
+   "version": "2.0.24",
+   "source": "ubuntu-24.04",
+   "max": 3888,
+   "over": {
+    "kind": "disconnect",
+    "detail": "connection closed with no HTTP answer"
+   },
+   "calls": 30,
+   "seconds": 0.0,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "uwsgi.headers-total",
+   "version": "2.0.24",
+   "source": "ubuntu-24.04",
+   "max": 3915,
+   "over": {
+    "kind": "disconnect",
+    "detail": "connection closed with no HTTP answer"
+   },
+   "calls": 24,
+   "seconds": 0.0,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "uwsgi.keepalive-idle",
+   "version": "2.0.24",
+   "source": "ubuntu-24.04",
+   "max": 0.0,
+   "over": {
+    "kind": "disconnect",
+    "detail": "connection closed with no answer"
+   },
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "uwsgi.requests-per-connection",
+   "version": "2.0.24",
+   "source": "ubuntu-24.04",
+   "max": 1,
+   "over": {
+    "kind": "disconnect",
+    "detail": "the server closed the connection"
+   },
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "uwsgi.slow-request-headers",
+   "version": "2.0.24",
+   "source": "ubuntu-24.04",
+   "max": 4.0,
+   "over": {
+    "kind": "timeout",
+    "detail": "connection closed with no answer"
+   },
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "uwsgi.url-length",
+   "version": "2.0.24",
+   "source": "ubuntu-24.04",
+   "max": 1952,
+   "over": {
+    "kind": "disconnect",
+    "detail": "connection closed with no HTTP answer"
+   },
+   "calls": 28,
+   "seconds": 0.0,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "waitress.body-size",
+   "version": "3.0.2",
+   "source": "pypi",
+   "max": 1073741823,
+   "over": {
+    "kind": "error",
+    "detail": "HTTP 413 Request Entity Too Large exceeds max_body of 1073741824 (generated by waitress)"
+   },
+   "calls": 62,
+   "seconds": 122.8,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "waitress.header-count",
+   "version": "3.0.2",
+   "source": "pypi",
+   "max": null,
+   "tested_to": 20000,
+   "calls": 15,
+   "seconds": 0.1,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "waitress.header-size",
+   "version": "3.0.2",
+   "source": "pypi",
+   "max": 262098,
+   "over": {
+    "kind": "error",
+    "detail": "HTTP 431 Request Header Fields Too Large exceeds max_header of 262144 (generated by waitress)"
+   },
+   "calls": 42,
+   "seconds": 0.1,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "waitress.headers-total",
+   "version": "3.0.2",
+   "source": "pypi",
+   "max": 262125,
+   "over": {
+    "kind": "error",
+    "detail": "HTTP 431 Request Header Fields Too Large exceeds max_header of 262144 (generated by waitress)"
+   },
+   "calls": 36,
+   "seconds": 0.1,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "waitress.keepalive-idle",
+   "version": "3.0.2",
+   "source": "pypi",
+   "max": 134.7,
+   "over": {
+    "kind": "disconnect",
+    "detail": "connection closed with no answer"
+   },
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "waitress.requests-per-connection",
+   "version": "3.0.2",
+   "source": "pypi",
+   "max": null,
+   "tested_to": 5000,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "waitress.slow-request-headers",
+   "version": "3.0.2",
+   "source": "pypi",
+   "max": 134.7,
+   "over": {
+    "kind": "timeout",
+    "detail": "connection closed with no answer"
+   },
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "waitress.url-length",
+   "version": "3.0.2",
+   "source": "pypi",
+   "max": 262109,
+   "over": {
+    "kind": "error",
+    "detail": "HTTP 431 Request Header Fields Too Large exceeds max_header of 262144 (generated by waitress)"
+   },
+   "calls": 42,
+   "seconds": 0.1,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "werkzeug.body-size",
+   "version": "3.1.9",
+   "source": "pypi",
+   "max": null,
+   "tested_to": 2147483648,
+   "calls": 32,
+   "seconds": 2.0,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "werkzeug.header-count",
+   "version": "3.1.9",
+   "source": "pypi",
+   "max": 99,
+   "over": {
+    "kind": "error",
+    "detail": "HTTP 431 Error response"
+   },
+   "calls": 19,
+   "seconds": 0.0,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "werkzeug.header-size",
+   "version": "3.1.9",
+   "source": "pypi",
+   "max": 65526,
+   "over": {
+    "kind": "error",
+    "detail": "HTTP 431 Error response"
+   },
+   "calls": 38,
+   "seconds": 0.0,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "werkzeug.headers-total",
+   "version": "3.1.9",
+   "source": "pypi",
+   "max": 392017,
+   "over": {
+    "kind": "error",
+    "detail": "HTTP 431 Error response"
+   },
+   "calls": 37,
+   "seconds": 0.1,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "werkzeug.keepalive-idle",
+   "version": "3.1.9",
+   "source": "pypi",
+   "max": 0.0,
+   "over": {
+    "kind": "disconnect",
+    "detail": "connection closed with no answer"
+   },
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "werkzeug.requests-per-connection",
+   "version": "3.1.9",
+   "source": "pypi",
+   "max": 1,
+   "over": {
+    "kind": "disconnect",
+    "detail": "answers with Connection: close, then closes"
+   },
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "werkzeug.slow-request-headers",
+   "version": "3.1.9",
+   "source": "pypi",
+   "max": null,
+   "tested_to": 400,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "werkzeug.url-length",
+   "version": "3.1.9",
+   "source": "pypi",
+   "max": 65521,
+   "over": {
+    "kind": "error",
+    "detail": "HTTP 414 Error response"
+   },
+   "calls": 38,
+   "seconds": 0.0,
+   "measured_on": "2026-12-21"
+  }
+ ]
+}

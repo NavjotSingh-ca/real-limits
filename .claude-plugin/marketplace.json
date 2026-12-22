@@ -1,0 +1,6 @@
+{
+  "name": "real-limits",
+  "owner": { "name": "Navjot Singh", "url": "https://github.com/NavjotSingh-ca" },
+  "metadata": { "description": "Real default limits of about 100 programs, measured" },
+  "plugins": [{ "name": "real-limits", "source": "./", "description": "Look up the real default limits of about 100 programs, and check what breaks first in a stack." }]
+}

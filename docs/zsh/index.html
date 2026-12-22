@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zsh limits: real default numbers, tested</title>
+<meta name="description" content="Zsh default limits found by testing. Exit code: 255">
+<link rel="canonical" href="https://navjotsingh-ca.github.io/real-limits/zsh/">
+<meta property="og:title" content="Zsh limits: real default numbers, tested">
+<meta property="og:description" content="Zsh default limits found by testing. Exit code: 255">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://navjotsingh-ca.github.io/real-limits/zsh/">
+<meta name="theme-color" content="#ffc800">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="preload" href="../overpass.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../style.css">
+<link rel="alternate" type="text/markdown" href="https://navjotsingh-ca.github.io/real-limits/zsh.md">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<header class="top small"><nav class="bar"><a href="../">Real Limits</a></nav><h1>Zsh limits</h1><p>zsh -c &#x27;exit N&#x27;. Tested version 5.9 on <time datetime="2026-12-21">21 December 2026</time>.</p></header><main id="main" class="program"><ul class="toc"><li><a href="#exit-code">Exit code</a> <span>255</span></li></ul><article id="exit-code"><h2><a href="#exit-code">Exit code</a></h2>
+<div class="plate silent"><div class="ok"><strong>255</strong><span></span></div><div class="over"><b>At 256: no error</b><span>exit 256 becomes exit code 0.</span></div></div>
+<p>The N in exit N.</p>
+<p class="note">exit 256 becomes 0, which means success.</p>
+<details><summary>Versions tested</summary><div class="scroll"><table><tr><th>Version</th><th class="n">Limit</th><th>Installed from</th></tr><tr><td>5.9</td><td class="n">255</td><td>Ubuntu 24.04 package (5.9-6ubuntu2)</td></tr></table></div></details>
+</article><p class="raw">Same data for programs: <a href="../api/zsh.json">JSON</a>, <a href="../zsh.md">Markdown</a></p></main>
+<footer>
+<p>Measured by running the software on Linux. Defaults change with versions, settings and hosting, so run the test yourself before you rely on a number.</p>
+<p>Built with Claude, an AI. <a href="https://github.com/NavjotSingh-ca/real-limits">Code and raw results on GitHub</a>. The data is free to use for anything (CC0).</p>
+</footer>
+</body>
+</html>

@@ -1,0 +1,59 @@
+{
+ "meta": {
+  "name": "Real Limits",
+  "about": "The limits software really has by default, found by running it until it breaks.",
+  "website": "https://navjotsingh-ca.github.io/real-limits",
+  "source": "https://github.com/NavjotSingh-ca/real-limits",
+  "license": "CC0-1.0 (data), MIT (code)",
+  "measured_on": "2026-12-21",
+  "limits": 692,
+  "measurements": 912,
+  "programs": 101,
+  "how_to_read": "max is the largest value that worked in the version named. The next larger whole value failed; what_happens says how. max null means nothing failed up to tested_to. silent true means there was no error, so data is lost or changed without warning. fix was tested: it made tested_with work."
+ },
+ "program": {
+  "id": "sshd",
+  "name": "OpenSSH server",
+  "group": "system",
+  "also_called": [
+   "ssh",
+   "openssh"
+  ],
+  "setup": "sshd with an empty config.",
+  "url": "https://navjotsingh-ca.github.io/real-limits/sshd/"
+ },
+ "limits": [
+  {
+   "id": "sshd.login-seconds",
+   "program": "sshd",
+   "program_name": "OpenSSH server",
+   "group": "system",
+   "limit": "login-seconds",
+   "title": "Time allowed to log in",
+   "counts": "Seconds from connecting to being cut off.",
+   "unit": "seconds",
+   "version": "9.6p1",
+   "max": 120,
+   "silent": false,
+   "what_happens": "The connection is closed.",
+   "setting": "LoginGraceTime (120)",
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "9.6p1",
+     "source": "Ubuntu 24.04 package",
+     "max": 120,
+     "package": "1:9.6p1-3ubuntu13.20",
+     "past_it": {
+      "kind": "disconnect",
+      "what_happens": "The connection is closed."
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "logingracetime 120 connection closed",
+   "url": "https://navjotsingh-ca.github.io/real-limits/sshd/#login-seconds",
+   "summary": "OpenSSH server 9.6p1: time allowed to log in: about 120 seconds. Past that: The connection is closed."
+  }
+ ]
+}

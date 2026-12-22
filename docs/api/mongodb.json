@@ -1,0 +1,276 @@
+{
+ "meta": {
+  "name": "Real Limits",
+  "about": "The limits software really has by default, found by running it until it breaks.",
+  "website": "https://navjotsingh-ca.github.io/real-limits",
+  "source": "https://github.com/NavjotSingh-ca/real-limits",
+  "license": "CC0-1.0 (data), MIT (code)",
+  "measured_on": "2026-12-21",
+  "limits": 692,
+  "measurements": 912,
+  "programs": 101,
+  "how_to_read": "max is the largest value that worked in the version named. The next larger whole value failed; what_happens says how. max null means nothing failed up to tested_to. silent true means there was no error, so data is lost or changed without warning. fix was tested: it made tested_with work."
+ },
+ "program": {
+  "id": "mongodb",
+  "name": "MongoDB",
+  "group": "database",
+  "also_called": [
+   "mongo"
+  ],
+  "setup": "A single server with no config. This package is a debug build; a limit known to differ in debug builds was left out.",
+  "url": "https://navjotsingh-ca.github.io/real-limits/mongodb/"
+ },
+ "limits": [
+  {
+   "id": "mongodb.database-name-length",
+   "program": "mongodb",
+   "program_name": "MongoDB",
+   "group": "database",
+   "limit": "database-name-length",
+   "title": "Longest database name",
+   "counts": "Characters.",
+   "unit": "characters",
+   "version": "9.0.9",
+   "max": 63,
+   "silent": false,
+   "what_happens": "db name must be at most 63 characters, found: 64.",
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "9.0.9",
+     "source": "conda-forge",
+     "max": 63,
+     "past_it": {
+      "kind": "error",
+      "what_happens": "db name must be at most 63 characters, found: 64."
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "database name too long",
+   "url": "https://navjotsingh-ca.github.io/real-limits/mongodb/#database-name-length",
+   "summary": "MongoDB 9.0.9: longest database name: 63 characters. Past that: db name must be at most 63 characters, found: 64."
+  },
+  {
+   "id": "mongodb.document-size",
+   "program": "mongodb",
+   "program_name": "MongoDB",
+   "group": "database",
+   "limit": "document-size",
+   "title": "Largest document",
+   "counts": "Bytes in one BSON document.",
+   "unit": "bytes",
+   "version": "9.0.9",
+   "max": 16777216,
+   "silent": false,
+   "what_happens": "object to insert too large. size in bytes: 16777217, max size: 16777216.",
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "9.0.9",
+     "source": "conda-forge",
+     "max": 16777216,
+     "past_it": {
+      "kind": "error",
+      "what_happens": "object to insert too large. size in bytes: 16777217, max size: 16777216."
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "object to insert too large 16mb bson BSONObj size is invalid BSONObjectTooLarge 16793600",
+   "url": "https://navjotsingh-ca.github.io/real-limits/mongodb/#document-size",
+   "summary": "MongoDB 9.0.9: largest document: 16,777,216 bytes (16 MB). Past that: object to insert too large. size in bytes: 16777217, max size: 16777216."
+  },
+  {
+   "id": "mongodb.nesting-depth",
+   "program": "mongodb",
+   "program_name": "MongoDB",
+   "group": "database",
+   "limit": "nesting-depth",
+   "title": "Nesting in a document",
+   "counts": "Objects inside the outer document.",
+   "unit": "levels",
+   "version": "9.0.9",
+   "max": 180,
+   "silent": false,
+   "what_happens": "cannot insert document :: caused by :: object exceeds 180 levels of nesting.",
+   "note": "MongoDB's manual promises only 100. More worked in this test, but stay under 100 to be safe.",
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "9.0.9",
+     "source": "conda-forge",
+     "max": 180,
+     "past_it": {
+      "kind": "error",
+      "what_happens": "cannot insert document :: caused by :: object exceeds 180 levels of nesting."
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "elsewhere": [
+    {
+     "who": "MongoDB manual",
+     "url": "https://www.mongodb.com/ja-jp/docs/v8.2/reference/limits/",
+     "says": "no more than 100 levels",
+     "verdict": "lower than what worked"
+    }
+   ],
+   "search_words": "nested depth bson levels",
+   "url": "https://navjotsingh-ca.github.io/real-limits/mongodb/#nesting-depth",
+   "summary": "MongoDB 9.0.9: nesting in a document: 180 levels. Past that: cannot insert document :: caused by :: object exceeds 180 levels of nesting."
+  },
+  {
+   "id": "mongodb.compound-index-fields",
+   "program": "mongodb",
+   "program_name": "MongoDB",
+   "group": "database",
+   "limit": "compound-index-fields",
+   "title": "Fields in a compound index",
+   "counts": "Fields in one index.",
+   "unit": "fields",
+   "version": "9.0.9",
+   "max": 32,
+   "silent": false,
+   "what_happens": "too many compound keys.",
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "9.0.9",
+     "source": "conda-forge",
+     "max": 32,
+     "past_it": {
+      "kind": "error",
+      "what_happens": "too many compound keys."
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "too many compound keys",
+   "url": "https://navjotsingh-ca.github.io/real-limits/mongodb/#compound-index-fields",
+   "summary": "MongoDB 9.0.9: fields in a compound index: 32 fields. Past that: too many compound keys."
+  },
+  {
+   "id": "mongodb.indexes-per-collection",
+   "program": "mongodb",
+   "program_name": "MongoDB",
+   "group": "database",
+   "limit": "indexes-per-collection",
+   "title": "Indexes per collection",
+   "counts": "Indexes, the one on _id included.",
+   "unit": "indexes",
+   "version": "9.0.9",
+   "max": 64,
+   "silent": false,
+   "what_happens": "add index fails, too many indexes.",
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "9.0.9",
+     "source": "conda-forge",
+     "max": 64,
+     "past_it": {
+      "kind": "error",
+      "what_happens": "add index fails, too many indexes."
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "too many indexes 64",
+   "url": "https://navjotsingh-ca.github.io/real-limits/mongodb/#indexes-per-collection",
+   "summary": "MongoDB 9.0.9: indexes per collection: 64 indexes. Past that: add index fails, too many indexes."
+  },
+  {
+   "id": "mongodb.collection-name-length",
+   "program": "mongodb",
+   "program_name": "MongoDB",
+   "group": "database",
+   "limit": "collection-name-length",
+   "title": "Longest collection name",
+   "counts": "Characters, in a database with a 3 letter name. Database, dot and name together may be 255 bytes.",
+   "unit": "characters",
+   "version": "9.0.9",
+   "max": 251,
+   "silent": false,
+   "what_happens": "Fully qualified namespace is too long. Namespace: lim.ccc… Max: 255.",
+   "note": "The 255 byte limit covers the database name, the dot and the collection name together.",
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "9.0.9",
+     "source": "conda-forge",
+     "max": 251,
+     "past_it": {
+      "kind": "error",
+      "what_happens": "Fully qualified namespace is too long. Namespace: lim.ccc… Max: 255."
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "namespace too long 255",
+   "url": "https://navjotsingh-ca.github.io/real-limits/mongodb/#collection-name-length",
+   "summary": "MongoDB 9.0.9: longest collection name: 251 characters. Past that: Fully qualified namespace is too long. Namespace: lim.ccc… Max: 255."
+  },
+  {
+   "id": "mongodb.regex-length",
+   "program": "mongodb",
+   "program_name": "MongoDB",
+   "group": "database",
+   "limit": "regex-length",
+   "title": "Longest regular expression",
+   "counts": "Characters in one $regex.",
+   "unit": "characters",
+   "version": "9.0.9",
+   "max": 32764,
+   "silent": false,
+   "what_happens": "Regular expression is invalid: pattern string is longer than the limit set by the application.",
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "9.0.9",
+     "source": "conda-forge",
+     "max": 32764,
+     "past_it": {
+      "kind": "error",
+      "what_happens": "Regular expression is invalid: pattern string is longer than the limit set by the application."
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "regular expression pattern too long",
+   "url": "https://navjotsingh-ca.github.io/real-limits/mongodb/#regex-length",
+   "summary": "MongoDB 9.0.9: longest regular expression: 32,764 characters (32 KB). Past that: Regular expression is invalid: pattern string is longer than the limit set by the application."
+  },
+  {
+   "id": "mongodb.batch-documents",
+   "program": "mongodb",
+   "program_name": "MongoDB",
+   "group": "database",
+   "limit": "batch-documents",
+   "title": "Documents in one insert",
+   "counts": "Documents in one insert command. Drivers split larger lists for you.",
+   "unit": "documents",
+   "version": "9.0.9",
+   "max": 100000,
+   "silent": false,
+   "what_happens": "Write batch sizes must be between 1 and 100000. Got 100001 operations.",
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "9.0.9",
+     "source": "conda-forge",
+     "max": 100000,
+     "past_it": {
+      "kind": "error",
+      "what_happens": "Write batch sizes must be between 1 and 100000. Got 100001 operations."
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "write batch sizes must be between 1 and 100000",
+   "url": "https://navjotsingh-ca.github.io/real-limits/mongodb/#batch-documents",
+   "summary": "MongoDB 9.0.9: documents in one insert: 100,000 documents. Past that: Write batch sizes must be between 1 and 100000. Got 100001 operations."
+  }
+ ]
+}

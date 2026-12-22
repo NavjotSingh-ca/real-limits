@@ -1,0 +1,524 @@
+{
+ "meta": {
+  "name": "Real Limits",
+  "about": "The limits software really has by default, found by running it until it breaks.",
+  "website": "https://navjotsingh-ca.github.io/real-limits",
+  "source": "https://github.com/NavjotSingh-ca/real-limits",
+  "license": "CC0-1.0 (data), MIT (code)",
+  "measured_on": "2026-12-21",
+  "limits": 692,
+  "measurements": 912,
+  "programs": 101,
+  "how_to_read": "max is the largest value that worked in the version named. The next larger whole value failed; what_happens says how. max null means nothing failed up to tested_to. silent true means there was no error, so data is lost or changed without warning. fix was tested: it made tested_with work."
+ },
+ "program": {
+  "id": "bun",
+  "name": "Bun",
+  "group": "app",
+  "also_called": [],
+  "setup": "Bun.serve() and runtime, no flags.",
+  "url": "https://navjotsingh-ca.github.io/real-limits/bun/"
+ },
+ "limits": [
+  {
+   "id": "bun.url-length",
+   "program": "bun",
+   "program_name": "Bun",
+   "group": "app",
+   "limit": "url-length",
+   "title": "Longest URL",
+   "counts": "Characters after the host name: path and query together, in one GET request.",
+   "unit": "characters",
+   "version": "1.4.5",
+   "max": 16350,
+   "silent": false,
+   "what_happens": "HTTP 431.",
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "1.4.5",
+     "source": "conda-forge",
+     "max": 16350,
+     "past_it": {
+      "kind": "error",
+      "what_happens": "HTTP 431."
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "max url length uri too long 414 request line query string",
+   "url": "https://navjotsingh-ca.github.io/real-limits/bun/#url-length",
+   "summary": "Bun 1.4.5: longest URL: 16,350 characters (about 16 KB). Past that: HTTP 431."
+  },
+  {
+   "id": "bun.header-size",
+   "program": "bun",
+   "program_name": "Bun",
+   "group": "app",
+   "limit": "header-size",
+   "title": "Largest single request header",
+   "counts": "Characters in one header's value (a cookie or token, for example). The whole request had only the usual few headers besides this.",
+   "unit": "characters",
+   "version": "1.4.5",
+   "max": 16339,
+   "silent": false,
+   "what_happens": "HTTP 431.",
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "1.4.5",
+     "source": "conda-forge",
+     "max": 16339,
+     "past_it": {
+      "kind": "error",
+      "what_happens": "HTTP 431."
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "max header size cookie too large 431 400 bad request authorization jwt token",
+   "url": "https://navjotsingh-ca.github.io/real-limits/bun/#header-size",
+   "summary": "Bun 1.4.5: largest single request header: 16,339 characters (about 16 KB). Past that: HTTP 431."
+  },
+  {
+   "id": "bun.headers-total",
+   "program": "bun",
+   "program_name": "Bun",
+   "group": "app",
+   "limit": "headers-total",
+   "title": "All request headers together",
+   "counts": "Bytes in all header lines, names and line endings included, sent as lines of up to 4,000 bytes.",
+   "unit": "bytes",
+   "version": "1.4.5",
+   "max": 16366,
+   "silent": false,
+   "what_happens": "HTTP 431.",
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "1.4.5",
+     "source": "conda-forge",
+     "max": 16366,
+     "past_it": {
+      "kind": "error",
+      "what_happens": "HTTP 431."
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "total header size limit 431 request header fields too large",
+   "url": "https://navjotsingh-ca.github.io/real-limits/bun/#headers-total",
+   "summary": "Bun 1.4.5: all request headers together: 16,366 bytes (about 16 KB). Past that: HTTP 431."
+  },
+  {
+   "id": "bun.header-count",
+   "program": "bun",
+   "program_name": "Bun",
+   "group": "app",
+   "limit": "header-count",
+   "title": "Number of request headers",
+   "counts": "Header lines in one request, Host included.",
+   "unit": "headers",
+   "version": "1.4.5",
+   "max": 198,
+   "silent": false,
+   "what_happens": "HTTP 431.",
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "1.4.5",
+     "source": "conda-forge",
+     "max": 198,
+     "past_it": {
+      "kind": "error",
+      "what_happens": "HTTP 431."
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "max number of headers too many headers",
+   "url": "https://navjotsingh-ca.github.io/real-limits/bun/#header-count",
+   "summary": "Bun 1.4.5: number of request headers: 198 headers. Past that: HTTP 431."
+  },
+  {
+   "id": "bun.body-size",
+   "program": "bun",
+   "program_name": "Bun",
+   "group": "app",
+   "limit": "body-size",
+   "title": "Largest request body",
+   "counts": "Bytes in one POST body.",
+   "unit": "bytes",
+   "version": "1.4.5",
+   "max": 134217728,
+   "silent": false,
+   "what_happens": "HTTP 413.",
+   "setting": "maxRequestBodySize (128 MB)",
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "1.4.5",
+     "source": "conda-forge",
+     "max": 134217728,
+     "past_it": {
+      "kind": "error",
+      "what_happens": "HTTP 413."
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "max upload size body too large 413 payload too large file upload",
+   "url": "https://navjotsingh-ca.github.io/real-limits/bun/#body-size",
+   "summary": "Bun 1.4.5: largest request body: 134,217,728 bytes (128 MB). Past that: HTTP 413."
+  },
+  {
+   "id": "bun.keepalive-idle",
+   "program": "bun",
+   "program_name": "Bun",
+   "group": "app",
+   "limit": "keepalive-idle",
+   "title": "Idle time before a connection is closed",
+   "counts": "Seconds an open connection may sit unused after a request.",
+   "unit": "seconds",
+   "version": "1.4.5",
+   "max": 12,
+   "silent": false,
+   "what_happens": "The connection is closed.",
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "1.4.5",
+     "source": "conda-forge",
+     "max": 12,
+     "past_it": {
+      "kind": "disconnect",
+      "what_happens": "The connection is closed."
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "keep-alive timeout idle connection reset 502 econnreset",
+   "url": "https://navjotsingh-ca.github.io/real-limits/bun/#keepalive-idle",
+   "summary": "Bun 1.4.5: idle time before a connection is closed: about 12 seconds. Past that: The connection is closed."
+  },
+  {
+   "id": "bun.slow-request-headers",
+   "program": "bun",
+   "program_name": "Bun",
+   "group": "app",
+   "limit": "slow-request-headers",
+   "title": "Time allowed to finish sending headers",
+   "counts": "Seconds from connecting until the server gives up on headers that never finish.",
+   "unit": "seconds",
+   "version": "1.4.5",
+   "max": 12,
+   "silent": false,
+   "what_happens": "The connection is closed.",
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "1.4.5",
+     "source": "conda-forge",
+     "max": 12,
+     "past_it": {
+      "kind": "timeout",
+      "what_happens": "The connection is closed."
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "slowloris header timeout 408 request timeout",
+   "url": "https://navjotsingh-ca.github.io/real-limits/bun/#slow-request-headers",
+   "summary": "Bun 1.4.5: time allowed to finish sending headers: about 12 seconds. Past that: The connection is closed."
+  },
+  {
+   "id": "bun.requests-per-connection",
+   "program": "bun",
+   "program_name": "Bun",
+   "group": "app",
+   "limit": "requests-per-connection",
+   "title": "Requests per connection",
+   "counts": "Requests one connection gets before the server closes it.",
+   "unit": "requests",
+   "version": "1.4.5",
+   "max": null,
+   "silent": false,
+   "tested_to": 5000,
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "1.4.5",
+     "source": "conda-forge",
+     "max": null,
+     "tested_to": 5000,
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "keepalive_requests max keep alive requests",
+   "url": "https://navjotsingh-ca.github.io/real-limits/bun/#requests-per-connection",
+   "summary": "Bun 1.4.5: no limit found for \"requests per connection\", tested up to 5,000 requests."
+  },
+  {
+   "id": "bun.settimeout-delay-ms",
+   "program": "bun",
+   "program_name": "Bun",
+   "group": "app",
+   "limit": "settimeout-delay-ms",
+   "title": "Longest setTimeout() delay",
+   "counts": "Milliseconds. The limit is about 24.8 days.",
+   "unit": "milliseconds",
+   "version": "1.4.5",
+   "max": 2147483647,
+   "silent": true,
+   "what_happens": "No error. It fires immediately.",
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "1.4.5",
+     "source": "conda-forge",
+     "max": 2147483647,
+     "past_it": {
+      "kind": "silent",
+      "what_happens": "No error. It fires immediately."
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "settimeout fires immediately 2147483647 32-bit overflow 24.8 days",
+   "url": "https://navjotsingh-ca.github.io/real-limits/bun/#settimeout-delay-ms",
+   "summary": "Bun 1.4.5: longest setTimeout() delay: 2,147,483,647 milliseconds (about 24.8 days). Past that: No error. It fires immediately."
+  },
+  {
+   "id": "bun.string-length",
+   "program": "bun",
+   "program_name": "Bun",
+   "group": "app",
+   "limit": "string-length",
+   "title": "Longest string",
+   "counts": "Characters (UTF-16 units).",
+   "unit": "characters",
+   "version": "1.4.5",
+   "max": 2147483647,
+   "silent": false,
+   "what_happens": "RangeError: Out of memory.",
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "1.4.5",
+     "source": "conda-forge",
+     "max": 2147483647,
+     "past_it": {
+      "kind": "error",
+      "what_happens": "RangeError: Out of memory."
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "invalid string length max string size",
+   "url": "https://navjotsingh-ca.github.io/real-limits/bun/#string-length",
+   "summary": "Bun 1.4.5: longest string: 2,147,483,647 characters (2 GB). Past that: RangeError: Out of memory."
+  },
+  {
+   "id": "bun.get-random-values-bytes",
+   "program": "bun",
+   "program_name": "Bun",
+   "group": "app",
+   "limit": "get-random-values-bytes",
+   "title": "crypto.getRandomValues() size",
+   "counts": "Bytes in one call.",
+   "unit": "bytes",
+   "version": "1.4.5",
+   "max": null,
+   "silent": false,
+   "tested_to": 1048576,
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "1.4.5",
+     "source": "conda-forge",
+     "max": null,
+     "tested_to": 1048576,
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "quotaexceedederror getrandomvalues 65536",
+   "url": "https://navjotsingh-ca.github.io/real-limits/bun/#get-random-values-bytes",
+   "summary": "Bun 1.4.5: no limit found for \"crypto.getRandomValues() size\", tested up to 1,048,576 bytes."
+  },
+  {
+   "id": "bun.spread-arguments",
+   "program": "bun",
+   "program_name": "Bun",
+   "group": "app",
+   "limit": "spread-arguments",
+   "title": "Arguments when spreading an array",
+   "counts": "Items in Math.max(...array). Depends on how much stack is already in use.",
+   "unit": "arguments",
+   "version": "1.4.5",
+   "max": 638530,
+   "silent": false,
+   "what_happens": "RangeError: Maximum call stack size exceeded.",
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "1.4.5",
+     "source": "conda-forge",
+     "max": 638530,
+     "past_it": {
+      "kind": "error",
+      "what_happens": "RangeError: Maximum call stack size exceeded."
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "maximum call stack size exceeded spread push apply",
+   "url": "https://navjotsingh-ca.github.io/real-limits/bun/#spread-arguments",
+   "summary": "Bun 1.4.5: arguments when spreading an array: 638,530 arguments. Past that: RangeError: Maximum call stack size exceeded."
+  },
+  {
+   "id": "bun.bigint-bits",
+   "program": "bun",
+   "program_name": "Bun",
+   "group": "app",
+   "limit": "bigint-bits",
+   "title": "Largest BigInt",
+   "counts": "Bits.",
+   "unit": "bits",
+   "version": "1.4.5",
+   "max": 1073741824,
+   "silent": false,
+   "what_happens": "RangeError: Out of memory: BigInt generated from this operation is too big.",
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "1.4.5",
+     "source": "conda-forge",
+     "max": 1073741824,
+     "past_it": {
+      "kind": "error",
+      "what_happens": "RangeError: Out of memory: BigInt generated from this operation is too big."
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "maximum bigint size exceeded",
+   "url": "https://navjotsingh-ca.github.io/real-limits/bun/#bigint-bits",
+   "summary": "Bun 1.4.5: largest BigInt: 1,073,741,824 bits. Past that: RangeError: Out of memory: BigInt generated from this operation is too big."
+  },
+  {
+   "id": "bun.call-depth",
+   "program": "bun",
+   "program_name": "Bun",
+   "group": "app",
+   "limit": "call-depth",
+   "title": "Recursion depth",
+   "counts": "Calls of a tiny function inside itself. Real functions use more stack, so expect less.",
+   "unit": "calls",
+   "version": "1.4.5",
+   "max": 53211,
+   "silent": false,
+   "what_happens": "RangeError: Maximum call stack size exceeded.",
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "1.4.5",
+     "source": "conda-forge",
+     "max": 53211,
+     "past_it": {
+      "kind": "error",
+      "what_happens": "RangeError: Maximum call stack size exceeded."
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "maximum call stack size exceeded recursion",
+   "url": "https://navjotsingh-ca.github.io/real-limits/bun/#call-depth",
+   "summary": "Bun 1.4.5: recursion depth: 53,211 calls. Past that: RangeError: Maximum call stack size exceeded."
+  },
+  {
+   "id": "bun.map-entries",
+   "program": "bun",
+   "program_name": "Bun",
+   "group": "app",
+   "limit": "map-entries",
+   "title": "Entries in a Map",
+   "counts": "Entries in one Map.",
+   "unit": "entries",
+   "version": "1.4.5",
+   "max": null,
+   "silent": false,
+   "tested_to": 40000000,
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "1.4.5",
+     "source": "conda-forge",
+     "max": null,
+     "tested_to": 40000000,
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "map maximum size exceeded 16777216",
+   "url": "https://navjotsingh-ca.github.io/real-limits/bun/#map-entries",
+   "summary": "Bun 1.4.5: no limit found for \"entries in a Map\", tested up to 40,000,000 entries."
+  },
+  {
+   "id": "bun.json-parse-nesting",
+   "program": "bun",
+   "program_name": "Bun",
+   "group": "app",
+   "limit": "json-parse-nesting",
+   "title": "JSON.parse() nesting",
+   "counts": "Arrays inside each other, with one number in the innermost.",
+   "unit": "levels",
+   "version": "1.4.5",
+   "max": null,
+   "silent": false,
+   "tested_to": 4194304,
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "1.4.5",
+     "source": "conda-forge",
+     "max": null,
+     "tested_to": 4194304,
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "json nesting depth",
+   "url": "https://navjotsingh-ca.github.io/real-limits/bun/#json-parse-nesting",
+   "summary": "Bun 1.4.5: no limit found for \"JSON.parse() nesting\", tested up to 4,194,304 levels."
+  },
+  {
+   "id": "bun.exec-output-bytes",
+   "program": "bun",
+   "program_name": "Bun",
+   "group": "app",
+   "limit": "exec-output-bytes",
+   "title": "child_process.exec() output",
+   "counts": "Bytes a command may print.",
+   "unit": "bytes",
+   "version": "1.4.5",
+   "max": 1048576,
+   "silent": false,
+   "what_happens": "stdout maxBuffer length exceeded.",
+   "setting": "maxBuffer",
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "1.4.5",
+     "source": "conda-forge",
+     "max": 1048576,
+     "past_it": {
+      "kind": "error",
+      "what_happens": "stdout maxBuffer length exceeded."
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "stdout maxbuffer length exceeded err_child_process_stdio_maxbuffer",
+   "url": "https://navjotsingh-ca.github.io/real-limits/bun/#exec-output-bytes",
+   "summary": "Bun 1.4.5: child_process.exec() output: 1,048,576 bytes (1 MB). Past that: stdout maxBuffer length exceeded."
+  }
+ ]
+}

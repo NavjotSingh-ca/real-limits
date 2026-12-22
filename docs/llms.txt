@@ -1,0 +1,167 @@
+# Real Limits
+
+> The limits software really has by default, found by running it until it breaks. 912 measurements of 692 limits in 101 programs, each with the exact number, what happens one step past it, and often a tested fix. Data is CC0: use it freely.
+
+Use this when code fails near a size, count or time limit, or before you pick a maximum for a header, URL, body, name, field or timeout. Numbers are defaults for the version named. A setting, a hosting platform or another version can change them.
+
+## Data
+
+- [Everything as JSON](https://navjotsingh-ca.github.io/real-limits/limits.json): one object per limit. Read `meta.how_to_read` first.
+- [Everything as text](https://navjotsingh-ca.github.io/real-limits/llms-full.txt): one line per limit, good for searching.
+- [List of programs](https://navjotsingh-ca.github.io/real-limits/api/index.json): then get one program at `https://navjotsingh-ca.github.io/real-limits/api/<program>.json`.
+- [CSV](https://navjotsingh-ca.github.io/real-limits/limits.csv): one row per version tested.
+- [MCP server and command line tool](https://github.com/NavjotSingh-ca/real-limits#use-it-from-an-ai-agent): `npx -y github:NavjotSingh-ca/real-limits mcp`
+
+## Fails without an error
+
+These lose or change data and say nothing. Check them first when data goes missing.
+
+- PHP 8.6.1: files per upload: 20 files. Past that: No error. Only 20 of 21 files arrive.
+- PHP 8.6.1: form fields: 1,001 fields. Past that: No error. Only 1001 of 1002 fields arrive.
+- qs (query string parser) 6.17.2: items in an array: 20 items. Past that: No error. The array becomes an object with numbered keys.
+- Busboy 1.6.0: largest text field: 1,048,576 bytes (1 MB). Past that: No error. The app saw 1048576 of 1048577.
+- Tomcat 10.1.63: largest form body (urlencoded): 2,097,152 bytes (2 MB). Past that: No error. getParameter() returns nothing.
+- Go 1.27.5: largest form body (urlencoded): 10,485,760 bytes (10 MB). Past that: No error. r.FormValue() returns an empty string.
+- MySQL 9.7.4: GROUP_CONCAT() result: 1,024 bytes. Past that: No error. The result was cut (Row 1 was cut by GROUP_CONCAT())
+- PostgreSQL 19.0: longest table or column name: 63 characters. Past that: No error. The name was cut to 63 bytes.
+- Memcached 1.6.24: longest expiry time in seconds: 2,592,000 seconds (30 days). Past that: No error. Answers STORED, but the item is already gone when you read it.
+- bcrypt (npm) 6.0.0: password bytes that count: 72 bytes. Past that: No error. The rest of the password is ignored, so a different password also logs in.
+- Chromium 158.0.8127.107: cookies per site: 180 cookies. Past that: No error. Only 150 of 181 cookies were kept.
+- Chromium 158.0.8127.107: nesting of HTML elements: 512 levels. Past that: No error. Only 512 levels were nested, the rest became siblings.
+- Node.js 26.15.1: longest setTimeout() delay: 2,147,483,647 milliseconds (about 24.8 days). Past that: No error. It fires immediately.
+- Node.js 26.15.1: largest whole number in JSON: 9,007,199,254,740,992. Past that: No error. 9007199254740993 becomes 9007199254740992.
+- Linux (kernel 6.18.44): line typed or pasted into a terminal: 4,095 characters. Past that: No error. The program receives only 4095 characters.
+- Bash 5.2.21: exit code: 255. Past that: No error. exit 256 becomes exit code 0.
+- Go 1.27.5: bufio.Scanner line: 65,535 bytes (64 KB). Past that: No error. Scan() returns false. The reason is only in s.Err(): bufio.Scanner: token too long.
+- [All 70 silent limits](https://navjotsingh-ca.github.io/real-limits/silent.md)
+
+## Web servers and proxies
+
+- [nginx](https://navjotsingh-ca.github.io/real-limits/nginx.md): longest URL: 8,177 characters; largest single request header: 8,182 characters; all request headers together: 32,207 bytes; number of request headers: 1,000 headers; largest request body: 1 MB; 6 more
+- [Apache httpd](https://navjotsingh-ca.github.io/real-limits/apache.md): longest URL: 8,178 characters; largest single request header: 8,183 characters; all request headers together: 396,017 bytes; number of request headers: 100 headers; largest request body: none found; 6 more
+- [HAProxy](https://navjotsingh-ca.github.io/real-limits/haproxy.md): longest URL: 15,243 characters; largest single request header: 15,228 characters; all request headers together: 15,243 bytes; number of request headers: 100 headers; largest request body: none found; 6 more
+- [Caddy](https://navjotsingh-ca.github.io/real-limits/caddy.md): longest URL: 20,460 characters; largest single request header: 20,449 characters; all request headers together: 20 KB; number of request headers: 500 headers; largest request body: none found; 6 more
+- [Traefik](https://navjotsingh-ca.github.io/real-limits/traefik.md): longest URL: 1,052,652 characters; largest single request header: 1,052,641 characters; all request headers together: 1 MB; number of request headers: 500 headers; largest request body: none found; 6 more
+- [lighttpd](https://navjotsingh-ca.github.io/real-limits/lighttpd.md): longest URL: 8,158 characters; largest single request header: 8,147 characters; all request headers together: 8,174 bytes; number of request headers: 752 headers; largest request body: none found; 6 more
+- [Varnish](https://navjotsingh-ca.github.io/real-limits/varnish.md): longest URL: 32,734 characters; largest single request header: 8,184 characters; all request headers together: 32,750 bytes; number of request headers: 58 headers; largest request body: none found; 6 more
+- [Squid](https://navjotsingh-ca.github.io/real-limits/squid.md): longest URL: 8,175 characters; largest single request header: 65,490 characters; all request headers together: 65,517 bytes; number of request headers: 5,551 headers; largest request body: none found; 6 more
+- [H2O](https://navjotsingh-ca.github.io/real-limits/h2o.md): longest URL: 417,758 characters; largest single request header: 417,747 characters; all request headers together: 396,017 bytes; number of request headers: 100 headers; largest request body: 1 GB; 6 more
+- [Apache Traffic Server](https://navjotsingh-ca.github.io/real-limits/trafficserver.md): longest URL: 65,520 characters; largest single request header: 131,027 characters; all request headers together: 131,054 bytes; number of request headers: 2,049 headers; largest request body: none found; 6 more
+
+## App servers and runtimes
+
+- [Node.js](https://navjotsingh-ca.github.io/real-limits/node.md): longest URL: 16,370 characters; largest single request header: 16,363 characters; all request headers together: 16,406 bytes; number of request headers: 1,000 headers; largest request body: none found; 13 more
+- [Bun](https://navjotsingh-ca.github.io/real-limits/bun.md): longest URL: 16,350 characters; largest single request header: 16,339 characters; all request headers together: 16,366 bytes; number of request headers: 198 headers; largest request body: 128 MB; 12 more
+- [Deno](https://navjotsingh-ca.github.io/real-limits/deno.md): longest URL: 65,506 characters; largest single request header: 65,495 characters; all request headers together: 65,522 bytes; number of request headers: 128 headers; largest request body: none found; 12 more
+- [Go](https://navjotsingh-ca.github.io/real-limits/go.md): longest URL: 1,052,638 characters; largest single request header: 1,052,627 characters; all request headers together: 1 MB; number of request headers: 500 headers; largest request body: none found; 6 more
+- [Java HttpServer (com.sun.net.httpserver)](https://navjotsingh-ca.github.io/real-limits/java-httpserver.md): longest URL: 389,027 characters; largest single request header: 388,985 characters; all request headers together: 386,036 bytes; number of request headers: 200 headers; largest request body: none found; 3 more
+- [Tomcat](https://navjotsingh-ca.github.io/real-limits/tomcat.md): longest URL: 8,158 characters; largest single request header: 8,147 characters; all request headers together: 8,174 bytes; number of request headers: 100 headers; largest request body: none found; 5 more
+- [Jetty](https://navjotsingh-ca.github.io/real-limits/jetty.md): longest URL: 8,170 characters; largest single request header: 8,163 characters; all request headers together: 8,190 bytes; number of request headers: 754 headers; largest request body: none found; 5 more
+- [ASP.NET Core (Kestrel)](https://navjotsingh-ca.github.io/real-limits/kestrel.md): longest URL: 8,177 characters; largest single request header: 32,741 characters; all request headers together: 32 KB; number of request headers: 100 headers; largest request body: 30,000,000 bytes; 7 more
+- [Puma](https://navjotsingh-ca.github.io/real-limits/puma.md): longest URL: 8,192 characters; largest single request header: 81,920 characters; all request headers together: 114,670 bytes; number of request headers: 9,647 headers; largest request body: none found; 3 more
+- [PHP built-in server (php -S)](https://navjotsingh-ca.github.io/real-limits/php-builtin.md): longest URL: 81,886 characters; largest single request header: 81,875 characters; all request headers together: 81,902 bytes; number of request headers: 6,917 headers; largest request body: 8 MB; 3 more
+- [Python http.server](https://navjotsingh-ca.github.io/real-limits/python-http-server.md): longest URL: 65,521 characters; largest single request header: 65,526 characters; all request headers together: 396,017 bytes; number of request headers: 100 headers; largest request body: none found; 3 more
+- [uWSGI](https://navjotsingh-ca.github.io/real-limits/uwsgi.md): longest URL: 1,952 characters; largest single request header: 3,888 characters; all request headers together: 3,915 bytes; number of request headers: 119 headers; largest request body: none found; 3 more
+- [Gunicorn](https://navjotsingh-ca.github.io/real-limits/gunicorn.md): longest URL: 4,081 characters; largest single request header: 8,180 characters; all request headers together: 396,017 bytes; number of request headers: 100 headers; largest request body: none found; 3 more
+- [Gunicorn (gthread workers)](https://navjotsingh-ca.github.io/real-limits/gunicorn-gthread.md): longest URL: 4,081 characters; largest single request header: 8,180 characters; all request headers together: 396,017 bytes; number of request headers: 100 headers; largest request body: none found; 3 more
+- [Uvicorn](https://navjotsingh-ca.github.io/real-limits/uvicorn.md): longest URL: 65,535 characters; largest single request header: none found; all request headers together: none found; number of request headers: none found; largest request body: none found; 3 more
+- [Uvicorn (h11 parser)](https://navjotsingh-ca.github.io/real-limits/uvicorn-h11.md): longest URL: 16,966 characters; largest single request header: 16,955 characters; all request headers together: 16,982 bytes; number of request headers: 1,507 headers; largest request body: none found; 3 more
+- [Hypercorn](https://navjotsingh-ca.github.io/real-limits/hypercorn.md): longest URL: 16,966 characters; largest single request header: 16,955 characters; all request headers together: 16,982 bytes; number of request headers: 1,507 headers; largest request body: none found; 3 more
+- [Daphne](https://navjotsingh-ca.github.io/real-limits/daphne.md): longest URL: 16,356 characters; largest single request header: 16,347 characters; all request headers together: 16 KB; number of request headers: 500 headers; largest request body: none found; 3 more
+- [Granian](https://navjotsingh-ca.github.io/real-limits/granian.md): longest URL: 65,534 characters; largest single request header: 417,955 characters; all request headers together: 396,017 bytes; number of request headers: 100 headers; largest request body: none found; 3 more
+- [Waitress](https://navjotsingh-ca.github.io/real-limits/waitress.md): longest URL: 262,109 characters; largest single request header: 262,098 characters; all request headers together: 262,125 bytes; number of request headers: none found; largest request body: 1024 MB; 3 more
+- [Cheroot](https://navjotsingh-ca.github.io/real-limits/cheroot.md): longest URL: none found; largest single request header: none found; all request headers together: none found; number of request headers: none found; largest request body: none found; 3 more
+- [Werkzeug dev server](https://navjotsingh-ca.github.io/real-limits/werkzeug.md): longest URL: 65,521 characters; largest single request header: 65,526 characters; all request headers together: 392,017 bytes; number of request headers: 99 headers; largest request body: none found; 3 more
+- [Tornado](https://navjotsingh-ca.github.io/real-limits/tornado.md): longest URL: 65,502 characters; largest single request header: 65,491 characters; all request headers together: 65,518 bytes; number of request headers: 5,551 headers; largest request body: 100 MB; 3 more
+
+## Web frameworks and form parsers
+
+- [aiohttp (server)](https://navjotsingh-ca.github.io/real-limits/aiohttp.md): longest URL: 8,190 characters; largest single request header: 8,190 characters; all request headers together: 508,017 bytes; number of request headers: 128 headers; largest request body: none found; 5 more
+- [Express](https://navjotsingh-ca.github.io/real-limits/express.md): largest JSON body: 100 KB; largest form body (urlencoded): 100 KB; largest text body: 100 KB; largest raw body: 100 KB; form fields: 1,000 fields
+- [Fastify](https://navjotsingh-ca.github.io/real-limits/fastify.md): largest JSON body: 1 MB; longest route parameter: 100 characters
+- [koa-bodyparser](https://navjotsingh-ca.github.io/real-limits/koa-bodyparser.md): largest JSON body: 1 MB; largest form body (urlencoded): 56 KB
+- [hapi](https://navjotsingh-ca.github.io/real-limits/hapi.md): largest JSON body: 1 MB
+- [Multer](https://navjotsingh-ca.github.io/real-limits/multer.md): largest text field: 1 MB; longest field name: 16,340 characters; largest file: none found
+- [Busboy](https://navjotsingh-ca.github.io/real-limits/busboy.md): largest text field: 1 MB; longest field name: 16,340 characters
+- [Formidable](https://navjotsingh-ca.github.io/real-limits/formidable.md): largest file: 200 MB; all text fields together: 20 MB; form fields: 1,000 fields
+- [Next.js](https://navjotsingh-ca.github.io/real-limits/nextjs.md): largest JSON body in a Pages API route: 1 MB; largest JSON body in an App Router route handler: none found; largest Server Action body: 1 MB
+- [Flask](https://navjotsingh-ca.github.io/real-limits/flask.md): largest JSON body: none found; largest form body (urlencoded): none found; parts in a multipart form: 1,000 parts; largest text field in a multipart form: 500,000 bytes
+- [Django](https://navjotsingh-ca.github.io/real-limits/django.md): largest request body, without files: 2,621,440 bytes; form fields: 1,000 fields; files per upload: 100 files
+- [FastAPI / Starlette](https://navjotsingh-ca.github.io/real-limits/fastapi.md): largest JSON body: none found; form fields: 1,000 fields; files per upload: 1,000 files; largest text field in a multipart form: 1 MB
+- [Bottle](https://navjotsingh-ca.github.io/real-limits/bottle.md): largest JSON body: 100 KB; largest form body (urlencoded): 100 KB
+- [Quart](https://navjotsingh-ca.github.io/real-limits/quart.md): largest JSON body: 16 MB
+- [PHP](https://navjotsingh-ca.github.io/real-limits/php.md): form fields: 1,001 fields; largest uploaded file: 2 MB; largest POST body: 8 MB; files per upload: 20 files; nesting of form arrays: 64 levels; 4 more
+- [qs (query string parser)](https://navjotsingh-ca.github.io/real-limits/qs.md): items in an array: 20 items; highest array index: 19; parameters: 1,000 parameters; nesting of objects: 5 levels
+- [semver (npm)](https://navjotsingh-ca.github.io/real-limits/semver.md): longest version string: 256 characters
+- [ws (WebSocket library)](https://navjotsingh-ca.github.io/real-limits/ws.md): largest message the server accepts: 100 MB
+- [Socket.IO](https://navjotsingh-ca.github.io/real-limits/socket-io.md): largest message the server accepts: 999,990 characters
+
+## Browsers
+
+- [Chromium](https://navjotsingh-ca.github.io/real-limits/chromium.md): largest cookie: 4,096 characters; longest cookie attribute: 1,024 characters; cookies per site: 180 cookies; longest cookie lifetime: 400 days; localStorage size: 5,242,880 characters; 29 more
+- [Firefox](https://navjotsingh-ca.github.io/real-limits/firefox.md): largest cookie: 4,096 characters; longest cookie attribute: 1,024 characters; cookies per site: 180 cookies; longest cookie lifetime: 400 days; localStorage size: 5,242,880 characters; 29 more
+
+## Databases
+
+- [PostgreSQL](https://navjotsingh-ca.github.io/real-limits/postgresql.md): longest table or column name: 63 characters; longest database name: 63 characters; columns in a table: 1,600 columns; columns in a SELECT: 1,664 columns; BIGINT columns you can fill in one row: 1,017 columns; 15 more
+- [MySQL](https://navjotsingh-ca.github.io/real-limits/mysql.md): longest table or column name: 64 characters; columns in a table: 1,017 columns; columns in an index: 16 columns; JSON nesting: 100 levels; connections at the same time: 151 connections; 15 more
+- [MariaDB](https://navjotsingh-ca.github.io/real-limits/mariadb.md): longest table or column name: 64 characters; columns in a table: 1,017 columns; columns in an index: 32 columns; JSON nesting: 31 levels; connections at the same time: 151 connections; 14 more
+- [SQLite](https://navjotsingh-ca.github.io/real-limits/sqlite.md): longest table name: none found; columns in a table: 2,000 columns; parameters in a query: 250,000 parameters; function arguments: 1,000 arguments; JSON nesting: 1,000 levels; 8 more
+- [Redis](https://navjotsingh-ca.github.io/real-limits/redis.md): largest value: 512 MB; largest string built with SETRANGE or APPEND: 512 MB; largest key: 512 MB; inline command: 81,910 bytes; arguments per command: none found; 1 more
+- [Memcached](https://navjotsingh-ca.github.io/real-limits/memcached.md): largest value: 1,048,516 bytes; longest key: 250 bytes; longest expiry time in seconds: 2,592,000 seconds
+- [MongoDB](https://navjotsingh-ca.github.io/real-limits/mongodb.md): longest database name: 63 characters; largest document: 16 MB; nesting in a document: 180 levels; fields in a compound index: 32 fields; indexes per collection: 64 indexes; 3 more
+
+## Message brokers and storage
+
+- [RabbitMQ](https://navjotsingh-ca.github.io/real-limits/rabbitmq.md): largest message: 16 MB; longest queue name: 255 bytes; highest x-max-priority: 255; channels per connection: 256 channels
+- [NATS](https://navjotsingh-ca.github.io/real-limits/nats.md): largest message: 1 MB; longest subject: 4,094 characters
+- [Mosquitto (MQTT)](https://navjotsingh-ca.github.io/real-limits/mosquitto.md): largest message: 256 MB; longest topic: 64 KB; levels in a topic: 201 levels; longest client ID: 64 KB
+- [etcd](https://navjotsingh-ca.github.io/real-limits/etcd.md): largest value: 1,572,840 bytes; operations in a transaction: 128 operations
+- [MinIO (S3 API)](https://navjotsingh-ca.github.io/real-limits/minio.md): longest object key: 1,024 bytes; longest bucket name: 63 characters; user metadata on an object: 2,037 characters; tags on an object: 10 tags; longest tag name: 128 characters; 5 more
+
+## HTTP clients
+
+- [curl](https://navjotsingh-ca.github.io/real-limits/curl.md): longest URL: 1,048,519 characters; largest response header: 102,390 characters; number of response headers: 5,000 headers; redirects followed: 50 redirects; wait for a response: none found
+- [Wget](https://navjotsingh-ca.github.io/real-limits/wget.md): largest response header: 65,488 characters; number of response headers: 5,551 headers; redirects followed: 20 redirects; wait for a response: none found
+- [fetch() in Node.js](https://navjotsingh-ca.github.io/real-limits/node-fetch-builtin.md): largest response header: 16,363 characters; number of response headers: 2,185 headers; redirects followed: 20 redirects; wait for a response: 301 seconds
+- [http.get in Node.js](https://navjotsingh-ca.github.io/real-limits/node-http-get.md): largest response header: 16,361 characters; number of response headers: 1,000 headers; wait for a response: none found
+- [fetch() in Bun](https://navjotsingh-ca.github.io/real-limits/bun-fetch.md): largest response header: 1,244,515 characters; number of response headers: 256 headers; redirects followed: 126 redirects; wait for a response: 360 seconds
+- [fetch() in Deno](https://navjotsingh-ca.github.io/real-limits/deno-fetch.md): largest response header: 507,857 characters; number of response headers: 100 headers; redirects followed: 20 redirects; wait for a response: none found
+- [urllib (Python)](https://navjotsingh-ca.github.io/real-limits/python-urllib.md): largest response header: 65,527 characters; number of response headers: 100 headers; redirects followed: 10 redirects; wait for a response: none found
+- [axios](https://navjotsingh-ca.github.io/real-limits/axios.md): largest response header: 16,361 characters; number of response headers: 1,000 headers; redirects followed: 21 redirects; wait for a response: none found
+- [got](https://navjotsingh-ca.github.io/real-limits/got.md): largest response header: 16,361 characters; number of response headers: 1,000 headers; redirects followed: 10 redirects; wait for a response: none found
+- [node-fetch (npm)](https://navjotsingh-ca.github.io/real-limits/node-fetch.md): largest response header: 16,361 characters; number of response headers: 1,000 headers; redirects followed: 20 redirects; wait for a response: none found
+- [superagent](https://navjotsingh-ca.github.io/real-limits/superagent.md): largest response header: 16,361 characters; number of response headers: 1,000 headers; redirects followed: 5 redirects; wait for a response: none found
+- [requests](https://navjotsingh-ca.github.io/real-limits/requests.md): largest response header: 65,527 characters; number of response headers: 99 headers; redirects followed: 30 redirects; wait for a response: none found
+- [httpx](https://navjotsingh-ca.github.io/real-limits/httpx.md): largest response header: 131,025 characters; number of response headers: 10,935 headers; redirects followed: 20 redirects; wait for a response: 5 seconds
+- [urllib3](https://navjotsingh-ca.github.io/real-limits/urllib3.md): largest response header: 65,527 characters; number of response headers: 99 headers; redirects followed: 3 redirects; wait for a response: 3 seconds
+- [aiohttp (client)](https://navjotsingh-ca.github.io/real-limits/aiohttp-client.md): largest response header: 8,185 characters; number of response headers: 128 headers; redirects followed: 9 redirects; wait for a response: 301 seconds
+- [http.Get in Go](https://navjotsingh-ca.github.io/real-limits/go-http-get.md): largest response header: 10,485,713 characters; number of response headers: none found; redirects followed: 9 redirects; wait for a response: none found
+- [HttpClient in Java](https://navjotsingh-ca.github.io/real-limits/java-httpclient.md): largest response header: 393,083 characters; number of response headers: 9,856 headers; redirects followed: 4 redirects; wait for a response: none found
+- [HttpURLConnection in Java](https://navjotsingh-ca.github.io/real-limits/java-urlconnection.md): largest response header: 393,083 characters; number of response headers: 9,856 headers; redirects followed: 19 redirects; wait for a response: none found
+- [file_get_contents in PHP](https://navjotsingh-ca.github.io/real-limits/php-file-get-contents.md): largest response header: none found; number of response headers: none found; redirects followed: 19 redirects; wait for a response: 60 seconds
+
+## Programming languages
+
+- [Python](https://navjotsingh-ca.github.io/real-limits/python.md): function arguments: none found; JSON nesting: 52,008 levels; digits when turning text into an int: 4,300 digits; largest CSV field: 131,072 characters; nested brackets in source code: 200 levels; 4 more
+- [Java (javac)](https://navjotsingh-ca.github.io/real-limits/java.md): array dimensions: 255 dimensions; longest string literal: 64 KB; method parameters: 255 parameters; items in an int array literal: 10,943 items; enum constants: 4,103 constants; 1 more
+- [Ruby](https://navjotsingh-ca.github.io/real-limits/ruby.md): JSON nesting: 100 levels; recursion depth: 10,920 calls; JSON.generate nesting: 100 levels
+
+## Password hashing
+
+- [bcrypt (npm)](https://navjotsingh-ca.github.io/real-limits/bcrypt-npm.md): password bytes that count: 72 bytes
+- [bcryptjs (npm)](https://navjotsingh-ca.github.io/real-limits/bcryptjs-npm.md): password bytes that count: 72 bytes
+- [bcrypt (Python)](https://navjotsingh-ca.github.io/real-limits/bcrypt-pypi.md): password bytes that count: 72 bytes
+
+## Linux and the command line
+
+- [Linux](https://navjotsingh-ca.github.io/real-limits/linux.md): longest file name: 255 bytes; longest path: 4,095 bytes; symlinks in a row: 40 links; one command line argument: 128 KB; all command line arguments: 2,078,413 bytes; 7 more
+- [Bash](https://navjotsingh-ca.github.io/real-limits/bash.md): exit code: 255
+- [dash (sh on Debian and Ubuntu)](https://navjotsingh-ca.github.io/real-limits/dash.md): exit code: 255
+- [Zsh](https://navjotsingh-ca.github.io/real-limits/zsh.md): exit code: 255
+- [mawk (awk on Debian and Ubuntu)](https://navjotsingh-ca.github.io/real-limits/mawk.md): sprintf() result: 8,190 characters
+- [Git](https://navjotsingh-ca.github.io/real-limits/git.md): longest branch name: 250 characters
+- [OpenSSL](https://navjotsingh-ca.github.io/real-limits/openssl.md): certificate common name (CN): 64 characters
+- [DNS names](https://navjotsingh-ca.github.io/real-limits/dns.md): one part of a domain name: 63 characters; whole domain name: 253 characters
+- [npm](https://navjotsingh-ca.github.io/real-limits/npm.md): package name: 214 characters
+- [OpenSSH server](https://navjotsingh-ca.github.io/real-limits/sshd.md): time allowed to log in: 120 seconds

@@ -1,0 +1,159 @@
+{
+ "meta": {
+  "name": "Real Limits",
+  "about": "The limits software really has by default, found by running it until it breaks.",
+  "website": "https://navjotsingh-ca.github.io/real-limits",
+  "source": "https://github.com/NavjotSingh-ca/real-limits",
+  "license": "CC0-1.0 (data), MIT (code)",
+  "measured_on": "2026-12-21",
+  "limits": 692,
+  "measurements": 912,
+  "programs": 101,
+  "how_to_read": "max is the largest value that worked in the version named. The next larger whole value failed; what_happens says how. max null means nothing failed up to tested_to. silent true means there was no error, so data is lost or changed without warning. fix was tested: it made tested_with work."
+ },
+ "program": {
+  "id": "aiohttp-client",
+  "name": "aiohttp (client)",
+  "group": "client",
+  "also_called": [
+   "python",
+   "aiohttp"
+  ],
+  "setup": "A plain ClientSession.",
+  "url": "https://navjotsingh-ca.github.io/real-limits/aiohttp-client/"
+ },
+ "limits": [
+  {
+   "id": "aiohttp-client.response-header-size",
+   "program": "aiohttp-client",
+   "program_name": "aiohttp (client)",
+   "group": "client",
+   "limit": "response-header-size",
+   "title": "Largest response header",
+   "counts": "Characters in one header of the answer.",
+   "unit": "characters",
+   "version": "3.14.5",
+   "max": 8185,
+   "silent": false,
+   "what_happens": "ClientResponseError: 400, message=\"Got more than 8190 bytes when reading: b'aaa…...'.\", url='http://localhost/…'.",
+   "fix": {
+    "code": "aiohttp.ClientSession(max_field_size=65536, max_line_size=65536)",
+    "language": "python",
+    "tested_with": 50000
+   },
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "3.14.5",
+     "source": "PyPI",
+     "max": 8185,
+     "past_it": {
+      "kind": "error",
+      "what_happens": "ClientResponseError: 400, message=\"Got more than 8190 bytes when reading: b'aaa…...'.\", url='http://localhost/…'."
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "upstream sent too big header 502 bad gateway set-cookie large response header overflow",
+   "url": "https://navjotsingh-ca.github.io/real-limits/aiohttp-client/#response-header-size",
+   "summary": "aiohttp (client) 3.14.5: largest response header: 8,185 characters. Past that: ClientResponseError: 400, message=\"Got more than 8190 bytes when reading: b'aaa…...'.\", url='http://localhost/…'."
+  },
+  {
+   "id": "aiohttp-client.response-header-count",
+   "program": "aiohttp-client",
+   "program_name": "aiohttp (client)",
+   "group": "client",
+   "limit": "response-header-count",
+   "title": "Number of response headers",
+   "counts": "Header lines in one answer.",
+   "unit": "headers",
+   "version": "3.14.5",
+   "max": 128,
+   "silent": false,
+   "what_happens": "ClientResponseError: 400, message='Too many headers received', url='http://localhost/…'.",
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "3.14.5",
+     "source": "PyPI",
+     "max": 128,
+     "past_it": {
+      "kind": "error",
+      "what_happens": "ClientResponseError: 400, message='Too many headers received', url='http://localhost/…'."
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "too many response headers",
+   "url": "https://navjotsingh-ca.github.io/real-limits/aiohttp-client/#response-header-count",
+   "summary": "aiohttp (client) 3.14.5: number of response headers: 128 headers. Past that: ClientResponseError: 400, message='Too many headers received', url='http://localhost/…'."
+  },
+  {
+   "id": "aiohttp-client.redirects",
+   "program": "aiohttp-client",
+   "program_name": "aiohttp (client)",
+   "group": "client",
+   "limit": "redirects",
+   "title": "Redirects followed",
+   "counts": "Redirects in a row that still end in a normal answer.",
+   "unit": "redirects",
+   "version": "3.14.5",
+   "max": 9,
+   "silent": false,
+   "what_happens": "TooManyRedirects: 0, message='', url='http://localhost/…'.",
+   "setting": "max_redirects (10)",
+   "fix": {
+    "code": "session.get(url, max_redirects=50)",
+    "language": "python",
+    "tested_with": 40
+   },
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "3.14.5",
+     "source": "PyPI",
+     "max": 9,
+     "past_it": {
+      "kind": "error",
+      "what_happens": "TooManyRedirects: 0, message='', url='http://localhost/…'."
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "too many redirects max redirects",
+   "url": "https://navjotsingh-ca.github.io/real-limits/aiohttp-client/#redirects",
+   "summary": "aiohttp (client) 3.14.5: redirects followed: 9 redirects. Past that: TooManyRedirects: 0, message='', url='http://localhost/…'."
+  },
+  {
+   "id": "aiohttp-client.wait-for-response",
+   "program": "aiohttp-client",
+   "program_name": "aiohttp (client)",
+   "group": "client",
+   "limit": "wait-for-response",
+   "title": "Wait for a response",
+   "counts": "Seconds the client waits for a server that accepted the request but has not answered.",
+   "unit": "seconds",
+   "version": "3.14.5",
+   "max": 301,
+   "silent": false,
+   "what_happens": "TimeoutError:.",
+   "setting": "ClientTimeout(total=300)",
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "3.14.5",
+     "source": "PyPI",
+     "max": 301,
+     "past_it": {
+      "kind": "timeout",
+      "what_happens": "TimeoutError:."
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "default timeout request hangs forever",
+   "url": "https://navjotsingh-ca.github.io/real-limits/aiohttp-client/#wait-for-response",
+   "summary": "aiohttp (client) 3.14.5: wait for a response: about 301 seconds. Past that: TimeoutError:."
+  }
+ ]
+}

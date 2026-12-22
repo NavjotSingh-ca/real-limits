@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gunicorn (gthread workers) limits: real default numbers, tested</title>
+<meta name="description" content="Gunicorn (gthread workers) default limits found by testing. Longest URL: 4,081 characters; Largest single request header: 8,180 characters; All request headers together: 396,017 bytes; Number of request headers">
+<link rel="canonical" href="https://navjotsingh-ca.github.io/real-limits/gunicorn-gthread/">
+<meta property="og:title" content="Gunicorn (gthread workers) limits: real default numbers, tested">
+<meta property="og:description" content="Gunicorn (gthread workers) default limits found by testing. Longest URL: 4,081 characters; Largest single request header: 8,180 characters; All request headers together: 396,017 bytes; Number of request headers">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://navjotsingh-ca.github.io/real-limits/gunicorn-gthread/">
+<meta name="theme-color" content="#ffc800">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="preload" href="../overpass.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../style.css">
+<link rel="alternate" type="text/markdown" href="https://navjotsingh-ca.github.io/real-limits/gunicorn-gthread.md">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<header class="top small"><nav class="bar"><a href="../">Real Limits</a></nav><h1>Gunicorn (gthread workers) limits</h1><p>-k gthread --threads 8. Tested version 27.0.1 on <time datetime="2026-12-21">21 December 2026</time>.</p></header><main id="main" class="program"><ul class="toc"><li><a href="#url-length">Longest URL</a> <span>4,081 characters</span></li><li><a href="#header-size">Largest single request header</a> <span>8,180 characters</span></li><li><a href="#headers-total">All request headers together</a> <span>396,017 bytes</span></li><li><a href="#header-count">Number of request headers</a> <span>100 headers</span></li><li><a href="#body-size">Largest request body</a> <span>none found</span></li><li><a href="#keepalive-idle">Idle time before a connection is closed</a> <span>2 seconds</span></li><li><a href="#slow-request-headers">Time allowed to finish sending headers</a> <span>none found</span></li><li><a href="#requests-per-connection">Requests per connection</a> <span>none found</span></li></ul><article id="url-length"><h2><a href="#url-length">Longest URL</a></h2>
+<div class="plate loud"><div class="ok"><strong>4,081</strong><span>characters</span></div><div class="over"><b>At 4,082</b><span>HTTP 414 URI Too Long.</span></div></div>
+<p>Characters after the host name: path and query together, in one GET request.</p>
+<p>Setting: <code>--limit-request-line (4094)</code></p>
+</article><article id="header-size"><h2><a href="#header-size">Largest single request header</a></h2>
+<div class="plate loud"><div class="ok"><strong>8,180</strong><span>characters</span></div><div class="over"><b>At 8,181</b><span>HTTP 431 Request Header Fields Too Large.</span></div></div>
+<p>Characters in one header&#x27;s value (a cookie or token, for example). The whole request had only the usual few headers besides this.</p>
+<p>Setting: <code>--limit-request-field_size (8190)</code></p>
+</article><article id="headers-total"><h2><a href="#headers-total">All request headers together</a></h2>
+<div class="plate loud"><div class="ok"><strong>396,017</strong><span>bytes, about 386.7 KB</span></div><div class="over"><b>At 396,018</b><span>HTTP 431 Request Header Fields Too Large.</span></div></div>
+<p>Bytes in all header lines, names and line endings included, sent as lines of up to 4,000 bytes.</p>
+</article><article id="header-count"><h2><a href="#header-count">Number of request headers</a></h2>
+<div class="plate loud"><div class="ok"><strong>100</strong><span>headers</span></div><div class="over"><b>At 101</b><span>HTTP 431 Request Header Fields Too Large.</span></div></div>
+<p>Header lines in one request, Host included.</p>
+<p>Setting: <code>--limit-request-fields (100)</code></p>
+</article><article id="body-size"><h2><a href="#body-size">Largest request body</a></h2>
+<div class="plate open"><div class="ok"><strong>No limit found</strong><span>tested up to 2,147,483,648 bytes (2 GB)</span></div></div>
+<p>Bytes in one POST body.</p>
+</article><article id="keepalive-idle"><h2><a href="#keepalive-idle">Idle time before a connection is closed</a></h2>
+<div class="plate loud"><div class="ok"><strong>2</strong><span>seconds</span></div><div class="over"><b>After that</b><span>The connection is closed.</span></div></div>
+<p>Seconds an open connection may sit unused after a request.</p>
+<p>Setting: <code>--keep-alive (2)</code></p>
+</article><article id="slow-request-headers"><h2><a href="#slow-request-headers">Time allowed to finish sending headers</a></h2>
+<div class="plate open"><div class="ok"><strong>No limit found</strong><span>tested up to 400 seconds</span></div></div>
+<p>Seconds from connecting until the server gives up on headers that never finish.</p>
+</article><article id="requests-per-connection"><h2><a href="#requests-per-connection">Requests per connection</a></h2>
+<div class="plate open"><div class="ok"><strong>No limit found</strong><span>tested up to 5,000 requests</span></div></div>
+<p>Requests one connection gets before the server closes it.</p>
+</article><p class="raw">Same data for programs: <a href="../api/gunicorn-gthread.json">JSON</a>, <a href="../gunicorn-gthread.md">Markdown</a></p></main>
+<footer>
+<p>Measured by running the software on Linux. Defaults change with versions, settings and hosting, so run the test yourself before you rely on a number.</p>
+<p>Built with Claude, an AI. <a href="https://github.com/NavjotSingh-ca/real-limits">Code and raw results on GitHub</a>. The data is free to use for anything (CC0).</p>
+</footer>
+</body>
+</html>

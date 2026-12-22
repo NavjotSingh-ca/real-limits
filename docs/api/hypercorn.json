@@ -1,0 +1,271 @@
+{
+ "meta": {
+  "name": "Real Limits",
+  "about": "The limits software really has by default, found by running it until it breaks.",
+  "website": "https://navjotsingh-ca.github.io/real-limits",
+  "source": "https://github.com/NavjotSingh-ca/real-limits",
+  "license": "CC0-1.0 (data), MIT (code)",
+  "measured_on": "2026-12-21",
+  "limits": 692,
+  "measurements": 912,
+  "programs": 101,
+  "how_to_read": "max is the largest value that worked in the version named. The next larger whole value failed; what_happens says how. max null means nothing failed up to tested_to. silent true means there was no error, so data is lost or changed without warning. fix was tested: it made tested_with work."
+ },
+ "program": {
+  "id": "hypercorn",
+  "name": "Hypercorn",
+  "group": "app",
+  "also_called": [],
+  "setup": "Serving a small app directly, with default settings.",
+  "url": "https://navjotsingh-ca.github.io/real-limits/hypercorn/"
+ },
+ "limits": [
+  {
+   "id": "hypercorn.url-length",
+   "program": "hypercorn",
+   "program_name": "Hypercorn",
+   "group": "app",
+   "limit": "url-length",
+   "title": "Longest URL",
+   "counts": "Characters after the host name: path and query together, in one GET request.",
+   "unit": "characters",
+   "version": "0.18.0",
+   "max": 16966,
+   "silent": false,
+   "what_happens": "HTTP 431.",
+   "note": "Up to 65,502 can work when the request arrives in one go. On a slow connection it arrives in pieces, and then this lower number counts.",
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "0.18.0",
+     "source": "PyPI",
+     "max": 16966,
+     "past_it": {
+      "kind": "error",
+      "what_happens": "HTTP 431."
+     },
+     "max_when_sent_in_one_go": 65502,
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "max url length uri too long 414 request line query string",
+   "url": "https://navjotsingh-ca.github.io/real-limits/hypercorn/#url-length",
+   "summary": "Hypercorn 0.18.0: longest URL: 16,966 characters (about 16.6 KB). Past that: HTTP 431."
+  },
+  {
+   "id": "hypercorn.header-size",
+   "program": "hypercorn",
+   "program_name": "Hypercorn",
+   "group": "app",
+   "limit": "header-size",
+   "title": "Largest single request header",
+   "counts": "Characters in one header's value (a cookie or token, for example). The whole request had only the usual few headers besides this.",
+   "unit": "characters",
+   "version": "0.18.0",
+   "max": 16955,
+   "silent": false,
+   "what_happens": "HTTP 431.",
+   "note": "Up to 65,491 can work when the request arrives in one go. On a slow connection it arrives in pieces, and then this lower number counts.",
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "0.18.0",
+     "source": "PyPI",
+     "max": 16955,
+     "past_it": {
+      "kind": "error",
+      "what_happens": "HTTP 431."
+     },
+     "max_when_sent_in_one_go": 65491,
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "max header size cookie too large 431 400 bad request authorization jwt token",
+   "url": "https://navjotsingh-ca.github.io/real-limits/hypercorn/#header-size",
+   "summary": "Hypercorn 0.18.0: largest single request header: 16,955 characters (about 16.6 KB). Past that: HTTP 431."
+  },
+  {
+   "id": "hypercorn.headers-total",
+   "program": "hypercorn",
+   "program_name": "Hypercorn",
+   "group": "app",
+   "limit": "headers-total",
+   "title": "All request headers together",
+   "counts": "Bytes in all header lines, names and line endings included, sent as lines of up to 4,000 bytes.",
+   "unit": "bytes",
+   "version": "0.18.0",
+   "max": 16982,
+   "silent": false,
+   "what_happens": "HTTP 431.",
+   "note": "Up to 65,518 can work when the request arrives in one go. On a slow connection it arrives in pieces, and then this lower number counts.",
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "0.18.0",
+     "source": "PyPI",
+     "max": 16982,
+     "past_it": {
+      "kind": "error",
+      "what_happens": "HTTP 431."
+     },
+     "max_when_sent_in_one_go": 65518,
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "total header size limit 431 request header fields too large",
+   "url": "https://navjotsingh-ca.github.io/real-limits/hypercorn/#headers-total",
+   "summary": "Hypercorn 0.18.0: all request headers together: 16,982 bytes (about 16.6 KB). Past that: HTTP 431."
+  },
+  {
+   "id": "hypercorn.header-count",
+   "program": "hypercorn",
+   "program_name": "Hypercorn",
+   "group": "app",
+   "limit": "header-count",
+   "title": "Number of request headers",
+   "counts": "Header lines in one request, Host included.",
+   "unit": "headers",
+   "version": "0.18.0",
+   "max": 1507,
+   "silent": false,
+   "what_happens": "HTTP 431.",
+   "note": "Up to 5,551 can work when the request arrives in one go. On a slow connection it arrives in pieces, and then this lower number counts.",
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "0.18.0",
+     "source": "PyPI",
+     "max": 1507,
+     "past_it": {
+      "kind": "error",
+      "what_happens": "HTTP 431."
+     },
+     "max_when_sent_in_one_go": 5551,
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "max number of headers too many headers",
+   "url": "https://navjotsingh-ca.github.io/real-limits/hypercorn/#header-count",
+   "summary": "Hypercorn 0.18.0: number of request headers: 1,507 headers. Past that: HTTP 431."
+  },
+  {
+   "id": "hypercorn.body-size",
+   "program": "hypercorn",
+   "program_name": "Hypercorn",
+   "group": "app",
+   "limit": "body-size",
+   "title": "Largest request body",
+   "counts": "Bytes in one POST body.",
+   "unit": "bytes",
+   "version": "0.18.0",
+   "max": null,
+   "silent": false,
+   "tested_to": 2147483648,
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "0.18.0",
+     "source": "PyPI",
+     "max": null,
+     "tested_to": 2147483648,
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "max upload size body too large 413 payload too large file upload",
+   "url": "https://navjotsingh-ca.github.io/real-limits/hypercorn/#body-size",
+   "summary": "Hypercorn 0.18.0: no limit found for \"largest request body\", tested up to 2,147,483,648 bytes."
+  },
+  {
+   "id": "hypercorn.keepalive-idle",
+   "program": "hypercorn",
+   "program_name": "Hypercorn",
+   "group": "app",
+   "limit": "keepalive-idle",
+   "title": "Idle time before a connection is closed",
+   "counts": "Seconds an open connection may sit unused after a request.",
+   "unit": "seconds",
+   "version": "0.18.0",
+   "max": 5,
+   "silent": false,
+   "what_happens": "The connection is closed.",
+   "setting": "keep_alive_timeout (5)",
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "0.18.0",
+     "source": "PyPI",
+     "max": 5,
+     "past_it": {
+      "kind": "disconnect",
+      "what_happens": "The connection is closed."
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "keep-alive timeout idle connection reset 502 econnreset",
+   "url": "https://navjotsingh-ca.github.io/real-limits/hypercorn/#keepalive-idle",
+   "summary": "Hypercorn 0.18.0: idle time before a connection is closed: about 5 seconds. Past that: The connection is closed."
+  },
+  {
+   "id": "hypercorn.slow-request-headers",
+   "program": "hypercorn",
+   "program_name": "Hypercorn",
+   "group": "app",
+   "limit": "slow-request-headers",
+   "title": "Time allowed to finish sending headers",
+   "counts": "Seconds from connecting until the server gives up on headers that never finish.",
+   "unit": "seconds",
+   "version": "0.18.0",
+   "max": 5,
+   "silent": false,
+   "what_happens": "The connection is closed.",
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "0.18.0",
+     "source": "PyPI",
+     "max": 5,
+     "past_it": {
+      "kind": "timeout",
+      "what_happens": "The connection is closed."
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "slowloris header timeout 408 request timeout",
+   "url": "https://navjotsingh-ca.github.io/real-limits/hypercorn/#slow-request-headers",
+   "summary": "Hypercorn 0.18.0: time allowed to finish sending headers: about 5 seconds. Past that: The connection is closed."
+  },
+  {
+   "id": "hypercorn.requests-per-connection",
+   "program": "hypercorn",
+   "program_name": "Hypercorn",
+   "group": "app",
+   "limit": "requests-per-connection",
+   "title": "Requests per connection",
+   "counts": "Requests one connection gets before the server closes it.",
+   "unit": "requests",
+   "version": "0.18.0",
+   "max": 1000,
+   "silent": false,
+   "what_happens": "The connection is closed after the answer.",
+   "setting": "keep_alive_max_requests (1000)",
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "0.18.0",
+     "source": "PyPI",
+     "max": 1000,
+     "past_it": {
+      "kind": "disconnect",
+      "what_happens": "The connection is closed after the answer."
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "keepalive_requests max keep alive requests",
+   "url": "https://navjotsingh-ca.github.io/real-limits/hypercorn/#requests-per-connection",
+   "summary": "Hypercorn 0.18.0: requests per connection: 1,000 requests. Past that: The connection is closed after the answer."
+  }
+ ]
+}

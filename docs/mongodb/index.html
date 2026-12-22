@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MongoDB limits: real default numbers, tested</title>
+<meta name="description" content="MongoDB default limits found by testing. Longest database name: 63 characters; Largest document: 16,777,216 bytes; Nesting in a document: 180 levels; Fields in a compound index: 32 fields; In">
+<link rel="canonical" href="https://navjotsingh-ca.github.io/real-limits/mongodb/">
+<meta property="og:title" content="MongoDB limits: real default numbers, tested">
+<meta property="og:description" content="MongoDB default limits found by testing. Longest database name: 63 characters; Largest document: 16,777,216 bytes; Nesting in a document: 180 levels; Fields in a compound index: 32 fields; In">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://navjotsingh-ca.github.io/real-limits/mongodb/">
+<meta name="theme-color" content="#ffc800">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="preload" href="../overpass.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../style.css">
+<link rel="alternate" type="text/markdown" href="https://navjotsingh-ca.github.io/real-limits/mongodb.md">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<header class="top small"><nav class="bar"><a href="../">Real Limits</a></nav><h1>MongoDB limits</h1><p>A single server with no config. This package is a debug build; a limit known to differ in debug builds was left out. Tested version 9.0.9 on <time datetime="2026-12-21">21 December 2026</time>.</p></header><main id="main" class="program"><ul class="toc"><li><a href="#database-name-length">Longest database name</a> <span>63 characters</span></li><li><a href="#document-size">Largest document</a> <span>16,777,216 bytes</span></li><li><a href="#nesting-depth">Nesting in a document</a> <span>180 levels</span></li><li><a href="#compound-index-fields">Fields in a compound index</a> <span>32 fields</span></li><li><a href="#indexes-per-collection">Indexes per collection</a> <span>64 indexes</span></li><li><a href="#collection-name-length">Longest collection name</a> <span>251 characters</span></li><li><a href="#regex-length">Longest regular expression</a> <span>32,764 characters</span></li><li><a href="#batch-documents">Documents in one insert</a> <span>100,000 documents</span></li></ul><article id="database-name-length"><h2><a href="#database-name-length">Longest database name</a></h2>
+<div class="plate loud"><div class="ok"><strong>63</strong><span>characters</span></div><div class="over"><b>At 64</b><span>db name must be at most 63 characters, found: 64.</span></div></div>
+<p>Characters.</p>
+</article><article id="document-size"><h2><a href="#document-size">Largest document</a></h2>
+<div class="plate loud"><div class="ok"><strong>16,777,216</strong><span>bytes, 16 MB</span></div><div class="over"><b>At 16,777,217</b><span>object to insert too large. size in bytes: 16777217, max size: 16777216.</span></div></div>
+<p>Bytes in one BSON document.</p>
+</article><article id="nesting-depth"><h2><a href="#nesting-depth">Nesting in a document</a></h2>
+<div class="plate loud"><div class="ok"><strong>180</strong><span>levels</span></div><div class="over"><b>At 181</b><span>cannot insert document :: caused by :: object exceeds 180 levels of nesting.</span></div></div>
+<p>Objects inside the outer document.</p>
+<p class="note">MongoDB&#x27;s manual promises only 100. More worked in this test, but stay under 100 to be safe.</p>
+<ul class="claims"><li><a href="https://www.mongodb.com/ja-jp/docs/v8.2/reference/limits/" rel="nofollow">MongoDB manual</a> says no more than 100 levels: lower than what worked.</li></ul>
+</article><article id="compound-index-fields"><h2><a href="#compound-index-fields">Fields in a compound index</a></h2>
+<div class="plate loud"><div class="ok"><strong>32</strong><span>fields</span></div><div class="over"><b>At 33</b><span>too many compound keys.</span></div></div>
+<p>Fields in one index.</p>
+</article><article id="indexes-per-collection"><h2><a href="#indexes-per-collection">Indexes per collection</a></h2>
+<div class="plate loud"><div class="ok"><strong>64</strong><span>indexes</span></div><div class="over"><b>At 65</b><span>add index fails, too many indexes.</span></div></div>
+<p>Indexes, the one on _id included.</p>
+</article><article id="collection-name-length"><h2><a href="#collection-name-length">Longest collection name</a></h2>
+<div class="plate loud"><div class="ok"><strong>251</strong><span>characters</span></div><div class="over"><b>At 252</b><span>Fully qualified namespace is too long. Namespace: lim.ccc… Max: 255.</span></div></div>
+<p>Characters, in a database with a 3 letter name. Database, dot and name together may be 255 bytes.</p>
+<p class="note">The 255 byte limit covers the database name, the dot and the collection name together.</p>
+</article><article id="regex-length"><h2><a href="#regex-length">Longest regular expression</a></h2>
+<div class="plate loud"><div class="ok"><strong>32,764</strong><span>characters, 32 KB</span></div><div class="over"><b>At 32,765</b><span>Regular expression is invalid: pattern string is longer than the limit set by the application.</span></div></div>
+<p>Characters in one $regex.</p>
+</article><article id="batch-documents"><h2><a href="#batch-documents">Documents in one insert</a></h2>
+<div class="plate loud"><div class="ok"><strong>100,000</strong><span>documents</span></div><div class="over"><b>At 100,001</b><span>Write batch sizes must be between 1 and 100000. Got 100001 operations.</span></div></div>
+<p>Documents in one insert command. Drivers split larger lists for you.</p>
+</article><p class="raw">Same data for programs: <a href="../api/mongodb.json">JSON</a>, <a href="../mongodb.md">Markdown</a></p></main>
+<footer>
+<p>Measured by running the software on Linux. Defaults change with versions, settings and hosting, so run the test yourself before you rely on a number.</p>
+<p>Built with Claude, an AI. <a href="https://github.com/NavjotSingh-ca/real-limits">Code and raw results on GitHub</a>. The data is free to use for anything (CC0).</p>
+</footer>
+</body>
+</html>

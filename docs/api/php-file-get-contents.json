@@ -1,0 +1,185 @@
+{
+ "meta": {
+  "name": "Real Limits",
+  "about": "The limits software really has by default, found by running it until it breaks.",
+  "website": "https://navjotsingh-ca.github.io/real-limits",
+  "source": "https://github.com/NavjotSingh-ca/real-limits",
+  "license": "CC0-1.0 (data), MIT (code)",
+  "measured_on": "2026-12-21",
+  "limits": 692,
+  "measurements": 912,
+  "programs": 101,
+  "how_to_read": "max is the largest value that worked in the version named. The next larger whole value failed; what_happens says how. max null means nothing failed up to tested_to. silent true means there was no error, so data is lost or changed without warning. fix was tested: it made tested_with work."
+ },
+ "program": {
+  "id": "php-file-get-contents",
+  "name": "file_get_contents in PHP",
+  "group": "client",
+  "also_called": [
+   "php"
+  ],
+  "setup": "php -n, so no php.ini.",
+  "url": "https://navjotsingh-ca.github.io/real-limits/php-file-get-contents/"
+ },
+ "limits": [
+  {
+   "id": "php-file-get-contents.response-header-size",
+   "program": "php-file-get-contents",
+   "program_name": "file_get_contents in PHP",
+   "group": "client",
+   "limit": "response-header-size",
+   "title": "Largest response header",
+   "counts": "Characters in one header of the answer.",
+   "unit": "characters",
+   "version": "8.6.1",
+   "max": null,
+   "silent": false,
+   "tested_to": 16777216,
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "8.6.1",
+     "source": "conda-forge",
+     "max": null,
+     "tested_to": 16777216,
+     "measured_on": "2026-12-21"
+    },
+    {
+     "version": "8.3.6",
+     "source": "Ubuntu 24.04 package",
+     "max": null,
+     "package": "8.3.6-0ubuntu0.24.04.15",
+     "tested_to": 16777216,
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "upstream sent too big header 502 bad gateway set-cookie large response header overflow",
+   "url": "https://navjotsingh-ca.github.io/real-limits/php-file-get-contents/#response-header-size",
+   "summary": "file_get_contents in PHP 8.6.1: no limit found for \"largest response header\", tested up to 16,777,216 characters."
+  },
+  {
+   "id": "php-file-get-contents.response-header-count",
+   "program": "php-file-get-contents",
+   "program_name": "file_get_contents in PHP",
+   "group": "client",
+   "limit": "response-header-count",
+   "title": "Number of response headers",
+   "counts": "Header lines in one answer.",
+   "unit": "headers",
+   "version": "8.6.1",
+   "max": null,
+   "silent": false,
+   "tested_to": 20000,
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "8.6.1",
+     "source": "conda-forge",
+     "max": null,
+     "tested_to": 20000,
+     "measured_on": "2026-12-21"
+    },
+    {
+     "version": "8.3.6",
+     "source": "Ubuntu 24.04 package",
+     "max": null,
+     "package": "8.3.6-0ubuntu0.24.04.15",
+     "tested_to": 20000,
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "too many response headers",
+   "url": "https://navjotsingh-ca.github.io/real-limits/php-file-get-contents/#response-header-count",
+   "summary": "file_get_contents in PHP 8.6.1: no limit found for \"number of response headers\", tested up to 20,000 headers."
+  },
+  {
+   "id": "php-file-get-contents.redirects",
+   "program": "php-file-get-contents",
+   "program_name": "file_get_contents in PHP",
+   "group": "client",
+   "limit": "redirects",
+   "title": "Redirects followed",
+   "counts": "Redirects in a row that still end in a normal answer.",
+   "unit": "redirects",
+   "version": "8.6.1",
+   "max": 19,
+   "silent": false,
+   "what_happens": "file_get_contents(): Failed to open stream: Redirection limit reached, aborting.",
+   "setting": "max_redirects (20)",
+   "fix": {
+    "code": "$context = stream_context_create(['http' => ['max_redirects' => 100]]);\nfile_get_contents($url, false, $context);",
+    "language": "php",
+    "tested_with": 80
+   },
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "8.6.1",
+     "source": "conda-forge",
+     "max": 19,
+     "past_it": {
+      "kind": "error",
+      "what_happens": "file_get_contents(): Failed to open stream: Redirection limit reached, aborting."
+     },
+     "measured_on": "2026-12-21"
+    },
+    {
+     "version": "8.3.6",
+     "source": "Ubuntu 24.04 package",
+     "max": 19,
+     "package": "8.3.6-0ubuntu0.24.04.15",
+     "past_it": {
+      "kind": "error",
+      "what_happens": "file_get_contents(http://localhost/…): Failed to open stream: Redirection limit reached, aborting."
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "too many redirects max redirects",
+   "url": "https://navjotsingh-ca.github.io/real-limits/php-file-get-contents/#redirects",
+   "summary": "file_get_contents in PHP 8.6.1: redirects followed: 19 redirects. Past that: file_get_contents(): Failed to open stream: Redirection limit reached, aborting."
+  },
+  {
+   "id": "php-file-get-contents.wait-for-response",
+   "program": "php-file-get-contents",
+   "program_name": "file_get_contents in PHP",
+   "group": "client",
+   "limit": "wait-for-response",
+   "title": "Wait for a response",
+   "counts": "Seconds the client waits for a server that accepted the request but has not answered.",
+   "unit": "seconds",
+   "version": "8.6.1",
+   "max": 60,
+   "silent": false,
+   "what_happens": "file_get_contents(): Failed to open stream: HTTP request failed!",
+   "setting": "default_socket_timeout (60)",
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "8.6.1",
+     "source": "conda-forge",
+     "max": 60,
+     "past_it": {
+      "kind": "timeout",
+      "what_happens": "file_get_contents(): Failed to open stream: HTTP request failed!"
+     },
+     "measured_on": "2026-12-21"
+    },
+    {
+     "version": "8.3.6",
+     "source": "Ubuntu 24.04 package",
+     "max": 60,
+     "package": "8.3.6-0ubuntu0.24.04.15",
+     "past_it": {
+      "kind": "timeout",
+      "what_happens": "file_get_contents(http://localhost/…): Failed to open stream: HTTP request failed!"
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "default timeout request hangs forever",
+   "url": "https://navjotsingh-ca.github.io/real-limits/php-file-get-contents/#wait-for-response",
+   "summary": "file_get_contents in PHP 8.6.1: wait for a response: about 60 seconds. Past that: file_get_contents(): Failed to open stream: HTTP request failed!"
+  }
+ ]
+}

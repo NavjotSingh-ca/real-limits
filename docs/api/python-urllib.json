@@ -1,0 +1,185 @@
+{
+ "meta": {
+  "name": "Real Limits",
+  "about": "The limits software really has by default, found by running it until it breaks.",
+  "website": "https://navjotsingh-ca.github.io/real-limits",
+  "source": "https://github.com/NavjotSingh-ca/real-limits",
+  "license": "CC0-1.0 (data), MIT (code)",
+  "measured_on": "2026-12-21",
+  "limits": 692,
+  "measurements": 912,
+  "programs": 101,
+  "how_to_read": "max is the largest value that worked in the version named. The next larger whole value failed; what_happens says how. max null means nothing failed up to tested_to. silent true means there was no error, so data is lost or changed without warning. fix was tested: it made tested_with work."
+ },
+ "program": {
+  "id": "python-urllib",
+  "name": "urllib (Python)",
+  "group": "client",
+  "also_called": [
+   "python",
+   "urllib"
+  ],
+  "setup": "urllib.request.urlopen(url).",
+  "url": "https://navjotsingh-ca.github.io/real-limits/python-urllib/"
+ },
+ "limits": [
+  {
+   "id": "python-urllib.response-header-size",
+   "program": "python-urllib",
+   "program_name": "urllib (Python)",
+   "group": "client",
+   "limit": "response-header-size",
+   "title": "Largest response header",
+   "counts": "Characters in one header of the answer.",
+   "unit": "characters",
+   "version": "3.15.3",
+   "max": 65527,
+   "silent": false,
+   "what_happens": "LineTooLong: got more than 65536 bytes when reading header line.",
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "3.15.3",
+     "source": "conda-forge",
+     "max": 65527,
+     "past_it": {
+      "kind": "error",
+      "what_happens": "LineTooLong: got more than 65536 bytes when reading header line."
+     },
+     "measured_on": "2026-12-21"
+    },
+    {
+     "version": "3.12.3",
+     "source": "Ubuntu 24.04 package",
+     "max": 65527,
+     "package": "3.12.3-1ubuntu0.18",
+     "past_it": {
+      "kind": "error",
+      "what_happens": "LineTooLong: got more than 65536 bytes when reading header line."
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "upstream sent too big header 502 bad gateway set-cookie large response header overflow",
+   "url": "https://navjotsingh-ca.github.io/real-limits/python-urllib/#response-header-size",
+   "summary": "urllib (Python) 3.15.3: largest response header: 65,527 characters (about 64 KB). Past that: LineTooLong: got more than 65536 bytes when reading header line."
+  },
+  {
+   "id": "python-urllib.response-header-count",
+   "program": "python-urllib",
+   "program_name": "urllib (Python)",
+   "group": "client",
+   "limit": "response-header-count",
+   "title": "Number of response headers",
+   "counts": "Header lines in one answer.",
+   "unit": "headers",
+   "version": "3.15.3",
+   "max": 100,
+   "silent": false,
+   "what_happens": "HTTPException: got more than 100 headers.",
+   "changed_between_versions": true,
+   "results": [
+    {
+     "version": "3.15.3",
+     "source": "conda-forge",
+     "max": 100,
+     "past_it": {
+      "kind": "error",
+      "what_happens": "HTTPException: got more than 100 headers."
+     },
+     "measured_on": "2026-12-21"
+    },
+    {
+     "version": "3.12.3",
+     "source": "Ubuntu 24.04 package",
+     "max": 99,
+     "package": "3.12.3-1ubuntu0.18",
+     "past_it": {
+      "kind": "error",
+      "what_happens": "HTTPException: got more than 100 headers."
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "too many response headers",
+   "url": "https://navjotsingh-ca.github.io/real-limits/python-urllib/#response-header-count",
+   "summary": "urllib (Python) 3.15.3: number of response headers: 100 headers. Past that: HTTPException: got more than 100 headers."
+  },
+  {
+   "id": "python-urllib.redirects",
+   "program": "python-urllib",
+   "program_name": "urllib (Python)",
+   "group": "client",
+   "limit": "redirects",
+   "title": "Redirects followed",
+   "counts": "Redirects in a row that still end in a normal answer.",
+   "unit": "redirects",
+   "version": "3.15.3",
+   "max": 10,
+   "silent": false,
+   "what_happens": "HTTPError: HTTP Error 302: The HTTP server returned a redirect error that would lead to an infinite loop.",
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "3.15.3",
+     "source": "conda-forge",
+     "max": 10,
+     "past_it": {
+      "kind": "error",
+      "what_happens": "HTTPError: HTTP Error 302: The HTTP server returned a redirect error that would lead to an infinite loop."
+     },
+     "measured_on": "2026-12-21"
+    },
+    {
+     "version": "3.12.3",
+     "source": "Ubuntu 24.04 package",
+     "max": 10,
+     "package": "3.12.3-1ubuntu0.18",
+     "past_it": {
+      "kind": "error",
+      "what_happens": "HTTPError: HTTP Error 302: The HTTP server returned a redirect error that would lead to an infinite loop."
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "too many redirects max redirects",
+   "url": "https://navjotsingh-ca.github.io/real-limits/python-urllib/#redirects",
+   "summary": "urllib (Python) 3.15.3: redirects followed: 10 redirects. Past that: HTTPError: HTTP Error 302: The HTTP server returned a redirect error that would lead to an infinite loop."
+  },
+  {
+   "id": "python-urllib.wait-for-response",
+   "program": "python-urllib",
+   "program_name": "urllib (Python)",
+   "group": "client",
+   "limit": "wait-for-response",
+   "title": "Wait for a response",
+   "counts": "Seconds the client waits for a server that accepted the request but has not answered.",
+   "unit": "seconds",
+   "version": "3.15.3",
+   "max": null,
+   "silent": false,
+   "tested_to": 400,
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "3.15.3",
+     "source": "conda-forge",
+     "max": null,
+     "tested_to": 400,
+     "measured_on": "2026-12-21"
+    },
+    {
+     "version": "3.12.3",
+     "source": "Ubuntu 24.04 package",
+     "max": null,
+     "package": "3.12.3-1ubuntu0.18",
+     "tested_to": 400,
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "default timeout request hangs forever",
+   "url": "https://navjotsingh-ca.github.io/real-limits/python-urllib/#wait-for-response",
+   "summary": "urllib (Python) 3.15.3: no limit found for \"wait for a response\", tested up to 400 seconds."
+  }
+ ]
+}

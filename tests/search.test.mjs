@@ -1,0 +1,25 @@
+// Real questions and error messages, and the limit that should be among the first three answers.
+import test from "node:test";
+import assert from "node:assert/strict";
+import { execFileSync } from "node:child_process";
+
+const ASK = {
+  "nginx 400 Request Header Or Cookie Too Large": "nginx.header-size", "nginx url too long 414": "nginx.url-length", "413 Request Entity Too Large nginx": "nginx.body-size", "upstream sent too big header while reading response header from upstream": "nginx.response-header-size",
+  "nginx 504 gateway timeout slow backend": "nginx.app-response-wait", "PayloadTooLargeError: request entity too large express": "express.json-body-size", "node random 502 behind load balancer keepalive": "node.keepalive-idle", "stdout maxBuffer length exceeded": "node.exec-output-bytes",
+  "max url length chrome": "chromium.page-url-length", "how many cookies per domain in chrome": "chromium.cookies-per-site", "localStorage quota firefox": "firefox.localstorage-characters", "canvas is blank when too large chrome": "chromium.canvas-square-side", "setTimeout fires immediately": "node.settimeout-delay-ms",
+  "too many SQL variables": "sqlite.query-parameters", "postgres column names cut off": "postgresql.identifier-length", "bind message has 70000 parameter formats postgres number of parameters must be between 0 and 65535": "postgresql.query-parameters", "index row size 2712 exceeds btree version 4 maximum 2704": "postgresql.indexed-text-length", "pg_notify payload string too long": "postgresql.notify-payload", "remaining connection slots are reserved": "postgresql.connections",
+  "GROUP_CONCAT truncated": "mysql.group-concat-length", "Specified key was too long; max key length is 3072 bytes": "mysql.indexed-varchar-utf8mb4", "mysql packet too large max_allowed_packet": "mysql.query-size", "memcached item expires immediately": "memcached.ttl-seconds", "mongodb nesting depth": "mongodb.nesting-depth", "BSONObj size is invalid 16MB document": "mongodb.document-size", "redis max value size": "redis.value-size",
+  "rabbitmq message size": "rabbitmq.message-size", "nats maximum payload": "nats.message-size", "s3 key too long": "minio.object-key-length", "etcdserver: request is too large": "etcd.value-size", "presigned url expiry s3": "minio.presigned-url-seconds",
+  "bcrypt 72 bytes": "bcrypt-npm.password-bytes", "argument list too long": "linux.all-arguments-bytes", "File name too long": "linux.filename-bytes", "pasted token cut off in terminal": "linux.terminal-line-characters", "exit code 256 becomes 0": "bash.exit-code", "subprocess hangs pipe": "linux.pipe-buffer-bytes",
+  "php uploads only 20 files": "php.files-per-request", "php $_POST missing fields": "php.form-fields", "php upload_max_filesize": "php.upload-file-size", "query string array becomes object qs": "qs.array-items", "Next.js server action Body exceeded 1 MB limit": "nextjs.server-action-body-size", "django RequestDataTooBig": "django.body-size", "Kestrel Request body too large": "kestrel.body-size",
+  "bufio.Scanner: token too long": "go.scanner-line-bytes", "Exceeds the limit (4300 digits) for integer string conversion": "python.int-text-digits", "maximum recursion depth exceeded python": "python.recursion-depth", "code too large java": "java.array-literal-ints", "requests python default timeout": "requests.wait-for-response", "curl maximum redirects followed": "curl.redirects",
+  "tomcat Request header is too large": "tomcat.header-size", "gunicorn request line too large": "gunicorn.url-length", "caddy header size": "caddy.header-size", "websocket max payload size exceeded ws": "ws.message-size", "socket.io disconnects on large message": "socket.io.message-size", "certificate CN too long 64": "openssl.common-name-characters",
+};
+const cli = new URL("../bin/real-limits.mjs", import.meta.url).pathname;
+
+for (const [question, id] of Object.entries(ASK)) {
+  test(question, () => {
+    const found = JSON.parse(execFileSync("node", [cli, "--json", ...question.split(" ")], { encoding: "utf8", maxBuffer: 1e8 })).limits.slice(0, 3).map((l) => l.id);
+    assert.ok(found.includes(id), `wanted ${id}, got ${found.join(", ")}`);
+  });
+}

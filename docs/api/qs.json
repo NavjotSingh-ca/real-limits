@@ -1,0 +1,172 @@
+{
+ "meta": {
+  "name": "Real Limits",
+  "about": "The limits software really has by default, found by running it until it breaks.",
+  "website": "https://navjotsingh-ca.github.io/real-limits",
+  "source": "https://github.com/NavjotSingh-ca/real-limits",
+  "license": "CC0-1.0 (data), MIT (code)",
+  "measured_on": "2026-12-21",
+  "limits": 692,
+  "measurements": 912,
+  "programs": 101,
+  "how_to_read": "max is the largest value that worked in the version named. The next larger whole value failed; what_happens says how. max null means nothing failed up to tested_to. silent true means there was no error, so data is lost or changed without warning. fix was tested: it made tested_with work."
+ },
+ "program": {
+  "id": "qs",
+  "name": "qs (query string parser)",
+  "group": "framework",
+  "also_called": [
+   "query string",
+   "express"
+  ],
+  "setup": "qs.parse() with no options. Express uses it for extended forms.",
+  "url": "https://navjotsingh-ca.github.io/real-limits/qs/"
+ },
+ "limits": [
+  {
+   "id": "qs.array-items",
+   "program": "qs",
+   "program_name": "qs (query string parser)",
+   "group": "framework",
+   "limit": "array-items",
+   "title": "Items in an array",
+   "counts": "a[]=1&a[]=2… items that still arrive as an array.",
+   "unit": "items",
+   "version": "6.17.2",
+   "max": 20,
+   "silent": true,
+   "what_happens": "No error. The array becomes an object with numbered keys.",
+   "setting": "arrayLimit (20)",
+   "fix": {
+    "code": "qs.parse(text, { arrayLimit: 1000 })",
+    "language": "js",
+    "tested_with": 500
+   },
+   "note": "The 21st item turns the whole array into an object with keys \"0\", \"1\", \"2\"…, so .map() and .length break.",
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "6.17.2",
+     "source": "npm",
+     "max": 20,
+     "past_it": {
+      "kind": "silent",
+      "what_happens": "No error. The array becomes an object with numbered keys."
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "query string array becomes object arrayLimit 20",
+   "url": "https://navjotsingh-ca.github.io/real-limits/qs/#array-items",
+   "summary": "qs (query string parser) 6.17.2: items in an array: 20 items. Past that: No error. The array becomes an object with numbered keys."
+  },
+  {
+   "id": "qs.array-index",
+   "program": "qs",
+   "program_name": "qs (query string parser)",
+   "group": "framework",
+   "limit": "array-index",
+   "title": "Highest array index",
+   "counts": "The number in a[N]=x that still gives an array.",
+   "unit": "index",
+   "version": "6.17.2",
+   "max": 19,
+   "silent": true,
+   "what_happens": "No error. The array becomes an object.",
+   "setting": "arrayLimit (20)",
+   "fix": {
+    "code": "qs.parse(text, { arrayLimit: 1000 })",
+    "language": "js",
+    "tested_with": 500
+   },
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "6.17.2",
+     "source": "npm",
+     "max": 19,
+     "past_it": {
+      "kind": "silent",
+      "what_happens": "No error. The array becomes an object."
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "query string array index object arrayLimit",
+   "url": "https://navjotsingh-ca.github.io/real-limits/qs/#array-index",
+   "summary": "qs (query string parser) 6.17.2: highest array index: 19. Past that: No error. The array becomes an object."
+  },
+  {
+   "id": "qs.parameters",
+   "program": "qs",
+   "program_name": "qs (query string parser)",
+   "group": "framework",
+   "limit": "parameters",
+   "title": "Parameters",
+   "counts": "Parameters in one query string.",
+   "unit": "parameters",
+   "version": "6.17.2",
+   "max": 1000,
+   "silent": true,
+   "what_happens": "No error. Only 1000 of 1001 were read.",
+   "setting": "parameterLimit (1000)",
+   "fix": {
+    "code": "qs.parse(text, { parameterLimit: 10000 })",
+    "language": "js",
+    "tested_with": 5000
+   },
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "6.17.2",
+     "source": "npm",
+     "max": 1000,
+     "past_it": {
+      "kind": "silent",
+      "what_happens": "No error. Only 1000 of 1001 were read."
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "parameterLimit missing query parameters",
+   "url": "https://navjotsingh-ca.github.io/real-limits/qs/#parameters",
+   "summary": "qs (query string parser) 6.17.2: parameters: 1,000 parameters. Past that: No error. Only 1000 of 1001 were read."
+  },
+  {
+   "id": "qs.object-depth",
+   "program": "qs",
+   "program_name": "qs (query string parser)",
+   "group": "framework",
+   "limit": "object-depth",
+   "title": "Nesting of objects",
+   "counts": "Levels in a[b][c]… below the first name.",
+   "unit": "levels",
+   "version": "6.17.2",
+   "max": 5,
+   "silent": true,
+   "what_happens": "No error. Only 5 levels were read, the rest is kept as one odd key.",
+   "setting": "depth (5)",
+   "fix": {
+    "code": "qs.parse(text, { depth: 20 })",
+    "language": "js",
+    "tested_with": 15
+   },
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "6.17.2",
+     "source": "npm",
+     "max": 5,
+     "past_it": {
+      "kind": "silent",
+      "what_happens": "No error. Only 5 levels were read, the rest is kept as one odd key."
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "nested query string depth",
+   "url": "https://navjotsingh-ca.github.io/real-limits/qs/#object-depth",
+   "summary": "qs (query string parser) 6.17.2: nesting of objects: 5 levels. Past that: No error. Only 5 levels were read, the rest is kept as one odd key."
+  }
+ ]
+}

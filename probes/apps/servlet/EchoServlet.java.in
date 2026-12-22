@@ -1,0 +1,7 @@
+import java.io.*; import java.util.*; import @PKG@.servlet.http.*;
+public class EchoServlet extends HttpServlet { protected void service(HttpServletRequest r, HttpServletResponse p) throws IOException {
+  if (r.getRequestURI().equals("/form")) { String a = r.getParameter("a"); int l = a == null ? 0 : a.length(); byte[] o = ("{\"size\":" + l + ",\"keys\":" + r.getParameterMap().size() + "}").getBytes(); p.setContentType("application/json"); p.setContentLength(o.length); p.getOutputStream().write(o); return; }
+  long body = 0; byte[] b = new byte[1<<20]; int k; var in = r.getInputStream(); while ((k = in.read(b)) > 0) body += k;
+  long pad = 0, n = 0, x = 0; for (String h : Collections.list(r.getHeaderNames())) { String key = h.toLowerCase(); int l = r.getHeader(h).length(); if (key.startsWith("x-pad")) pad += l; if (key.startsWith("x-n")) n++; if (key.equals("x-test")) x = l; }
+  int url = r.getRequestURI().length() + (r.getQueryString() == null ? 0 : r.getQueryString().length() + 1);
+  p.setContentType("application/json"); byte[] o = ("{\"url\":" + url + ",\"x\":" + x + ",\"pad\":" + pad + ",\"n\":" + n + ",\"body\":" + body + "}").getBytes(); p.setContentLength(o.length); p.getOutputStream().write(o); } }

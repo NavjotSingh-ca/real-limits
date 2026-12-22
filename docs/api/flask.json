@@ -1,0 +1,155 @@
+{
+ "meta": {
+  "name": "Real Limits",
+  "about": "The limits software really has by default, found by running it until it breaks.",
+  "website": "https://navjotsingh-ca.github.io/real-limits",
+  "source": "https://github.com/NavjotSingh-ca/real-limits",
+  "license": "CC0-1.0 (data), MIT (code)",
+  "measured_on": "2026-12-21",
+  "limits": 692,
+  "measurements": 912,
+  "programs": 101,
+  "how_to_read": "max is the largest value that worked in the version named. The next larger whole value failed; what_happens says how. max null means nothing failed up to tested_to. silent true means there was no error, so data is lost or changed without warning. fix was tested: it made tested_with work."
+ },
+ "program": {
+  "id": "flask",
+  "name": "Flask",
+  "group": "framework",
+  "also_called": [
+   "python",
+   "werkzeug"
+  ],
+  "setup": "Served by Waitress. No config set.",
+  "url": "https://navjotsingh-ca.github.io/real-limits/flask/"
+ },
+ "limits": [
+  {
+   "id": "flask.json-body-size",
+   "program": "flask",
+   "program_name": "Flask",
+   "group": "framework",
+   "limit": "json-body-size",
+   "title": "Largest JSON body",
+   "counts": "Bytes in the whole JSON body.",
+   "unit": "bytes",
+   "version": "3.1.3",
+   "max": null,
+   "silent": false,
+   "tested_to": 134217728,
+   "setting": "MAX_CONTENT_LENGTH (none)",
+   "note": "Flask has no limit until you set MAX_CONTENT_LENGTH, so anyone can send you a huge body.",
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "3.1.3",
+     "source": "PyPI",
+     "max": null,
+     "tested_to": 134217728,
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "payload too large 413 request entity too large json limit",
+   "url": "https://navjotsingh-ca.github.io/real-limits/flask/#json-body-size",
+   "summary": "Flask 3.1.3: no limit found for \"largest JSON body\", tested up to 134,217,728 bytes."
+  },
+  {
+   "id": "flask.urlencoded-body-size",
+   "program": "flask",
+   "program_name": "Flask",
+   "group": "framework",
+   "limit": "urlencoded-body-size",
+   "title": "Largest form body (urlencoded)",
+   "counts": "Bytes in the whole form body.",
+   "unit": "bytes",
+   "version": "3.1.3",
+   "max": null,
+   "silent": false,
+   "tested_to": 134217728,
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "3.1.3",
+     "source": "PyPI",
+     "max": null,
+     "tested_to": 134217728,
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "form post too large 413 urlencoded limit",
+   "url": "https://navjotsingh-ca.github.io/real-limits/flask/#urlencoded-body-size",
+   "summary": "Flask 3.1.3: no limit found for \"largest form body (urlencoded)\", tested up to 134,217,728 bytes."
+  },
+  {
+   "id": "flask.form-parts",
+   "program": "flask",
+   "program_name": "Flask",
+   "group": "framework",
+   "limit": "form-parts",
+   "title": "Parts in a multipart form",
+   "counts": "Fields in one multipart form.",
+   "unit": "parts",
+   "version": "3.1.3",
+   "max": 1000,
+   "silent": false,
+   "what_happens": "HTTP 413 Request Entity Too Large.",
+   "setting": "MAX_FORM_PARTS (1000)",
+   "fix": {
+    "code": "app.config['MAX_FORM_PARTS'] = 10000",
+    "language": "python",
+    "tested_with": 5000
+   },
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "3.1.3",
+     "source": "PyPI",
+     "max": 1000,
+     "past_it": {
+      "kind": "error",
+      "what_happens": "HTTP 413 Request Entity Too Large."
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "too many form parts max_form_parts RequestEntityTooLarge",
+   "url": "https://navjotsingh-ca.github.io/real-limits/flask/#form-parts",
+   "summary": "Flask 3.1.3: parts in a multipart form: 1,000 parts. Past that: HTTP 413 Request Entity Too Large."
+  },
+  {
+   "id": "flask.form-text-field-size",
+   "program": "flask",
+   "program_name": "Flask",
+   "group": "framework",
+   "limit": "form-text-field-size",
+   "title": "Largest text field in a multipart form",
+   "counts": "Bytes in one non-file field.",
+   "unit": "bytes",
+   "version": "3.1.3",
+   "max": 500000,
+   "silent": false,
+   "what_happens": "HTTP 413 Request Entity Too Large.",
+   "setting": "MAX_FORM_MEMORY_SIZE (500000)",
+   "fix": {
+    "code": "app.config['MAX_FORM_MEMORY_SIZE'] = 10 * 1024 * 1024",
+    "language": "python",
+    "tested_with": 5242880
+   },
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "3.1.3",
+     "source": "PyPI",
+     "max": 500000,
+     "past_it": {
+      "kind": "error",
+      "what_happens": "HTTP 413 Request Entity Too Large."
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "form field too large textarea base64 413 RequestEntityTooLarge",
+   "url": "https://navjotsingh-ca.github.io/real-limits/flask/#form-text-field-size",
+   "summary": "Flask 3.1.3: largest text field in a multipart form: 500,000 bytes (about 488.3 KB). Past that: HTTP 413 Request Entity Too Large."
+  }
+ ]
+}

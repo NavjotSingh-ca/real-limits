@@ -1,0 +1,5 @@
+# People, search engines and AI crawlers are all welcome.
+User-agent: *
+Allow: /
+
+Sitemap: https://navjotsingh-ca.github.io/real-limits/sitemap.xml

@@ -1,0 +1,522 @@
+{
+ "meta": {
+  "name": "Real Limits",
+  "about": "The limits software really has by default, found by running it until it breaks.",
+  "website": "https://navjotsingh-ca.github.io/real-limits",
+  "source": "https://github.com/NavjotSingh-ca/real-limits",
+  "license": "CC0-1.0 (data), MIT (code)",
+  "measured_on": "2026-12-21",
+  "limits": 692,
+  "measurements": 912,
+  "programs": 101,
+  "how_to_read": "max is the largest value that worked in the version named. The next larger whole value failed; what_happens says how. max null means nothing failed up to tested_to. silent true means there was no error, so data is lost or changed without warning. fix was tested: it made tested_with work."
+ },
+ "program": {
+  "id": "deno",
+  "name": "Deno",
+  "group": "app",
+  "also_called": [],
+  "setup": "Deno.serve() and runtime, no flags.",
+  "url": "https://navjotsingh-ca.github.io/real-limits/deno/"
+ },
+ "limits": [
+  {
+   "id": "deno.url-length",
+   "program": "deno",
+   "program_name": "Deno",
+   "group": "app",
+   "limit": "url-length",
+   "title": "Longest URL",
+   "counts": "Characters after the host name: path and query together, in one GET request.",
+   "unit": "characters",
+   "version": "2.9.8",
+   "max": 65506,
+   "silent": false,
+   "what_happens": "HTTP 400.",
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "2.9.8",
+     "source": "conda-forge",
+     "max": 65506,
+     "past_it": {
+      "kind": "error",
+      "what_happens": "HTTP 400."
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "max url length uri too long 414 request line query string",
+   "url": "https://navjotsingh-ca.github.io/real-limits/deno/#url-length",
+   "summary": "Deno 2.9.8: longest URL: 65,506 characters (about 64 KB). Past that: HTTP 400."
+  },
+  {
+   "id": "deno.header-size",
+   "program": "deno",
+   "program_name": "Deno",
+   "group": "app",
+   "limit": "header-size",
+   "title": "Largest single request header",
+   "counts": "Characters in one header's value (a cookie or token, for example). The whole request had only the usual few headers besides this.",
+   "unit": "characters",
+   "version": "2.9.8",
+   "max": 65495,
+   "silent": false,
+   "what_happens": "HTTP 400.",
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "2.9.8",
+     "source": "conda-forge",
+     "max": 65495,
+     "past_it": {
+      "kind": "error",
+      "what_happens": "HTTP 400."
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "max header size cookie too large 431 400 bad request authorization jwt token",
+   "url": "https://navjotsingh-ca.github.io/real-limits/deno/#header-size",
+   "summary": "Deno 2.9.8: largest single request header: 65,495 characters (about 64 KB). Past that: HTTP 400."
+  },
+  {
+   "id": "deno.headers-total",
+   "program": "deno",
+   "program_name": "Deno",
+   "group": "app",
+   "limit": "headers-total",
+   "title": "All request headers together",
+   "counts": "Bytes in all header lines, names and line endings included, sent as lines of up to 4,000 bytes.",
+   "unit": "bytes",
+   "version": "2.9.8",
+   "max": 65522,
+   "silent": false,
+   "what_happens": "HTTP 400.",
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "2.9.8",
+     "source": "conda-forge",
+     "max": 65522,
+     "past_it": {
+      "kind": "error",
+      "what_happens": "HTTP 400."
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "total header size limit 431 request header fields too large",
+   "url": "https://navjotsingh-ca.github.io/real-limits/deno/#headers-total",
+   "summary": "Deno 2.9.8: all request headers together: 65,522 bytes (about 64 KB). Past that: HTTP 400."
+  },
+  {
+   "id": "deno.header-count",
+   "program": "deno",
+   "program_name": "Deno",
+   "group": "app",
+   "limit": "header-count",
+   "title": "Number of request headers",
+   "counts": "Header lines in one request, Host included.",
+   "unit": "headers",
+   "version": "2.9.8",
+   "max": 128,
+   "silent": false,
+   "what_happens": "HTTP 400.",
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "2.9.8",
+     "source": "conda-forge",
+     "max": 128,
+     "past_it": {
+      "kind": "error",
+      "what_happens": "HTTP 400."
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "max number of headers too many headers",
+   "url": "https://navjotsingh-ca.github.io/real-limits/deno/#header-count",
+   "summary": "Deno 2.9.8: number of request headers: 128 headers. Past that: HTTP 400."
+  },
+  {
+   "id": "deno.body-size",
+   "program": "deno",
+   "program_name": "Deno",
+   "group": "app",
+   "limit": "body-size",
+   "title": "Largest request body",
+   "counts": "Bytes in one POST body.",
+   "unit": "bytes",
+   "version": "2.9.8",
+   "max": null,
+   "silent": false,
+   "tested_to": 2147483648,
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "2.9.8",
+     "source": "conda-forge",
+     "max": null,
+     "tested_to": 2147483648,
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "max upload size body too large 413 payload too large file upload",
+   "url": "https://navjotsingh-ca.github.io/real-limits/deno/#body-size",
+   "summary": "Deno 2.9.8: no limit found for \"largest request body\", tested up to 2,147,483,648 bytes."
+  },
+  {
+   "id": "deno.keepalive-idle",
+   "program": "deno",
+   "program_name": "Deno",
+   "group": "app",
+   "limit": "keepalive-idle",
+   "title": "Idle time before a connection is closed",
+   "counts": "Seconds an open connection may sit unused after a request.",
+   "unit": "seconds",
+   "version": "2.9.8",
+   "max": null,
+   "silent": false,
+   "tested_to": 400,
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "2.9.8",
+     "source": "conda-forge",
+     "max": null,
+     "tested_to": 400,
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "keep-alive timeout idle connection reset 502 econnreset",
+   "url": "https://navjotsingh-ca.github.io/real-limits/deno/#keepalive-idle",
+   "summary": "Deno 2.9.8: no limit found for \"idle time before a connection is closed\", tested up to 400 seconds."
+  },
+  {
+   "id": "deno.slow-request-headers",
+   "program": "deno",
+   "program_name": "Deno",
+   "group": "app",
+   "limit": "slow-request-headers",
+   "title": "Time allowed to finish sending headers",
+   "counts": "Seconds from connecting until the server gives up on headers that never finish.",
+   "unit": "seconds",
+   "version": "2.9.8",
+   "max": null,
+   "silent": false,
+   "tested_to": 400,
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "2.9.8",
+     "source": "conda-forge",
+     "max": null,
+     "tested_to": 400,
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "slowloris header timeout 408 request timeout",
+   "url": "https://navjotsingh-ca.github.io/real-limits/deno/#slow-request-headers",
+   "summary": "Deno 2.9.8: no limit found for \"time allowed to finish sending headers\", tested up to 400 seconds."
+  },
+  {
+   "id": "deno.requests-per-connection",
+   "program": "deno",
+   "program_name": "Deno",
+   "group": "app",
+   "limit": "requests-per-connection",
+   "title": "Requests per connection",
+   "counts": "Requests one connection gets before the server closes it.",
+   "unit": "requests",
+   "version": "2.9.8",
+   "max": null,
+   "silent": false,
+   "tested_to": 5000,
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "2.9.8",
+     "source": "conda-forge",
+     "max": null,
+     "tested_to": 5000,
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "keepalive_requests max keep alive requests",
+   "url": "https://navjotsingh-ca.github.io/real-limits/deno/#requests-per-connection",
+   "summary": "Deno 2.9.8: no limit found for \"requests per connection\", tested up to 5,000 requests."
+  },
+  {
+   "id": "deno.settimeout-delay-ms",
+   "program": "deno",
+   "program_name": "Deno",
+   "group": "app",
+   "limit": "settimeout-delay-ms",
+   "title": "Longest setTimeout() delay",
+   "counts": "Milliseconds. The limit is about 24.8 days.",
+   "unit": "milliseconds",
+   "version": "2.9.8",
+   "max": 2147483647,
+   "silent": true,
+   "what_happens": "No error. It fires immediately.",
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "2.9.8",
+     "source": "conda-forge",
+     "max": 2147483647,
+     "past_it": {
+      "kind": "silent",
+      "what_happens": "No error. It fires immediately."
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "settimeout fires immediately 2147483647 32-bit overflow 24.8 days",
+   "url": "https://navjotsingh-ca.github.io/real-limits/deno/#settimeout-delay-ms",
+   "summary": "Deno 2.9.8: longest setTimeout() delay: 2,147,483,647 milliseconds (about 24.8 days). Past that: No error. It fires immediately."
+  },
+  {
+   "id": "deno.string-length",
+   "program": "deno",
+   "program_name": "Deno",
+   "group": "app",
+   "limit": "string-length",
+   "title": "Longest string",
+   "counts": "Characters (UTF-16 units).",
+   "unit": "characters",
+   "version": "2.9.8",
+   "max": 536870888,
+   "silent": false,
+   "what_happens": "RangeError: Invalid string length.",
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "2.9.8",
+     "source": "conda-forge",
+     "max": 536870888,
+     "past_it": {
+      "kind": "error",
+      "what_happens": "RangeError: Invalid string length."
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "invalid string length max string size",
+   "url": "https://navjotsingh-ca.github.io/real-limits/deno/#string-length",
+   "summary": "Deno 2.9.8: longest string: 536,870,888 characters (512 MB). Past that: RangeError: Invalid string length."
+  },
+  {
+   "id": "deno.get-random-values-bytes",
+   "program": "deno",
+   "program_name": "Deno",
+   "group": "app",
+   "limit": "get-random-values-bytes",
+   "title": "crypto.getRandomValues() size",
+   "counts": "Bytes in one call.",
+   "unit": "bytes",
+   "version": "2.9.8",
+   "max": 65536,
+   "silent": false,
+   "what_happens": "QuotaExceededError: The ArrayBufferView's byte length (65537) exceeds the number of bytes of entropy available via this API (65536)",
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "2.9.8",
+     "source": "conda-forge",
+     "max": 65536,
+     "past_it": {
+      "kind": "error",
+      "what_happens": "QuotaExceededError: The ArrayBufferView's byte length (65537) exceeds the number of bytes of entropy available via this API (65536)"
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "quotaexceedederror getrandomvalues 65536",
+   "url": "https://navjotsingh-ca.github.io/real-limits/deno/#get-random-values-bytes",
+   "summary": "Deno 2.9.8: crypto.getRandomValues() size: 65,536 bytes (64 KB). Past that: QuotaExceededError: The ArrayBufferView's byte length (65537) exceeds the number of bytes of entropy available via this API (65536)"
+  },
+  {
+   "id": "deno.spread-arguments",
+   "program": "deno",
+   "program_name": "Deno",
+   "group": "app",
+   "limit": "spread-arguments",
+   "title": "Arguments when spreading an array",
+   "counts": "Items in Math.max(...array). Depends on how much stack is already in use.",
+   "unit": "arguments",
+   "version": "2.9.8",
+   "max": 129652,
+   "silent": false,
+   "what_happens": "RangeError: Maximum call stack size exceeded.",
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "2.9.8",
+     "source": "conda-forge",
+     "max": 129652,
+     "past_it": {
+      "kind": "error",
+      "what_happens": "RangeError: Maximum call stack size exceeded."
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "maximum call stack size exceeded spread push apply",
+   "url": "https://navjotsingh-ca.github.io/real-limits/deno/#spread-arguments",
+   "summary": "Deno 2.9.8: arguments when spreading an array: 129,652 arguments. Past that: RangeError: Maximum call stack size exceeded."
+  },
+  {
+   "id": "deno.bigint-bits",
+   "program": "deno",
+   "program_name": "Deno",
+   "group": "app",
+   "limit": "bigint-bits",
+   "title": "Largest BigInt",
+   "counts": "Bits.",
+   "unit": "bits",
+   "version": "2.9.8",
+   "max": 1073741760,
+   "silent": false,
+   "what_happens": "RangeError: Maximum BigInt size exceeded.",
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "2.9.8",
+     "source": "conda-forge",
+     "max": 1073741760,
+     "past_it": {
+      "kind": "error",
+      "what_happens": "RangeError: Maximum BigInt size exceeded."
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "maximum bigint size exceeded",
+   "url": "https://navjotsingh-ca.github.io/real-limits/deno/#bigint-bits",
+   "summary": "Deno 2.9.8: largest BigInt: 1,073,741,760 bits. Past that: RangeError: Maximum BigInt size exceeded."
+  },
+  {
+   "id": "deno.call-depth",
+   "program": "deno",
+   "program_name": "Deno",
+   "group": "app",
+   "limit": "call-depth",
+   "title": "Recursion depth",
+   "counts": "Calls of a tiny function inside itself. Real functions use more stack, so expect less.",
+   "unit": "calls",
+   "version": "2.9.8",
+   "max": 19823,
+   "silent": false,
+   "what_happens": "RangeError: Maximum call stack size exceeded.",
+   "note": "Measured twice: 19,823 and 21,337. The lower one is shown.",
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "2.9.8",
+     "source": "conda-forge",
+     "max": 19823,
+     "past_it": {
+      "kind": "error",
+      "what_happens": "RangeError: Maximum call stack size exceeded."
+     },
+     "other_run": 21337,
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "maximum call stack size exceeded recursion",
+   "url": "https://navjotsingh-ca.github.io/real-limits/deno/#call-depth",
+   "summary": "Deno 2.9.8: recursion depth: 19,823 calls. Past that: RangeError: Maximum call stack size exceeded."
+  },
+  {
+   "id": "deno.map-entries",
+   "program": "deno",
+   "program_name": "Deno",
+   "group": "app",
+   "limit": "map-entries",
+   "title": "Entries in a Map",
+   "counts": "Entries in one Map.",
+   "unit": "entries",
+   "version": "2.9.8",
+   "max": 16777216,
+   "silent": false,
+   "what_happens": "RangeError: Map maximum size exceeded.",
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "2.9.8",
+     "source": "conda-forge",
+     "max": 16777216,
+     "past_it": {
+      "kind": "error",
+      "what_happens": "RangeError: Map maximum size exceeded."
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "map maximum size exceeded 16777216",
+   "url": "https://navjotsingh-ca.github.io/real-limits/deno/#map-entries",
+   "summary": "Deno 2.9.8: entries in a Map: 16,777,216 entries. Past that: RangeError: Map maximum size exceeded."
+  },
+  {
+   "id": "deno.json-parse-nesting",
+   "program": "deno",
+   "program_name": "Deno",
+   "group": "app",
+   "limit": "json-parse-nesting",
+   "title": "JSON.parse() nesting",
+   "counts": "Arrays inside each other, with one number in the innermost.",
+   "unit": "levels",
+   "version": "2.9.8",
+   "max": null,
+   "silent": false,
+   "tested_to": 4194304,
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "2.9.8",
+     "source": "conda-forge",
+     "max": null,
+     "tested_to": 4194304,
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "json nesting depth",
+   "url": "https://navjotsingh-ca.github.io/real-limits/deno/#json-parse-nesting",
+   "summary": "Deno 2.9.8: no limit found for \"JSON.parse() nesting\", tested up to 4,194,304 levels."
+  },
+  {
+   "id": "deno.exec-output-bytes",
+   "program": "deno",
+   "program_name": "Deno",
+   "group": "app",
+   "limit": "exec-output-bytes",
+   "title": "child_process.exec() output",
+   "counts": "Bytes a command may print.",
+   "unit": "bytes",
+   "version": "2.9.8",
+   "max": 1048576,
+   "silent": false,
+   "what_happens": "stdout maxBuffer length exceeded.",
+   "setting": "maxBuffer",
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "2.9.8",
+     "source": "conda-forge",
+     "max": 1048576,
+     "past_it": {
+      "kind": "error",
+      "what_happens": "stdout maxBuffer length exceeded."
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "stdout maxbuffer length exceeded err_child_process_stdio_maxbuffer",
+   "url": "https://navjotsingh-ca.github.io/real-limits/deno/#exec-output-bytes",
+   "summary": "Deno 2.9.8: child_process.exec() output: 1,048,576 bytes (1 MB). Past that: stdout maxBuffer length exceeded."
+  }
+ ]
+}

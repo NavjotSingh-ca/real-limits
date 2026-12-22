@@ -1,0 +1,573 @@
+{
+ "meta": {
+  "name": "Real Limits",
+  "about": "The limits software really has by default, found by running it until it breaks.",
+  "website": "https://navjotsingh-ca.github.io/real-limits",
+  "source": "https://github.com/NavjotSingh-ca/real-limits",
+  "license": "CC0-1.0 (data), MIT (code)",
+  "measured_on": "2026-12-21",
+  "limits": 692,
+  "measurements": 912,
+  "programs": 101,
+  "how_to_read": "max is the largest value that worked in the version named. The next larger whole value failed; what_happens says how. max null means nothing failed up to tested_to. silent true means there was no error, so data is lost or changed without warning. fix was tested: it made tested_with work."
+ },
+ "program": {
+  "id": "sqlite",
+  "name": "SQLite",
+  "group": "database",
+  "also_called": [
+   "sqlite3"
+  ],
+  "setup": "The sqlite3 command line program. SQLite's limits are chosen when it is compiled, so the copy inside your language or phone can differ.",
+  "url": "https://navjotsingh-ca.github.io/real-limits/sqlite/"
+ },
+ "limits": [
+  {
+   "id": "sqlite.identifier-length",
+   "program": "sqlite",
+   "program_name": "SQLite",
+   "group": "database",
+   "limit": "identifier-length",
+   "title": "Longest table name",
+   "counts": "Characters.",
+   "unit": "characters",
+   "version": "3.55.0",
+   "max": null,
+   "silent": false,
+   "tested_to": 500000,
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "3.55.0",
+     "source": "conda-forge",
+     "max": null,
+     "tested_to": 500000,
+     "measured_on": "2026-12-21"
+    },
+    {
+     "version": "3.45.1",
+     "source": "Ubuntu 24.04 package",
+     "max": null,
+     "package": "3.45.1-1ubuntu2.12",
+     "tested_to": 500000,
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "identifier length",
+   "url": "https://navjotsingh-ca.github.io/real-limits/sqlite/#identifier-length",
+   "summary": "SQLite 3.55.0: no limit found for \"longest table name\", tested up to 500,000 characters."
+  },
+  {
+   "id": "sqlite.columns-per-table",
+   "program": "sqlite",
+   "program_name": "SQLite",
+   "group": "database",
+   "limit": "columns-per-table",
+   "title": "Columns in a table",
+   "counts": "INT columns in one CREATE TABLE.",
+   "unit": "columns",
+   "version": "3.55.0",
+   "max": 2000,
+   "silent": false,
+   "what_happens": "Parse error near line 1: too many columns on t.",
+   "setting": "SQLITE_MAX_COLUMN, set when compiled",
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "3.55.0",
+     "source": "conda-forge",
+     "max": 2000,
+     "past_it": {
+      "kind": "error",
+      "what_happens": "Parse error near line 1: too many columns on t."
+     },
+     "measured_on": "2026-12-21"
+    },
+    {
+     "version": "3.45.1",
+     "source": "Ubuntu 24.04 package",
+     "max": 2000,
+     "package": "3.45.1-1ubuntu2.12",
+     "past_it": {
+      "kind": "error",
+      "what_happens": "Parse error near line 1: too many columns on t."
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "too many columns",
+   "url": "https://navjotsingh-ca.github.io/real-limits/sqlite/#columns-per-table",
+   "summary": "SQLite 3.55.0: columns in a table: 2,000 columns. Past that: Parse error near line 1: too many columns on t."
+  },
+  {
+   "id": "sqlite.query-parameters",
+   "program": "sqlite",
+   "program_name": "SQLite",
+   "group": "database",
+   "limit": "query-parameters",
+   "title": "Parameters in a query",
+   "counts": "Bound parameters (?) in one statement.",
+   "unit": "parameters",
+   "version": "3.55.0",
+   "max": 250000,
+   "silent": false,
+   "what_happens": "Parse error near line 1: variable number must be between ?1 and ?250000.",
+   "setting": "SQLITE_MAX_VARIABLE_NUMBER, set when SQLite is compiled",
+   "note": "This is Ubuntu's and conda-forge's build. SQLite's own default is 32,766 since version 3.32 and was 999 before. Phones and bundled copies often use those.",
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "3.55.0",
+     "source": "conda-forge",
+     "max": 250000,
+     "past_it": {
+      "kind": "error",
+      "what_happens": "Parse error near line 1: variable number must be between ?1 and ?250000."
+     },
+     "measured_on": "2026-12-21"
+    },
+    {
+     "version": "3.45.1",
+     "source": "Ubuntu 24.04 package",
+     "max": 250000,
+     "package": "3.45.1-1ubuntu2.12",
+     "past_it": {
+      "kind": "error",
+      "what_happens": "Parse error near line 1: variable number must be between ?1 and ?250000."
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "elsewhere": [
+    {
+     "who": "Sling Academy",
+     "url": "https://www.slingacademy.com/article/sqlite-error-too-many-sql-variables/",
+     "says": "999",
+     "verdict": "out of date"
+    },
+    {
+     "who": "DB Pro",
+     "url": "https://www.dbpro.app/learn/sqlite/errors/too-many-variables",
+     "says": "32,766 since 3.32",
+     "verdict": "right for SQLite's own default, lower than this build"
+    }
+   ],
+   "search_words": "too many sql variables variable number must be between bulk insert in list",
+   "url": "https://navjotsingh-ca.github.io/real-limits/sqlite/#query-parameters",
+   "summary": "SQLite 3.55.0: parameters in a query: 250,000 parameters. Past that: Parse error near line 1: variable number must be between ?1 and ?250000."
+  },
+  {
+   "id": "sqlite.function-arguments",
+   "program": "sqlite",
+   "program_name": "SQLite",
+   "group": "database",
+   "limit": "function-arguments",
+   "title": "Function arguments",
+   "counts": "Arguments of one function.",
+   "unit": "arguments",
+   "version": "3.55.0",
+   "max": 1000,
+   "silent": false,
+   "what_happens": "Parse error near line 1: too many arguments on function max.",
+   "setting": "SQLITE_MAX_FUNCTION_ARG, set when compiled",
+   "note": "Changed: 127 in version 3.45.1.",
+   "changed_between_versions": true,
+   "results": [
+    {
+     "version": "3.55.0",
+     "source": "conda-forge",
+     "max": 1000,
+     "past_it": {
+      "kind": "error",
+      "what_happens": "Parse error near line 1: too many arguments on function max."
+     },
+     "measured_on": "2026-12-21"
+    },
+    {
+     "version": "3.45.1",
+     "source": "Ubuntu 24.04 package",
+     "max": 127,
+     "package": "3.45.1-1ubuntu2.12",
+     "past_it": {
+      "kind": "error",
+      "what_happens": "Parse error near line 1: too many arguments on function max."
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "too many arguments on function",
+   "url": "https://navjotsingh-ca.github.io/real-limits/sqlite/#function-arguments",
+   "summary": "SQLite 3.55.0: function arguments: 1,000 arguments. Past that: Parse error near line 1: too many arguments on function max."
+  },
+  {
+   "id": "sqlite.json-nesting",
+   "program": "sqlite",
+   "program_name": "SQLite",
+   "group": "database",
+   "limit": "json-nesting",
+   "title": "JSON nesting",
+   "counts": "Arrays inside each other, with one number in the innermost.",
+   "unit": "levels",
+   "version": "3.55.0",
+   "max": 1000,
+   "silent": false,
+   "what_happens": "json_valid() says the document is not valid.",
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "3.55.0",
+     "source": "conda-forge",
+     "max": 1000,
+     "past_it": {
+      "kind": "error",
+      "what_happens": "json_valid() says the document is not valid."
+     },
+     "measured_on": "2026-12-21"
+    },
+    {
+     "version": "3.45.1",
+     "source": "Ubuntu 24.04 package",
+     "max": 1000,
+     "package": "3.45.1-1ubuntu2.12",
+     "past_it": {
+      "kind": "error",
+      "what_happens": "json_valid() says the document is not valid."
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "json too deep nesting depth",
+   "url": "https://navjotsingh-ca.github.io/real-limits/sqlite/#json-nesting",
+   "summary": "SQLite 3.55.0: JSON nesting: 1,000 levels. Past that: json_valid() says the document is not valid."
+  },
+  {
+   "id": "sqlite.tables-per-join",
+   "program": "sqlite",
+   "program_name": "SQLite",
+   "group": "database",
+   "limit": "tables-per-join",
+   "title": "Tables in a join",
+   "counts": "Tables in one query.",
+   "unit": "tables",
+   "version": "3.55.0",
+   "max": 64,
+   "silent": false,
+   "what_happens": "Parse error near line 1: at most 64 tables in a join.",
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "3.55.0",
+     "source": "conda-forge",
+     "max": 64,
+     "past_it": {
+      "kind": "error",
+      "what_happens": "Parse error near line 1: at most 64 tables in a join."
+     },
+     "measured_on": "2026-12-21"
+    },
+    {
+     "version": "3.45.1",
+     "source": "Ubuntu 24.04 package",
+     "max": 64,
+     "package": "3.45.1-1ubuntu2.12",
+     "past_it": {
+      "kind": "error",
+      "what_happens": "Parse error near line 1: at most 64 tables in a join."
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "too many tables join limit 61 64",
+   "url": "https://navjotsingh-ca.github.io/real-limits/sqlite/#tables-per-join",
+   "summary": "SQLite 3.55.0: tables in a join: 64 tables. Past that: Parse error near line 1: at most 64 tables in a join."
+  },
+  {
+   "id": "sqlite.query-size",
+   "program": "sqlite",
+   "program_name": "SQLite",
+   "group": "database",
+   "limit": "query-size",
+   "title": "Largest SQL statement",
+   "counts": "Bytes in one statement.",
+   "unit": "bytes",
+   "version": "3.55.0",
+   "max": null,
+   "silent": false,
+   "tested_to": 67108864,
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "3.55.0",
+     "source": "conda-forge",
+     "max": null,
+     "tested_to": 67108864,
+     "measured_on": "2026-12-21"
+    },
+    {
+     "version": "3.45.1",
+     "source": "Ubuntu 24.04 package",
+     "max": null,
+     "package": "3.45.1-1ubuntu2.12",
+     "tested_to": 67108864,
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "max_allowed_packet packet too large query too long",
+   "url": "https://navjotsingh-ca.github.io/real-limits/sqlite/#query-size",
+   "summary": "SQLite 3.55.0: no limit found for \"largest SQL statement\", tested up to 67,108,864 bytes."
+  },
+  {
+   "id": "sqlite.expression-depth",
+   "program": "sqlite",
+   "program_name": "SQLite",
+   "group": "database",
+   "limit": "expression-depth",
+   "title": "Expression depth",
+   "counts": "Terms in 1+1+1+….",
+   "unit": "terms",
+   "version": "3.55.0",
+   "max": 10000,
+   "silent": false,
+   "what_happens": "Parse error near line 1: Expression tree is too large (maximum depth 10000)",
+   "setting": "SQLITE_MAX_EXPR_DEPTH, set when compiled",
+   "note": "Changed: 1,000 in version 3.45.1.",
+   "changed_between_versions": true,
+   "results": [
+    {
+     "version": "3.55.0",
+     "source": "conda-forge",
+     "max": 10000,
+     "past_it": {
+      "kind": "error",
+      "what_happens": "Parse error near line 1: Expression tree is too large (maximum depth 10000)"
+     },
+     "measured_on": "2026-12-21"
+    },
+    {
+     "version": "3.45.1",
+     "source": "Ubuntu 24.04 package",
+     "max": 1000,
+     "package": "3.45.1-1ubuntu2.12",
+     "past_it": {
+      "kind": "error",
+      "what_happens": "Parse error near line 1: Expression tree is too large (maximum depth 1000)"
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "expression tree is too large maximum depth 1000",
+   "url": "https://navjotsingh-ca.github.io/real-limits/sqlite/#expression-depth",
+   "summary": "SQLite 3.55.0: expression depth: 10,000 terms. Past that: Parse error near line 1: Expression tree is too large (maximum depth 10000)"
+  },
+  {
+   "id": "sqlite.union-all-terms",
+   "program": "sqlite",
+   "program_name": "SQLite",
+   "group": "database",
+   "limit": "union-all-terms",
+   "title": "SELECTs in a UNION ALL",
+   "counts": "SELECTs joined together.",
+   "unit": "queries",
+   "version": "3.55.0",
+   "max": 500,
+   "silent": false,
+   "what_happens": "Parse error near line 1: too many terms in compound SELECT.",
+   "setting": "SQLITE_MAX_COMPOUND_SELECT, set when compiled",
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "3.55.0",
+     "source": "conda-forge",
+     "max": 500,
+     "past_it": {
+      "kind": "error",
+      "what_happens": "Parse error near line 1: too many terms in compound SELECT."
+     },
+     "measured_on": "2026-12-21"
+    },
+    {
+     "version": "3.45.1",
+     "source": "Ubuntu 24.04 package",
+     "max": 500,
+     "package": "3.45.1-1ubuntu2.12",
+     "past_it": {
+      "kind": "error",
+      "what_happens": "Parse error near line 1: too many terms in compound SELECT."
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "too many terms in compound select",
+   "url": "https://navjotsingh-ca.github.io/real-limits/sqlite/#union-all-terms",
+   "summary": "SQLite 3.55.0: SELECTs in a UNION ALL: 500 queries. Past that: Parse error near line 1: too many terms in compound SELECT."
+  },
+  {
+   "id": "sqlite.like-pattern-length",
+   "program": "sqlite",
+   "program_name": "SQLite",
+   "group": "database",
+   "limit": "like-pattern-length",
+   "title": "LIKE pattern",
+   "counts": "Bytes in the pattern.",
+   "unit": "bytes",
+   "version": "3.55.0",
+   "max": 50000,
+   "silent": false,
+   "what_happens": "Error near line 1: LIKE or GLOB pattern too complex.",
+   "setting": "SQLITE_MAX_LIKE_PATTERN_LENGTH, set when compiled",
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "3.55.0",
+     "source": "conda-forge",
+     "max": 50000,
+     "past_it": {
+      "kind": "error",
+      "what_happens": "Error near line 1: LIKE or GLOB pattern too complex."
+     },
+     "measured_on": "2026-12-21"
+    },
+    {
+     "version": "3.45.1",
+     "source": "Ubuntu 24.04 package",
+     "max": 50000,
+     "package": "3.45.1-1ubuntu2.12",
+     "past_it": {
+      "kind": "error",
+      "what_happens": "Runtime error near line 1: LIKE or GLOB pattern too complex."
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "like or glob pattern too complex",
+   "url": "https://navjotsingh-ca.github.io/real-limits/sqlite/#like-pattern-length",
+   "summary": "SQLite 3.55.0: LIKE pattern: 50,000 bytes (about 48.8 KB). Past that: Error near line 1: LIKE or GLOB pattern too complex."
+  },
+  {
+   "id": "sqlite.attached-databases",
+   "program": "sqlite",
+   "program_name": "SQLite",
+   "group": "database",
+   "limit": "attached-databases",
+   "title": "Attached databases",
+   "counts": "Databases attached at once.",
+   "unit": "databases",
+   "version": "3.55.0",
+   "max": 10,
+   "silent": false,
+   "what_happens": "Error near line 1: too many attached databases - max 10.",
+   "setting": "SQLITE_MAX_ATTACHED, set when compiled",
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "3.55.0",
+     "source": "conda-forge",
+     "max": 10,
+     "past_it": {
+      "kind": "error",
+      "what_happens": "Error near line 1: too many attached databases - max 10."
+     },
+     "measured_on": "2026-12-21"
+    },
+    {
+     "version": "3.45.1",
+     "source": "Ubuntu 24.04 package",
+     "max": 10,
+     "package": "3.45.1-1ubuntu2.12",
+     "past_it": {
+      "kind": "error",
+      "what_happens": "Runtime error near line 1: too many attached databases - max 10."
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "too many attached databases",
+   "url": "https://navjotsingh-ca.github.io/real-limits/sqlite/#attached-databases",
+   "summary": "SQLite 3.55.0: attached databases: 10 databases. Past that: Error near line 1: too many attached databases - max 10."
+  },
+  {
+   "id": "sqlite.value-size",
+   "program": "sqlite",
+   "program_name": "SQLite",
+   "group": "database",
+   "limit": "value-size",
+   "title": "Largest value",
+   "counts": "Bytes in one value.",
+   "unit": "bytes",
+   "version": "3.55.0",
+   "max": 1000000000,
+   "silent": false,
+   "what_happens": "Error near line 1: string or blob too big.",
+   "setting": "SQLITE_MAX_LENGTH, set when compiled",
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "3.55.0",
+     "source": "conda-forge",
+     "max": 1000000000,
+     "past_it": {
+      "kind": "error",
+      "what_happens": "Error near line 1: string or blob too big."
+     },
+     "measured_on": "2026-12-21"
+    },
+    {
+     "version": "3.45.1",
+     "source": "Ubuntu 24.04 package",
+     "max": 1000000000,
+     "package": "3.45.1-1ubuntu2.12",
+     "past_it": {
+      "kind": "error",
+      "what_happens": "Runtime error near line 1: string or blob too big (18)"
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "value too large object too large for cache request is too large",
+   "url": "https://navjotsingh-ca.github.io/real-limits/sqlite/#value-size",
+   "summary": "SQLite 3.55.0: largest value: 1,000,000,000 bytes (about 953.7 MB). Past that: Error near line 1: string or blob too big."
+  },
+  {
+   "id": "sqlite.trigger-recursion",
+   "program": "sqlite",
+   "program_name": "SQLite",
+   "group": "database",
+   "limit": "trigger-recursion",
+   "title": "Trigger recursion",
+   "counts": "Triggers inside each other.",
+   "unit": "levels",
+   "version": "3.55.0",
+   "max": 1000,
+   "silent": false,
+   "what_happens": "Error near line 1: triggers nested too deep.",
+   "setting": "SQLITE_MAX_TRIGGER_DEPTH, set when compiled",
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "3.55.0",
+     "source": "conda-forge",
+     "max": 1000,
+     "past_it": {
+      "kind": "error",
+      "what_happens": "Error near line 1: triggers nested too deep."
+     },
+     "measured_on": "2026-12-21"
+    },
+    {
+     "version": "3.45.1",
+     "source": "Ubuntu 24.04 package",
+     "max": 1000,
+     "package": "3.45.1-1ubuntu2.12",
+     "past_it": {
+      "kind": "error",
+      "what_happens": "Runtime error near line 1: too many levels of trigger recursion."
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "too many levels of trigger recursion",
+   "url": "https://navjotsingh-ca.github.io/real-limits/sqlite/#trigger-recursion",
+   "summary": "SQLite 3.55.0: trigger recursion: 1,000 levels. Past that: Error near line 1: triggers nested too deep."
+  }
+ ]
+}

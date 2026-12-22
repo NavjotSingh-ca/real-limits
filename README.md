@@ -1,0 +1,155 @@
+# Real Limits
+
+**How much software takes before it breaks.** We ran <!--programs-->101<!--/--> programs until they did, and wrote down the exact number, what happens one step past it, and a fix that we tested.
+
+**[Search the limits](https://navjotsingh-ca.github.io/real-limits/)**, [connect your AI agent](#use-it-from-an-ai-agent), or [get all the data](data/limits.json).
+
+Every server, browser and database has limits you only meet when something fails: a login cookie gets too big, a list gets cut off, a message disappears. Guides often copy these numbers from each other, or from versions that are long gone. Here they come from running the real thing.
+
+## Some that say nothing when they fail
+
+<!--silent-->
+| Program | Limit | One step further |
+| --- | --- | --- |
+| bcrypt (npm) | Password bytes that count: **72 bytes** | The rest of the password is ignored, so a different password also logs in. |
+| PHP | Files per upload: **20 files** | Only 20 of 21 files arrive. |
+| Chromium | Cookies per site: **180 cookies** | Only 150 of 181 cookies were kept. |
+| MySQL | GROUP_CONCAT() result: **1,024 bytes** | The result was cut (Row 1 was cut by GROUP_CONCAT()) |
+| PostgreSQL | Longest table or column name: **63 characters** | The name was cut to 63 bytes. |
+| qs (query string parser) | Items in an array: **20 items** | The array becomes an object with numbered keys. |
+| Memcached | Longest expiry time in seconds: **2,592,000 seconds** | Answers STORED, but the item is already gone when you read it. |
+| Node.js | Longest setTimeout() delay: **2,147,483,647 milliseconds** | It fires immediately. |
+| Linux | Line typed or pasted into a terminal: **4,095 characters** | The program receives only 4095 characters. |
+<!--/-->
+
+There are <!--silentcount-->70<!--/--> like these: [all limits that fail without an error](https://navjotsingh-ca.github.io/real-limits/silent/).
+
+## Use it from an AI agent
+
+Your agent can look limits up itself, offline, with this MCP server. It needs Node.js 18 or newer and nothing else.
+
+**Claude Code**
+
+```bash
+claude mcp add real-limits -- npx -y github:NavjotSingh-ca/real-limits mcp
+```
+
+Or as a plugin, which adds the skill too: `/plugin install real-limits --marketplace NavjotSingh-ca/real-limits`
+
+**Cursor, Windsurf, Claude Desktop, and most others** (in their MCP settings file)
+
+```json
+{
+  "mcpServers": {
+    "real-limits": { "command": "npx", "args": ["-y", "github:NavjotSingh-ca/real-limits", "mcp"] }
+  }
+}
+```
+
+**VS Code** (`.vscode/mcp.json`)
+
+```json
+{
+  "servers": {
+    "real-limits": { "type": "stdio", "command": "npx", "args": ["-y", "github:NavjotSingh-ca/real-limits", "mcp"] }
+  }
+}
+```
+
+It has five tools:
+
+| Tool | What it answers |
+| --- | --- |
+| `search_limits` | "nginx cookie too large", or a pasted error message |
+| `check_value` | Does 9,000 fit in nginx's header limit? If not, how do I raise it? |
+| `check_stack` | A 5 MB upload goes through Chrome, Caddy, Node and Express. Which one stops it? |
+| `list_program_limits` | Everything about PostgreSQL 16 |
+| `list_programs` | What was measured |
+
+**As a skill**, if your agent uses [Agent Skills](https://agentskills.io): copy [`skills/real-limits`](skills/real-limits) or run `npx skills add NavjotSingh-ca/real-limits`.
+
+**Without installing anything**, give your agent one of these:
+
+- [`llms.txt`](https://navjotsingh-ca.github.io/real-limits/llms.txt): the overview
+- [`llms-full.txt`](https://navjotsingh-ca.github.io/real-limits/llms-full.txt): every limit, one line each
+- `https://navjotsingh-ca.github.io/real-limits/api/nginx.json` or `/nginx.md`: one program
+
+## Use it from the command line
+
+```bash
+npx -y github:NavjotSingh-ca/real-limits cookie too large
+npx -y github:NavjotSingh-ca/real-limits postgres 16
+npx -y github:NavjotSingh-ca/real-limits stack header chromium caddy node
+npx -y github:NavjotSingh-ca/real-limits check nginx.header-size 9000   # exit code 1: does not fit
+```
+
+## What the data looks like
+
+[`data/limits.json`](data/limits.json) has one object per limit ([schema](data/limits.schema.json)). There is also a [CSV](data/limits.csv).
+
+<!--example-->
+```json
+{
+  "id": "nginx.header-size",
+  "title": "Largest single request header",
+  "counts": "Characters in one header's value (a cookie or token, for example). The whole request had only the usual few headers besides this.",
+  "unit": "characters",
+  "version": "1.31.11",
+  "max": 8182,
+  "silent": false,
+  "what_happens": "HTTP 400 Request Header Or Cookie Too Large.",
+  "setting": "large_client_header_buffers (4 8k)",
+  "fix": {
+    "code": "large_client_header_buffers 8 256k;",
+    "language": "nginx",
+    "tested_with": 60000
+  },
+  "url": "https://navjotsingh-ca.github.io/real-limits/nginx/#header-size"
+}
+```
+<!--/-->
+
+`max` is the largest value that worked. `max: null` means nothing failed up to `tested_to`, not that there is no limit. `silent: true` means there was no error.
+
+## How it is measured
+
+1. Start the program with its default settings.
+2. Send something twice as big each time until it fails, then narrow it down to the exact edge.
+3. Check the edge again: the last good value must work and the next one must fail, every time. If the edge moves, use the largest value that worked 8 times out of 8.
+4. Look further past the edge too, because some programs fail in a different way there.
+5. For the fixes: start the program again with the changed setting, and check that a much larger value now works.
+
+For web servers, the requests were sent twice: in one go, and in small pieces like on a slow connection. Where that changed the number, the lower one is published.
+
+Then everything was measured a second time: of <!--twice-->912<!--/--> numbers, <!--same-->898<!--/--> came out the same. The other <!--different-->14<!--/--> depend on timing or on free memory. For those the lower value is shown. Both runs are in [`data/runs`](data/runs) and [`data/first-run`](data/first-run).
+
+## Know before you rely on it
+
+- **These are defaults of one build on one machine** (Linux, x86-64). Ubuntu packages carry extra patches, and some limits are chosen when a program is compiled. Every number says which version and package it came from.
+- **Your hosting may be stricter.** Cloudflare, Vercel, AWS and others have limits of their own. They are not in here.
+- **A limit is often there to protect you.** Raising it lets others send you more. Raise it to what you need, not to the maximum.
+- **"No limit found" is not "safe".** It can mean that anyone can fill up your memory.
+- Recursion depth, spread arguments and similar limits depend on how much memory is free at that moment. Treat them as rough.
+- This was built and tested with Claude, an AI, and has not been reviewed by a second person. The tests are all here, so you can check any number yourself.
+
+## Check a number yourself
+
+In a throwaway Ubuntu 24.04 container, as root:
+
+```bash
+probes/setup.sh                                   # installs about 100 programs, needs about 30 GB
+ONLY=nginx.header-size probes/run.sh http_proxies # or probes/run.sh for everything
+python3 site/build.py                             # rebuilds the data files and the website
+```
+
+Found a wrong number, or want a program added? [Open an issue](https://github.com/NavjotSingh-ca/real-limits/issues/new/choose). [CONTRIBUTING.md](CONTRIBUTING.md) shows how to add a test.
+
+## Related
+
+- [awesome-limits](https://github.com/lorin/awesome-limits): times when a limit took a big service down
+- [proxyprober](https://github.com/Lekensteyn/proxyprober) and [upload-limit-check](https://github.com/saizul/upload-limit-check): find the limits of your own live site
+- The website uses [Overpass](https://github.com/RedHatOfficial/Overpass), a typeface based on North American road signs (SIL Open Font License)
+
+## License
+
+The data is [CC0](data/LICENSE): use it for anything, no credit needed. The code is [MIT](LICENSE).

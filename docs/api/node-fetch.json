@@ -1,0 +1,154 @@
+{
+ "meta": {
+  "name": "Real Limits",
+  "about": "The limits software really has by default, found by running it until it breaks.",
+  "website": "https://navjotsingh-ca.github.io/real-limits",
+  "source": "https://github.com/NavjotSingh-ca/real-limits",
+  "license": "CC0-1.0 (data), MIT (code)",
+  "measured_on": "2026-12-21",
+  "limits": 692,
+  "measurements": 912,
+  "programs": 101,
+  "how_to_read": "max is the largest value that worked in the version named. The next larger whole value failed; what_happens says how. max null means nothing failed up to tested_to. silent true means there was no error, so data is lost or changed without warning. fix was tested: it made tested_with work."
+ },
+ "program": {
+  "id": "node-fetch",
+  "name": "node-fetch (npm)",
+  "group": "client",
+  "also_called": [
+   "fetch"
+  ],
+  "setup": "No options.",
+  "url": "https://navjotsingh-ca.github.io/real-limits/node-fetch/"
+ },
+ "limits": [
+  {
+   "id": "node-fetch.response-header-size",
+   "program": "node-fetch",
+   "program_name": "node-fetch (npm)",
+   "group": "client",
+   "limit": "response-header-size",
+   "title": "Largest response header",
+   "counts": "Characters in one header of the answer.",
+   "unit": "characters",
+   "version": "3.3.2",
+   "max": 16361,
+   "silent": false,
+   "what_happens": "request to http://localhost/… failed, reason: Parse Error: Header overflow (HPE_HEADER_OVERFLOW)",
+   "fix": {
+    "code": "node --max-http-header-size=65536 app.js",
+    "language": "sh",
+    "tested_with": 50000
+   },
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "3.3.2",
+     "source": "npm",
+     "max": 16361,
+     "past_it": {
+      "kind": "error",
+      "what_happens": "request to http://localhost/… failed, reason: Parse Error: Header overflow (HPE_HEADER_OVERFLOW)"
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "upstream sent too big header 502 bad gateway set-cookie large response header overflow",
+   "url": "https://navjotsingh-ca.github.io/real-limits/node-fetch/#response-header-size",
+   "summary": "node-fetch (npm) 3.3.2: largest response header: 16,361 characters (about 16 KB). Past that: request to http://localhost/… failed, reason: Parse Error: Header overflow (HPE_HEADER_OVERFLOW)"
+  },
+  {
+   "id": "node-fetch.response-header-count",
+   "program": "node-fetch",
+   "program_name": "node-fetch (npm)",
+   "group": "client",
+   "limit": "response-header-count",
+   "title": "Number of response headers",
+   "counts": "Header lines in one answer.",
+   "unit": "headers",
+   "version": "3.3.2",
+   "max": 1000,
+   "silent": true,
+   "what_happens": "No error. Headers were dropped.",
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "3.3.2",
+     "source": "npm",
+     "max": 1000,
+     "past_it": {
+      "kind": "silent",
+      "what_happens": "No error. Headers were dropped."
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "too many response headers",
+   "url": "https://navjotsingh-ca.github.io/real-limits/node-fetch/#response-header-count",
+   "summary": "node-fetch (npm) 3.3.2: number of response headers: 1,000 headers. Past that: No error. Headers were dropped."
+  },
+  {
+   "id": "node-fetch.redirects",
+   "program": "node-fetch",
+   "program_name": "node-fetch (npm)",
+   "group": "client",
+   "limit": "redirects",
+   "title": "Redirects followed",
+   "counts": "Redirects in a row that still end in a normal answer.",
+   "unit": "redirects",
+   "version": "3.3.2",
+   "max": 20,
+   "silent": false,
+   "what_happens": "maximum redirect reached at: http://localhost/…",
+   "setting": "follow (20)",
+   "fix": {
+    "code": "fetch(url, { follow: 50 })",
+    "language": "js",
+    "tested_with": 40
+   },
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "3.3.2",
+     "source": "npm",
+     "max": 20,
+     "past_it": {
+      "kind": "error",
+      "what_happens": "maximum redirect reached at: http://localhost/…"
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "too many redirects max redirects",
+   "url": "https://navjotsingh-ca.github.io/real-limits/node-fetch/#redirects",
+   "summary": "node-fetch (npm) 3.3.2: redirects followed: 20 redirects. Past that: maximum redirect reached at: http://localhost/…"
+  },
+  {
+   "id": "node-fetch.wait-for-response",
+   "program": "node-fetch",
+   "program_name": "node-fetch (npm)",
+   "group": "client",
+   "limit": "wait-for-response",
+   "title": "Wait for a response",
+   "counts": "Seconds the client waits for a server that accepted the request but has not answered.",
+   "unit": "seconds",
+   "version": "3.3.2",
+   "max": null,
+   "silent": false,
+   "tested_to": 400,
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "3.3.2",
+     "source": "npm",
+     "max": null,
+     "tested_to": 400,
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "default timeout request hangs forever",
+   "url": "https://navjotsingh-ca.github.io/real-limits/node-fetch/#wait-for-response",
+   "summary": "node-fetch (npm) 3.3.2: no limit found for \"wait for a response\", tested up to 400 seconds."
+  }
+ ]
+}

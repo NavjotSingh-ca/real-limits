@@ -1,0 +1,117 @@
+{
+ "meta": {
+  "name": "Real Limits",
+  "about": "The limits software really has by default, found by running it until it breaks.",
+  "website": "https://navjotsingh-ca.github.io/real-limits",
+  "source": "https://github.com/NavjotSingh-ca/real-limits",
+  "license": "CC0-1.0 (data), MIT (code)",
+  "measured_on": "2026-12-21",
+  "limits": 692,
+  "measurements": 912,
+  "programs": 101,
+  "how_to_read": "max is the largest value that worked in the version named. The next larger whole value failed; what_happens says how. max null means nothing failed up to tested_to. silent true means there was no error, so data is lost or changed without warning. fix was tested: it made tested_with work."
+ },
+ "program": {
+  "id": "multer",
+  "name": "Multer",
+  "group": "framework",
+  "also_called": [],
+  "setup": "multer() with memory storage and no limits option.",
+  "url": "https://navjotsingh-ca.github.io/real-limits/multer/"
+ },
+ "limits": [
+  {
+   "id": "multer.field-value-size",
+   "program": "multer",
+   "program_name": "Multer",
+   "group": "framework",
+   "limit": "field-value-size",
+   "title": "Largest text field",
+   "counts": "Bytes in one non-file field.",
+   "unit": "bytes",
+   "version": "2.5.0",
+   "max": 1048576,
+   "silent": false,
+   "what_happens": "HTTP 500 MulterError: Field value too long.",
+   "setting": "limits.fieldSize (1 MB)",
+   "fix": {
+    "code": "multer({ limits: { fieldSize: 10 * 1024 * 1024 } })",
+    "language": "js",
+    "tested_with": 5242880
+   },
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "2.5.0",
+     "source": "npm",
+     "max": 1048576,
+     "past_it": {
+      "kind": "error",
+      "what_happens": "HTTP 500 MulterError: Field value too long."
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "field value too long truncated",
+   "url": "https://navjotsingh-ca.github.io/real-limits/multer/#field-value-size",
+   "summary": "Multer 2.5.0: largest text field: 1,048,576 bytes (1 MB). Past that: HTTP 500 MulterError: Field value too long."
+  },
+  {
+   "id": "multer.field-name-length",
+   "program": "multer",
+   "program_name": "Multer",
+   "group": "framework",
+   "limit": "field-name-length",
+   "title": "Longest field name",
+   "counts": "Characters in one field name.",
+   "unit": "characters",
+   "version": "2.5.0",
+   "max": 16340,
+   "silent": false,
+   "what_happens": "HTTP 500 Error: Malformed part header.",
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "2.5.0",
+     "source": "npm",
+     "max": 16340,
+     "past_it": {
+      "kind": "error",
+      "what_happens": "HTTP 500 Error: Malformed part header."
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "field name too long",
+   "url": "https://navjotsingh-ca.github.io/real-limits/multer/#field-name-length",
+   "summary": "Multer 2.5.0: longest field name: 16,340 characters (about 16 KB). Past that: HTTP 500 Error: Malformed part header."
+  },
+  {
+   "id": "multer.file-size",
+   "program": "multer",
+   "program_name": "Multer",
+   "group": "framework",
+   "limit": "file-size",
+   "title": "Largest file",
+   "counts": "Bytes in one uploaded file.",
+   "unit": "bytes",
+   "version": "2.5.0",
+   "max": null,
+   "silent": false,
+   "tested_to": 134217728,
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "2.5.0",
+     "source": "npm",
+     "max": null,
+     "tested_to": 134217728,
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "file too large upload limit",
+   "url": "https://navjotsingh-ca.github.io/real-limits/multer/#file-size",
+   "summary": "Multer 2.5.0: no limit found for \"largest file\", tested up to 134,217,728 bytes."
+  }
+ ]
+}

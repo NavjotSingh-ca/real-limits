@@ -1,0 +1,56 @@
+# Python http.server: default limits, tested
+
+> Measured 2026-12-21 by running the program until it broke. ThreadingHTTPServer. Meant for development.
+> All data: https://navjotsingh-ca.github.io/real-limits/limits.json
+
+## Longest URL
+
+**65,521 characters** in version 3.15.3. (about 64 KB)
+Past that: HTTP 414 Error response.
+
+- Counted: Characters after the host name: path and query together, in one GET request.
+
+## Largest single request header
+
+**65,526 characters** in version 3.15.3. (about 64 KB)
+Past that: HTTP 431 Error response.
+
+- Counted: Characters in one header's value (a cookie or token, for example). The whole request had only the usual few headers besides this.
+
+## All request headers together
+
+**396,017 bytes** in version 3.15.3. (about 386.7 KB)
+Past that: HTTP 431 Error response.
+
+- Counted: Bytes in all header lines, names and line endings included, sent as lines of up to 4,000 bytes.
+
+## Number of request headers
+
+**100 headers** in version 3.15.3.
+Past that: HTTP 431 Error response.
+
+- Counted: Header lines in one request, Host included.
+
+## Largest request body
+
+**No limit found up to 2,147,483,648 bytes** in version 3.15.3.
+
+- Counted: Bytes in one POST body.
+
+## Idle time before a connection is closed
+
+**No limit found up to 400 seconds** in version 3.15.3.
+
+- Counted: Seconds an open connection may sit unused after a request.
+
+## Time allowed to finish sending headers
+
+**No limit found up to 400 seconds** in version 3.15.3.
+
+- Counted: Seconds from connecting until the server gives up on headers that never finish.
+
+## Requests per connection
+
+**No limit found up to 5,000 requests** in version 3.15.3.
+
+- Counted: Requests one connection gets before the server closes it.

@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>curl limits: real default numbers, tested</title>
+<meta name="description" content="curl default limits found by testing. Longest URL: 1,048,519 characters; Largest response header: 102,390 characters; Number of response headers: 5,000 headers; Redirects followed: 50 redi">
+<link rel="canonical" href="https://navjotsingh-ca.github.io/real-limits/curl/">
+<meta property="og:title" content="curl limits: real default numbers, tested">
+<meta property="og:description" content="curl default limits found by testing. Longest URL: 1,048,519 characters; Largest response header: 102,390 characters; Number of response headers: 5,000 headers; Redirects followed: 50 redi">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://navjotsingh-ca.github.io/real-limits/curl/">
+<meta name="theme-color" content="#ffc800">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="preload" href="../overpass.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../style.css">
+<link rel="alternate" type="text/markdown" href="https://navjotsingh-ca.github.io/real-limits/curl.md">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<header class="top small"><nav class="bar"><a href="../">Real Limits</a></nav><h1>curl limits</h1><p>curl -sSL, no config file. Tested versions 8.24.0, 8.5.0 on <time datetime="2026-12-21">21 December 2026</time>.</p></header><main id="main" class="program"><ul class="toc"><li><a href="#url-length">Longest URL</a> <span>1,048,519 characters</span></li><li><a href="#response-header-size">Largest response header</a> <span>102,390 characters</span></li><li><a href="#response-header-count">Number of response headers</a> <span>5,000 headers</span></li><li><a href="#redirects">Redirects followed</a> <span>50 redirects</span></li><li><a href="#wait-for-response">Wait for a response</a> <span>none found</span></li></ul><article id="url-length"><h2><a href="#url-length">Longest URL</a></h2>
+<div class="plate loud"><div class="ok"><strong>1,048,519</strong><span>characters, about 1023.9 KB</span></div><div class="over"><b>At 1,048,520</b><span>curl: (100) HTTP request too large.</span></div></div>
+<p>Characters in the whole URL, read from a config file.</p>
+<p class="note">curl 8.5.0, the version in Ubuntu 24.04, sends only the first 128 KB of a longer request and then waits forever. Checked separately with a second server.</p>
+<details open><summary>Changed between versions</summary><div class="scroll"><table><tr><th>Version</th><th class="n">Limit</th><th>Installed from</th></tr><tr><td>8.24.0</td><td class="n">1,048,519</td><td>conda-forge</td></tr><tr><td>8.5.0</td><td class="n">131,017</td><td>Ubuntu 24.04 package (8.5.0-2ubuntu10.16)</td></tr></table></div></details>
+</article><article id="response-header-size"><h2><a href="#response-header-size">Largest response header</a></h2>
+<div class="plate loud"><div class="ok"><strong>102,390</strong><span>characters, about 100 KB</span></div><div class="over"><b>At 102,391</b><span>curl: (100) A value or data field grew larger than allowed.</span></div></div>
+<p>Characters in one header of the answer.</p>
+<details><summary>Versions tested</summary><div class="scroll"><table><tr><th>Version</th><th class="n">Limit</th><th>Installed from</th></tr><tr><td>8.24.0</td><td class="n">102,390</td><td>conda-forge</td></tr><tr><td>8.5.0</td><td class="n">102,390</td><td>Ubuntu 24.04 package (8.5.0-2ubuntu10.16)</td></tr></table></div></details>
+</article><article id="response-header-count"><h2><a href="#response-header-count">Number of response headers</a></h2>
+<div class="plate loud"><div class="ok"><strong>5,000</strong><span>headers</span></div><div class="over"><b>At 5,001</b><span>curl: (100) Too many response headers, 5000 is max.</span></div></div>
+<p>Header lines in one answer.</p>
+<p class="note">curl 8.5.0 had no limit we could find.</p>
+<details open><summary>Changed between versions</summary><div class="scroll"><table><tr><th>Version</th><th class="n">Limit</th><th>Installed from</th></tr><tr><td>8.24.0</td><td class="n">5,000</td><td>conda-forge</td></tr><tr><td>8.5.0</td><td class="n">none up to 20,000</td><td>Ubuntu 24.04 package (8.5.0-2ubuntu10.16)</td></tr></table></div></details>
+</article><article id="redirects"><h2><a href="#redirects">Redirects followed</a></h2>
+<div class="plate loud"><div class="ok"><strong>50</strong><span>redirects</span></div><div class="over"><b>At 51</b><span>curl: (47) Maximum (50) redirects followed.</span></div></div>
+<p>Redirects in a row that still end in a normal answer.</p>
+<div class="fix"><h3>Fix</h3><pre><code>curl -L --max-redirs 100 https://example.com</code></pre><p>We ran this, and 80 redirects worked.</p></div>
+<p>Setting: <code>--max-redirs (50)</code></p>
+<details><summary>Versions tested</summary><div class="scroll"><table><tr><th>Version</th><th class="n">Limit</th><th>Installed from</th></tr><tr><td>8.24.0</td><td class="n">50</td><td>conda-forge</td></tr><tr><td>8.5.0</td><td class="n">50</td><td>Ubuntu 24.04 package (8.5.0-2ubuntu10.16)</td></tr></table></div></details>
+</article><article id="wait-for-response"><h2><a href="#wait-for-response">Wait for a response</a></h2>
+<div class="plate open"><div class="ok"><strong>No limit found</strong><span>tested up to 400 seconds</span></div></div>
+<p>Seconds the client waits for a server that accepted the request but has not answered.</p>
+<details><summary>Versions tested</summary><div class="scroll"><table><tr><th>Version</th><th class="n">Limit</th><th>Installed from</th></tr><tr><td>8.24.0</td><td class="n">none up to 400</td><td>conda-forge</td></tr><tr><td>8.5.0</td><td class="n">none up to 400</td><td>Ubuntu 24.04 package (8.5.0-2ubuntu10.16)</td></tr></table></div></details>
+</article><p class="raw">Same data for programs: <a href="../api/curl.json">JSON</a>, <a href="../curl.md">Markdown</a></p></main>
+<footer>
+<p>Measured by running the software on Linux. Defaults change with versions, settings and hosting, so run the test yourself before you rely on a number.</p>
+<p>Built with Claude, an AI. <a href="https://github.com/NavjotSingh-ca/real-limits">Code and raw results on GitHub</a>. The data is free to use for anything (CC0).</p>
+</footer>
+</body>
+</html>

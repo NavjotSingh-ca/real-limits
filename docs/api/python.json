@@ -1,0 +1,496 @@
+{
+ "meta": {
+  "name": "Real Limits",
+  "about": "The limits software really has by default, found by running it until it breaks.",
+  "website": "https://navjotsingh-ca.github.io/real-limits",
+  "source": "https://github.com/NavjotSingh-ca/real-limits",
+  "license": "CC0-1.0 (data), MIT (code)",
+  "measured_on": "2026-12-21",
+  "limits": 692,
+  "measurements": 912,
+  "programs": 101,
+  "how_to_read": "max is the largest value that worked in the version named. The next larger whole value failed; what_happens says how. max null means nothing failed up to tested_to. silent true means there was no error, so data is lost or changed without warning. fix was tested: it made tested_with work."
+ },
+ "program": {
+  "id": "python",
+  "name": "Python",
+  "group": "language",
+  "also_called": [],
+  "setup": "CPython, no flags.",
+  "url": "https://navjotsingh-ca.github.io/real-limits/python/"
+ },
+ "limits": [
+  {
+   "id": "python.function-arguments",
+   "program": "python",
+   "program_name": "Python",
+   "group": "language",
+   "limit": "function-arguments",
+   "title": "Function arguments",
+   "counts": "Arguments in one call.",
+   "unit": "arguments",
+   "version": "3.15.3",
+   "max": null,
+   "silent": false,
+   "tested_to": 100000,
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "3.15.3",
+     "source": "conda-forge",
+     "max": null,
+     "tested_to": 100000,
+     "measured_on": "2026-12-21"
+    },
+    {
+     "version": "3.12.3",
+     "source": "Ubuntu 24.04 package",
+     "max": null,
+     "package": "3.12.3-1ubuntu0.18",
+     "tested_to": 100000,
+     "measured_on": "2026-12-21"
+    },
+    {
+     "version": "3.10.22",
+     "source": "conda-forge",
+     "max": null,
+     "tested_to": 100000,
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "more than 255 arguments",
+   "url": "https://navjotsingh-ca.github.io/real-limits/python/#function-arguments",
+   "summary": "Python 3.15.3: no limit found for \"function arguments\", tested up to 100,000 arguments."
+  },
+  {
+   "id": "python.json-nesting",
+   "program": "python",
+   "program_name": "Python",
+   "group": "language",
+   "limit": "json-nesting",
+   "title": "JSON nesting",
+   "counts": "Arrays inside each other, with one number in the innermost.",
+   "unit": "levels",
+   "version": "3.15.3",
+   "max": 52008,
+   "silent": false,
+   "what_happens": "RecursionError: Stack overflow (used 8136 kB) while decoding a JSON array from a unicode string.",
+   "note": "Changed: about 995 in Python 3.10 and 9,997 in 3.12, which had fixed limits. Python 3.15 stops when the stack is really full, so it depends on the machine. Measured twice: 52,008 and 52,012. The lower one is shown.",
+   "changed_between_versions": true,
+   "results": [
+    {
+     "version": "3.15.3",
+     "source": "conda-forge",
+     "max": 52008,
+     "past_it": {
+      "kind": "error",
+      "what_happens": "RecursionError: Stack overflow (used 8136 kB) while decoding a JSON array from a unicode string."
+     },
+     "other_run": 52012,
+     "edge_moves": true,
+     "measured_on": "2026-12-21"
+    },
+    {
+     "version": "3.12.3",
+     "source": "Ubuntu 24.04 package",
+     "max": 9997,
+     "package": "3.12.3-1ubuntu0.18",
+     "past_it": {
+      "kind": "error",
+      "what_happens": "RecursionError: maximum recursion depth exceeded while decoding a JSON array from a unicode string."
+     },
+     "measured_on": "2026-12-21"
+    },
+    {
+     "version": "3.10.22",
+     "source": "conda-forge",
+     "max": 995,
+     "past_it": {
+      "kind": "error",
+      "what_happens": "RecursionError: maximum recursion depth exceeded while decoding a JSON array from a unicode string."
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "json too deep nesting depth",
+   "url": "https://navjotsingh-ca.github.io/real-limits/python/#json-nesting",
+   "summary": "Python 3.15.3: JSON nesting: 52,008 levels. Past that: RecursionError: Stack overflow (used 8136 kB) while decoding a JSON array from a unicode string."
+  },
+  {
+   "id": "python.int-text-digits",
+   "program": "python",
+   "program_name": "Python",
+   "group": "language",
+   "limit": "int-text-digits",
+   "title": "Digits when turning text into an int",
+   "counts": "Digits in int('999…').",
+   "unit": "digits",
+   "version": "3.15.3",
+   "max": 4300,
+   "silent": false,
+   "what_happens": "ValueError: Exceeds the limit (4300 digits) for integer string conversion: value has 4301 digits; use sys.set_int_max_str_digits() to increase the limit.",
+   "setting": "sys.set_int_max_str_digits() (4300)",
+   "fix": {
+    "code": "sys.set_int_max_str_digits(0)  # 0 means no limit",
+    "language": "python",
+    "tested_with": 50000
+   },
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "3.15.3",
+     "source": "conda-forge",
+     "max": 4300,
+     "past_it": {
+      "kind": "error",
+      "what_happens": "ValueError: Exceeds the limit (4300 digits) for integer string conversion: value has 4301 digits; use sys.set_int_max_str_digits() to increase the limit."
+     },
+     "measured_on": "2026-12-21"
+    },
+    {
+     "version": "3.12.3",
+     "source": "Ubuntu 24.04 package",
+     "max": 4300,
+     "package": "3.12.3-1ubuntu0.18",
+     "past_it": {
+      "kind": "error",
+      "what_happens": "ValueError: Exceeds the limit (4300 digits) for integer string conversion: value has 4301 digits; use sys.set_int_max_str_digits() to increase the limit."
+     },
+     "measured_on": "2026-12-21"
+    },
+    {
+     "version": "3.10.22",
+     "source": "conda-forge",
+     "max": 4300,
+     "past_it": {
+      "kind": "error",
+      "what_happens": "ValueError: Exceeds the limit (4300) for integer string conversion: value has 4301 digits; use sys.set_int_max_str_digits() to increase the limit."
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "exceeds the limit 4300 digits for integer string conversion",
+   "url": "https://navjotsingh-ca.github.io/real-limits/python/#int-text-digits",
+   "summary": "Python 3.15.3: digits when turning text into an int: 4,300 digits. Past that: ValueError: Exceeds the limit (4300 digits) for integer string conversion: value has 4301 digits; use sys.set_int_max_str_digits() to increase the limit."
+  },
+  {
+   "id": "python.csv-field-size",
+   "program": "python",
+   "program_name": "Python",
+   "group": "language",
+   "limit": "csv-field-size",
+   "title": "Largest CSV field",
+   "counts": "Characters in one field.",
+   "unit": "characters",
+   "version": "3.15.3",
+   "max": 131072,
+   "silent": false,
+   "what_happens": "Error: field larger than field limit (131072)",
+   "setting": "csv.field_size_limit() (131072)",
+   "fix": {
+    "code": "csv.field_size_limit(10 * 1024 * 1024)",
+    "language": "python",
+    "tested_with": 5242880
+   },
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "3.15.3",
+     "source": "conda-forge",
+     "max": 131072,
+     "past_it": {
+      "kind": "error",
+      "what_happens": "Error: field larger than field limit (131072)"
+     },
+     "measured_on": "2026-12-21"
+    },
+    {
+     "version": "3.12.3",
+     "source": "Ubuntu 24.04 package",
+     "max": 131072,
+     "package": "3.12.3-1ubuntu0.18",
+     "past_it": {
+      "kind": "error",
+      "what_happens": "Error: field larger than field limit (131072)"
+     },
+     "measured_on": "2026-12-21"
+    },
+    {
+     "version": "3.10.22",
+     "source": "conda-forge",
+     "max": 131072,
+     "past_it": {
+      "kind": "error",
+      "what_happens": "Error: field larger than field limit (131072)"
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "field larger than field limit 131072 _csv.Error field larger than field limit",
+   "url": "https://navjotsingh-ca.github.io/real-limits/python/#csv-field-size",
+   "summary": "Python 3.15.3: largest CSV field: 131,072 characters (128 KB). Past that: Error: field larger than field limit (131072)"
+  },
+  {
+   "id": "python.source-nested-brackets",
+   "program": "python",
+   "program_name": "Python",
+   "group": "language",
+   "limit": "source-nested-brackets",
+   "title": "Nested brackets in source code",
+   "counts": "Brackets inside each other.",
+   "unit": "levels",
+   "version": "3.15.3",
+   "max": 200,
+   "silent": false,
+   "what_happens": "SyntaxError: too many nested parentheses.",
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "3.15.3",
+     "source": "conda-forge",
+     "max": 200,
+     "past_it": {
+      "kind": "error",
+      "what_happens": "SyntaxError: too many nested parentheses."
+     },
+     "measured_on": "2026-12-21"
+    },
+    {
+     "version": "3.12.3",
+     "source": "Ubuntu 24.04 package",
+     "max": 200,
+     "package": "3.12.3-1ubuntu0.18",
+     "past_it": {
+      "kind": "error",
+      "what_happens": "SyntaxError: too many nested parentheses."
+     },
+     "measured_on": "2026-12-21"
+    },
+    {
+     "version": "3.10.22",
+     "source": "conda-forge",
+     "max": 200,
+     "past_it": {
+      "kind": "error",
+      "what_happens": "SyntaxError: too many nested parentheses."
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "too many nested parentheses",
+   "url": "https://navjotsingh-ca.github.io/real-limits/python/#source-nested-brackets",
+   "summary": "Python 3.15.3: nested brackets in source code: 200 levels. Past that: SyntaxError: too many nested parentheses."
+  },
+  {
+   "id": "python.source-nested-loops",
+   "program": "python",
+   "program_name": "Python",
+   "group": "language",
+   "limit": "source-nested-loops",
+   "title": "Nested loops in source code",
+   "counts": "for loops inside each other.",
+   "unit": "levels",
+   "version": "3.15.3",
+   "max": 21,
+   "silent": false,
+   "what_happens": "SyntaxError: too many statically nested blocks.",
+   "note": "Changed: 20 in Python 3.10 and 3.12.",
+   "changed_between_versions": true,
+   "results": [
+    {
+     "version": "3.15.3",
+     "source": "conda-forge",
+     "max": 21,
+     "past_it": {
+      "kind": "error",
+      "what_happens": "SyntaxError: too many statically nested blocks."
+     },
+     "measured_on": "2026-12-21"
+    },
+    {
+     "version": "3.12.3",
+     "source": "Ubuntu 24.04 package",
+     "max": 20,
+     "package": "3.12.3-1ubuntu0.18",
+     "past_it": {
+      "kind": "error",
+      "what_happens": "SyntaxError: too many statically nested blocks."
+     },
+     "measured_on": "2026-12-21"
+    },
+    {
+     "version": "3.10.22",
+     "source": "conda-forge",
+     "max": 20,
+     "past_it": {
+      "kind": "error",
+      "what_happens": "SyntaxError: too many statically nested blocks."
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "too many statically nested blocks",
+   "url": "https://navjotsingh-ca.github.io/real-limits/python/#source-nested-loops",
+   "summary": "Python 3.15.3: nested loops in source code: 21 levels. Past that: SyntaxError: too many statically nested blocks."
+  },
+  {
+   "id": "python.source-indent-levels",
+   "program": "python",
+   "program_name": "Python",
+   "group": "language",
+   "limit": "source-indent-levels",
+   "title": "Indentation levels",
+   "counts": "Levels of indentation.",
+   "unit": "levels",
+   "version": "3.15.3",
+   "max": 99,
+   "silent": false,
+   "what_happens": "IndentationError: too many levels of indentation.",
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "3.15.3",
+     "source": "conda-forge",
+     "max": 99,
+     "past_it": {
+      "kind": "error",
+      "what_happens": "IndentationError: too many levels of indentation."
+     },
+     "measured_on": "2026-12-21"
+    },
+    {
+     "version": "3.12.3",
+     "source": "Ubuntu 24.04 package",
+     "max": 99,
+     "package": "3.12.3-1ubuntu0.18",
+     "past_it": {
+      "kind": "error",
+      "what_happens": "IndentationError: too many levels of indentation."
+     },
+     "measured_on": "2026-12-21"
+    },
+    {
+     "version": "3.10.22",
+     "source": "conda-forge",
+     "max": 99,
+     "past_it": {
+      "kind": "error",
+      "what_happens": "IndentationError: too many levels of indentation."
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "too many levels of indentation",
+   "url": "https://navjotsingh-ca.github.io/real-limits/python/#source-indent-levels",
+   "summary": "Python 3.15.3: indentation levels: 99 levels. Past that: IndentationError: too many levels of indentation."
+  },
+  {
+   "id": "python.datetime-year",
+   "program": "python",
+   "program_name": "Python",
+   "group": "language",
+   "limit": "datetime-year",
+   "title": "Latest year in datetime",
+   "counts": "The year.",
+   "unit": "year",
+   "version": "3.15.3",
+   "max": 9999,
+   "silent": false,
+   "what_happens": "ValueError: year must be in 1..9999, not 10000.",
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "3.15.3",
+     "source": "conda-forge",
+     "max": 9999,
+     "past_it": {
+      "kind": "error",
+      "what_happens": "ValueError: year must be in 1..9999, not 10000."
+     },
+     "measured_on": "2026-12-21"
+    },
+    {
+     "version": "3.12.3",
+     "source": "Ubuntu 24.04 package",
+     "max": 9999,
+     "package": "3.12.3-1ubuntu0.18",
+     "past_it": {
+      "kind": "error",
+      "what_happens": "ValueError: year 10000 is out of range."
+     },
+     "measured_on": "2026-12-21"
+    },
+    {
+     "version": "3.10.22",
+     "source": "conda-forge",
+     "max": 9999,
+     "past_it": {
+      "kind": "error",
+      "what_happens": "ValueError: year 10000 is out of range."
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "year 10000 is out of range",
+   "url": "https://navjotsingh-ca.github.io/real-limits/python/#datetime-year",
+   "summary": "Python 3.15.3: latest year in datetime: 9,999. Past that: ValueError: year must be in 1..9999, not 10000."
+  },
+  {
+   "id": "python.recursion-depth",
+   "program": "python",
+   "program_name": "Python",
+   "group": "language",
+   "limit": "recursion-depth",
+   "title": "Recursion depth",
+   "counts": "Calls of a tiny function inside itself.",
+   "unit": "calls",
+   "version": "3.15.3",
+   "max": 999,
+   "silent": false,
+   "what_happens": "RecursionError: maximum recursion depth exceeded.",
+   "setting": "sys.setrecursionlimit() (1000)",
+   "fix": {
+    "code": "sys.setrecursionlimit(10000)",
+    "language": "python",
+    "tested_with": 5000
+   },
+   "changed_between_versions": true,
+   "results": [
+    {
+     "version": "3.15.3",
+     "source": "conda-forge",
+     "max": 999,
+     "past_it": {
+      "kind": "error",
+      "what_happens": "RecursionError: maximum recursion depth exceeded."
+     },
+     "measured_on": "2026-12-21"
+    },
+    {
+     "version": "3.12.3",
+     "source": "Ubuntu 24.04 package",
+     "max": 999,
+     "package": "3.12.3-1ubuntu0.18",
+     "past_it": {
+      "kind": "error",
+      "what_happens": "RecursionError: maximum recursion depth exceeded."
+     },
+     "measured_on": "2026-12-21"
+    },
+    {
+     "version": "3.10.22",
+     "source": "conda-forge",
+     "max": 998,
+     "past_it": {
+      "kind": "error",
+      "what_happens": "RecursionError: maximum recursion depth exceeded in comparison."
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "maximum recursion depth exceeded stack level too deep RecursionError maximum recursion depth exceeded",
+   "url": "https://navjotsingh-ca.github.io/real-limits/python/#recursion-depth",
+   "summary": "Python 3.15.3: recursion depth: 999 calls. Past that: RecursionError: maximum recursion depth exceeded."
+  }
+ ]
+}

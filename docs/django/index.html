@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Django limits: real default numbers, tested</title>
+<meta name="description" content="Django default limits found by testing. Largest request body, without files: 2,621,440 bytes; Form fields: 1,000 fields; Files per upload: 100 files">
+<link rel="canonical" href="https://navjotsingh-ca.github.io/real-limits/django/">
+<meta property="og:title" content="Django limits: real default numbers, tested">
+<meta property="og:description" content="Django default limits found by testing. Largest request body, without files: 2,621,440 bytes; Form fields: 1,000 fields; Files per upload: 100 files">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://navjotsingh-ca.github.io/real-limits/django/">
+<meta name="theme-color" content="#ffc800">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="preload" href="../overpass.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../style.css">
+<link rel="alternate" type="text/markdown" href="https://navjotsingh-ca.github.io/real-limits/django.md">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<header class="top small"><nav class="bar"><a href="../">Real Limits</a></nav><h1>Django limits</h1><p>Served by Waitress. No upload settings changed. Tested version 6.1.4 on <time datetime="2026-12-21">21 December 2026</time>.</p></header><main id="main" class="program"><ul class="toc"><li><a href="#body-size">Largest request body, without files</a> <span>2,621,440 bytes</span></li><li><a href="#form-fields">Form fields</a> <span>1,000 fields</span></li><li><a href="#form-files">Files per upload</a> <span>100 files</span></li></ul><article id="body-size"><h2><a href="#body-size">Largest request body, without files</a></h2>
+<div class="plate loud"><div class="ok"><strong>2,621,440</strong><span>bytes, about 2.5 MB</span></div><div class="over"><b>At 2,621,441</b><span>HTTP 400 Bad Request (400)</span></div></div>
+<p>Bytes in the whole body when you read request.body.</p>
+<div class="fix"><h3>Fix</h3><pre><code>DATA_UPLOAD_MAX_MEMORY_SIZE = 10 * 1024 * 1024  # settings.py</code></pre><p>We ran this, and 5,242,880 bytes worked.</p></div>
+<p>Setting: <code>DATA_UPLOAD_MAX_MEMORY_SIZE (2621440)</code></p>
+</article><article id="form-fields"><h2><a href="#form-fields">Form fields</a></h2>
+<div class="plate loud"><div class="ok"><strong>1,000</strong><span>fields</span></div><div class="over"><b>At 1,001</b><span>HTTP 400 Bad Request (400)</span></div></div>
+<p>Fields in one form.</p>
+<div class="fix"><h3>Fix</h3><pre><code>DATA_UPLOAD_MAX_NUMBER_FIELDS = 10000  # settings.py</code></pre><p>We ran this, and 5,000 fields worked.</p></div>
+<p>Setting: <code>DATA_UPLOAD_MAX_NUMBER_FIELDS (1000)</code></p>
+</article><article id="form-files"><h2><a href="#form-files">Files per upload</a></h2>
+<div class="plate loud"><div class="ok"><strong>100</strong><span>files</span></div><div class="over"><b>At 101</b><span>HTTP 400 Bad Request (400)</span></div></div>
+<p>Files in one multipart form.</p>
+<div class="fix"><h3>Fix</h3><pre><code>DATA_UPLOAD_MAX_NUMBER_FILES = 1000  # settings.py</code></pre><p>We ran this, and 500 files worked.</p></div>
+<p>Setting: <code>DATA_UPLOAD_MAX_NUMBER_FILES (100)</code></p>
+</article><p class="raw">Same data for programs: <a href="../api/django.json">JSON</a>, <a href="../django.md">Markdown</a></p></main>
+<footer>
+<p>Measured by running the software on Linux. Defaults change with versions, settings and hosting, so run the test yourself before you rely on a number.</p>
+<p>Built with Claude, an AI. <a href="https://github.com/NavjotSingh-ca/real-limits">Code and raw results on GitHub</a>. The data is free to use for anything (CC0).</p>
+</footer>
+</body>
+</html>

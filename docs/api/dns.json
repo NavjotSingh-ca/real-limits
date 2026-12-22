@@ -1,0 +1,90 @@
+{
+ "meta": {
+  "name": "Real Limits",
+  "about": "The limits software really has by default, found by running it until it breaks.",
+  "website": "https://navjotsingh-ca.github.io/real-limits",
+  "source": "https://github.com/NavjotSingh-ca/real-limits",
+  "license": "CC0-1.0 (data), MIT (code)",
+  "measured_on": "2026-12-21",
+  "limits": 692,
+  "measurements": 912,
+  "programs": 101,
+  "how_to_read": "max is the largest value that worked in the version named. The next larger whole value failed; what_happens says how. max null means nothing failed up to tested_to. silent true means there was no error, so data is lost or changed without warning. fix was tested: it made tested_with work."
+ },
+ "program": {
+  "id": "dns",
+  "name": "DNS names",
+  "group": "system",
+  "also_called": [
+   "domain",
+   "subdomain",
+   "dig"
+  ],
+  "setup": "As checked by dig before it sends anything.",
+  "url": "https://navjotsingh-ca.github.io/real-limits/dns/"
+ },
+ "limits": [
+  {
+   "id": "dns.label-characters",
+   "program": "dns",
+   "program_name": "DNS names",
+   "group": "system",
+   "limit": "label-characters",
+   "title": "One part of a domain name",
+   "counts": "Characters between two dots.",
+   "unit": "characters",
+   "version": "dig 9.18.39",
+   "max": 63,
+   "silent": false,
+   "what_happens": "the name is not a legal name (label too long)",
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "dig 9.18.39",
+     "source": "Ubuntu 24.04 package",
+     "max": 63,
+     "package": "1:9.18.39-0ubuntu0.24.04.9",
+     "past_it": {
+      "kind": "error",
+      "what_happens": "the name is not a legal name (label too long)"
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "label too long 63 subdomain",
+   "url": "https://navjotsingh-ca.github.io/real-limits/dns/#label-characters",
+   "summary": "DNS names (dig 9.18.39): one part of a domain name: 63 characters. Past that: the name is not a legal name (label too long)"
+  },
+  {
+   "id": "dns.name-characters",
+   "program": "dns",
+   "program_name": "DNS names",
+   "group": "system",
+   "limit": "name-characters",
+   "title": "Whole domain name",
+   "counts": "Characters, dots included, without a final dot.",
+   "unit": "characters",
+   "version": "dig 9.18.39",
+   "max": 253,
+   "silent": false,
+   "what_happens": "the name is not a legal name (ran out of space)",
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "dig 9.18.39",
+     "source": "Ubuntu 24.04 package",
+     "max": 253,
+     "package": "1:9.18.39-0ubuntu0.24.04.9",
+     "past_it": {
+      "kind": "error",
+      "what_happens": "the name is not a legal name (ran out of space)"
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "domain name max length 253 255",
+   "url": "https://navjotsingh-ca.github.io/real-limits/dns/#name-characters",
+   "summary": "DNS names (dig 9.18.39): whole domain name: 253 characters. Past that: the name is not a legal name (ran out of space)"
+  }
+ ]
+}

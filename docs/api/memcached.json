@@ -1,0 +1,129 @@
+{
+ "meta": {
+  "name": "Real Limits",
+  "about": "The limits software really has by default, found by running it until it breaks.",
+  "website": "https://navjotsingh-ca.github.io/real-limits",
+  "source": "https://github.com/NavjotSingh-ca/real-limits",
+  "license": "CC0-1.0 (data), MIT (code)",
+  "measured_on": "2026-12-21",
+  "limits": 692,
+  "measurements": 912,
+  "programs": 101,
+  "how_to_read": "max is the largest value that worked in the version named. The next larger whole value failed; what_happens says how. max null means nothing failed up to tested_to. silent true means there was no error, so data is lost or changed without warning. fix was tested: it made tested_with work."
+ },
+ "program": {
+  "id": "memcached",
+  "name": "Memcached",
+  "group": "database",
+  "also_called": [],
+  "setup": "No options.",
+  "url": "https://navjotsingh-ca.github.io/real-limits/memcached/"
+ },
+ "limits": [
+  {
+   "id": "memcached.value-size",
+   "program": "memcached",
+   "program_name": "Memcached",
+   "group": "database",
+   "limit": "value-size",
+   "title": "Largest value",
+   "counts": "Bytes in one value, with a 1 letter key.",
+   "unit": "bytes",
+   "version": "1.6.24",
+   "max": 1048516,
+   "silent": false,
+   "what_happens": "SERVER_ERROR object too large for cache.",
+   "setting": "-I (1m)",
+   "fix": {
+    "code": "memcached -I 8m",
+    "language": "sh",
+    "tested_with": 5242880
+   },
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "1.6.24",
+     "source": "Ubuntu 24.04 package",
+     "max": 1048516,
+     "package": "1.6.24-1ubuntu0.3",
+     "past_it": {
+      "kind": "error",
+      "what_happens": "SERVER_ERROR object too large for cache."
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "object too large for cache 1mb SERVER_ERROR object too large for cache",
+   "url": "https://navjotsingh-ca.github.io/real-limits/memcached/#value-size",
+   "summary": "Memcached 1.6.24: largest value: 1,048,516 bytes (about 1023.9 KB). Past that: SERVER_ERROR object too large for cache."
+  },
+  {
+   "id": "memcached.key-length",
+   "program": "memcached",
+   "program_name": "Memcached",
+   "group": "database",
+   "limit": "key-length",
+   "title": "Longest key",
+   "counts": "Bytes in one key.",
+   "unit": "bytes",
+   "version": "1.6.24",
+   "max": 250,
+   "silent": false,
+   "what_happens": "CLIENT_ERROR bad command line format ERROR.",
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "1.6.24",
+     "source": "Ubuntu 24.04 package",
+     "max": 250,
+     "package": "1.6.24-1ubuntu0.3",
+     "past_it": {
+      "kind": "error",
+      "what_happens": "CLIENT_ERROR bad command line format ERROR."
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "key too long memcached 250",
+   "url": "https://navjotsingh-ca.github.io/real-limits/memcached/#key-length",
+   "summary": "Memcached 1.6.24: longest key: 250 bytes. Past that: CLIENT_ERROR bad command line format ERROR."
+  },
+  {
+   "id": "memcached.ttl-seconds",
+   "program": "memcached",
+   "program_name": "Memcached",
+   "group": "database",
+   "limit": "ttl-seconds",
+   "title": "Longest expiry time in seconds",
+   "counts": "Seconds given as the expiry. Larger numbers are read as a calendar date.",
+   "unit": "seconds",
+   "version": "1.6.24",
+   "max": 2592000,
+   "silent": true,
+   "what_happens": "No error. Answers STORED, but the item is already gone when you read it.",
+   "fix": {
+    "code": "expires = int(time.time()) + 60 * 86400  # past 30 days, send a date instead of a number of seconds",
+    "language": "python",
+    "tested_with": 5184000
+   },
+   "note": "2,592,000 is 30 days. One second more is read as a date in January 1970, so the item expires at once. Memcached still answers STORED.",
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "1.6.24",
+     "source": "Ubuntu 24.04 package",
+     "max": 2592000,
+     "package": "1.6.24-1ubuntu0.3",
+     "past_it": {
+      "kind": "silent",
+      "what_happens": "No error. Answers STORED, but the item is already gone when you read it."
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "memcached expires immediately 30 days ttl item missing",
+   "url": "https://navjotsingh-ca.github.io/real-limits/memcached/#ttl-seconds",
+   "summary": "Memcached 1.6.24: longest expiry time in seconds: 2,592,000 seconds (30 days). Past that: No error. Answers STORED, but the item is already gone when you read it."
+  }
+ ]
+}

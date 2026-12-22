@@ -1,0 +1,1201 @@
+# Real Limits: every limit in one line
+
+> max is the largest value that worked in the version named. The next larger whole value failed; what_happens says how. max null means nothing failed up to tested_to. silent true means there was no error, so data is lost or changed without warning. fix was tested: it made tested_with work.
+> Measured 2026-12-21. Details and fixes: https://navjotsingh-ca.github.io/real-limits/<program>.md
+
+## nginx
+
+Setup: Run as a reverse proxy in front of a small app, with no limits set in its configuration.
+
+- nginx 1.31.11: longest URL: 8,177 characters. Past that: HTTP 414 Request-URI Too Large. Setting: large_client_header_buffers (4 8k). Tested fix: `large_client_header_buffers 8 256k;`
+- nginx 1.31.11: largest single request header: 8,182 characters. Past that: HTTP 400 Request Header Or Cookie Too Large. Setting: large_client_header_buffers (4 8k). Tested fix: `large_client_header_buffers 8 256k;`
+- nginx 1.31.11: all request headers together: 32,207 bytes (about 31.5 KB). Past that: HTTP 400 Request Header Or Cookie Too Large. Setting: large_client_header_buffers (4 8k). Tested fix: `large_client_header_buffers 8 256k;` Note: Four buffers of 8 KB. Each header must fit in one buffer, so the total you reach depends on how well your headers fill them.
+- nginx 1.31.11: number of request headers: 1,000 headers. Past that: HTTP 400 Request Header Or Cookie Too Large.
+- nginx 1.31.11: largest request body: 1,048,576 bytes (1 MB). Past that: HTTP 413 Request Entity Too Large. Setting: client_max_body_size (1m). Tested fix: `client_max_body_size 100m; # 0 means no limit`
+- nginx 1.31.11: largest response header: 4,015 characters. Past that: HTTP 200, but the page arrived empty or damaged (0 bytes) Setting: proxy_buffer_size (4k or 8k, one memory page). Tested fix: `proxy_buffer_size 256k; proxy_buffers 8 256k; proxy_busy_buffers_size 512k;` Note: At exactly one character over, nginx answers 200 OK but the page arrives empty. From the next character on it answers 502. The exact number depends on what other headers the app sends: all of them share one 4,096 byte buffer here. On systems with larger memory pages the default is 8k.
+- nginx 1.31.11: number of response headers: 377 headers. Past that: HTTP 502 Bad Gateway. Setting: proxy_buffer_size (4k or 8k).
+- nginx 1.31.11: idle time before a connection is closed: about 75 seconds. Past that: The connection is closed. Setting: keepalive_timeout (75s).
+- nginx 1.31.11: time allowed to finish sending headers: about 60 seconds. Past that: The connection is closed. Setting: client_header_timeout (60s).
+- nginx 1.31.11: requests per connection: 1,000 requests. Past that: The connection is closed after the answer. Setting: keepalive_requests (1000). Tested fix: `keepalive_requests 100000;`
+- nginx 1.31.11: wait for a slow app: about 60 seconds. Past that: HTTP 504. Setting: proxy_read_timeout (60s).
+
+## Apache httpd
+
+Setup: Run as a reverse proxy in front of a small app, with no limits set in its configuration. Your distribution's own config files may set more limits.
+
+- Apache httpd 2.4.58: longest URL: 8,178 characters. Past that: HTTP 414 Request-URI Too Long. Setting: LimitRequestLine (8190). Tested fix: `LimitRequestLine 262144`
+- Apache httpd 2.4.58: largest single request header: 8,183 characters. Past that: HTTP 400 Bad Request. Setting: LimitRequestFieldSize (8190). Tested fix: `LimitRequestFieldSize 262144`
+- Apache httpd 2.4.58: all request headers together: 396,017 bytes (about 386.7 KB). Past that: HTTP 400 Bad Request. Setting: LimitRequestFields and LimitRequestFieldSize.
+- Apache httpd 2.4.58: number of request headers: 100 headers. Past that: HTTP 400 Bad Request. Setting: LimitRequestFields (100). Tested fix: `LimitRequestFields 10000`
+- Apache httpd 2.4.58: no limit found for "largest request body", tested up to 2,147,483,648 bytes. Note: Tested as a reverse proxy, where nothing was refused. LimitRequestBody can still apply to content Apache handles itself.
+- Apache httpd 2.4.58: largest response header: 8,184 characters. Past that: HTTP 502 Bad Gateway. Setting: responsefieldsize on ProxyPass (8192). Tested fix: `ProxyPass "/" "http://127.0.0.1:3000/" responsefieldsize=262144`
+- Apache httpd 2.4.58: no limit found for "number of response headers", tested up to 20,000 headers.
+- Apache httpd 2.4.58: idle time before a connection is closed: about 5 seconds. Past that: The connection is closed. Setting: KeepAliveTimeout (5).
+- Apache httpd 2.4.58: time allowed to finish sending headers: about 60 seconds. Past that: HTTP/1.1 408 Request Timeout. Setting: Timeout (60), or mod_reqtimeout if loaded.
+- Apache httpd 2.4.58: requests per connection: 101 requests. Past that: The connection is closed after the answer. Setting: MaxKeepAliveRequests (100). Tested fix: `MaxKeepAliveRequests 0 # 0 means no limit` Note: MaxKeepAliveRequests counts the requests after the first one, so 100 means 101.
+- Apache httpd 2.4.58: wait for a slow app: about 60 seconds. Past that: HTTP 502. Setting: ProxyTimeout, which follows Timeout (60).
+
+## HAProxy
+
+Setup: Run as a reverse proxy. HAProxy needs timeouts in its config, so its three time limits are the 60 seconds set for this test, not defaults.
+
+- HAProxy 2.8.30: longest URL: 15,243 characters (about 14.9 KB). Past that: HTTP 400 Bad request Your browser sent an invalid request. Setting: tune.bufsize (16384) minus tune.maxrewrite (1024). Tested fix: `global tune.bufsize 262144`
+- HAProxy 2.8.30: largest single request header: 15,228 characters (about 14.9 KB). Past that: HTTP 400 Bad request Your browser sent an invalid request. Setting: tune.bufsize (16384). Tested fix: `global tune.bufsize 262144`
+- HAProxy 2.8.30: all request headers together: 15,243 bytes (about 14.9 KB). Past that: HTTP 400 Bad request Your browser sent an invalid request. Setting: tune.bufsize (16384). Tested fix: `global tune.bufsize 262144`
+- HAProxy 2.8.30: number of request headers: 100 headers. Past that: HTTP 400 Bad request Your browser sent an invalid request. Setting: tune.http.maxhdr (101). Tested fix: `global tune.bufsize 262144 tune.http.maxhdr 5000`
+- HAProxy 2.8.30: no limit found for "largest request body", tested up to 2,147,483,648 bytes.
+- HAProxy 2.8.30: largest response header: 15,189 characters (about 14.8 KB). Past that: HTTP 502 Bad Gateway The server returned an invalid or incomplete response. Setting: tune.bufsize (16384). Tested fix: `global tune.bufsize 262144`
+- HAProxy 2.8.30: number of response headers: 100 headers. Past that: HTTP 502 Bad Gateway The server returned an invalid or incomplete response. Setting: tune.http.maxhdr (101).
+- HAProxy 2.8.30: idle time before a connection is closed: about 60 seconds. Past that: The connection is closed. Setting: timeout client.
+- HAProxy 2.8.30: time allowed to finish sending headers: about 60 seconds. Past that: HTTP/1.1 408 Request Time-out. Setting: timeout client.
+- HAProxy 2.8.30: no limit found for "requests per connection", tested up to 5,000 requests.
+- HAProxy 2.8.30: wait for a slow app: about 60 seconds. Past that: HTTP 504. Setting: timeout server.
+
+## Caddy
+
+Setup: Run as a reverse proxy in front of a small app, with no limits set in its configuration.
+
+- Caddy 2.11.9: longest URL: 20,460 characters (about 20 KB). Past that: HTTP 431 Request Header Fields Too Large. Setting: max_header_size. Tested fix: `{ servers { max_header_size 1MB } }` Note: Changed: Caddy 2.6.2 accepted about 1 MB. Newer versions stop at about 20 KB (16 KB plus 4 KB of slack). Other versions: 2.6.2: 1,052,638.
+- Caddy 2.11.9: largest single request header: 20,449 characters (about 20 KB). Past that: HTTP 431 Request Header Fields Too Large. Setting: max_header_size. Tested fix: `{ servers { max_header_size 1MB } }` Note: Changed: Caddy 2.6.2 accepted about 1 MB. Newer versions stop at about 20 KB (16 KB plus 4 KB of slack). A large cookie or token that worked before can now fail. Other versions: 2.6.2: 1,052,627.
+- Caddy 2.11.9: all request headers together: 20,476 bytes (20 KB). Past that: HTTP 431 Request Header Fields Too Large. Setting: max_header_size. Tested fix: `{ servers { max_header_size 1MB } }` Note: Changed: Caddy 2.6.2 accepted about 1 MB. Newer versions stop at about 20 KB. Other versions: 2.6.2: 1,052,654.
+- Caddy 2.11.9: number of request headers: 500 headers. Past that: HTTP 431 Request Header Fields Too Large. Note: Changed: Caddy 2.6.2 had no limit we could find. Other versions: 2.6.2: no limit found.
+- Caddy 2.11.9: no limit found for "largest request body", tested up to 2,147,483,648 bytes.
+- Caddy 2.11.9: no limit found for "largest response header", tested up to 4,194,304 characters.
+- Caddy 2.11.9: no limit found for "number of response headers", tested up to 20,000 headers.
+- Caddy 2.11.9: idle time before a connection is closed: about 300 seconds. Past that: The connection is closed. Setting: idle timeout (5m).
+- Caddy 2.11.9: time allowed to finish sending headers: about 60 seconds. Past that: The connection is closed. Setting: read_header timeout (1m). Other versions: 2.6.2: no limit found.
+- Caddy 2.11.9: no limit found for "requests per connection", tested up to 5,000 requests.
+- Caddy 2.11.9: no limit found for "wait for a slow app", tested up to 400 seconds.
+
+## Traefik
+
+Setup: Run as a reverse proxy in front of a small app, with no limits set in its configuration.
+
+- Traefik 3.8.3: longest URL: 1,052,652 characters (1 MB). Past that: HTTP 431 Request Header Fields Too Large. Setting: http.maxHeaderBytes (1048576). Tested fix: `entryPoints: web: address: ":80" http: maxHeaderBytes: 4194304`
+- Traefik 3.8.3: largest single request header: 1,052,641 characters (1 MB). Past that: HTTP 431 Request Header Fields Too Large. Setting: http.maxHeaderBytes (1048576). Tested fix: `entryPoints: web: address: ":80" http: maxHeaderBytes: 4194304`
+- Traefik 3.8.3: all request headers together: 1,052,668 bytes (1 MB). Past that: HTTP 431 Request Header Fields Too Large. Setting: http.maxHeaderBytes (1048576). Tested fix: `entryPoints: web: address: ":80" http: maxHeaderBytes: 4194304`
+- Traefik 3.8.3: number of request headers: 500 headers. Past that: HTTP 431 Request Header Fields Too Large.
+- Traefik 3.8.3: no limit found for "largest request body", tested up to 2,147,483,648 bytes.
+- Traefik 3.8.3: no limit found for "largest response header", tested up to 4,194,304 characters.
+- Traefik 3.8.3: no limit found for "number of response headers", tested up to 20,000 headers.
+- Traefik 3.8.3: idle time before a connection is closed: about 180 seconds. Past that: The connection is closed. Setting: respondingTimeouts.idleTimeout (180s).
+- Traefik 3.8.3: time allowed to finish sending headers: about 60 seconds. Past that: The connection is closed. Setting: respondingTimeouts.readTimeout (60s).
+- Traefik 3.8.3: no limit found for "requests per connection", tested up to 5,000 requests.
+- Traefik 3.8.3: no limit found for "wait for a slow app", tested up to 400 seconds.
+
+## lighttpd
+
+Setup: Run as a reverse proxy in front of a small app, with no limits set in its configuration.
+
+- lighttpd 1.4.84: longest URL: 8,158 characters. Past that: HTTP 431 Request Header Fields Too Large. Setting: server.max-request-field-size (8192). Tested fix: `server.max-request-field-size = 65535`
+- lighttpd 1.4.84: largest single request header: 8,147 characters. Past that: HTTP 431 Request Header Fields Too Large. Setting: server.max-request-field-size (8192). Tested fix: `server.max-request-field-size = 65535`
+- lighttpd 1.4.84: all request headers together: 8,174 bytes. Past that: HTTP 431 Request Header Fields Too Large. Setting: server.max-request-field-size (8192). Tested fix: `server.max-request-field-size = 65535`
+- lighttpd 1.4.84: number of request headers: 752 headers. Past that: HTTP 431 Request Header Fields Too Large. Setting: server.max-request-field-size (8192).
+- lighttpd 1.4.84: no limit found for "largest request body", tested up to 2,147,483,648 bytes.
+- lighttpd 1.4.84: largest response header: 65,455 characters (about 63.9 KB). Past that: HTTP 502 Bad Gateway.
+- lighttpd 1.4.84: number of response headers: 5,549 headers. Past that: HTTP 502 Bad Gateway.
+- lighttpd 1.4.84: idle time before a connection is closed: about 6 seconds. Past that: The connection is closed. Setting: server.max-keep-alive-idle (5).
+- lighttpd 1.4.84: time allowed to finish sending headers: about 62 seconds. Past that: The connection is closed. Setting: server.max-read-idle (60).
+- lighttpd 1.4.84: requests per connection: 1,001 requests. Past that: The connection is closed after the answer. Setting: server.max-keep-alive-requests (1000). Note: The setting counts the requests after the first one, so 1000 means 1,001.
+- lighttpd 1.4.84: no limit found for "wait for a slow app", tested up to 400 seconds.
+
+## Varnish
+
+Setup: Run as a reverse proxy in front of a small app, with no limits set in its configuration. Caching was off.
+
+- Varnish 7.1.1: longest URL: 32,734 characters (about 32 KB). Past that: The connection is dropped with no answer. Setting: http_req_size (32k). Tested fix: `varnishd -p http_req_hdr_len=256k -p http_req_size=512k \ -p http_resp_hdr_len=256k -p http_resp_size=512k \ -p workspace_client=2m -p workspace_backend=2m -p http_max_hdr=1024`
+- Varnish 7.1.1: largest single request header: 8,184 characters. Past that: HTTP 400. Setting: http_req_hdr_len (8k). Tested fix: `varnishd -p http_req_hdr_len=256k -p http_req_size=512k \ -p http_resp_hdr_len=256k -p http_resp_size=512k \ -p workspace_client=2m -p workspace_backend=2m -p http_max_hdr=1024`
+- Varnish 7.1.1: all request headers together: 32,750 bytes (about 32 KB). Past that: The connection is dropped with no answer. Setting: http_req_size (32k). Tested fix: `varnishd -p http_req_hdr_len=256k -p http_req_size=512k \ -p http_resp_hdr_len=256k -p http_resp_size=512k \ -p workspace_client=2m -p workspace_backend=2m -p http_max_hdr=1024`
+- Varnish 7.1.1: number of request headers: 58 headers. Past that: HTTP 500. Setting: http_max_hdr (64, some are used internally). Tested fix: `varnishd -p http_req_hdr_len=256k -p http_req_size=512k \ -p http_resp_hdr_len=256k -p http_resp_size=512k \ -p workspace_client=2m -p workspace_backend=2m -p http_max_hdr=1024`
+- Varnish 7.1.1: no limit found for "largest request body", tested up to 2,147,483,648 bytes.
+- Varnish 7.1.1: largest response header: 8,185 characters. Past that: HTTP 503 Backend fetch failed. Setting: http_resp_hdr_len (8k). Tested fix: `varnishd -p http_req_hdr_len=256k -p http_req_size=512k \ -p http_resp_hdr_len=256k -p http_resp_size=512k \ -p workspace_client=2m -p workspace_backend=2m -p http_max_hdr=1024`
+- Varnish 7.1.1: number of response headers: 54 headers. Past that: HTTP 500. Setting: http_max_hdr (64).
+- Varnish 7.1.1: idle time before a connection is closed: about 5 seconds. Past that: The connection is closed. Setting: timeout_idle (5s).
+- Varnish 7.1.1: time allowed to finish sending headers: about 5 seconds. Past that: The connection is closed. Setting: timeout_idle (5s).
+- Varnish 7.1.1: no limit found for "requests per connection", tested up to 5,000 requests.
+- Varnish 7.1.1: wait for a slow app: about 60 seconds. Past that: HTTP 503. Setting: first_byte_timeout (60s).
+
+## Squid
+
+Setup: Run as a reverse proxy (accelerator) with caching off.
+
+- Squid 6.14: longest URL: 8,175 characters. Past that: HTTP 400 ERROR: The requested URL could not be retrieved.
+- Squid 6.14: largest single request header: 65,490 characters (about 64 KB). Past that: HTTP 431 ERROR: The requested URL could not be retrieved.
+- Squid 6.14: all request headers together: 65,517 bytes (about 64 KB). Past that: HTTP 431 ERROR: The requested URL could not be retrieved. Setting: request_header_max_size (64 KB). Tested fix: `request_header_max_size 256 KB`
+- Squid 6.14: number of request headers: 5,551 headers. Past that: HTTP 431 ERROR: The requested URL could not be retrieved.
+- Squid 6.14: no limit found for "largest request body", tested up to 2,147,483,648 bytes.
+- Squid 6.14: largest response header: 65,455 characters (about 63.9 KB). Past that: HTTP 502 ERROR: The requested URL could not be retrieved. Setting: reply_header_max_size (64 KB).
+- Squid 6.14: number of response headers: 5,549 headers. Past that: HTTP 502 ERROR: The requested URL could not be retrieved.
+- Squid 6.14: idle time before a connection is closed: about 120 seconds. Past that: The connection is closed. Setting: client_idle_pconn_timeout (2 minutes).
+- Squid 6.14: time allowed to finish sending headers: about 300 seconds. Past that: The connection is closed. Setting: request_start_timeout (5 minutes).
+- Squid 6.14: no limit found for "requests per connection", tested up to 5,000 requests.
+- Squid 6.14: no limit found for "wait for a slow app", tested up to 400 seconds.
+
+## H2O
+
+Setup: Run as a reverse proxy in front of a small app, with no limits set in its configuration.
+
+- H2O 2.2.5: longest URL: 417,758 characters (about 408 KB). Past that: HTTP 400 Bad Request.
+- H2O 2.2.5: largest single request header: 417,747 characters (about 408 KB). Past that: HTTP 400 Bad Request.
+- H2O 2.2.5: all request headers together: 396,017 bytes (about 386.7 KB). Past that: HTTP 400 Bad Request.
+- H2O 2.2.5: number of request headers: 100 headers. Past that: HTTP 400 Bad Request.
+- H2O 2.2.5: largest request body: 1,073,741,824 bytes (1 GB). Past that: HTTP 413 request entity is too large. Setting: limit-request-body (1 GB). Tested fix: `limit-request-body: 107374182400`
+- H2O 2.2.5: no limit found for "largest response header", tested up to 4,194,304 characters.
+- H2O 2.2.5: number of response headers: 100 headers. Past that: HTTP 502 failed to parse the response.
+- H2O 2.2.5: idle time before a connection is closed: about 10 seconds. Past that: The connection is closed. Setting: http1-request-timeout (10s).
+- H2O 2.2.5: time allowed to finish sending headers: about 10 seconds. Past that: The connection is closed. Setting: http1-request-timeout (10s).
+- H2O 2.2.5: no limit found for "requests per connection", tested up to 5,000 requests.
+- H2O 2.2.5: wait for a slow app: about 30 seconds. Past that: HTTP 502. Setting: proxy.timeout.io (30s).
+
+## Apache Traffic Server
+
+Setup: Run as a reverse proxy in front of a small app, with no limits set in its configuration. Caching was off.
+
+- Apache Traffic Server 9.2.3: longest URL: 65,520 characters (about 64 KB). Past that: HTTP 400 Bad Request Bad Request Description: Could not process this request.
+- Apache Traffic Server 9.2.3: largest single request header: 131,027 characters (about 128 KB). Past that: HTTP 400 Bad Request Bad Request Description: Could not process this request. Setting: proxy.config.http.request_header_max_size (131072).
+- Apache Traffic Server 9.2.3: all request headers together: 131,054 bytes (about 128 KB). Past that: HTTP 400 Bad Request Bad Request Description: Could not process this request. Setting: proxy.config.http.request_header_max_size (131072).
+- Apache Traffic Server 9.2.3: number of request headers: 2,049 headers. Past that: The request hangs. No answer comes. Note: Past this the request hangs with no answer, and the exact number moves between runs. Measured twice: 2,049 and 2,559. The lower one is shown.
+- Apache Traffic Server 9.2.3: no limit found for "largest request body", tested up to 2,147,483,648 bytes.
+- Apache Traffic Server 9.2.3: largest response header: 130,992 characters (about 127.9 KB). Past that: HTTP 502 Web Server Error Web Server Error Description: The host requested did not return the document correctly.
+- Apache Traffic Server 9.2.3: number of response headers: 2,111 headers. Past that: The request hangs. No answer comes. Note: Measured twice: 2,111 and 2,303. The lower one is shown.
+- Apache Traffic Server 9.2.3: idle time before a connection is closed: about 121 seconds. Past that: The connection is closed.
+- Apache Traffic Server 9.2.3: time allowed to finish sending headers: about 31 seconds. Past that: The connection is closed.
+- Apache Traffic Server 9.2.3: no limit found for "requests per connection", tested up to 5,000 requests.
+- Apache Traffic Server 9.2.3: wait for a slow app: about 122 seconds. Past that: HTTP 504.
+
+## Node.js
+
+Setup: Built-in http server and runtime, no flags.
+
+- Node.js 26.15.1: longest URL: 16,370 characters (about 16 KB). Past that: HTTP 431. Setting: --max-http-header-size (16384). Tested fix: `node --max-http-header-size=65536 server.js`
+- Node.js 26.15.1: largest single request header: 16,363 characters (about 16 KB). Past that: HTTP 431. Setting: --max-http-header-size (16384). Tested fix: `node --max-http-header-size=65536 server.js`
+- Node.js 26.15.1: all request headers together: 16,406 bytes (about 16 KB). Past that: HTTP 431. Setting: --max-http-header-size (16384). Tested fix: `node --max-http-header-size=65536 server.js`
+- Node.js 26.15.1: number of request headers: 1,000 headers. Past that: HTTP 431. Note: Changed: Node 18 and 20 silently drop headers after about 1,000. Newer versions answer 431 instead. Other versions: 20.20.2: 1,023, 18.20.5: 1,023.
+- Node.js 26.15.1: no limit found for "largest request body", tested up to 2,147,483,648 bytes.
+- Node.js 26.15.1: idle time before a connection is closed: about 6 seconds. Past that: The connection is closed. Setting: server.keepAliveTimeout (5000 ms) plus, since Node 20, a 1 second buffer. Note: If a proxy in front of Node keeps idle connections open longer than this, it can send a request into a connection Node is just closing, and users see a random 502. Make Node's value longer than the proxy's. Other versions: 18.20.5: 5.
+- Node.js 26.15.1: time allowed to finish sending headers: about 77 seconds. Past that: HTTP/1.1 408 Request Timeout. Setting: server.headersTimeout (60 s), checked every 30 s, so it lands between 60 and 90. Note: Checked on a timer, so the real value is anywhere from 60 to 90 seconds. Measured twice: 77 and 81. The lower one is shown. Other versions: 24.24.0: 73, 20.20.2: 68, 18.20.5: 65.
+- Node.js 26.15.1: no limit found for "requests per connection", tested up to 5,000 requests.
+- Node.js 26.15.1: longest setTimeout() delay: 2,147,483,647 milliseconds (about 24.8 days). Past that: No error. It fires immediately. Tested fix: `const wait = (ms) => ms > 2147483647 ? new Promise((r) => setTimeout(r, 2147483647)).then(() => wait(ms - 2147483647)) : new Promise((r) => setTimeout(r, ms));` Note: 2,147,483,647 ms is about 24.8 days. One more and it runs straight away.
+- Node.js 26.15.1: longest string: 536,870,888 characters (512 MB). Past that: RangeError: Invalid string length.
+- Node.js 26.15.1: crypto.getRandomValues() size: 65,536 bytes (64 KB). Past that: QuotaExceededError: The requested length exceeds 65,536 bytes.
+- Node.js 26.15.1: arguments when spreading an array: 125,218 arguments. Past that: RangeError: Maximum call stack size exceeded. Other versions: 24.24.0: 125,162, 20.20.2: 123,114, 18.20.5: 123,108.
+- Node.js 26.15.1: largest BigInt: 1,073,741,824 bits. Past that: RangeError: Maximum BigInt size exceeded.
+- Node.js 26.15.1: recursion depth: 12,523 calls. Past that: RangeError: Maximum call stack size exceeded. Other versions: 24.24.0: 12,517, 20.20.2: 13,681, 18.20.5: 13,680.
+- Node.js 26.15.1: entries in a Map: 16,777,216 entries. Past that: RangeError: Map maximum size exceeded.
+- Node.js 26.15.1: no limit found for "JSON.parse() nesting", tested up to 4,194,304 levels.
+- Node.js 26.15.1: child_process.exec() output: 1,048,576 bytes (1 MB). Past that: stdout maxBuffer length exceeded. Setting: maxBuffer (1024 * 1024). Tested fix: `exec(command, { maxBuffer: 50 * 1024 * 1024 }, callback);`
+- Node.js 26.15.1: largest whole number in JSON: 9,007,199,254,740,992. Past that: No error. 9007199254740993 becomes 9007199254740992. Tested fix: `const id = '9007199254740995000'; // send big IDs as strings, or read them with BigInt` Note: 9,007,199,254,740,993 is read as …992. IDs from databases, Discord or X can be bigger than this, so send them as text.
+
+## Bun
+
+Setup: Bun.serve() and runtime, no flags.
+
+- Bun 1.4.5: longest URL: 16,350 characters (about 16 KB). Past that: HTTP 431.
+- Bun 1.4.5: largest single request header: 16,339 characters (about 16 KB). Past that: HTTP 431.
+- Bun 1.4.5: all request headers together: 16,366 bytes (about 16 KB). Past that: HTTP 431.
+- Bun 1.4.5: number of request headers: 198 headers. Past that: HTTP 431.
+- Bun 1.4.5: largest request body: 134,217,728 bytes (128 MB). Past that: HTTP 413. Setting: maxRequestBodySize (128 MB).
+- Bun 1.4.5: idle time before a connection is closed: about 12 seconds. Past that: The connection is closed.
+- Bun 1.4.5: time allowed to finish sending headers: about 12 seconds. Past that: The connection is closed.
+- Bun 1.4.5: no limit found for "requests per connection", tested up to 5,000 requests.
+- Bun 1.4.5: longest setTimeout() delay: 2,147,483,647 milliseconds (about 24.8 days). Past that: No error. It fires immediately.
+- Bun 1.4.5: longest string: 2,147,483,647 characters (2 GB). Past that: RangeError: Out of memory.
+- Bun 1.4.5: no limit found for "crypto.getRandomValues() size", tested up to 1,048,576 bytes.
+- Bun 1.4.5: arguments when spreading an array: 638,530 arguments. Past that: RangeError: Maximum call stack size exceeded.
+- Bun 1.4.5: largest BigInt: 1,073,741,824 bits. Past that: RangeError: Out of memory: BigInt generated from this operation is too big.
+- Bun 1.4.5: recursion depth: 53,211 calls. Past that: RangeError: Maximum call stack size exceeded.
+- Bun 1.4.5: no limit found for "entries in a Map", tested up to 40,000,000 entries.
+- Bun 1.4.5: no limit found for "JSON.parse() nesting", tested up to 4,194,304 levels.
+- Bun 1.4.5: child_process.exec() output: 1,048,576 bytes (1 MB). Past that: stdout maxBuffer length exceeded. Setting: maxBuffer.
+
+## Deno
+
+Setup: Deno.serve() and runtime, no flags.
+
+- Deno 2.9.8: longest URL: 65,506 characters (about 64 KB). Past that: HTTP 400.
+- Deno 2.9.8: largest single request header: 65,495 characters (about 64 KB). Past that: HTTP 400.
+- Deno 2.9.8: all request headers together: 65,522 bytes (about 64 KB). Past that: HTTP 400.
+- Deno 2.9.8: number of request headers: 128 headers. Past that: HTTP 400.
+- Deno 2.9.8: no limit found for "largest request body", tested up to 2,147,483,648 bytes.
+- Deno 2.9.8: no limit found for "idle time before a connection is closed", tested up to 400 seconds.
+- Deno 2.9.8: no limit found for "time allowed to finish sending headers", tested up to 400 seconds.
+- Deno 2.9.8: no limit found for "requests per connection", tested up to 5,000 requests.
+- Deno 2.9.8: longest setTimeout() delay: 2,147,483,647 milliseconds (about 24.8 days). Past that: No error. It fires immediately.
+- Deno 2.9.8: longest string: 536,870,888 characters (512 MB). Past that: RangeError: Invalid string length.
+- Deno 2.9.8: crypto.getRandomValues() size: 65,536 bytes (64 KB). Past that: QuotaExceededError: The ArrayBufferView's byte length (65537) exceeds the number of bytes of entropy available via this API (65536)
+- Deno 2.9.8: arguments when spreading an array: 129,652 arguments. Past that: RangeError: Maximum call stack size exceeded.
+- Deno 2.9.8: largest BigInt: 1,073,741,760 bits. Past that: RangeError: Maximum BigInt size exceeded.
+- Deno 2.9.8: recursion depth: 19,823 calls. Past that: RangeError: Maximum call stack size exceeded. Note: Measured twice: 19,823 and 21,337. The lower one is shown.
+- Deno 2.9.8: entries in a Map: 16,777,216 entries. Past that: RangeError: Map maximum size exceeded.
+- Deno 2.9.8: no limit found for "JSON.parse() nesting", tested up to 4,194,304 levels.
+- Deno 2.9.8: child_process.exec() output: 1,048,576 bytes (1 MB). Past that: stdout maxBuffer length exceeded. Setting: maxBuffer.
+
+## Go
+
+Setup: net/http's ListenAndServe and the standard library.
+
+- Go 1.27.5: longest URL: 1,052,638 characters (1 MB). Past that: HTTP 431 Request Header Fields Too Large. Setting: Server.MaxHeaderBytes (1 MB).
+- Go 1.27.5: largest single request header: 1,052,627 characters (1 MB). Past that: HTTP 431 Request Header Fields Too Large. Setting: Server.MaxHeaderBytes (1 MB).
+- Go 1.27.5: all request headers together: 1,052,654 bytes (1 MB). Past that: HTTP 431 Request Header Fields Too Large. Setting: Server.MaxHeaderBytes (1 MB).
+- Go 1.27.5: number of request headers: 500 headers. Past that: HTTP 431 Request Header Fields Too Large. Note: Programs built with this Go version refuse more than 500 headers. Traefik and new Caddy versions show the same number.
+- Go 1.27.5: no limit found for "largest request body", tested up to 2,147,483,648 bytes.
+- Go 1.27.5: no limit found for "idle time before a connection is closed", tested up to 400 seconds. Setting: Server.IdleTimeout (none).
+- Go 1.27.5: no limit found for "time allowed to finish sending headers", tested up to 400 seconds. Setting: Server.ReadHeaderTimeout (none).
+- Go 1.27.5: no limit found for "requests per connection", tested up to 5,000 requests.
+- Go 1.27.5: largest form body (urlencoded): 10,485,760 bytes (10 MB). Past that: No error. r.FormValue() returns an empty string. Setting: a fixed 10 MB cap in ParseForm, unless you use http.MaxBytesReader. Note: FormValue() ignores the error. Call r.ParseForm() yourself and check what it returns.
+- Go 1.27.5: JSON nesting: 10,000 levels. Past that: exceeded max depth.
+- Go 1.27.5: bufio.Scanner line: 65,535 bytes (64 KB). Past that: No error. Scan() returns false. The reason is only in s.Err(): bufio.Scanner: token too long. Setting: bufio.MaxScanTokenSize (64 * 1024). Tested fix: `scanner.Buffer(nil, 10*1024*1024) // before the first Scan()`
+
+## Java HttpServer (com.sun.net.httpserver)
+
+Setup: Serving a small app directly, with default settings.
+
+- Java HttpServer (com.sun.net.httpserver) 27.0.1.1: longest URL: 389,027 characters (about 379.9 KB). Past that: The connection is dropped with no answer.
+- Java HttpServer (com.sun.net.httpserver) 27.0.1.1: largest single request header: 388,985 characters (about 379.9 KB). Past that: The connection is dropped with no answer.
+- Java HttpServer (com.sun.net.httpserver) 27.0.1.1: all request headers together: 386,036 bytes (about 377 KB). Past that: The connection is dropped with no answer.
+- Java HttpServer (com.sun.net.httpserver) 27.0.1.1: number of request headers: 200 headers. Past that: The connection is dropped with no answer.
+- Java HttpServer (com.sun.net.httpserver) 27.0.1.1: no limit found for "largest request body", tested up to 2,147,483,648 bytes.
+- Java HttpServer (com.sun.net.httpserver) 27.0.1.1: idle time before a connection is closed: about 31 seconds. Past that: The connection is closed. Note: Checked every 10 seconds, so it lands between 30 and 40. Measured twice: 31 and 40. The lower one is shown.
+- Java HttpServer (com.sun.net.httpserver) 27.0.1.1: no limit found for "time allowed to finish sending headers", tested up to 400 seconds.
+- Java HttpServer (com.sun.net.httpserver) 27.0.1.1: no limit found for "requests per connection", tested up to 5,000 requests.
+
+## Tomcat
+
+Setup: One plain HTTP connector with no attributes set.
+
+- Tomcat 10.1.63: longest URL: 8,158 characters. Past that: HTTP 400 HTTP Status 400 – Bad Request. Setting: maxHttpRequestHeaderSize (8192). Tested fix: `<Connector port="8080" protocol="HTTP/1.1" maxHttpRequestHeaderSize="65536" />`
+- Tomcat 10.1.63: largest single request header: 8,147 characters. Past that: HTTP 400 HTTP Status 400 – Bad Request. Setting: maxHttpRequestHeaderSize (8192). Tested fix: `<Connector port="8080" protocol="HTTP/1.1" maxHttpRequestHeaderSize="65536" />`
+- Tomcat 10.1.63: all request headers together: 8,174 bytes. Past that: HTTP 400 HTTP Status 400 – Bad Request. Setting: maxHttpRequestHeaderSize (8192). Tested fix: `<Connector port="8080" protocol="HTTP/1.1" maxHttpRequestHeaderSize="65536" />`
+- Tomcat 10.1.63: number of request headers: 100 headers. Past that: HTTP 400 HTTP Status 400 – Bad Request. Setting: maxHeaderCount (100).
+- Tomcat 10.1.63: no limit found for "largest request body", tested up to 2,147,483,648 bytes.
+- Tomcat 10.1.63: idle time before a connection is closed: about 60 seconds. Past that: The connection is closed. Setting: connectionTimeout (60000). Note: The server.xml that comes with Tomcat sets 20 seconds instead.
+- Tomcat 10.1.63: time allowed to finish sending headers: about 60 seconds. Past that: The connection is closed. Setting: connectionTimeout (60000). Note: The server.xml that comes with Tomcat sets 20 seconds instead.
+- Tomcat 10.1.63: requests per connection: 100 requests. Past that: The connection is closed after the answer. Setting: maxKeepAliveRequests (100).
+- Tomcat 10.1.63: form fields: 10,000 fields. Past that: No error. The app saw 10000 of 10001. Setting: maxParameterCount (10000 in this version). Tested fix: `<Connector port="8080" protocol="HTTP/1.1" maxParameterCount="50000" />` Note: Extra fields vanish. Check request.getAttribute("org.apache.catalina.parameter_parse_failed").
+- Tomcat 10.1.63: largest form body (urlencoded): 2,097,152 bytes (2 MB). Past that: No error. getParameter() returns nothing. Setting: maxPostSize (2097152). Tested fix: `<Connector port="8080" protocol="HTTP/1.1" maxPostSize="10485760" />` Note: getParameter() returns null as if the field was never sent.
+
+## Jetty
+
+Setup: The http module with default settings.
+
+- Jetty 9.4.53: longest URL: 8,170 characters. Past that: HTTP 431 Bad Message 431 reason: Request Header Fields Too Large. Setting: jetty.httpConfig.requestHeaderSize (8192). Note: Up to 4 characters more can work when the request arrives in small pieces.
+- Jetty 9.4.53: largest single request header: 8,163 characters. Past that: HTTP 431 Bad Message 431 reason: Request Header Fields Too Large. Setting: jetty.httpConfig.requestHeaderSize (8192).
+- Jetty 9.4.53: all request headers together: 8,190 bytes. Past that: HTTP 431 Bad Message 431 reason: Request Header Fields Too Large. Setting: jetty.httpConfig.requestHeaderSize (8192).
+- Jetty 9.4.53: number of request headers: 754 headers. Past that: HTTP 431 Bad Message 431 reason: Request Header Fields Too Large.
+- Jetty 9.4.53: no limit found for "largest request body", tested up to 2,147,483,648 bytes.
+- Jetty 9.4.53: idle time before a connection is closed: about 30 seconds. Past that: The connection is closed. Setting: jetty.http.idleTimeout (30000).
+- Jetty 9.4.53: time allowed to finish sending headers: about 30 seconds. Past that: The connection is closed. Setting: jetty.http.idleTimeout (30000).
+- Jetty 9.4.53: no limit found for "requests per connection", tested up to 5,000 requests.
+- Jetty 9.4.53: form fields: 1,000 fields. Past that: HTTP 400 Error 400 Unable to parse form content. Setting: maxFormKeys (1000).
+- Jetty 9.4.53: largest form body (urlencoded): 200,000 bytes (about 195.3 KB). Past that: HTTP 400 Error 400 Unable to parse form content. Setting: maxFormContentSize (200000).
+
+## ASP.NET Core (Kestrel)
+
+Setup: Serving a small app directly, with default settings.
+
+- ASP.NET Core (Kestrel) 11.0.0: longest URL: 8,177 characters. Past that: HTTP 414. Setting: MaxRequestLineSize (8192). Tested fix: `builder.WebHost.ConfigureKestrel(o => o.Limits.MaxRequestLineSize = 65536);`
+- ASP.NET Core (Kestrel) 11.0.0: largest single request header: 32,741 characters (about 32 KB). Past that: HTTP 431. Setting: MaxRequestHeadersTotalSize (32768). Tested fix: `builder.WebHost.ConfigureKestrel(o => o.Limits.MaxRequestHeadersTotalSize = 1 << 20);`
+- ASP.NET Core (Kestrel) 11.0.0: all request headers together: 32,768 bytes (32 KB). Past that: HTTP 431. Setting: MaxRequestHeadersTotalSize (32768). Tested fix: `builder.WebHost.ConfigureKestrel(o => o.Limits.MaxRequestHeadersTotalSize = 1 << 20);`
+- ASP.NET Core (Kestrel) 11.0.0: number of request headers: 100 headers. Past that: HTTP 431. Setting: MaxRequestHeaderCount (100). Tested fix: `builder.WebHost.ConfigureKestrel(o => o.Limits.MaxRequestHeaderCount = 1000);`
+- ASP.NET Core (Kestrel) 11.0.0: largest request body: 30,000,000 bytes (about 28.6 MB). Past that: HTTP 413. Setting: MaxRequestBodySize (30000000). Tested fix: `builder.WebHost.ConfigureKestrel(o => o.Limits.MaxRequestBodySize = 1L << 30);`
+- ASP.NET Core (Kestrel) 11.0.0: idle time before a connection is closed: about 132 seconds. Past that: The connection is closed. Setting: KeepAliveTimeout (130 s).
+- ASP.NET Core (Kestrel) 11.0.0: time allowed to finish sending headers: about 32 seconds. Past that: HTTP/1.1 408 Request Timeout. Setting: RequestHeadersTimeout (30 s).
+- ASP.NET Core (Kestrel) 11.0.0: no limit found for "requests per connection", tested up to 5,000 requests.
+- ASP.NET Core (Kestrel) 11.0.0: form fields: 1,024 fields. Past that: HTTP 500. Setting: FormOptions.ValueCountLimit (1024). Tested fix: `builder.Services.Configure<FormOptions>(o => o.ValueCountLimit = 10000);`
+- ASP.NET Core (Kestrel) 11.0.0: largest form value: 4,194,304 bytes (4 MB). Past that: HTTP 500. Setting: FormOptions.ValueLengthLimit (4194304). Tested fix: `builder.Services.Configure<FormOptions>(o => o.ValueLengthLimit = 100 << 20);`
+- ASP.NET Core (Kestrel) 11.0.0: longest form field name: 2,048 characters. Past that: HTTP 500. Setting: FormOptions.KeyLengthLimit (2048). Tested fix: `builder.Services.Configure<FormOptions>(o => o.KeyLengthLimit = 65536);`
+- ASP.NET Core (Kestrel) 11.0.0: JSON nesting: 64 levels. Past that: HTTP 400. Setting: JsonSerializerOptions.MaxDepth (64). Tested fix: `builder.Services.ConfigureHttpJsonOptions(o => o.SerializerOptions.MaxDepth = 500);`
+
+## Puma
+
+Setup: Serving a small app directly, with default settings.
+
+- Puma 6.4.2: longest URL: 8,192 characters. Past that: HTTP 400 Puma caught this error: HTTP element REQUEST_PATH is longer than the (8192) allowed length (was 8193) (Puma::HttpParserE.
+- Puma 6.4.2: largest single request header: 81,920 characters (80 KB). Past that: HTTP 400 Puma caught this error: HTTP element FIELD_VALUE is longer than the 80 * 1024 allowed length (was 81921) (Puma::HttpPars.
+- Puma 6.4.2: all request headers together: 114,670 bytes (about 112 KB). Past that: The connection is dropped with no answer.
+- Puma 6.4.2: number of request headers: 9,647 headers. Past that: The connection is dropped with no answer.
+- Puma 6.4.2: no limit found for "largest request body", tested up to 2,147,483,648 bytes.
+- Puma 6.4.2: idle time before a connection is closed: about 20 seconds. Past that: The connection is closed.
+- Puma 6.4.2: time allowed to finish sending headers: about 30 seconds. Past that: The connection is closed.
+- Puma 6.4.2: no limit found for "requests per connection", tested up to 5,000 requests.
+
+## PHP built-in server (php -S)
+
+Setup: php -n -S, so no php.ini. Meant for development.
+
+- PHP built-in server (php -S) 8.6.1: longest URL: 81,886 characters (about 80 KB). Past that: The connection is dropped with no answer.
+- PHP built-in server (php -S) 8.6.1: largest single request header: 81,875 characters (about 80 KB). Past that: The connection is dropped with no answer.
+- PHP built-in server (php -S) 8.6.1: all request headers together: 81,902 bytes (about 80 KB). Past that: The connection is dropped with no answer.
+- PHP built-in server (php -S) 8.6.1: number of request headers: 6,917 headers. Past that: The connection is dropped with no answer.
+- PHP built-in server (php -S) 8.6.1: largest request body: 8,388,608 bytes (8 MB). Past that: HTTP 413 Request Entity Too Large. Setting: post_max_size (8M).
+- PHP built-in server (php -S) 8.6.1: idle time before a connection is closed: less than 1 second. Past that: The connection is closed.
+- PHP built-in server (php -S) 8.6.1: no limit found for "time allowed to finish sending headers", tested up to 400 seconds.
+- PHP built-in server (php -S) 8.6.1: requests per connection: 1 request. Past that: The connection is closed after the answer.
+
+## Python http.server
+
+Setup: ThreadingHTTPServer. Meant for development.
+
+- Python http.server 3.15.3: longest URL: 65,521 characters (about 64 KB). Past that: HTTP 414 Error response.
+- Python http.server 3.15.3: largest single request header: 65,526 characters (about 64 KB). Past that: HTTP 431 Error response.
+- Python http.server 3.15.3: all request headers together: 396,017 bytes (about 386.7 KB). Past that: HTTP 431 Error response.
+- Python http.server 3.15.3: number of request headers: 100 headers. Past that: HTTP 431 Error response.
+- Python http.server 3.15.3: no limit found for "largest request body", tested up to 2,147,483,648 bytes.
+- Python http.server 3.15.3: no limit found for "idle time before a connection is closed", tested up to 400 seconds.
+- Python http.server 3.15.3: no limit found for "time allowed to finish sending headers", tested up to 400 seconds.
+- Python http.server 3.15.3: no limit found for "requests per connection", tested up to 5,000 requests.
+
+## uWSGI
+
+Setup: --http-socket with a WSGI app.
+
+- uWSGI 2.0.24: longest URL: 1,952 characters. Past that: The connection is dropped with no answer. Setting: buffer-size (4096). The URL is stored twice, so it gets half.. Tested fix: `uwsgi --buffer-size 65535` Note: The connection is simply dropped, with no HTTP error. The reason is only in the uWSGI log.
+- uWSGI 2.0.24: largest single request header: 3,888 characters. Past that: The connection is dropped with no answer. Setting: buffer-size (4096). Tested fix: `uwsgi --buffer-size 65535`
+- uWSGI 2.0.24: all request headers together: 3,915 bytes. Past that: The connection is dropped with no answer. Setting: buffer-size (4096).
+- uWSGI 2.0.24: number of request headers: 119 headers. Past that: The connection is dropped with no answer. Setting: buffer-size (4096).
+- uWSGI 2.0.24: no limit found for "largest request body", tested up to 2,147,483,648 bytes.
+- uWSGI 2.0.24: idle time before a connection is closed: less than 1 second. Past that: The connection is closed.
+- uWSGI 2.0.24: time allowed to finish sending headers: about 4 seconds. Past that: The connection is closed. Setting: socket-timeout (4).
+- uWSGI 2.0.24: requests per connection: 1 request. Past that: The connection is closed.
+
+## Gunicorn
+
+Setup: Default sync workers.
+
+- Gunicorn 27.0.1: longest URL: 4,081 characters. Past that: HTTP 414 URI Too Long. Setting: --limit-request-line (4094). Tested fix: `gunicorn --limit-request-line 0 app:app # 0 means no limit`
+- Gunicorn 27.0.1: largest single request header: 8,180 characters. Past that: HTTP 431 Request Header Fields Too Large. Setting: --limit-request-field_size (8190). Tested fix: `gunicorn --limit-request-field_size 65536 app:app`
+- Gunicorn 27.0.1: all request headers together: 396,017 bytes (about 386.7 KB). Past that: HTTP 431 Request Header Fields Too Large.
+- Gunicorn 27.0.1: number of request headers: 100 headers. Past that: HTTP 431 Request Header Fields Too Large. Setting: --limit-request-fields (100). Tested fix: `gunicorn --limit-request-fields 1000 app:app`
+- Gunicorn 27.0.1: no limit found for "largest request body", tested up to 2,147,483,648 bytes.
+- Gunicorn 27.0.1: idle time before a connection is closed: less than 1 second. Past that: The connection is closed.
+- Gunicorn 27.0.1: time allowed to finish sending headers: about 31 seconds. Past that: HTTP/1.1 500 Internal Server Error. Setting: --timeout (30), which kills the whole worker. Note: One client that never finishes its headers blocks a whole sync worker until it is killed. Put a buffering proxy such as nginx in front.
+- Gunicorn 27.0.1: requests per connection: 1 request. Past that: The connection is closed after the answer.
+
+## Gunicorn (gthread workers)
+
+Setup: -k gthread --threads 8.
+
+- Gunicorn (gthread workers) 27.0.1: longest URL: 4,081 characters. Past that: HTTP 414 URI Too Long. Setting: --limit-request-line (4094).
+- Gunicorn (gthread workers) 27.0.1: largest single request header: 8,180 characters. Past that: HTTP 431 Request Header Fields Too Large. Setting: --limit-request-field_size (8190).
+- Gunicorn (gthread workers) 27.0.1: all request headers together: 396,017 bytes (about 386.7 KB). Past that: HTTP 431 Request Header Fields Too Large.
+- Gunicorn (gthread workers) 27.0.1: number of request headers: 100 headers. Past that: HTTP 431 Request Header Fields Too Large. Setting: --limit-request-fields (100).
+- Gunicorn (gthread workers) 27.0.1: no limit found for "largest request body", tested up to 2,147,483,648 bytes.
+- Gunicorn (gthread workers) 27.0.1: idle time before a connection is closed: about 2 seconds. Past that: The connection is closed. Setting: --keep-alive (2).
+- Gunicorn (gthread workers) 27.0.1: no limit found for "time allowed to finish sending headers", tested up to 400 seconds.
+- Gunicorn (gthread workers) 27.0.1: no limit found for "requests per connection", tested up to 5,000 requests.
+
+## Uvicorn
+
+Setup: Installed as uvicorn[standard], which uses httptools.
+
+- Uvicorn 0.58.0: longest URL: 65,535 characters (64 KB). Past that: HTTP 400 Invalid HTTP request received.
+- Uvicorn 0.58.0: no limit found for "largest single request header", tested up to 4,194,304 characters.
+- Uvicorn 0.58.0: no limit found for "all request headers together", tested up to 4,194,304 bytes.
+- Uvicorn 0.58.0: no limit found for "number of request headers", tested up to 20,000 headers.
+- Uvicorn 0.58.0: no limit found for "largest request body", tested up to 2,147,483,648 bytes.
+- Uvicorn 0.58.0: idle time before a connection is closed: about 5 seconds. Past that: The connection is closed. Setting: --timeout-keep-alive (5).
+- Uvicorn 0.58.0: no limit found for "time allowed to finish sending headers", tested up to 400 seconds.
+- Uvicorn 0.58.0: no limit found for "requests per connection", tested up to 5,000 requests.
+
+## Uvicorn (h11 parser)
+
+Setup: --http h11. This is what you get when you install plain uvicorn without [standard].
+
+- Uvicorn (h11 parser) 0.58.0: longest URL: 16,966 characters (about 16.6 KB). Past that: HTTP 400 Invalid HTTP request received. Setting: --h11-max-incomplete-event-size (16384). Tested fix: `uvicorn --h11-max-incomplete-event-size 1048576 app:app` Note: Up to 127,939 can work when the request arrives in one go. On a slow connection it arrives in pieces, and then this lower number counts.
+- Uvicorn (h11 parser) 0.58.0: largest single request header: 16,955 characters (about 16.6 KB). Past that: HTTP 400 Invalid HTTP request received. Setting: --h11-max-incomplete-event-size (16384). Tested fix: `uvicorn --h11-max-incomplete-event-size 1048576 app:app` Note: Up to 127,928 can work when the request arrives in one go. On a slow connection it arrives in pieces, and then this lower number counts.
+- Uvicorn (h11 parser) 0.58.0: all request headers together: 16,982 bytes (about 16.6 KB). Past that: HTTP 400 Invalid HTTP request received. Setting: --h11-max-incomplete-event-size (16384). Tested fix: `uvicorn --h11-max-incomplete-event-size 1048576 app:app` Note: Up to 127,955 can work when the request arrives in one go. On a slow connection it arrives in pieces, and then this lower number counts.
+- Uvicorn (h11 parser) 0.58.0: number of request headers: 1,507 headers. Past that: HTTP 400 Invalid HTTP request received. Setting: --h11-max-incomplete-event-size (16384). Note: Up to 10,697 can work when the request arrives in one go. On a slow connection it arrives in pieces, and then this lower number counts.
+- Uvicorn (h11 parser) 0.58.0: no limit found for "largest request body", tested up to 2,147,483,648 bytes.
+- Uvicorn (h11 parser) 0.58.0: idle time before a connection is closed: about 5 seconds. Past that: The connection is closed. Setting: --timeout-keep-alive (5).
+- Uvicorn (h11 parser) 0.58.0: no limit found for "time allowed to finish sending headers", tested up to 400 seconds.
+- Uvicorn (h11 parser) 0.58.0: no limit found for "requests per connection", tested up to 5,000 requests.
+
+## Hypercorn
+
+Setup: Serving a small app directly, with default settings.
+
+- Hypercorn 0.18.0: longest URL: 16,966 characters (about 16.6 KB). Past that: HTTP 431. Note: Up to 65,502 can work when the request arrives in one go. On a slow connection it arrives in pieces, and then this lower number counts.
+- Hypercorn 0.18.0: largest single request header: 16,955 characters (about 16.6 KB). Past that: HTTP 431. Note: Up to 65,491 can work when the request arrives in one go. On a slow connection it arrives in pieces, and then this lower number counts.
+- Hypercorn 0.18.0: all request headers together: 16,982 bytes (about 16.6 KB). Past that: HTTP 431. Note: Up to 65,518 can work when the request arrives in one go. On a slow connection it arrives in pieces, and then this lower number counts.
+- Hypercorn 0.18.0: number of request headers: 1,507 headers. Past that: HTTP 431. Note: Up to 5,551 can work when the request arrives in one go. On a slow connection it arrives in pieces, and then this lower number counts.
+- Hypercorn 0.18.0: no limit found for "largest request body", tested up to 2,147,483,648 bytes.
+- Hypercorn 0.18.0: idle time before a connection is closed: about 5 seconds. Past that: The connection is closed. Setting: keep_alive_timeout (5).
+- Hypercorn 0.18.0: time allowed to finish sending headers: about 5 seconds. Past that: The connection is closed.
+- Hypercorn 0.18.0: requests per connection: 1,000 requests. Past that: The connection is closed after the answer. Setting: keep_alive_max_requests (1000).
+
+## Daphne
+
+Setup: Serving a small app directly, with default settings.
+
+- Daphne 4.2.3: longest URL: 16,356 characters (about 16 KB). Past that: HTTP 400.
+- Daphne 4.2.3: largest single request header: 16,347 characters (about 16 KB). Past that: HTTP 400.
+- Daphne 4.2.3: all request headers together: 16,382 bytes (16 KB). Past that: HTTP 400.
+- Daphne 4.2.3: number of request headers: 500 headers. Past that: HTTP 400.
+- Daphne 4.2.3: no limit found for "largest request body", tested up to 2,147,483,648 bytes.
+- Daphne 4.2.3: idle time before a connection is closed: about 60 seconds. Past that: The connection is closed.
+- Daphne 4.2.3: time allowed to finish sending headers: about 60 seconds. Past that: The connection is closed.
+- Daphne 4.2.3: no limit found for "requests per connection", tested up to 5,000 requests.
+
+## Granian
+
+Setup: --interface asgi.
+
+- Granian 2.8.10: longest URL: 65,534 characters (64 KB). Past that: HTTP 414.
+- Granian 2.8.10: largest single request header: 417,955 characters (about 408.2 KB). Past that: HTTP 431. Note: The exact edge moves with how the data arrives. The number given is the lowest one seen. Up to 524,243 can work when the request arrives in one go. On a slow connection it arrives in pieces, and then this lower number counts.
+- Granian 2.8.10: all request headers together: 396,017 bytes (about 386.7 KB). Past that: HTTP 431.
+- Granian 2.8.10: number of request headers: 100 headers. Past that: HTTP 431.
+- Granian 2.8.10: no limit found for "largest request body", tested up to 2,147,483,648 bytes.
+- Granian 2.8.10: idle time before a connection is closed: about 30 seconds. Past that: The connection is closed.
+- Granian 2.8.10: time allowed to finish sending headers: about 30 seconds. Past that: The connection is closed.
+- Granian 2.8.10: no limit found for "requests per connection", tested up to 5,000 requests.
+
+## Waitress
+
+Setup: Serving a small app directly, with default settings.
+
+- Waitress 3.0.2: longest URL: 262,109 characters (about 256 KB). Past that: HTTP 431 Request Header Fields Too Large exceeds max_header of 262144 (generated by waitress) Setting: max_request_header_size (262144). Tested fix: `waitress.serve(app, max_request_header_size=1 << 20)`
+- Waitress 3.0.2: largest single request header: 262,098 characters (about 256 KB). Past that: HTTP 431 Request Header Fields Too Large exceeds max_header of 262144 (generated by waitress) Setting: max_request_header_size (262144). Tested fix: `waitress.serve(app, max_request_header_size=1 << 20)`
+- Waitress 3.0.2: all request headers together: 262,125 bytes (about 256 KB). Past that: HTTP 431 Request Header Fields Too Large exceeds max_header of 262144 (generated by waitress) Setting: max_request_header_size (262144). Tested fix: `waitress.serve(app, max_request_header_size=1 << 20)`
+- Waitress 3.0.2: no limit found for "number of request headers", tested up to 20,000 headers.
+- Waitress 3.0.2: largest request body: 1,073,741,823 bytes (1024 MB). Past that: HTTP 413 Request Entity Too Large exceeds max_body of 1073741824 (generated by waitress) Setting: max_request_body_size (1073741824).
+- Waitress 3.0.2: idle time before a connection is closed: about 120 seconds. Past that: The connection is closed. Setting: channel_timeout (120). Note: Checked every 30 seconds, so it lands between 120 and 150. Measured twice: 120 and 135. The lower one is shown.
+- Waitress 3.0.2: time allowed to finish sending headers: about 120 seconds. Past that: The connection is closed. Note: Checked every 30 seconds, so it lands between 120 and 150. Measured twice: 120 and 135. The lower one is shown.
+- Waitress 3.0.2: no limit found for "requests per connection", tested up to 5,000 requests.
+
+## Cheroot
+
+Setup: Serving a small app directly, with default settings.
+
+- Cheroot 11.1.2: no limit found for "longest URL", tested up to 4,194,304 characters.
+- Cheroot 11.1.2: no limit found for "largest single request header", tested up to 4,194,304 characters.
+- Cheroot 11.1.2: no limit found for "all request headers together", tested up to 4,194,304 bytes.
+- Cheroot 11.1.2: no limit found for "number of request headers", tested up to 20,000 headers.
+- Cheroot 11.1.2: no limit found for "largest request body", tested up to 2,147,483,648 bytes.
+- Cheroot 11.1.2: idle time before a connection is closed: about 10 seconds. Past that: The connection is closed.
+- Cheroot 11.1.2: time allowed to finish sending headers: about 10 seconds. Past that: HTTP/1.1 408 Request Timeout.
+- Cheroot 11.1.2: no limit found for "requests per connection", tested up to 5,000 requests.
+
+## Werkzeug dev server
+
+Setup: run_simple(), the server behind flask run. Meant for development.
+
+- Werkzeug dev server 3.1.9: longest URL: 65,521 characters (about 64 KB). Past that: HTTP 414 Error response.
+- Werkzeug dev server 3.1.9: largest single request header: 65,526 characters (about 64 KB). Past that: HTTP 431 Error response.
+- Werkzeug dev server 3.1.9: all request headers together: 392,017 bytes (about 382.8 KB). Past that: HTTP 431 Error response.
+- Werkzeug dev server 3.1.9: number of request headers: 99 headers. Past that: HTTP 431 Error response.
+- Werkzeug dev server 3.1.9: no limit found for "largest request body", tested up to 2,147,483,648 bytes.
+- Werkzeug dev server 3.1.9: idle time before a connection is closed: less than 1 second. Past that: The connection is closed.
+- Werkzeug dev server 3.1.9: no limit found for "time allowed to finish sending headers", tested up to 400 seconds.
+- Werkzeug dev server 3.1.9: requests per connection: 1 request. Past that: The connection is closed after the answer.
+
+## Tornado
+
+Setup: Serving a small app directly, with default settings.
+
+- Tornado 6.6.2: longest URL: 65,502 characters (about 64 KB). Past that: The connection is dropped with no answer. Setting: max_header_size (65536). Tested fix: `app.listen(8888, max_header_size=1 << 20)`
+- Tornado 6.6.2: largest single request header: 65,491 characters (about 64 KB). Past that: The connection is dropped with no answer. Setting: max_header_size (65536). Tested fix: `app.listen(8888, max_header_size=1 << 20)`
+- Tornado 6.6.2: all request headers together: 65,518 bytes (about 64 KB). Past that: The connection is dropped with no answer. Setting: max_header_size (65536). Tested fix: `app.listen(8888, max_header_size=1 << 20)`
+- Tornado 6.6.2: number of request headers: 5,551 headers. Past that: The connection is dropped with no answer.
+- Tornado 6.6.2: largest request body: 104,857,600 bytes (100 MB). Past that: HTTP 400. Setting: max_body_size, which follows max_buffer_size (100 MB).
+- Tornado 6.6.2: no limit found for "idle time before a connection is closed", tested up to 400 seconds.
+- Tornado 6.6.2: no limit found for "time allowed to finish sending headers", tested up to 400 seconds.
+- Tornado 6.6.2: no limit found for "requests per connection", tested up to 5,000 requests.
+
+## aiohttp (server)
+
+Setup: Serving a small app directly, with default settings.
+
+- aiohttp (server) 3.14.5: longest URL: 8,190 characters. Past that: HTTP 400 Got more than 8190 bytes when reading: bytearray(b'/aaa… Setting: max_line_size (8190). Tested fix: `web.run_app(app, max_line_size=65536)`
+- aiohttp (server) 3.14.5: largest single request header: 8,190 characters. Past that: HTTP 400 Got more than 8190 bytes when reading: b'aaa… Setting: max_field_size (8190). Tested fix: `web.run_app(app, max_field_size=65536)`
+- aiohttp (server) 3.14.5: all request headers together: 508,017 bytes (about 496.1 KB). Past that: HTTP 400 Too many headers received.
+- aiohttp (server) 3.14.5: number of request headers: 128 headers. Past that: HTTP 400 Too many headers received.
+- aiohttp (server) 3.14.5: no limit found for "largest request body", tested up to 2,147,483,648 bytes.
+- aiohttp (server) 3.14.5: idle time before a connection is closed: about 75 seconds. Past that: The connection is closed. Setting: keepalive_timeout.
+- aiohttp (server) 3.14.5: time allowed to finish sending headers: about 75 seconds. Past that: The connection is closed.
+- aiohttp (server) 3.14.5: no limit found for "requests per connection", tested up to 5,000 requests.
+- aiohttp (server) 3.14.5: largest JSON body: 1,048,576 bytes (1 MB). Past that: HTTP 413 Maximum request body size 1048576 exceeded. Setting: client_max_size (1 MB). Tested fix: `app = web.Application(client_max_size=10 * 1024 * 1024)`
+- aiohttp (server) 3.14.5: largest text field in a multipart form: 1,048,494 bytes (about 1023.9 KB). Past that: HTTP 413 Maximum request body size 1048576 exceeded. Setting: client_max_size (1 MB). Tested fix: `app = web.Application(client_max_size=10 * 1024 * 1024)`
+
+## Express
+
+Setup: express.json(), express.urlencoded() and friends with no options.
+
+- Express 5.3.0: largest JSON body: 102,400 bytes (100 KB). Past that: HTTP 413 PayloadTooLargeError: request entity too large. Setting: limit ('100kb'). Tested fix: `app.use(express.json({ limit: '10mb' }));`
+- Express 5.3.0: largest form body (urlencoded): 102,400 bytes (100 KB). Past that: HTTP 413 PayloadTooLargeError: request entity too large. Setting: limit ('100kb'). Tested fix: `app.use(express.urlencoded({ extended: false, limit: '10mb' }));`
+- Express 5.3.0: largest text body: 102,400 bytes (100 KB). Past that: HTTP 413 PayloadTooLargeError: request entity too large. Setting: limit ('100kb'). Tested fix: `app.use(express.text({ limit: '10mb' }));`
+- Express 5.3.0: largest raw body: 102,400 bytes (100 KB). Past that: HTTP 413 PayloadTooLargeError: request entity too large. Setting: limit ('100kb'). Tested fix: `app.use(express.raw({ limit: '10mb' }));`
+- Express 5.3.0: form fields: 1,000 fields. Past that: HTTP 413 PayloadTooLargeError: too many parameters. Setting: parameterLimit (1000). Tested fix: `app.use(express.urlencoded({ extended: false, parameterLimit: 10000 }));` Note: This one also answers 413, even though the body is small.
+
+## Fastify
+
+Setup: fastify() with no options.
+
+- Fastify 5.12.10: largest JSON body: 1,048,576 bytes (1 MB). Past that: HTTP 413 {"statusCode":413,"code":"FST_ERR_CTP_BODY_TOO_LARGE","error":"Payload Too Large","message":"Request body is too large"}. Setting: bodyLimit (1048576). Tested fix: `const app = fastify({ bodyLimit: 10 * 1024 * 1024 });`
+- Fastify 5.12.10: longest route parameter: 100 characters. Past that: HTTP 414 {"error":"Bad Request","code":"FST_ERR_MAX_PARAM_LENGTH","message":"'/item/aaa… Setting: routerOptions.maxParamLength (100). Tested fix: `const app = fastify({ routerOptions: { maxParamLength: 500 } });`
+
+## koa-bodyparser
+
+Setup: bodyParser() with no options.
+
+- koa-bodyparser 4.4.1: largest JSON body: 1,048,576 bytes (1 MB). Past that: HTTP 413 request entity too large. Setting: jsonLimit ('1mb'). Tested fix: `app.use(bodyParser({ jsonLimit: '10mb' }));`
+- koa-bodyparser 4.4.1: largest form body (urlencoded): 57,344 bytes (56 KB). Past that: HTTP 413 request entity too large. Setting: formLimit ('56kb'). Tested fix: `app.use(bodyParser({ formLimit: '10mb' }));`
+
+## hapi
+
+Setup: A route with no payload options.
+
+- hapi 21.4.15: largest JSON body: 1,048,576 bytes (1 MB). Past that: HTTP 413 {"statusCode":413,"error":"Request Entity Too Large","message":"Payload content length greater than maximum allowed: 104. Setting: payload.maxBytes (1048576). Tested fix: `options: { payload: { maxBytes: 10485760 } } // on the route`
+
+## Multer
+
+Setup: multer() with memory storage and no limits option.
+
+- Multer 2.5.0: largest text field: 1,048,576 bytes (1 MB). Past that: HTTP 500 MulterError: Field value too long. Setting: limits.fieldSize (1 MB). Tested fix: `multer({ limits: { fieldSize: 10 * 1024 * 1024 } })`
+- Multer 2.5.0: longest field name: 16,340 characters (about 16 KB). Past that: HTTP 500 Error: Malformed part header.
+- Multer 2.5.0: no limit found for "largest file", tested up to 134,217,728 bytes.
+
+## Busboy
+
+Setup: busboy() with only headers.
+
+- Busboy 1.6.0: largest text field: 1,048,576 bytes (1 MB). Past that: No error. The app saw 1048576 of 1048577. Setting: limits.fieldSize (1 MB). Tested fix: `busboy({ headers: req.headers, limits: { fieldSize: 10 * 1024 * 1024 } })`
+- Busboy 1.6.0: longest field name: 16,340 characters (about 16 KB). Past that: HTTP 400 Malformed part header.
+
+## Formidable
+
+Setup: formidable({}).
+
+- Formidable 3.5.4: largest file: 209,715,200 bytes (200 MB). Past that: HTTP 413 {"error":"options.maxTotalFileSize (209715200 bytes) exceeded, received 209715201 bytes of file data"}. Setting: maxFileSize and maxTotalFileSize (200 MB). Tested fix: `formidable({ maxFileSize: 500 * 1024 * 1024, maxTotalFileSize: 500 * 1024 * 1024 })`
+- Formidable 3.5.4: all text fields together: 20,971,520 bytes (20 MB). Past that: HTTP 413 {"error":"options.maxFieldsSize (20971520 bytes) exceeded, received 20971521 bytes of field data"}. Setting: maxFieldsSize (20 MB). Tested fix: `formidable({ maxFieldsSize: 50 * 1024 * 1024 })`
+- Formidable 3.5.4: form fields: 1,000 fields. Past that: HTTP 413 {"error":"options.maxFields (1000) exceeded"}. Setting: maxFields (1000). Tested fix: `formidable({ maxFields: 10000 })`
+
+## Next.js
+
+Setup: A production build served with next start.
+
+- Next.js 16.5.3: largest JSON body in a Pages API route: 1,048,576 bytes (1 MB). Past that: HTTP 413 Body exceeded 1mb limit. Setting: export const config = { api: { bodyParser: { sizeLimit } } }.
+- Next.js 16.5.3: no limit found for "largest JSON body in an App Router route handler", tested up to 134,217,728 bytes. Note: Route handlers have no limit of their own here. A hosting platform may add one.
+- Next.js 16.5.3: largest Server Action body: 1,048,576 bytes (1 MB). Past that: HTTP 500. Setting: serverActions.bodySizeLimit ('1mb').
+
+## Flask
+
+Setup: Served by Waitress. No config set.
+
+- Flask 3.1.3: no limit found for "largest JSON body", tested up to 134,217,728 bytes. Setting: MAX_CONTENT_LENGTH (none). Note: Flask has no limit until you set MAX_CONTENT_LENGTH, so anyone can send you a huge body.
+- Flask 3.1.3: no limit found for "largest form body (urlencoded)", tested up to 134,217,728 bytes.
+- Flask 3.1.3: parts in a multipart form: 1,000 parts. Past that: HTTP 413 Request Entity Too Large. Setting: MAX_FORM_PARTS (1000). Tested fix: `app.config['MAX_FORM_PARTS'] = 10000`
+- Flask 3.1.3: largest text field in a multipart form: 500,000 bytes (about 488.3 KB). Past that: HTTP 413 Request Entity Too Large. Setting: MAX_FORM_MEMORY_SIZE (500000). Tested fix: `app.config['MAX_FORM_MEMORY_SIZE'] = 10 * 1024 * 1024`
+
+## Django
+
+Setup: Served by Waitress. No upload settings changed.
+
+- Django 6.1.4: largest request body, without files: 2,621,440 bytes (about 2.5 MB). Past that: HTTP 400 Bad Request (400) Setting: DATA_UPLOAD_MAX_MEMORY_SIZE (2621440). Tested fix: `DATA_UPLOAD_MAX_MEMORY_SIZE = 10 * 1024 * 1024 # settings.py`
+- Django 6.1.4: form fields: 1,000 fields. Past that: HTTP 400 Bad Request (400) Setting: DATA_UPLOAD_MAX_NUMBER_FIELDS (1000). Tested fix: `DATA_UPLOAD_MAX_NUMBER_FIELDS = 10000 # settings.py`
+- Django 6.1.4: files per upload: 100 files. Past that: HTTP 400 Bad Request (400) Setting: DATA_UPLOAD_MAX_NUMBER_FILES (100). Tested fix: `DATA_UPLOAD_MAX_NUMBER_FILES = 1000 # settings.py`
+
+## FastAPI / Starlette
+
+Setup: Served by Uvicorn. request.form() with no arguments.
+
+- FastAPI / Starlette 0.168.4: no limit found for "largest JSON body", tested up to 134,217,728 bytes. Note: There is no limit, so anyone can send a huge body. Set one in the proxy in front.
+- FastAPI / Starlette 0.168.4: form fields: 1,000 fields. Past that: HTTP 400 {"detail":"Too many fields. Maximum number of fields is 1000."}. Setting: max_fields (1000). Tested fix: `form = await request.form(max_fields=10000)`
+- FastAPI / Starlette 0.168.4: files per upload: 1,000 files. Past that: HTTP 400 {"detail":"Too many files. Maximum number of files is 1000."}. Setting: max_files (1000). Tested fix: `form = await request.form(max_files=10000)`
+- FastAPI / Starlette 0.168.4: largest text field in a multipart form: 1,048,576 bytes (1 MB). Past that: HTTP 400 {"detail":"Part exceeded maximum size of 1024KB."}. Setting: max_part_size (1 MB). Tested fix: `form = await request.form(max_part_size=10 * 1024 * 1024)`
+
+## Bottle
+
+Setup: Served by Waitress.
+
+- Bottle 0.13.5: largest JSON body: 102,400 bytes (100 KB). Past that: HTTP 413 Error: 413 Content Too Large. Setting: BaseRequest.MEMFILE_MAX (102400). Tested fix: `bottle.BaseRequest.MEMFILE_MAX = 10 * 1024 * 1024`
+- Bottle 0.13.5: largest form body (urlencoded): 102,400 bytes (100 KB). Past that: HTTP 413 Error: 413 Content Too Large. Setting: BaseRequest.MEMFILE_MAX (102400). Tested fix: `bottle.BaseRequest.MEMFILE_MAX = 10 * 1024 * 1024`
+
+## Quart
+
+Setup: Served by Uvicorn.
+
+- Quart 0.23.1: largest JSON body: 16,777,216 bytes (16 MB). Past that: HTTP 413 Request Entity Too Large. Setting: MAX_CONTENT_LENGTH (16 MB). Tested fix: `app.config['MAX_CONTENT_LENGTH'] = 100 * 1024 * 1024`
+
+## PHP
+
+Setup: php -n, so PHP's own defaults with no php.ini. A php.ini from your system may differ.
+
+- PHP 8.6.1: form fields: 1,001 fields. Past that: No error. Only 1001 of 1002 fields arrive. Setting: max_input_vars (1000). Tested fix: `max_input_vars = 10000 ; php.ini` Note: The setting is 1,000, but the check comes after adding a field, so 1,001 get in. The extra ones are missing from $_POST, with only a warning in the log.
+- PHP 8.6.1: largest uploaded file: 2,097,152 bytes (2 MB). Past that: No error. $_FILES has size 0 and error code 1. Setting: upload_max_filesize (2M). Tested fix: `upload_max_filesize = 32M ; php.ini post_max_size = 64M ; must be at least as big` Note: $_FILES['f']['error'] is 1 and the size is 0. Nothing else tells you.
+- PHP 8.6.1: largest POST body: 8,388,608 bytes (8 MB). Past that: HTTP 413 Request Entity Too Large. Setting: post_max_size (8M). Tested fix: `post_max_size = 64M ; php.ini` Note: Changed: PHP 8.3 carries on with an empty $_POST. PHP 8.6's built-in server answers 413.
+- PHP 8.6.1: files per upload: 20 files. Past that: No error. Only 20 of 21 files arrive. Setting: max_file_uploads (20). Tested fix: `max_file_uploads = 200 ; php.ini` Note: The extra files are missing from $_FILES. There is only a warning in the log.
+- PHP 8.6.1: nesting of form arrays: 64 levels. Past that: No error. The field is dropped. Setting: max_input_nesting_level (64). Tested fix: `max_input_nesting_level = 200 ; php.ini`
+- PHP 8.6.1: json_decode() nesting: 511 levels. Past that: No error. json_decode() returns null (Maximum stack depth exceeded near location 1:512) Setting: the depth argument (512). Tested fix: `json_decode($text, true, 5000);`
+- PHP 8.6.1: json_encode() nesting: 512 levels. Past that: No error. json_encode() returns false (Maximum stack depth exceeded) Setting: the depth argument (512). Tested fix: `json_encode($data, 0, 5000);`
+- PHP 8.6.1: largest string before memory runs out: 132,120,544 bytes (126 MB). Past that: Fatal error: Allowed memory size of 134217728 bytes exhausted (tried to allocate 132124672 bytes) in …/rt/php8.6.1-memory-one-string-bytes.php on line 3. Setting: memory_limit (128M). Tested fix: `memory_limit = 512M ; php.ini`
+- PHP 8.6.1: password bytes that count (password_hash): 72 bytes. Past that: No error. The rest of the password is ignored, so a different password also logs in. Tested fix: `password_hash(base64_encode(hash('sha256', $password, true)), PASSWORD_BCRYPT); // and the same for password_verify()` Note: Two passwords that share their first 72 bytes both log in. This matters if you add a long pepper in front, or use long passphrases. Emoji and accented letters take 2 to 4 bytes each.
+
+## qs (query string parser)
+
+Setup: qs.parse() with no options. Express uses it for extended forms.
+
+- qs (query string parser) 6.17.2: items in an array: 20 items. Past that: No error. The array becomes an object with numbered keys. Setting: arrayLimit (20). Tested fix: `qs.parse(text, { arrayLimit: 1000 })` Note: The 21st item turns the whole array into an object with keys "0", "1", "2"…, so .map() and .length break.
+- qs (query string parser) 6.17.2: highest array index: 19. Past that: No error. The array becomes an object. Setting: arrayLimit (20). Tested fix: `qs.parse(text, { arrayLimit: 1000 })`
+- qs (query string parser) 6.17.2: parameters: 1,000 parameters. Past that: No error. Only 1000 of 1001 were read. Setting: parameterLimit (1000). Tested fix: `qs.parse(text, { parameterLimit: 10000 })`
+- qs (query string parser) 6.17.2: nesting of objects: 5 levels. Past that: No error. Only 5 levels were read, the rest is kept as one odd key. Setting: depth (5). Tested fix: `qs.parse(text, { depth: 20 })`
+
+## semver (npm)
+
+Setup: semver.valid().
+
+- semver (npm) 7.8.6: longest version string: 256 characters. Past that: No error. valid() returns null.
+
+## ws (WebSocket library)
+
+Setup: WebSocketServer with no limits set.
+
+- ws (WebSocket library) 8.23.4: largest message the server accepts: 104,857,600 bytes (100 MB). Past that: connection closed with code 1009. Setting: maxPayload (100 MB). Tested fix: `new WebSocketServer({ port: 8080, maxPayload: 500 * 1024 * 1024 })`
+
+## Socket.IO
+
+Setup: Default server, WebSocket transport.
+
+- Socket.IO 4.8.4: largest message the server accepts: 999,990 characters (about 976.6 KB). Past that: disconnected: transport close. Setting: maxHttpBufferSize (1e6). Tested fix: `const io = new Server(server, { maxHttpBufferSize: 1e8 });`
+
+## Chromium
+
+Setup: Headless, fresh profile. Chrome, Edge, Brave and Opera are built on it.
+
+- Chromium 158.0.8127.107: largest cookie: 4,096 characters. Past that: No error. The cookie was not saved.
+- Chromium 158.0.8127.107: longest cookie attribute: 1,024 characters. Past that: No error. The path was ignored, so the cookie went to the whole site.
+- Chromium 158.0.8127.107: cookies per site: 180 cookies. Past that: No error. Only 150 of 181 cookies were kept. Note: Cookie number 181 makes the browser throw away the oldest ones until 150 are left. A login cookie can be among them.
+- Chromium 158.0.8127.107: longest cookie lifetime: 400 days. Past that: No error. It was shortened to 400 days.
+- Chromium 158.0.8127.107: localStorage size: 5,242,880 characters (5 MB). Past that: QuotaExceededError: Failed to execute 'setItem' on 'Storage': Setting the value of 'k' exceeded the quota. Note: Counted in characters, not bytes. That is 5 MB of English text by one count and 10 MB in memory by another, which is why guides disagree.
+- Chromium 158.0.8127.107: sessionStorage size: 5,242,880 characters (5 MB). Past that: QuotaExceededError: Failed to execute 'setItem' on 'Storage': Setting the value of 'k' exceeded the quota.
+- Chromium 158.0.8127.107: longest URL in fetch(): 2,097,152 characters (2 MB). Past that: TypeError: Failed to fetch.
+- Chromium 158.0.8127.107: longest page address: 2,097,152 characters (2 MB). Past that: The page does not open (net::ERR_ABORTED)
+- Chromium 158.0.8127.107: no limit found for "largest request header in fetch()", tested up to 33,554,432 characters.
+- Chromium 158.0.8127.107: largest response header a page can receive: 262,039 characters (about 255.9 KB). Past that: TypeError: Failed to fetch.
+- Chromium 158.0.8127.107: redirects followed by fetch(): 20 redirects. Past that: TypeError: Failed to fetch.
+- Chromium 158.0.8127.107: redirects followed when opening a page: 19 redirects. Past that: net::ERR_TOO_MANY_REDIRECTS. Note: One fewer than fetch(), which follows 20.
+- Chromium 158.0.8127.107: navigator.sendBeacon() size: 65,536 characters (64 KB). Past that: sendBeacon() returns false and sends nothing.
+- Chromium 158.0.8127.107: fetch() with keepalive: body size: 65,536 bytes (64 KB). Past that: TypeError: Failed to fetch.
+- Chromium 158.0.8127.107: requests at the same time to one host (HTTP/1.1): 6 requests. Past that: No error. Further requests wait in a queue.
+- Chromium 158.0.8127.107: open WebSockets to one host: 255 sockets. Past that: 945 of 1200 sockets failed to open.
+- Chromium 158.0.8127.107: resource timing entries: 250 entries. Past that: No error. Later requests are not recorded.
+- Chromium 158.0.8127.107: pages in the history: 50 entries. Past that: No error. The oldest entry is forgotten.
+- Chromium 158.0.8127.107: history.pushState() calls in a burst: 200 calls. Past that: No error. No error in the script: the call does nothing. Note: Further calls do nothing until some time has passed. Only a console warning says so.
+- Chromium 158.0.8127.107: nesting of HTML elements: 512 levels. Past that: No error. Only 512 levels were nested, the rest became siblings.
+- Chromium 158.0.8127.107: iframes on one page: 1,000 iframes. Past that: No error. The iframe has no window.
+- Chromium 158.0.8127.107: tallest element: 33,554,428 pixels. Past that: No error. Anything taller is drawn at this height.
+- Chromium 158.0.8127.107: highest z-index: 2,147,483,647. Past that: No error. It becomes 2147483647.
+- Chromium 158.0.8127.107: widest canvas: 65,535 pixels. Past that: No error. The canvas stays blank.
+- Chromium 158.0.8127.107: tallest canvas: 65,535 pixels. Past that: No error. The canvas stays blank.
+- Chromium 158.0.8127.107: largest square canvas: 16,384 pixels. Past that: No error. The canvas stays blank.
+- Chromium 158.0.8127.107: longest setTimeout() delay: 2,147,483,647 milliseconds (about 24.8 days). Past that: No error. It fires immediately. Note: 2,147,483,647 ms is about 24.8 days. One more and it runs straight away.
+- Chromium 158.0.8127.107: longest string: 536,870,888 characters (512 MB). Past that: RangeError: Invalid string length.
+- Chromium 158.0.8127.107: crypto.getRandomValues() size: 65,536 bytes (64 KB). Past that: QuotaExceededError: Failed to execute 'getRandomValues' on 'Crypto': The ArrayBufferView's byte length (65537) exceeds the number of bytes of entropy available via this API (65536).
+- Chromium 158.0.8127.107: arguments when spreading an array: 124,579 arguments. Past that: RangeError: Maximum call stack size exceeded.
+- Chromium 158.0.8127.107: largest BigInt: 1,073,741,760 bits. Past that: RangeError: Maximum BigInt size exceeded.
+- Chromium 158.0.8127.107: recursion depth: 12,459 calls. Past that: RangeError: Maximum call stack size exceeded. Note: Measured twice: 12,459 and 18,874. The lower one is shown.
+- Chromium 158.0.8127.107: entries in a Map: 16,777,216 entries. Past that: RangeError: Map maximum size exceeded.
+- Chromium 158.0.8127.107: no limit found for "JSON.parse() nesting", tested up to 4,194,304 levels.
+
+## Firefox
+
+Setup: Headless, fresh profile.
+
+- Firefox 162.0: largest cookie: 4,096 characters. Past that: No error. The cookie was not saved.
+- Firefox 162.0: longest cookie attribute: 1,024 characters. Past that: No error. The path was ignored, so the cookie went to the whole site.
+- Firefox 162.0: cookies per site: 180 cookies. Past that: No error. Only 150 of 181 cookies were kept. Setting: network.cookie.maxPerHost (180). Note: Cookie number 181 makes the browser throw away the oldest ones until 150 are left. A login cookie can be among them.
+- Firefox 162.0: longest cookie lifetime: 400 days. Past that: No error. It was shortened to 400 days.
+- Firefox 162.0: localStorage size: 5,242,880 characters (5 MB). Past that: QuotaExceededError: The quota has been exceeded. Note: Counted in characters, not bytes.
+- Firefox 162.0: sessionStorage size: 5,242,880 characters (5 MB). Past that: QuotaExceededError: The quota has been exceeded.
+- Firefox 162.0: longest URL in fetch(): 1,048,572 characters (1024 KB). Past that: TypeError: Window.fetch: … is not a valid URL.
+- Firefox 162.0: longest page address: 1,048,572 characters (1024 KB). Past that: The page does not open, because Firefox does not accept the address as a valid URL.
+- Firefox 162.0: no limit found for "largest request header in fetch()", tested up to 33,554,432 characters.
+- Firefox 162.0: largest response header a page can receive: 393,111 characters (about 383.9 KB). Past that: TypeError: NetworkError when attempting to fetch resource.
+- Firefox 162.0: redirects followed by fetch(): 20 redirects. Past that: TypeError: NetworkError when attempting to fetch resource.
+- Firefox 162.0: redirects followed when opening a page: 20 redirects. Past that: The browser shows an error page (redirectLoop)
+- Firefox 162.0: no limit found for "navigator.sendBeacon() size", tested up to 16,777,216 characters. Note: Chromium stops at 65,536, so keep beacons under that.
+- Firefox 162.0: fetch() with keepalive: body size: 65,536 bytes (64 KB). Past that: TypeError: NetworkError when attempting to fetch resource.
+- Firefox 162.0: requests at the same time to one host (HTTP/1.1): 6 requests. Past that: No error. Further requests wait in a queue.
+- Firefox 162.0: open WebSockets to one host: 200 sockets. Past that: 1000 of 1200 sockets failed to open.
+- Firefox 162.0: resource timing entries: 250 entries. Past that: No error. Later requests are not recorded.
+- Firefox 162.0: pages in the history: 50 entries. Past that: No error. The oldest entry is forgotten.
+- Firefox 162.0: no limit found for "history.pushState() calls in a burst", tested up to 1,500 calls.
+- Firefox 162.0: nesting of HTML elements: 512 levels. Past that: No error. Only 512 levels were nested, the rest became siblings.
+- Firefox 162.0: no limit found for "iframes on one page", tested up to 1,300 iframes.
+- Firefox 162.0: tallest element: 17,895,692 pixels. Past that: No error. It is drawn 17895690px tall.
+- Firefox 162.0: highest z-index: 2,147,483,647. Past that: No error. It becomes 2147483647.
+- Firefox 162.0: widest canvas: 65,535 pixels. Past that: NS_ERROR_FAILURE when the page draws on it or reads it.
+- Firefox 162.0: tallest canvas: 65,535 pixels. Past that: NS_ERROR_FAILURE when the page draws on it or reads it.
+- Firefox 162.0: largest square canvas: 23,168 pixels. Past that: NS_ERROR_FAILURE when the page draws on it or reads it.
+- Firefox 162.0: longest setTimeout() delay: 2,147,483,647 milliseconds (about 24.8 days). Past that: No error. It fires immediately. Note: 2,147,483,647 ms is about 24.8 days. One more and it runs straight away.
+- Firefox 162.0: longest string: 1,073,741,822 characters (1024 MB). Past that: RangeError: repeat count must be less than infinity and not overflow maximum string size.
+- Firefox 162.0: crypto.getRandomValues() size: 65,536 bytes (64 KB). Past that: QuotaExceededError: Crypto.getRandomValues: getRandomValues can only generate maximum 65536 bytes.
+- Firefox 162.0: arguments when spreading an array: 500,000 arguments. Past that: RangeError: too many function arguments.
+- Firefox 162.0: largest BigInt: 1,048,576 bits. Past that: RangeError: BigInt is too large to allocate.
+- Firefox 162.0: recursion depth: 30,913 calls. Past that: InternalError: too much recursion. Note: Measured twice: 30,913 and 34,604. The lower one is shown.
+- Firefox 162.0: no limit found for "entries in a Map", tested up to 40,000,000 entries.
+- Firefox 162.0: no limit found for "JSON.parse() nesting", tested up to 4,194,304 levels.
+
+## PostgreSQL
+
+Setup: A fresh database made by initdb, no settings changed.
+
+- PostgreSQL 19.0: longest table or column name: 63 characters. Past that: No error. The name was cut to 63 bytes. Setting: NAMEDATALEN, set when PostgreSQL is compiled. Note: PostgreSQL prints a NOTICE and cuts the name. Two long names that start the same then clash.
+- PostgreSQL 19.0: longest database name: 63 characters. Past that: No error. The name was cut to 63 bytes.
+- PostgreSQL 19.0: columns in a table: 1,600 columns. Past that: tables can have at most 1600 columns.
+- PostgreSQL 19.0: columns in a SELECT: 1,664 columns. Past that: target lists can have at most 1664 entries.
+- PostgreSQL 19.0: BIGINT columns you can fill in one row: 1,017 columns. Past that: row is too big: size 8168, maximum size 8160.
+- PostgreSQL 19.0: largest VARCHAR(n): 10,485,760 characters (10 MB). Past that: length for type varchar cannot exceed 10485760. Note: Plain text or varchar without a number holds up to about 1 GB.
+- PostgreSQL 19.0: longest text in a unique index: 2,692 characters. Past that: index row size 2712 exceeds btree version 4 maximum 2704 for index "lim_x_key" DETAIL: Index row references tuple (0,1) in relation "lim". HINT: Values larger than 1/3 of a buffer page cannot be indexed. Consider a function index of an MD5… Tested fix: `CREATE UNIQUE INDEX ON t (sha256(token::bytea));` Note: Text that repeats a lot compresses, so it can be longer. Tokens and hashes do not.
+- PostgreSQL 19.0: largest text value: 1,069,547,496 bytes (1020 MB). Past that: invalid memory alloc request size 1073741824. Other versions: 18.7: 1,073,741,771, 16.15: 1,073,741,771.
+- PostgreSQL 19.0: parameters in a query: 65,535 parameters. Past that: executing query failed: number of parameters must be between 0 and 65535.
+- PostgreSQL 19.0: function arguments: 100 arguments. Past that: functions cannot have more than 100 arguments.
+- PostgreSQL 19.0: columns in an index: 32 columns. Past that: cannot use more than 32 columns in an index.
+- PostgreSQL 19.0: longest enum label: 63 characters. Past that: invalid enum label "aaa…".
+- PostgreSQL 19.0: NUMERIC precision: 1,000 digits. Past that: NUMERIC precision 1001 must be between 1 and 1000.
+- PostgreSQL 19.0: array dimensions: 6 dimensions. Past that: number of array dimensions exceeds the maximum allowed (6) LINE 1: select '{{{{{{{1}}}}}}}'::int[] ^.
+- PostgreSQL 19.0: NOTIFY payload: 7,999 characters. Past that: payload string too long.
+- PostgreSQL 19.0: JSON nesting: 16,327 levels. Past that: stack depth limit exceeded HINT: Increase the configuration parameter "max_stack_depth" (currently 2048kB), after ensuring the platform's stack depth limit is adequate. Setting: max_stack_depth (2MB). Other versions: 18.7: 16,337, 16.15: 16,362.
+- PostgreSQL 19.0: longest word in full text search: 2,047 bytes. Past that: word is too long (2048 bytes, max 2047 bytes) Note: PostgreSQL 16 stops at 2,046. Other versions: 16.15: 2,046.
+- PostgreSQL 19.0: application_name length: 63 characters. Past that: No error. The name was cut.
+- PostgreSQL 19.0: latest year in a timestamp: 294,276. Past that: timestamp out of range: "294277-01-01".
+- PostgreSQL 19.0: connections at the same time: 97 connections. Past that: remaining connection slots are reserved for roles with the SUPERUSER attribute. Setting: max_connections (100) minus superuser_reserved_connections (3). Tested fix: `max_connections = 300 # postgresql.conf, needs a restart` Note: The last 3 of the 100 slots are kept for superusers.
+
+## MySQL
+
+Setup: Fresh install with --no-defaults, InnoDB, default SQL mode.
+
+- MySQL 9.7.4: longest table or column name: 64 characters. Past that: Identifier name 'aaa…' is too long.
+- MySQL 9.7.4: columns in a table: 1,017 columns. Past that: Too many columns. Note: InnoDB's own limit. The 4,096 in many guides is for other engines.
+- MySQL 9.7.4: columns in an index: 16 columns. Past that: Too many key parts specified; max 16 parts allowed.
+- MySQL 9.7.4: JSON nesting: 100 levels. Past that: The JSON document exceeds the maximum depth.
+- MySQL 9.7.4: connections at the same time: 151 connections. Past that: Too many connections. Setting: max_connections (151). Tested fix: `[mysqld] max_connections = 500`
+- MySQL 9.7.4: longest column alias: 256 characters. Past that: No error. The name was cut to 256 characters. Note: The alias is cut without a warning.
+- MySQL 9.7.4: largest VARCHAR(n) in utf8mb4: 16,383 characters (16 KB). Past that: Column length too big for column 'x' (max = 16383); use BLOB or TEXT instead.
+- MySQL 9.7.4: largest VARCHAR(n) in latin1: 65,532 characters (64 KB). Past that: Row size too large. The maximum row size for the used table type, not counting BLOBs, is 65535. This includes storage overhead, check the manual. You have to change some columns to TEXT or BLOBs. Note: 65,535 bytes per row, minus 2 for the length and 1 for NULL.
+- MySQL 9.7.4: largest indexed VARCHAR(n) in utf8mb4: 768 characters. Past that: Specified key was too long; max key length is 3072 bytes.
+- MySQL 9.7.4: TEXT column size: 65,535 bytes (64 KB). Past that: Data too long for column 'x' at row 1.
+- MySQL 9.7.4: indexes per table: 64 indexes. Past that: Too many keys specified; max 64 keys allowed.
+- MySQL 9.7.4: tables in a join: 61 tables. Past that: Too many tables; MySQL can only use 61 tables in a join.
+- MySQL 9.7.4: GROUP_CONCAT() result: 1,024 bytes. Past that: No error. The result was cut (Row 1 was cut by GROUP_CONCAT()) Setting: group_concat_max_len (1024). Tested fix: `SET SESSION group_concat_max_len = 1000000;` Note: The result is cut in the middle, with only a warning. MariaDB's default is 1,000 times higher.
+- MySQL 9.7.4: largest SQL statement: 67,108,862 bytes (64 MB). Past that: Got a packet bigger than 'max_allowed_packet' bytes. Setting: max_allowed_packet (64M). Tested fix: `[mysqld] max_allowed_packet = 256M`
+- MySQL 9.7.4: column comment: 1,024 characters. Past that: The maximum supported character limit for the field, 'x', has been exceeded (max = 1024)
+- MySQL 9.7.4: table comment: 2,048 characters. Past that: Comment for table 't' is too long (max = 2048)
+- MySQL 9.7.4: user name: 32 characters. Past that: String 'aaa…' is too long for user name (should be no longer than 32)
+- MySQL 9.7.4: ENUM values: 65,535 values. Past that: Too many enumeration values for column x.
+- MySQL 9.7.4: placeholders in a prepared statement: 65,535 parameters. Past that: Prepared statement contains too many placeholders.
+- MySQL 9.7.4: DECIMAL digits: 65 digits. Past that: Too-big precision 66 specified for 'x'. Maximum is 65.
+
+## MariaDB
+
+Setup: Fresh install with --no-defaults, InnoDB, default SQL mode.
+
+- MariaDB 10.11.14: longest table or column name: 64 characters. Past that: Incorrect table name 'aaa…'.
+- MariaDB 10.11.14: columns in a table: 1,017 columns. Past that: Can't create table `lim`.`t` (errno: 185 "Too many columns")
+- MariaDB 10.11.14: columns in an index: 32 columns. Past that: Too many key parts specified; max 32 parts allowed.
+- MariaDB 10.11.14: JSON nesting: 31 levels. Past that: json_valid() says the document is not valid.
+- MariaDB 10.11.14: connections at the same time: 151 connections. Past that: Too many connections. Setting: max_connections (151). Note: A normal user is refused after 151 connections.
+- MariaDB 10.11.14: longest column alias: 255 characters. Past that: No error. The name was cut to 255 characters.
+- MariaDB 10.11.14: largest VARCHAR(n) in utf8mb4: 16,383 characters (16 KB). Past that: Column length too big for column 'x' (max = 16383); use BLOB or TEXT instead.
+- MariaDB 10.11.14: largest VARCHAR(n) in latin1: 65,532 characters (64 KB). Past that: Column length too big for column 'x' (max = 65532); use BLOB or TEXT instead.
+- MariaDB 10.11.14: no limit found for "largest indexed VARCHAR(n) in utf8mb4", tested up to 16,000 characters. Note: MariaDB quietly uses a hash index for long unique keys. A normal (not unique) index still stops at 3,072 bytes.
+- MariaDB 10.11.14: TEXT column size: 65,535 bytes (64 KB). Past that: Data too long for column 'x' at row 1.
+- MariaDB 10.11.14: indexes per table: 64 indexes. Past that: Too many keys specified; max 64 keys allowed.
+- MariaDB 10.11.14: tables in a join: 61 tables. Past that: Too many tables; MariaDB can only use 61 tables in a join.
+- MariaDB 10.11.14: GROUP_CONCAT() result: 1,048,576 bytes (1 MB). Past that: No error. The result was cut (Row 1 was cut by GROUP_CONCAT()) Setting: group_concat_max_len (1M).
+- MariaDB 10.11.14: largest SQL statement: 16,777,214 bytes (16 MB). Past that: Got a packet bigger than 'max_allowed_packet' bytes. Setting: max_allowed_packet (16M).
+- MariaDB 10.11.14: column comment: 1,024 characters. Past that: Comment for field 'x' is too long (max = 1024)
+- MariaDB 10.11.14: table comment: 2,048 characters. Past that: Comment for table 't' is too long (max = 2048)
+- MariaDB 10.11.14: user name: 128 characters. Past that: String 'aaa…...' is too long for user name (should be no longer than 128)
+- MariaDB 10.11.14: placeholders in a prepared statement: 65,535 parameters. Past that: Prepared statement contains too many placeholders.
+- MariaDB 10.11.14: DECIMAL digits: 65 digits. Past that: Too big precision specified for 'x'. Maximum is 65.
+
+## SQLite
+
+Setup: The sqlite3 command line program. SQLite's limits are chosen when it is compiled, so the copy inside your language or phone can differ.
+
+- SQLite 3.55.0: no limit found for "longest table name", tested up to 500,000 characters.
+- SQLite 3.55.0: columns in a table: 2,000 columns. Past that: Parse error near line 1: too many columns on t. Setting: SQLITE_MAX_COLUMN, set when compiled.
+- SQLite 3.55.0: parameters in a query: 250,000 parameters. Past that: Parse error near line 1: variable number must be between ?1 and ?250000. Setting: SQLITE_MAX_VARIABLE_NUMBER, set when SQLite is compiled. Note: This is Ubuntu's and conda-forge's build. SQLite's own default is 32,766 since version 3.32 and was 999 before. Phones and bundled copies often use those.
+- SQLite 3.55.0: function arguments: 1,000 arguments. Past that: Parse error near line 1: too many arguments on function max. Setting: SQLITE_MAX_FUNCTION_ARG, set when compiled. Note: Changed: 127 in version 3.45.1. Other versions: 3.45.1: 127.
+- SQLite 3.55.0: JSON nesting: 1,000 levels. Past that: json_valid() says the document is not valid.
+- SQLite 3.55.0: tables in a join: 64 tables. Past that: Parse error near line 1: at most 64 tables in a join.
+- SQLite 3.55.0: no limit found for "largest SQL statement", tested up to 67,108,864 bytes.
+- SQLite 3.55.0: expression depth: 10,000 terms. Past that: Parse error near line 1: Expression tree is too large (maximum depth 10000) Setting: SQLITE_MAX_EXPR_DEPTH, set when compiled. Note: Changed: 1,000 in version 3.45.1. Other versions: 3.45.1: 1,000.
+- SQLite 3.55.0: SELECTs in a UNION ALL: 500 queries. Past that: Parse error near line 1: too many terms in compound SELECT. Setting: SQLITE_MAX_COMPOUND_SELECT, set when compiled.
+- SQLite 3.55.0: LIKE pattern: 50,000 bytes (about 48.8 KB). Past that: Error near line 1: LIKE or GLOB pattern too complex. Setting: SQLITE_MAX_LIKE_PATTERN_LENGTH, set when compiled.
+- SQLite 3.55.0: attached databases: 10 databases. Past that: Error near line 1: too many attached databases - max 10. Setting: SQLITE_MAX_ATTACHED, set when compiled.
+- SQLite 3.55.0: largest value: 1,000,000,000 bytes (about 953.7 MB). Past that: Error near line 1: string or blob too big. Setting: SQLITE_MAX_LENGTH, set when compiled.
+- SQLite 3.55.0: trigger recursion: 1,000 levels. Past that: Error near line 1: triggers nested too deep. Setting: SQLITE_MAX_TRIGGER_DEPTH, set when compiled.
+
+## Redis
+
+Setup: No config file.
+
+- Redis 8.12.2: largest value: 536,870,912 bytes (512 MB). Past that: ERR Protocol error: invalid bulk length. Setting: proto-max-bulk-len (512mb).
+- Redis 8.12.2: largest string built with SETRANGE or APPEND: 536,870,912 bytes (512 MB). Past that: ERR string exceeds maximum allowed size (proto-max-bulk-len) Setting: proto-max-bulk-len (512mb).
+- Redis 8.12.2: largest key: 536,870,912 bytes (512 MB). Past that: ERR Protocol error: invalid bulk length. Setting: proto-max-bulk-len (512mb).
+- Redis 8.12.2: inline command: 81,910 bytes (about 80 KB). Past that: ERR Protocol error: too big inline request. Note: The check runs after each 16 KB is read, so more than the 64 KB in the source code gets through.
+- Redis 8.12.2: no limit found for "arguments per command", tested up to 4,194,304 arguments.
+- Redis 8.12.2: databases: 16 databases. Past that: ERR DB index is out of range. Setting: databases (16).
+
+## Memcached
+
+Setup: No options.
+
+- Memcached 1.6.24: largest value: 1,048,516 bytes (about 1023.9 KB). Past that: SERVER_ERROR object too large for cache. Setting: -I (1m). Tested fix: `memcached -I 8m`
+- Memcached 1.6.24: longest key: 250 bytes. Past that: CLIENT_ERROR bad command line format ERROR.
+- Memcached 1.6.24: longest expiry time in seconds: 2,592,000 seconds (30 days). Past that: No error. Answers STORED, but the item is already gone when you read it. Tested fix: `expires = int(time.time()) + 60 * 86400 # past 30 days, send a date instead of a number of seconds` Note: 2,592,000 is 30 days. One second more is read as a date in January 1970, so the item expires at once. Memcached still answers STORED.
+
+## MongoDB
+
+Setup: A single server with no config. This package is a debug build; a limit known to differ in debug builds was left out.
+
+- MongoDB 9.0.9: longest database name: 63 characters. Past that: db name must be at most 63 characters, found: 64.
+- MongoDB 9.0.9: largest document: 16,777,216 bytes (16 MB). Past that: object to insert too large. size in bytes: 16777217, max size: 16777216.
+- MongoDB 9.0.9: nesting in a document: 180 levels. Past that: cannot insert document :: caused by :: object exceeds 180 levels of nesting. Note: MongoDB's manual promises only 100. More worked in this test, but stay under 100 to be safe.
+- MongoDB 9.0.9: fields in a compound index: 32 fields. Past that: too many compound keys.
+- MongoDB 9.0.9: indexes per collection: 64 indexes. Past that: add index fails, too many indexes.
+- MongoDB 9.0.9: longest collection name: 251 characters. Past that: Fully qualified namespace is too long. Namespace: lim.ccc… Max: 255. Note: The 255 byte limit covers the database name, the dot and the collection name together.
+- MongoDB 9.0.9: longest regular expression: 32,764 characters (32 KB). Past that: Regular expression is invalid: pattern string is longer than the limit set by the application.
+- MongoDB 9.0.9: documents in one insert: 100,000 documents. Past that: Write batch sizes must be between 1 and 100000. Got 100001 operations.
+
+## RabbitMQ
+
+Setup: No config file, one node, classic queues.
+
+- RabbitMQ 4.4.2: largest message: 16,777,216 bytes (16 MB). Past that: PRECONDITION_FAILED - message size 16777217 is larger than configured max size 16777216. Setting: max_message_size. Tested fix: `max_message_size = 134217728 # rabbitmq.conf` Note: Changed: 134,217,728 (128 MB) in version 3.12.1. Messages that worked before an upgrade can now fail. Other versions: 3.12.1: 134,217,728.
+- RabbitMQ 4.4.2: longest queue name: 255 bytes. Past that: It cannot be sent, because AMQP keeps the length in one byte. The client library raises an error.
+- RabbitMQ 4.4.2: highest x-max-priority: 255. Past that: PRECONDITION_FAILED - invalid arg 'x-max-priority' for queue: {max_value_exceeded,256}
+- RabbitMQ 4.4.2: channels per connection: 256 channels. Past that: NoFreeChannels: The connection has run out of free channels (host='localhost') Setting: channel_max. Tested fix: `channel_max = 2047 # rabbitmq.conf` Note: Changed: 2,047 in version 3.12.1. Other versions: 3.12.1: 2,047.
+
+## NATS
+
+Setup: No config file.
+
+- NATS 2.15.4: largest message: 1,048,576 bytes (1 MB). Past that: -ERR 'Maximum Payload Violation'. Setting: max_payload (1MB). Tested fix: `max_payload: 8MB # nats-server.conf`
+- NATS 2.15.4: longest subject: 4,094 characters. Past that: -ERR 'maximum control line exceeded'. Setting: max_control_line (4KB).
+
+## Mosquitto (MQTT)
+
+Setup: Only a listener and anonymous access set.
+
+- Mosquitto (MQTT) 2.0.20: largest message: 268,435,450 bytes (256 MB). Past that: It cannot be sent, because an MQTT packet can be 256 MB at most. The client library raises an error.
+- Mosquitto (MQTT) 2.0.20: longest topic: 65,535 bytes (64 KB). Past that: It cannot be sent, because MQTT keeps the length in two bytes. The client library raises an error.
+- Mosquitto (MQTT) 2.0.20: levels in a topic: 201 levels. Past that: the broker closes the connection.
+- Mosquitto (MQTT) 2.0.20: longest client ID: 65,535 bytes (64 KB). Past that: It cannot be sent, because MQTT keeps the length in two bytes. The client library raises an error.
+
+## etcd
+
+Setup: One node, default flags.
+
+- etcd 3.7.5: largest value: 1,572,840 bytes (about 1.5 MB). Past that: etcdserver: request is too large. Setting: --max-request-bytes (1572864). Tested fix: `etcd --max-request-bytes 10485760`
+- etcd 3.7.5: operations in a transaction: 128 operations. Past that: etcdserver: too many operations in txn request. Setting: --max-txn-ops (128). Tested fix: `etcd --max-txn-ops 1000`
+
+## MinIO (S3 API)
+
+Setup: One node, default settings. MinIO follows Amazon S3's documented limits, but this is not a test of Amazon S3.
+
+- MinIO (S3 API) 2025-10-15: longest object key: 1,024 bytes. Past that: KeyTooLongError: Your key is too long.
+- MinIO (S3 API) 2025-10-15: longest bucket name: 63 characters. Past that: InvalidBucketName: The specified bucket is not valid.
+- MinIO (S3 API) 2025-10-15: user metadata on an object: 2,037 characters. Past that: MetadataTooLarge: Your metadata headers exceed the maximum allowed metadata size.
+- MinIO (S3 API) 2025-10-15: tags on an object: 10 tags. Past that: BadRequest: Tags cannot be more than 10.
+- MinIO (S3 API) 2025-10-15: longest tag name: 128 characters. Past that: InvalidTag: The TagKey you have provided is invalid.
+- MinIO (S3 API) 2025-10-15: longest tag value: 256 characters. Past that: InvalidTag: The TagValue you have provided is invalid.
+- MinIO (S3 API) 2025-10-15: parts in a multipart upload: 10,000 parts. Past that: InvalidArgument: Part number must be an integer between 1 and 10000, inclusive. Note: The same number Amazon documents for S3.
+- MinIO (S3 API) 2025-10-15: objects in one DeleteObjects call: 1,000 objects. Past that: MalformedXML: The XML you provided was not well-formed or did not validate against our published schema.
+- MinIO (S3 API) 2025-10-15: lifetime of a presigned URL: 604,800 seconds (7 days). Past that: AuthorizationQueryParametersError: X-Amz-Expires must be less than a week (in seconds); that is, the given X-Amz-Expires must be less than 604800 seconds.
+- MinIO (S3 API) 2025-10-15: objects in one listing page: 1,000 objects. Past that: No error. The page has only 1000.
+
+## Python
+
+Setup: CPython, no flags.
+
+- Python 3.15.3: no limit found for "function arguments", tested up to 100,000 arguments.
+- Python 3.15.3: JSON nesting: 52,008 levels. Past that: RecursionError: Stack overflow (used 8136 kB) while decoding a JSON array from a unicode string. Note: Changed: about 995 in Python 3.10 and 9,997 in 3.12, which had fixed limits. Python 3.15 stops when the stack is really full, so it depends on the machine. Measured twice: 52,008 and 52,012. The lower one is shown. Other versions: 3.12.3: 9,997, 3.10.22: 995.
+- Python 3.15.3: digits when turning text into an int: 4,300 digits. Past that: ValueError: Exceeds the limit (4300 digits) for integer string conversion: value has 4301 digits; use sys.set_int_max_str_digits() to increase the limit. Setting: sys.set_int_max_str_digits() (4300). Tested fix: `sys.set_int_max_str_digits(0) # 0 means no limit`
+- Python 3.15.3: largest CSV field: 131,072 characters (128 KB). Past that: Error: field larger than field limit (131072) Setting: csv.field_size_limit() (131072). Tested fix: `csv.field_size_limit(10 * 1024 * 1024)`
+- Python 3.15.3: nested brackets in source code: 200 levels. Past that: SyntaxError: too many nested parentheses.
+- Python 3.15.3: nested loops in source code: 21 levels. Past that: SyntaxError: too many statically nested blocks. Note: Changed: 20 in Python 3.10 and 3.12. Other versions: 3.12.3: 20, 3.10.22: 20.
+- Python 3.15.3: indentation levels: 99 levels. Past that: IndentationError: too many levels of indentation.
+- Python 3.15.3: latest year in datetime: 9,999. Past that: ValueError: year must be in 1..9999, not 10000.
+- Python 3.15.3: recursion depth: 999 calls. Past that: RecursionError: maximum recursion depth exceeded. Setting: sys.setrecursionlimit() (1000). Tested fix: `sys.setrecursionlimit(10000)` Other versions: 3.10.22: 998.
+
+## Java (javac)
+
+Setup: Small generated classes compiled with javac.
+
+- Java (javac) 27.0.1.1: array dimensions: 255 dimensions. Past that: array type has too many dimensions.
+- Java (javac) 27.0.1.1: longest string literal: 65,534 bytes (64 KB). Past that: constant string too long.
+- Java (javac) 27.0.1.1: method parameters: 255 parameters. Past that: too many parameters.
+- Java (javac) 27.0.1.1: items in an int array literal: 10,943 items. Past that: code too large. Note: A method may be 64 KB of bytecode, and each number costs a few bytes. Bigger numbers mean fewer items.
+- Java (javac) 27.0.1.1: enum constants: 4,103 constants. Past that: code too large. Note: The same 64 KB method limit. Longer names or constructor arguments mean fewer constants.
+- Java (javac) 27.0.1.1: fields in a class: 65,521 fields. Past that: too many constants.
+
+## Ruby
+
+Setup: No flags.
+
+- Ruby 4.0.10: JSON nesting: 100 levels. Past that: JSON::NestingError: nesting of 101 is too deep. Setting: max_nesting (100). Tested fix: `JSON.parse(text, max_nesting: 1000) # false means no limit`
+- Ruby 4.0.10: recursion depth: 10,920 calls. Past that: SystemStackError: stack level too deep.
+- Ruby 4.0.10: JSON.generate nesting: 100 levels. Past that: JSON::NestingError: nesting of 100 is too deep. Did you try to serialize objects with circular references? Setting: max_nesting (100). Tested fix: `JSON.generate(data, max_nesting: 1000) # false means no limit`
+
+## bcrypt (npm)
+
+Setup: compareSync() against a hash of a longer password.
+
+- bcrypt (npm) 6.0.0: password bytes that count: 72 bytes. Past that: No error. The rest of the password is ignored, so a different password also logs in. Tested fix: `import { createHash } from 'node:crypto'; bcrypt.hash(createHash('sha256').update(password).digest('base64'), 12) // and the same for compare()` Note: Two passwords that share their first 72 bytes both log in. This matters if you add a long pepper in front, or use long passphrases. Emoji and accented letters take 2 to 4 bytes each.
+
+## bcryptjs (npm)
+
+Setup: compareSync() against a hash of a longer password.
+
+- bcryptjs (npm) 3.0.3: password bytes that count: 72 bytes. Past that: No error. The rest of the password is ignored, so a different password also logs in. Tested fix: `import { createHash } from 'node:crypto'; bcrypt.hash(createHash('sha256').update(password).digest('base64'), 12) // and the same for compare()` Note: Two passwords that share their first 72 bytes both log in. This matters if you add a long pepper in front, or use long passphrases. Emoji and accented letters take 2 to 4 bytes each.
+
+## bcrypt (Python)
+
+Setup: hashpw() and checkpw().
+
+- bcrypt (Python) 5.1.0: password bytes that count: 72 bytes. Past that: ValueError: password cannot be longer than 72 bytes, truncate manually if necessary (e.g. my_password[:72]) Tested fix: `import base64, hashlib ready = base64.b64encode(hashlib.sha256(password).digest()) bcrypt.hashpw(ready, bcrypt.gensalt()) # and the same before checkpw()` Note: Version 5 raises an error. Older versions ignored the rest silently.
+
+## curl
+
+Setup: curl -sSL, no config file.
+
+- curl 8.24.0: longest URL: 1,048,519 characters (about 1023.9 KB). Past that: curl: (100) HTTP request too large. Note: curl 8.5.0, the version in Ubuntu 24.04, sends only the first 128 KB of a longer request and then waits forever. Checked separately with a second server. Other versions: 8.5.0: 131,017.
+- curl 8.24.0: largest response header: 102,390 characters (about 100 KB). Past that: curl: (100) A value or data field grew larger than allowed.
+- curl 8.24.0: number of response headers: 5,000 headers. Past that: curl: (100) Too many response headers, 5000 is max. Note: curl 8.5.0 had no limit we could find. Other versions: 8.5.0: no limit found.
+- curl 8.24.0: redirects followed: 50 redirects. Past that: curl: (47) Maximum (50) redirects followed. Setting: --max-redirs (50). Tested fix: `curl -L --max-redirs 100 https://example.com`
+- curl 8.24.0: no limit found for "wait for a response", tested up to 400 seconds.
+
+## Wget
+
+Setup: wget -t 1.
+
+- Wget 1.21.4: largest response header: 65,488 characters (about 64 KB). Past that: HTTP request sent, awaiting response... Read error (Cannot allocate memory) in headers.
+- Wget 1.21.4: number of response headers: 5,551 headers. Past that: HTTP request sent, awaiting response... Read error (Cannot allocate memory) in headers.
+- Wget 1.21.4: redirects followed: 20 redirects. Past that: 20 redirections exceeded. Setting: --max-redirect (20). Tested fix: `wget --max-redirect=100 https://example.com`
+- Wget 1.21.4: no limit found for "wait for a response", tested up to 400 seconds. Setting: --timeout (900).
+
+## fetch() in Node.js
+
+Setup: The built-in fetch, no options.
+
+- fetch() in Node.js 26.15.1: largest response header: 16,363 characters (about 16 KB). Past that: Headers Overflow Error (UND_ERR_HEADERS_OVERFLOW) Setting: --max-http-header-size (16384). Tested fix: `node --max-http-header-size=65536 app.js` Note: The error only says "fetch failed". The real reason is in error.cause.
+- fetch() in Node.js 26.15.1: number of response headers: 2,185 headers. Past that: Headers Overflow Error (UND_ERR_HEADERS_OVERFLOW)
+- fetch() in Node.js 26.15.1: redirects followed: 20 redirects. Past that: redirect count exceeded.
+- fetch() in Node.js 26.15.1: wait for a response: about 301 seconds. Past that: Headers Timeout Error (UND_ERR_HEADERS_TIMEOUT) Setting: undici's headersTimeout (300 s).
+
+## http.get in Node.js
+
+Setup: No options.
+
+- http.get in Node.js 24.24.0: largest response header: 16,361 characters (about 16 KB). Past that: Parse Error: Header overflow (HPE_HEADER_OVERFLOW) Setting: maxHeaderSize (16384). Tested fix: `http.get(url, { maxHeaderSize: 65536 }, callback);`
+- http.get in Node.js 24.24.0: number of response headers: 1,000 headers. Past that: No error. Headers were dropped.
+- http.get in Node.js 24.24.0: no limit found for "wait for a response", tested up to 400 seconds.
+
+## fetch() in Bun
+
+Setup: No options.
+
+- fetch() in Bun 1.4.5: largest response header: 1,244,515 characters (about 1.2 MB). Past that: ResponseHeadersTooLarge fetching "http://localhost/…". For more information, pass `verbose: true` in the second argument to fetch() (ResponseHeadersTooLarge) Note: Measured twice: 1,244,515 and 1,271,649. The lower one is shown.
+- fetch() in Bun 1.4.5: number of response headers: 256 headers. Past that: Malformed_HTTP_Response fetching "http://localhost/…". For more information, pass `verbose: true` in the second argument to fetch() (Malformed_HTTP_Response)
+- fetch() in Bun 1.4.5: redirects followed: 126 redirects. Past that: TooManyRedirects: The response redirected too many times. For more information, pass `verbose: true` in the second argument to fetch() (TooManyRedirects)
+- fetch() in Bun 1.4.5: wait for a response: about 360 seconds. Past that: The operation timed out. (23)
+
+## fetch() in Deno
+
+Setup: No options.
+
+- fetch() in Deno 2.9.8: largest response header: 507,857 characters (about 496 KB). Past that: error sending request from localhost for http://localhost/… (localhost): client error (SendRequest): message head is too large.
+- fetch() in Deno 2.9.8: number of response headers: 100 headers. Past that: error sending request from localhost for http://localhost/… (localhost): client error (SendRequest): message head is too large.
+- fetch() in Deno 2.9.8: redirects followed: 20 redirects. Past that: Fetch failed: Maximum number of redirects (20) reached.
+- fetch() in Deno 2.9.8: no limit found for "wait for a response", tested up to 400 seconds.
+
+## urllib (Python)
+
+Setup: urllib.request.urlopen(url).
+
+- urllib (Python) 3.15.3: largest response header: 65,527 characters (about 64 KB). Past that: LineTooLong: got more than 65536 bytes when reading header line.
+- urllib (Python) 3.15.3: number of response headers: 100 headers. Past that: HTTPException: got more than 100 headers. Other versions: 3.12.3: 99.
+- urllib (Python) 3.15.3: redirects followed: 10 redirects. Past that: HTTPError: HTTP Error 302: The HTTP server returned a redirect error that would lead to an infinite loop.
+- urllib (Python) 3.15.3: no limit found for "wait for a response", tested up to 400 seconds.
+
+## axios
+
+Setup: axios.get(url) in Node.js.
+
+- axios 1.22.0: largest response header: 16,361 characters (about 16 KB). Past that: Parse Error: Header overflow (HPE_HEADER_OVERFLOW) Tested fix: `node --max-http-header-size=65536 app.js`
+- axios 1.22.0: number of response headers: 1,000 headers. Past that: No error. Headers were dropped.
+- axios 1.22.0: redirects followed: 21 redirects. Past that: Maximum number of redirects exceeded (ERR_FR_TOO_MANY_REDIRECTS) Setting: maxRedirects. Tested fix: `axios.get(url, { maxRedirects: 50 })`
+- axios 1.22.0: no limit found for "wait for a response", tested up to 400 seconds. Setting: timeout (none).
+
+## got
+
+Setup: Retries off, otherwise defaults.
+
+- got 16.3.2: largest response header: 16,361 characters (about 16 KB). Past that: Parse Error: Header overflow (HPE_HEADER_OVERFLOW) Tested fix: `node --max-http-header-size=65536 app.js`
+- got 16.3.2: number of response headers: 1,000 headers. Past that: No error. Headers were dropped.
+- got 16.3.2: redirects followed: 10 redirects. Past that: Redirected 10 times. Aborting. Setting: maxRedirects (10). Tested fix: `got(url, { maxRedirects: 50 })`
+- got 16.3.2: no limit found for "wait for a response", tested up to 400 seconds. Setting: timeout (none).
+
+## node-fetch (npm)
+
+Setup: No options.
+
+- node-fetch (npm) 3.3.2: largest response header: 16,361 characters (about 16 KB). Past that: request to http://localhost/… failed, reason: Parse Error: Header overflow (HPE_HEADER_OVERFLOW) Tested fix: `node --max-http-header-size=65536 app.js`
+- node-fetch (npm) 3.3.2: number of response headers: 1,000 headers. Past that: No error. Headers were dropped.
+- node-fetch (npm) 3.3.2: redirects followed: 20 redirects. Past that: maximum redirect reached at: http://localhost/… Setting: follow (20). Tested fix: `fetch(url, { follow: 50 })`
+- node-fetch (npm) 3.3.2: no limit found for "wait for a response", tested up to 400 seconds.
+
+## superagent
+
+Setup: No options.
+
+- superagent 10.4.2: largest response header: 16,361 characters (about 16 KB). Past that: Parse Error: Header overflow (HPE_HEADER_OVERFLOW) Tested fix: `node --max-http-header-size=65536 app.js`
+- superagent 10.4.2: number of response headers: 1,000 headers. Past that: No error. Headers were dropped.
+- superagent 10.4.2: redirects followed: 5 redirects. Past that: Found. Setting: .redirects() (5). Tested fix: `superagent.get(url).redirects(50)`
+- superagent 10.4.2: no limit found for "wait for a response", tested up to 400 seconds.
+
+## requests
+
+Setup: requests.get(url).
+
+- requests 2.34.2: largest response header: 65,527 characters (about 64 KB). Past that: ConnectionError: ('Connection aborted.', LineTooLong('got more than 65536 bytes when reading header line'))
+- requests 2.34.2: number of response headers: 99 headers. Past that: ConnectionError: ('Connection aborted.', HTTPException('got more than 100 headers'))
+- requests 2.34.2: redirects followed: 30 redirects. Past that: TooManyRedirects: Exceeded 30 redirects. Setting: Session.max_redirects (30). Tested fix: `session = requests.Session() session.max_redirects = 100`
+- requests 2.34.2: no limit found for "wait for a response", tested up to 400 seconds. Setting: timeout (none). Note: requests has no default timeout. Always pass one: requests.get(url, timeout=10).
+
+## httpx
+
+Setup: httpx.get(url, follow_redirects=True).
+
+- httpx 0.29.0: largest response header: 131,025 characters (about 128 KB). Past that: RemoteProtocolError: Receive buffer too long.
+- httpx 0.29.0: number of response headers: 10,935 headers. Past that: RemoteProtocolError: Receive buffer too long.
+- httpx 0.29.0: redirects followed: 20 redirects. Past that: TooManyRedirects: Exceeded maximum allowed redirects. Setting: max_redirects (20). Tested fix: `httpx.Client(follow_redirects=True, max_redirects=100)`
+- httpx 0.29.0: wait for a response: about 5 seconds. Past that: ReadTimeout: timed out. Setting: timeout (5 seconds).
+
+## urllib3
+
+Setup: urllib3.request('GET', url).
+
+- urllib3 2.8.1: largest response header: 65,527 characters (about 64 KB). Past that: MaxRetryError: HTTPConnectionPool(host='localhost'): Max retries exceeded with url: /… (Caused by ProtocolError('Connection aborted.', LineTooLong('got more than 65536 bytes when reading header line')))
+- urllib3 2.8.1: number of response headers: 99 headers. Past that: MaxRetryError: HTTPConnectionPool(host='localhost'): Max retries exceeded with url: /… (Caused by ProtocolError('Connection aborted.', HTTPException('got more than 100 headers')))
+- urllib3 2.8.1: redirects followed: 3 redirects. Past that: MaxRetryError: HTTPConnectionPool(host='localhost'): Max retries exceeded with url: http://localhost/… (Caused by ResponseError('too many redirects')) Setting: retries (3). Tested fix: `urllib3.request('GET', url, retries=urllib3.Retry(redirect=50, total=50))`
+- urllib3 2.8.1: wait for a response: about 3 seconds. Past that: MaxRetryError: HTTPConnectionPool(host='localhost'): Max retries exceeded with url: /… (Caused by ReadTimeoutError("HTTPConnectionPool(host='localhost'): Read timed out. (read timeout=3)")) Setting: timeout. Note: Seconds per try. It tries 4 times, so a plain call gives up after about 12 seconds.
+
+## aiohttp (client)
+
+Setup: A plain ClientSession.
+
+- aiohttp (client) 3.14.5: largest response header: 8,185 characters. Past that: ClientResponseError: 400, message="Got more than 8190 bytes when reading: b'aaa…...'.", url='http://localhost/…'. Tested fix: `aiohttp.ClientSession(max_field_size=65536, max_line_size=65536)`
+- aiohttp (client) 3.14.5: number of response headers: 128 headers. Past that: ClientResponseError: 400, message='Too many headers received', url='http://localhost/…'.
+- aiohttp (client) 3.14.5: redirects followed: 9 redirects. Past that: TooManyRedirects: 0, message='', url='http://localhost/…'. Setting: max_redirects (10). Tested fix: `session.get(url, max_redirects=50)`
+- aiohttp (client) 3.14.5: wait for a response: about 301 seconds. Past that: TimeoutError:. Setting: ClientTimeout(total=300).
+
+## http.Get in Go
+
+Setup: The default client.
+
+- http.Get in Go 1.27.5: largest response header: 10,485,713 characters (10 MB). Past that: Get "http://localhost/…": net/http: HTTP/1.x transport connection broken: net/http: server response headers exceeded 10485760 bytes; aborted.
+- http.Get in Go 1.27.5: no limit found for "number of response headers", tested up to 20,000 headers.
+- http.Get in Go 1.27.5: redirects followed: 9 redirects. Past that: Get "http://localhost/…": stopped after 10 redirects.
+- http.Get in Go 1.27.5: no limit found for "wait for a response", tested up to 400 seconds. Setting: Client.Timeout (none).
+
+## HttpClient in Java
+
+Setup: followRedirects(NORMAL), otherwise defaults.
+
+- HttpClient in Java 27.0.1.1: largest response header: 393,083 characters (about 383.9 KB). Past that: java.net.ProtocolException: Header size too big: 393217 > 393216.
+- HttpClient in Java 27.0.1.1: number of response headers: 9,856 headers. Past that: java.net.ProtocolException: Header size too big: 393217 > 393216.
+- HttpClient in Java 27.0.1.1: redirects followed: 4 redirects. Past that: No error. Stops and hands you the HTTP 302 redirect. Note: Instead of an error, you get the redirect itself as the answer. Check the status code.
+- HttpClient in Java 27.0.1.1: no limit found for "wait for a response", tested up to 400 seconds.
+
+## HttpURLConnection in Java
+
+Setup: Defaults.
+
+- HttpURLConnection in Java 27.0.1.1: largest response header: 393,083 characters (about 383.9 KB). Past that: java.net.ProtocolException: Header size too big: 393217 > 393216.
+- HttpURLConnection in Java 27.0.1.1: number of response headers: 9,856 headers. Past that: java.net.ProtocolException: Header size too big: 393217 > 393216.
+- HttpURLConnection in Java 27.0.1.1: redirects followed: 19 redirects. Past that: java.net.ProtocolException: Server redirected too many times (20)
+- HttpURLConnection in Java 27.0.1.1: no limit found for "wait for a response", tested up to 400 seconds.
+
+## file_get_contents in PHP
+
+Setup: php -n, so no php.ini.
+
+- file_get_contents in PHP 8.6.1: no limit found for "largest response header", tested up to 16,777,216 characters.
+- file_get_contents in PHP 8.6.1: no limit found for "number of response headers", tested up to 20,000 headers.
+- file_get_contents in PHP 8.6.1: redirects followed: 19 redirects. Past that: file_get_contents(): Failed to open stream: Redirection limit reached, aborting. Setting: max_redirects (20). Tested fix: `$context = stream_context_create(['http' => ['max_redirects' => 100]]); file_get_contents($url, false, $context);`
+- file_get_contents in PHP 8.6.1: wait for a response: about 60 seconds. Past that: file_get_contents(): Failed to open stream: HTTP request failed! Setting: default_socket_timeout (60).
+
+## Linux
+
+Setup: Plain system calls on an ext4 disk.
+
+- Linux (kernel 6.18.44): longest file name: 255 bytes. Past that: File name too long.
+- Linux (kernel 6.18.44): longest path: 4,095 bytes. Past that: File name too long.
+- Linux (kernel 6.18.44): symlinks in a row: 40 links. Past that: Too many levels of symbolic links.
+- Linux (kernel 6.18.44): one command line argument: 131,071 bytes (128 KB). Past that: Argument list too long.
+- Linux (kernel 6.18.44): all command line arguments: 2,078,413 bytes (about 2 MB). Past that: Argument list too long. Note: 2 MB in total, but every argument also costs 8 bytes for its pointer. A quarter of the stack limit (ulimit -s) decides, so it can differ.
+- Linux (kernel 6.18.44): unix socket path: 107 bytes. Past that: AF_UNIX path too long.
+- Linux (kernel 6.18.44): pipe buffer: 65,536 bytes (64 KB). Past that: the writer waits until someone reads. Note: This is why a program can hang when you start it, wait for it to finish, and only then read its output.
+- Linux (kernel 6.18.44): line typed or pasted into a terminal: 4,095 characters. Past that: No error. The program receives only 4095 characters. Note: Long tokens pasted into a prompt lose their end. Use a file or a pipe instead.
+- Linux (kernel 6.18.44): process and thread name: 15 characters. Past that: No error. The name was cut to 15 characters.
+- Linux (kernel 6.18.44): host name: 64 characters. Past that: hostname: name too long.
+- Linux (kernel 6.18.44): the #! line of a script: 255 characters. Past that: No error. The line was cut, so the program gets a shorter argument. Note: The rest of the line is cut off without an error. If the cut falls inside the interpreter's path, the script does not start.
+- Linux (kernel 6.18.44): user name: 32 characters. Past that: useradd: invalid user name 'aaa…': use --badname to ignore.
+
+## Bash
+
+Setup: bash -c 'exit N'.
+
+- Bash 5.2.21: exit code: 255. Past that: No error. exit 256 becomes exit code 0. Note: exit 256 becomes 0, which means success.
+
+## dash (sh on Debian and Ubuntu)
+
+Setup: sh -c 'exit N'.
+
+- dash (sh on Debian and Ubuntu) 0.5.12: exit code: 255. Past that: No error. exit 256 becomes exit code 0. Note: exit 256 becomes 0, which means success.
+
+## Zsh
+
+Setup: zsh -c 'exit N'.
+
+- Zsh 5.9: exit code: 255. Past that: No error. exit 256 becomes exit code 0. Note: exit 256 becomes 0, which means success.
+
+## mawk (awk on Debian and Ubuntu)
+
+Setup: No options.
+
+- mawk (awk on Debian and Ubuntu) 1.3.4.20240123: sprintf() result: 8,190 characters. Past that: mawk: program limit exceeded: sprintf buffer size=8192. Tested fix: `sudo apt install gawk # gawk has no such limit`
+
+## Git
+
+Setup: A new repository on ext4.
+
+- Git 2.56.1: longest branch name: 250 characters. Past that: fatal: cannot lock ref 'refs/heads/aaa…': Unable to create '…/repo2.56.1/.git/refs/heads/aaa….lock': File name too long.
+
+## OpenSSL
+
+Setup: openssl req -x509.
+
+- OpenSSL 3.0.13: certificate common name (CN): 64 characters. Past that: error:06800097:asn1 encoding routines:ASN1_mbstring_ncopy:string too long: maxsize=64. Note: Put long names in the subject alternative name (SAN) instead.
+
+## DNS names
+
+Setup: As checked by dig before it sends anything.
+
+- DNS names (dig 9.18.39): one part of a domain name: 63 characters. Past that: the name is not a legal name (label too long)
+- DNS names (dig 9.18.39): whole domain name: 253 characters. Past that: the name is not a legal name (ran out of space)
+
+## npm
+
+Setup: npm's own package name check.
+
+- npm 11.21.3: package name: 214 characters. Past that: npm refuses the name: name can no longer contain more than 214 characters.
+
+## OpenSSH server
+
+Setup: sshd with an empty config.
+
+- OpenSSH server 9.6p1: time allowed to log in: about 120 seconds. Past that: The connection is closed. Setting: LoginGraceTime (120).

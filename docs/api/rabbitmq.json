@@ -1,0 +1,218 @@
+{
+ "meta": {
+  "name": "Real Limits",
+  "about": "The limits software really has by default, found by running it until it breaks.",
+  "website": "https://navjotsingh-ca.github.io/real-limits",
+  "source": "https://github.com/NavjotSingh-ca/real-limits",
+  "license": "CC0-1.0 (data), MIT (code)",
+  "measured_on": "2026-12-21",
+  "limits": 692,
+  "measurements": 912,
+  "programs": 101,
+  "how_to_read": "max is the largest value that worked in the version named. The next larger whole value failed; what_happens says how. max null means nothing failed up to tested_to. silent true means there was no error, so data is lost or changed without warning. fix was tested: it made tested_with work."
+ },
+ "program": {
+  "id": "rabbitmq",
+  "name": "RabbitMQ",
+  "group": "broker",
+  "also_called": [
+   "amqp"
+  ],
+  "setup": "No config file, one node, classic queues.",
+  "url": "https://navjotsingh-ca.github.io/real-limits/rabbitmq/"
+ },
+ "limits": [
+  {
+   "id": "rabbitmq.message-size",
+   "program": "rabbitmq",
+   "program_name": "RabbitMQ",
+   "group": "broker",
+   "limit": "message-size",
+   "title": "Largest message",
+   "counts": "Bytes in one message.",
+   "unit": "bytes",
+   "version": "4.4.2",
+   "max": 16777216,
+   "silent": false,
+   "what_happens": "PRECONDITION_FAILED - message size 16777217 is larger than configured max size 16777216.",
+   "setting": "max_message_size",
+   "fix": {
+    "code": "max_message_size = 134217728  # rabbitmq.conf",
+    "language": "ini",
+    "tested_with": 52428800
+   },
+   "note": "Changed: 134,217,728 (128 MB) in version 3.12.1. Messages that worked before an upgrade can now fail.",
+   "changed_between_versions": true,
+   "results": [
+    {
+     "version": "4.4.2",
+     "source": "conda-forge",
+     "max": 16777216,
+     "past_it": {
+      "kind": "error",
+      "what_happens": "PRECONDITION_FAILED - message size 16777217 is larger than configured max size 16777216."
+     },
+     "measured_on": "2026-12-21"
+    },
+    {
+     "version": "3.12.1",
+     "source": "Ubuntu 24.04 package",
+     "max": 134217728,
+     "package": "3.12.1-1ubuntu1.7",
+     "past_it": {
+      "kind": "error",
+      "what_happens": "PRECONDITION_FAILED - message size 134217729 is larger than configured max size 134217728."
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "elsewhere": [
+    {
+     "who": "DevOps AI Toolkit",
+     "url": "https://devopsaitoolkit.com/blog/rabbitmq-error-message-size-exceeds-limit/",
+     "says": "128 MB \"in modern versions\"",
+     "verdict": "out of date"
+    },
+    {
+     "who": "CloudAMQP",
+     "url": "https://www.cloudamqp.com/blog/what-is-the-message-size-limit-in-rabbitmq/",
+     "says": "16 MB since 4.0, 128 MB before",
+     "verdict": "matches"
+    }
+   ],
+   "search_words": "message too large max payload size disconnect 1009 PRECONDITION_FAILED message size is larger than configured max size",
+   "url": "https://navjotsingh-ca.github.io/real-limits/rabbitmq/#message-size",
+   "summary": "RabbitMQ 4.4.2: largest message: 16,777,216 bytes (16 MB). Past that: PRECONDITION_FAILED - message size 16777217 is larger than configured max size 16777216."
+  },
+  {
+   "id": "rabbitmq.queue-name-length",
+   "program": "rabbitmq",
+   "program_name": "RabbitMQ",
+   "group": "broker",
+   "limit": "queue-name-length",
+   "title": "Longest queue name",
+   "counts": "Bytes.",
+   "unit": "bytes",
+   "version": "4.4.2",
+   "max": 255,
+   "silent": false,
+   "what_happens": "It cannot be sent, because AMQP keeps the length in one byte. The client library raises an error.",
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "4.4.2",
+     "source": "conda-forge",
+     "max": 255,
+     "past_it": {
+      "kind": "error",
+      "what_happens": "It cannot be sent, because AMQP keeps the length in one byte. The client library raises an error."
+     },
+     "measured_on": "2026-12-21"
+    },
+    {
+     "version": "3.12.1",
+     "source": "Ubuntu 24.04 package",
+     "max": 255,
+     "package": "3.12.1-1ubuntu1.7",
+     "past_it": {
+      "kind": "error",
+      "what_happens": "It cannot be sent, because AMQP keeps the length in one byte. The client library raises an error."
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "queue name too long 255",
+   "url": "https://navjotsingh-ca.github.io/real-limits/rabbitmq/#queue-name-length",
+   "summary": "RabbitMQ 4.4.2: longest queue name: 255 bytes. Past that: It cannot be sent, because AMQP keeps the length in one byte. The client library raises an error."
+  },
+  {
+   "id": "rabbitmq.max-priority",
+   "program": "rabbitmq",
+   "program_name": "RabbitMQ",
+   "group": "broker",
+   "limit": "max-priority",
+   "title": "Highest x-max-priority",
+   "counts": "The value of x-max-priority.",
+   "unit": "value",
+   "version": "4.4.2",
+   "max": 255,
+   "silent": false,
+   "what_happens": "PRECONDITION_FAILED - invalid arg 'x-max-priority' for queue: {max_value_exceeded,256}",
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "4.4.2",
+     "source": "conda-forge",
+     "max": 255,
+     "past_it": {
+      "kind": "error",
+      "what_happens": "PRECONDITION_FAILED - invalid arg 'x-max-priority' for queue: {max_value_exceeded,256}"
+     },
+     "measured_on": "2026-12-21"
+    },
+    {
+     "version": "3.12.1",
+     "source": "Ubuntu 24.04 package",
+     "max": 255,
+     "package": "3.12.1-1ubuntu1.7",
+     "past_it": {
+      "kind": "error",
+      "what_happens": "PRECONDITION_FAILED - invalid arg 'x-max-priority' for queue: {max_value_exceeded,256}"
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "priority queue max 255",
+   "url": "https://navjotsingh-ca.github.io/real-limits/rabbitmq/#max-priority",
+   "summary": "RabbitMQ 4.4.2: highest x-max-priority: 255. Past that: PRECONDITION_FAILED - invalid arg 'x-max-priority' for queue: {max_value_exceeded,256}"
+  },
+  {
+   "id": "rabbitmq.channels-per-connection",
+   "program": "rabbitmq",
+   "program_name": "RabbitMQ",
+   "group": "broker",
+   "limit": "channels-per-connection",
+   "title": "Channels per connection",
+   "counts": "Channels open at once on one connection.",
+   "unit": "channels",
+   "version": "4.4.2",
+   "max": 256,
+   "silent": false,
+   "what_happens": "NoFreeChannels: The connection has run out of free channels (host='localhost')",
+   "setting": "channel_max",
+   "fix": {
+    "code": "channel_max = 2047  # rabbitmq.conf",
+    "language": "ini",
+    "tested_with": 1000
+   },
+   "note": "Changed: 2,047 in version 3.12.1.",
+   "changed_between_versions": true,
+   "results": [
+    {
+     "version": "4.4.2",
+     "source": "conda-forge",
+     "max": 256,
+     "past_it": {
+      "kind": "error",
+      "what_happens": "NoFreeChannels: The connection has run out of free channels (host='localhost')"
+     },
+     "measured_on": "2026-12-21"
+    },
+    {
+     "version": "3.12.1",
+     "source": "Ubuntu 24.04 package",
+     "max": 2047,
+     "package": "3.12.1-1ubuntu1.7",
+     "past_it": {
+      "kind": "error",
+      "what_happens": "NoFreeChannels: The connection has run out of free channels (host='localhost')"
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "no free channels channel_max",
+   "url": "https://navjotsingh-ca.github.io/real-limits/rabbitmq/#channels-per-connection",
+   "summary": "RabbitMQ 4.4.2: channels per connection: 256 channels. Past that: NoFreeChannels: The connection has run out of free channels (host='localhost')"
+  }
+ ]
+}

@@ -1,0 +1,17 @@
+{
+  "name": "real-limits",
+  "version": "1.0.0",
+  "description": "The limits software really has by default, found by running it until it breaks. Command line tool, MCP server and data.",
+  "keywords": ["mcp", "mcp-server", "limits", "defaults", "nginx", "nodejs", "postgresql", "http-headers", "ai-agents", "debugging"],
+  "homepage": "https://navjotsingh-ca.github.io/real-limits/",
+  "repository": { "type": "git", "url": "git+https://github.com/NavjotSingh-ca/real-limits.git" },
+  "bugs": "https://github.com/NavjotSingh-ca/real-limits/issues",
+  "license": "MIT",
+  "author": "Navjot Singh (https://github.com/NavjotSingh-ca)",
+  "type": "module",
+  "bin": { "real-limits": "bin/real-limits.mjs" },
+  "exports": { ".": "./data/limits.json", "./limits.json": "./data/limits.json", "./package.json": "./package.json" },
+  "files": ["bin", "data/limits.json"],
+  "engines": { "node": ">=18" },
+  "scripts": { "build": "python3 site/build.py", "test": "node --test tests/*.test.mjs" }
+}

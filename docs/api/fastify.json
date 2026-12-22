@@ -1,0 +1,96 @@
+{
+ "meta": {
+  "name": "Real Limits",
+  "about": "The limits software really has by default, found by running it until it breaks.",
+  "website": "https://navjotsingh-ca.github.io/real-limits",
+  "source": "https://github.com/NavjotSingh-ca/real-limits",
+  "license": "CC0-1.0 (data), MIT (code)",
+  "measured_on": "2026-12-21",
+  "limits": 692,
+  "measurements": 912,
+  "programs": 101,
+  "how_to_read": "max is the largest value that worked in the version named. The next larger whole value failed; what_happens says how. max null means nothing failed up to tested_to. silent true means there was no error, so data is lost or changed without warning. fix was tested: it made tested_with work."
+ },
+ "program": {
+  "id": "fastify",
+  "name": "Fastify",
+  "group": "framework",
+  "also_called": [],
+  "setup": "fastify() with no options.",
+  "url": "https://navjotsingh-ca.github.io/real-limits/fastify/"
+ },
+ "limits": [
+  {
+   "id": "fastify.json-body-size",
+   "program": "fastify",
+   "program_name": "Fastify",
+   "group": "framework",
+   "limit": "json-body-size",
+   "title": "Largest JSON body",
+   "counts": "Bytes in the whole JSON body.",
+   "unit": "bytes",
+   "version": "5.12.10",
+   "max": 1048576,
+   "silent": false,
+   "what_happens": "HTTP 413 {\"statusCode\":413,\"code\":\"FST_ERR_CTP_BODY_TOO_LARGE\",\"error\":\"Payload Too Large\",\"message\":\"Request body is too large\"}.",
+   "setting": "bodyLimit (1048576)",
+   "fix": {
+    "code": "const app = fastify({ bodyLimit: 10 * 1024 * 1024 });",
+    "language": "js",
+    "tested_with": 5242880
+   },
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "5.12.10",
+     "source": "npm",
+     "max": 1048576,
+     "past_it": {
+      "kind": "error",
+      "what_happens": "HTTP 413 {\"statusCode\":413,\"code\":\"FST_ERR_CTP_BODY_TOO_LARGE\",\"error\":\"Payload Too Large\",\"message\":\"Request body is too large\"}."
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "payload too large 413 request entity too large json limit FST_ERR_CTP_BODY_TOO_LARGE",
+   "url": "https://navjotsingh-ca.github.io/real-limits/fastify/#json-body-size",
+   "summary": "Fastify 5.12.10: largest JSON body: 1,048,576 bytes (1 MB). Past that: HTTP 413 {\"statusCode\":413,\"code\":\"FST_ERR_CTP_BODY_TOO_LARGE\",\"error\":\"Payload Too Large\",\"message\":\"Request body is too large\"}."
+  },
+  {
+   "id": "fastify.route-parameter-length",
+   "program": "fastify",
+   "program_name": "Fastify",
+   "group": "framework",
+   "limit": "route-parameter-length",
+   "title": "Longest route parameter",
+   "counts": "Characters in one :parameter of a route.",
+   "unit": "characters",
+   "version": "5.12.10",
+   "max": 100,
+   "silent": false,
+   "what_happens": "HTTP 414 {\"error\":\"Bad Request\",\"code\":\"FST_ERR_MAX_PARAM_LENGTH\",\"message\":\"'/item/aaa…",
+   "setting": "routerOptions.maxParamLength (100)",
+   "fix": {
+    "code": "const app = fastify({ routerOptions: { maxParamLength: 500 } });",
+    "language": "js",
+    "tested_with": 400
+   },
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "5.12.10",
+     "source": "npm",
+     "max": 100,
+     "past_it": {
+      "kind": "error",
+      "what_happens": "HTTP 414 {\"error\":\"Bad Request\",\"code\":\"FST_ERR_MAX_PARAM_LENGTH\",\"message\":\"'/item/aaa…"
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "route not found 404 414 long id uuid token in path",
+   "url": "https://navjotsingh-ca.github.io/real-limits/fastify/#route-parameter-length",
+   "summary": "Fastify 5.12.10: longest route parameter: 100 characters. Past that: HTTP 414 {\"error\":\"Bad Request\",\"code\":\"FST_ERR_MAX_PARAM_LENGTH\",\"message\":\"'/item/aaa…"
+  }
+ ]
+}

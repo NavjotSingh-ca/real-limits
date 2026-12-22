@@ -1,0 +1,150 @@
+{
+ "meta": {
+  "name": "Real Limits",
+  "about": "The limits software really has by default, found by running it until it breaks.",
+  "website": "https://navjotsingh-ca.github.io/real-limits",
+  "source": "https://github.com/NavjotSingh-ca/real-limits",
+  "license": "CC0-1.0 (data), MIT (code)",
+  "measured_on": "2026-12-21",
+  "limits": 692,
+  "measurements": 912,
+  "programs": 101,
+  "how_to_read": "max is the largest value that worked in the version named. The next larger whole value failed; what_happens says how. max null means nothing failed up to tested_to. silent true means there was no error, so data is lost or changed without warning. fix was tested: it made tested_with work."
+ },
+ "program": {
+  "id": "bun-fetch",
+  "name": "fetch() in Bun",
+  "group": "client",
+  "also_called": [
+   "bun",
+   "fetch"
+  ],
+  "setup": "No options.",
+  "url": "https://navjotsingh-ca.github.io/real-limits/bun-fetch/"
+ },
+ "limits": [
+  {
+   "id": "bun-fetch.response-header-size",
+   "program": "bun-fetch",
+   "program_name": "fetch() in Bun",
+   "group": "client",
+   "limit": "response-header-size",
+   "title": "Largest response header",
+   "counts": "Characters in one header of the answer.",
+   "unit": "characters",
+   "version": "1.4.5",
+   "max": 1244515,
+   "silent": false,
+   "what_happens": "ResponseHeadersTooLarge fetching \"http://localhost/…\". For more information, pass `verbose: true` in the second argument to fetch() (ResponseHeadersTooLarge)",
+   "note": "Measured twice: 1,244,515 and 1,271,649. The lower one is shown.",
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "1.4.5",
+     "source": "conda-forge",
+     "max": 1244515,
+     "past_it": {
+      "kind": "error",
+      "what_happens": "ResponseHeadersTooLarge fetching \"http://localhost/…\". For more information, pass `verbose: true` in the second argument to fetch() (ResponseHeadersTooLarge)"
+     },
+     "other_run": 1271649,
+     "edge_moves": true,
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "upstream sent too big header 502 bad gateway set-cookie large response header overflow",
+   "url": "https://navjotsingh-ca.github.io/real-limits/bun-fetch/#response-header-size",
+   "summary": "fetch() in Bun 1.4.5: largest response header: 1,244,515 characters (about 1.2 MB). Past that: ResponseHeadersTooLarge fetching \"http://localhost/…\". For more information, pass `verbose: true` in the second argument to fetch() (ResponseHeadersTooLarge)"
+  },
+  {
+   "id": "bun-fetch.response-header-count",
+   "program": "bun-fetch",
+   "program_name": "fetch() in Bun",
+   "group": "client",
+   "limit": "response-header-count",
+   "title": "Number of response headers",
+   "counts": "Header lines in one answer.",
+   "unit": "headers",
+   "version": "1.4.5",
+   "max": 256,
+   "silent": false,
+   "what_happens": "Malformed_HTTP_Response fetching \"http://localhost/…\". For more information, pass `verbose: true` in the second argument to fetch() (Malformed_HTTP_Response)",
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "1.4.5",
+     "source": "conda-forge",
+     "max": 256,
+     "past_it": {
+      "kind": "error",
+      "what_happens": "Malformed_HTTP_Response fetching \"http://localhost/…\". For more information, pass `verbose: true` in the second argument to fetch() (Malformed_HTTP_Response)"
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "too many response headers",
+   "url": "https://navjotsingh-ca.github.io/real-limits/bun-fetch/#response-header-count",
+   "summary": "fetch() in Bun 1.4.5: number of response headers: 256 headers. Past that: Malformed_HTTP_Response fetching \"http://localhost/…\". For more information, pass `verbose: true` in the second argument to fetch() (Malformed_HTTP_Response)"
+  },
+  {
+   "id": "bun-fetch.redirects",
+   "program": "bun-fetch",
+   "program_name": "fetch() in Bun",
+   "group": "client",
+   "limit": "redirects",
+   "title": "Redirects followed",
+   "counts": "Redirects in a row that still end in a normal answer.",
+   "unit": "redirects",
+   "version": "1.4.5",
+   "max": 126,
+   "silent": false,
+   "what_happens": "TooManyRedirects: The response redirected too many times. For more information, pass `verbose: true` in the second argument to fetch() (TooManyRedirects)",
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "1.4.5",
+     "source": "conda-forge",
+     "max": 126,
+     "past_it": {
+      "kind": "error",
+      "what_happens": "TooManyRedirects: The response redirected too many times. For more information, pass `verbose: true` in the second argument to fetch() (TooManyRedirects)"
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "too many redirects max redirects",
+   "url": "https://navjotsingh-ca.github.io/real-limits/bun-fetch/#redirects",
+   "summary": "fetch() in Bun 1.4.5: redirects followed: 126 redirects. Past that: TooManyRedirects: The response redirected too many times. For more information, pass `verbose: true` in the second argument to fetch() (TooManyRedirects)"
+  },
+  {
+   "id": "bun-fetch.wait-for-response",
+   "program": "bun-fetch",
+   "program_name": "fetch() in Bun",
+   "group": "client",
+   "limit": "wait-for-response",
+   "title": "Wait for a response",
+   "counts": "Seconds the client waits for a server that accepted the request but has not answered.",
+   "unit": "seconds",
+   "version": "1.4.5",
+   "max": 360,
+   "silent": false,
+   "what_happens": "The operation timed out. (23)",
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "1.4.5",
+     "source": "conda-forge",
+     "max": 360,
+     "past_it": {
+      "kind": "timeout",
+      "what_happens": "The operation timed out. (23)"
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "default timeout request hangs forever",
+   "url": "https://navjotsingh-ca.github.io/real-limits/bun-fetch/#wait-for-response",
+   "summary": "fetch() in Bun 1.4.5: wait for a response: about 360 seconds. Past that: The operation timed out. (23)"
+  }
+ ]
+}

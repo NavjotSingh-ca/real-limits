@@ -1,0 +1,190 @@
+{
+ "meta": {
+  "name": "Real Limits",
+  "about": "The limits software really has by default, found by running it until it breaks.",
+  "website": "https://navjotsingh-ca.github.io/real-limits",
+  "source": "https://github.com/NavjotSingh-ca/real-limits",
+  "license": "CC0-1.0 (data), MIT (code)",
+  "measured_on": "2026-12-21",
+  "limits": 692,
+  "measurements": 912,
+  "programs": 101,
+  "how_to_read": "max is the largest value that worked in the version named. The next larger whole value failed; what_happens says how. max null means nothing failed up to tested_to. silent true means there was no error, so data is lost or changed without warning. fix was tested: it made tested_with work."
+ },
+ "program": {
+  "id": "mosquitto",
+  "name": "Mosquitto (MQTT)",
+  "group": "broker",
+  "also_called": [
+   "mqtt"
+  ],
+  "setup": "Only a listener and anonymous access set.",
+  "url": "https://navjotsingh-ca.github.io/real-limits/mosquitto/"
+ },
+ "limits": [
+  {
+   "id": "mosquitto.message-size",
+   "program": "mosquitto",
+   "program_name": "Mosquitto (MQTT)",
+   "group": "broker",
+   "limit": "message-size",
+   "title": "Largest message",
+   "counts": "Bytes in one message.",
+   "unit": "bytes",
+   "version": "2.0.20",
+   "max": 268435450,
+   "silent": false,
+   "what_happens": "It cannot be sent, because an MQTT packet can be 256 MB at most. The client library raises an error.",
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "2.0.20",
+     "source": "conda-forge",
+     "max": 268435450,
+     "past_it": {
+      "kind": "error",
+      "what_happens": "It cannot be sent, because an MQTT packet can be 256 MB at most. The client library raises an error."
+     },
+     "measured_on": "2026-12-21"
+    },
+    {
+     "version": "2.0.18",
+     "source": "Ubuntu 24.04 package",
+     "max": 268435450,
+     "package": "2.0.18-1build3",
+     "past_it": {
+      "kind": "error",
+      "what_happens": "It cannot be sent, because an MQTT packet can be 256 MB at most. The client library raises an error."
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "message too large max payload size disconnect 1009",
+   "url": "https://navjotsingh-ca.github.io/real-limits/mosquitto/#message-size",
+   "summary": "Mosquitto (MQTT) 2.0.20: largest message: 268,435,450 bytes (256 MB). Past that: It cannot be sent, because an MQTT packet can be 256 MB at most. The client library raises an error."
+  },
+  {
+   "id": "mosquitto.topic-length",
+   "program": "mosquitto",
+   "program_name": "Mosquitto (MQTT)",
+   "group": "broker",
+   "limit": "topic-length",
+   "title": "Longest topic",
+   "counts": "Bytes. This one belongs to the MQTT protocol.",
+   "unit": "bytes",
+   "version": "2.0.20",
+   "max": 65535,
+   "silent": false,
+   "what_happens": "It cannot be sent, because MQTT keeps the length in two bytes. The client library raises an error.",
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "2.0.20",
+     "source": "conda-forge",
+     "max": 65535,
+     "past_it": {
+      "kind": "error",
+      "what_happens": "It cannot be sent, because MQTT keeps the length in two bytes. The client library raises an error."
+     },
+     "measured_on": "2026-12-21"
+    },
+    {
+     "version": "2.0.18",
+     "source": "Ubuntu 24.04 package",
+     "max": 65535,
+     "package": "2.0.18-1build3",
+     "past_it": {
+      "kind": "error",
+      "what_happens": "It cannot be sent, because MQTT keeps the length in two bytes. The client library raises an error."
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "mqtt topic too long 65535",
+   "url": "https://navjotsingh-ca.github.io/real-limits/mosquitto/#topic-length",
+   "summary": "Mosquitto (MQTT) 2.0.20: longest topic: 65,535 bytes (64 KB). Past that: It cannot be sent, because MQTT keeps the length in two bytes. The client library raises an error."
+  },
+  {
+   "id": "mosquitto.topic-levels",
+   "program": "mosquitto",
+   "program_name": "Mosquitto (MQTT)",
+   "group": "broker",
+   "limit": "topic-levels",
+   "title": "Levels in a topic",
+   "counts": "Parts separated by /.",
+   "unit": "levels",
+   "version": "2.0.20",
+   "max": 201,
+   "silent": false,
+   "what_happens": "the broker closes the connection.",
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "2.0.20",
+     "source": "conda-forge",
+     "max": 201,
+     "past_it": {
+      "kind": "disconnect",
+      "what_happens": "the broker closes the connection."
+     },
+     "measured_on": "2026-12-21"
+    },
+    {
+     "version": "2.0.18",
+     "source": "Ubuntu 24.04 package",
+     "max": 201,
+     "package": "2.0.18-1build3",
+     "past_it": {
+      "kind": "disconnect",
+      "what_happens": "the broker closes the connection."
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "mqtt topic levels disconnect",
+   "url": "https://navjotsingh-ca.github.io/real-limits/mosquitto/#topic-levels",
+   "summary": "Mosquitto (MQTT) 2.0.20: levels in a topic: 201 levels. Past that: the broker closes the connection."
+  },
+  {
+   "id": "mosquitto.client-id-length",
+   "program": "mosquitto",
+   "program_name": "Mosquitto (MQTT)",
+   "group": "broker",
+   "limit": "client-id-length",
+   "title": "Longest client ID",
+   "counts": "Bytes. This one belongs to the MQTT protocol.",
+   "unit": "bytes",
+   "version": "2.0.20",
+   "max": 65535,
+   "silent": false,
+   "what_happens": "It cannot be sent, because MQTT keeps the length in two bytes. The client library raises an error.",
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "2.0.20",
+     "source": "conda-forge",
+     "max": 65535,
+     "past_it": {
+      "kind": "error",
+      "what_happens": "It cannot be sent, because MQTT keeps the length in two bytes. The client library raises an error."
+     },
+     "measured_on": "2026-12-21"
+    },
+    {
+     "version": "2.0.18",
+     "source": "Ubuntu 24.04 package",
+     "max": 65535,
+     "package": "2.0.18-1build3",
+     "past_it": {
+      "kind": "error",
+      "what_happens": "It cannot be sent, because MQTT keeps the length in two bytes. The client library raises an error."
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "mqtt client id length",
+   "url": "https://navjotsingh-ca.github.io/real-limits/mosquitto/#client-id-length",
+   "summary": "Mosquitto (MQTT) 2.0.20: longest client ID: 65,535 bytes (64 KB). Past that: It cannot be sent, because MQTT keeps the length in two bytes. The client library raises an error."
+  }
+ ]
+}

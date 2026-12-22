@@ -1,0 +1,113 @@
+{
+ "meta": {
+  "name": "Real Limits",
+  "about": "The limits software really has by default, found by running it until it breaks.",
+  "website": "https://navjotsingh-ca.github.io/real-limits",
+  "source": "https://github.com/NavjotSingh-ca/real-limits",
+  "license": "CC0-1.0 (data), MIT (code)",
+  "measured_on": "2026-12-21",
+  "limits": 692,
+  "measurements": 912,
+  "programs": 101,
+  "how_to_read": "max is the largest value that worked in the version named. The next larger whole value failed; what_happens says how. max null means nothing failed up to tested_to. silent true means there was no error, so data is lost or changed without warning. fix was tested: it made tested_with work."
+ },
+ "program": {
+  "id": "nats",
+  "name": "NATS",
+  "group": "broker",
+  "also_called": [],
+  "setup": "No config file.",
+  "url": "https://navjotsingh-ca.github.io/real-limits/nats/"
+ },
+ "limits": [
+  {
+   "id": "nats.message-size",
+   "program": "nats",
+   "program_name": "NATS",
+   "group": "broker",
+   "limit": "message-size",
+   "title": "Largest message",
+   "counts": "Bytes in one message.",
+   "unit": "bytes",
+   "version": "2.15.4",
+   "max": 1048576,
+   "silent": false,
+   "what_happens": "-ERR 'Maximum Payload Violation'.",
+   "setting": "max_payload (1MB)",
+   "fix": {
+    "code": "max_payload: 8MB  # nats-server.conf",
+    "language": "conf",
+    "tested_with": 5242880
+   },
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "2.15.4",
+     "source": "conda-forge",
+     "max": 1048576,
+     "past_it": {
+      "kind": "error",
+      "what_happens": "-ERR 'Maximum Payload Violation'."
+     },
+     "measured_on": "2026-12-21"
+    },
+    {
+     "version": "2.10.7",
+     "source": "Ubuntu 24.04 package",
+     "max": 1048576,
+     "package": "2.10.7-1ubuntu0.3",
+     "past_it": {
+      "kind": "error",
+      "what_happens": "-ERR 'Maximum Payload Violation'."
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "message too large max payload size disconnect 1009 Maximum Payload Violation",
+   "url": "https://navjotsingh-ca.github.io/real-limits/nats/#message-size",
+   "summary": "NATS 2.15.4: largest message: 1,048,576 bytes (1 MB). Past that: -ERR 'Maximum Payload Violation'."
+  },
+  {
+   "id": "nats.subject-length",
+   "program": "nats",
+   "program_name": "NATS",
+   "group": "broker",
+   "limit": "subject-length",
+   "title": "Longest subject",
+   "counts": "Characters in a subject with no reply and a 1 digit size.",
+   "unit": "characters",
+   "version": "2.15.4",
+   "max": 4094,
+   "silent": false,
+   "what_happens": "-ERR 'maximum control line exceeded'.",
+   "setting": "max_control_line (4KB)",
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "2.15.4",
+     "source": "conda-forge",
+     "max": 4094,
+     "past_it": {
+      "kind": "error",
+      "what_happens": "-ERR 'maximum control line exceeded'."
+     },
+     "measured_on": "2026-12-21"
+    },
+    {
+     "version": "2.10.7",
+     "source": "Ubuntu 24.04 package",
+     "max": 4094,
+     "package": "2.10.7-1ubuntu0.3",
+     "past_it": {
+      "kind": "error",
+      "what_happens": "-ERR 'maximum control line exceeded'."
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "maximum control line exceeded",
+   "url": "https://navjotsingh-ca.github.io/real-limits/nats/#subject-length",
+   "summary": "NATS 2.15.4: longest subject: 4,094 characters. Past that: -ERR 'maximum control line exceeded'."
+  }
+ ]
+}

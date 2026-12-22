@@ -1,0 +1,151 @@
+{
+ "meta": {
+  "name": "Real Limits",
+  "about": "The limits software really has by default, found by running it until it breaks.",
+  "website": "https://navjotsingh-ca.github.io/real-limits",
+  "source": "https://github.com/NavjotSingh-ca/real-limits",
+  "license": "CC0-1.0 (data), MIT (code)",
+  "measured_on": "2026-12-21",
+  "limits": 692,
+  "measurements": 912,
+  "programs": 101,
+  "how_to_read": "max is the largest value that worked in the version named. The next larger whole value failed; what_happens says how. max null means nothing failed up to tested_to. silent true means there was no error, so data is lost or changed without warning. fix was tested: it made tested_with work."
+ },
+ "program": {
+  "id": "requests",
+  "name": "requests",
+  "group": "client",
+  "also_called": [
+   "python"
+  ],
+  "setup": "requests.get(url).",
+  "url": "https://navjotsingh-ca.github.io/real-limits/requests/"
+ },
+ "limits": [
+  {
+   "id": "requests.response-header-size",
+   "program": "requests",
+   "program_name": "requests",
+   "group": "client",
+   "limit": "response-header-size",
+   "title": "Largest response header",
+   "counts": "Characters in one header of the answer.",
+   "unit": "characters",
+   "version": "2.34.2",
+   "max": 65527,
+   "silent": false,
+   "what_happens": "ConnectionError: ('Connection aborted.', LineTooLong('got more than 65536 bytes when reading header line'))",
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "2.34.2",
+     "source": "PyPI",
+     "max": 65527,
+     "past_it": {
+      "kind": "error",
+      "what_happens": "ConnectionError: ('Connection aborted.', LineTooLong('got more than 65536 bytes when reading header line'))"
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "upstream sent too big header 502 bad gateway set-cookie large response header overflow",
+   "url": "https://navjotsingh-ca.github.io/real-limits/requests/#response-header-size",
+   "summary": "requests 2.34.2: largest response header: 65,527 characters (about 64 KB). Past that: ConnectionError: ('Connection aborted.', LineTooLong('got more than 65536 bytes when reading header line'))"
+  },
+  {
+   "id": "requests.response-header-count",
+   "program": "requests",
+   "program_name": "requests",
+   "group": "client",
+   "limit": "response-header-count",
+   "title": "Number of response headers",
+   "counts": "Header lines in one answer.",
+   "unit": "headers",
+   "version": "2.34.2",
+   "max": 99,
+   "silent": false,
+   "what_happens": "ConnectionError: ('Connection aborted.', HTTPException('got more than 100 headers'))",
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "2.34.2",
+     "source": "PyPI",
+     "max": 99,
+     "past_it": {
+      "kind": "error",
+      "what_happens": "ConnectionError: ('Connection aborted.', HTTPException('got more than 100 headers'))"
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "too many response headers",
+   "url": "https://navjotsingh-ca.github.io/real-limits/requests/#response-header-count",
+   "summary": "requests 2.34.2: number of response headers: 99 headers. Past that: ConnectionError: ('Connection aborted.', HTTPException('got more than 100 headers'))"
+  },
+  {
+   "id": "requests.redirects",
+   "program": "requests",
+   "program_name": "requests",
+   "group": "client",
+   "limit": "redirects",
+   "title": "Redirects followed",
+   "counts": "Redirects in a row that still end in a normal answer.",
+   "unit": "redirects",
+   "version": "2.34.2",
+   "max": 30,
+   "silent": false,
+   "what_happens": "TooManyRedirects: Exceeded 30 redirects.",
+   "setting": "Session.max_redirects (30)",
+   "fix": {
+    "code": "session = requests.Session()\nsession.max_redirects = 100",
+    "language": "python",
+    "tested_with": 80
+   },
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "2.34.2",
+     "source": "PyPI",
+     "max": 30,
+     "past_it": {
+      "kind": "error",
+      "what_happens": "TooManyRedirects: Exceeded 30 redirects."
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "too many redirects max redirects TooManyRedirects Exceeded 30 redirects",
+   "url": "https://navjotsingh-ca.github.io/real-limits/requests/#redirects",
+   "summary": "requests 2.34.2: redirects followed: 30 redirects. Past that: TooManyRedirects: Exceeded 30 redirects."
+  },
+  {
+   "id": "requests.wait-for-response",
+   "program": "requests",
+   "program_name": "requests",
+   "group": "client",
+   "limit": "wait-for-response",
+   "title": "Wait for a response",
+   "counts": "Seconds the client waits for a server that accepted the request but has not answered.",
+   "unit": "seconds",
+   "version": "2.34.2",
+   "max": null,
+   "silent": false,
+   "tested_to": 400,
+   "setting": "timeout (none)",
+   "note": "requests has no default timeout. Always pass one: requests.get(url, timeout=10).",
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "2.34.2",
+     "source": "PyPI",
+     "max": null,
+     "tested_to": 400,
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "default timeout request hangs forever",
+   "url": "https://navjotsingh-ca.github.io/real-limits/requests/#wait-for-response",
+   "summary": "requests 2.34.2: no limit found for \"wait for a response\", tested up to 400 seconds."
+  }
+ ]
+}

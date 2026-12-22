@@ -1,0 +1,62 @@
+{
+ "meta": {
+  "name": "Real Limits",
+  "about": "The limits software really has by default, found by running it until it breaks.",
+  "website": "https://navjotsingh-ca.github.io/real-limits",
+  "source": "https://github.com/NavjotSingh-ca/real-limits",
+  "license": "CC0-1.0 (data), MIT (code)",
+  "measured_on": "2026-12-21",
+  "limits": 692,
+  "measurements": 912,
+  "programs": 101,
+  "how_to_read": "max is the largest value that worked in the version named. The next larger whole value failed; what_happens says how. max null means nothing failed up to tested_to. silent true means there was no error, so data is lost or changed without warning. fix was tested: it made tested_with work."
+ },
+ "program": {
+  "id": "ws",
+  "name": "ws (WebSocket library)",
+  "group": "framework",
+  "also_called": [
+   "websocket"
+  ],
+  "setup": "WebSocketServer with no limits set.",
+  "url": "https://navjotsingh-ca.github.io/real-limits/ws/"
+ },
+ "limits": [
+  {
+   "id": "ws.message-size",
+   "program": "ws",
+   "program_name": "ws (WebSocket library)",
+   "group": "framework",
+   "limit": "message-size",
+   "title": "Largest message the server accepts",
+   "counts": "Bytes in one message.",
+   "unit": "bytes",
+   "version": "8.23.4",
+   "max": 104857600,
+   "silent": false,
+   "what_happens": "connection closed with code 1009.",
+   "setting": "maxPayload (100 MB)",
+   "fix": {
+    "code": "new WebSocketServer({ port: 8080, maxPayload: 500 * 1024 * 1024 })",
+    "language": "js",
+    "tested_with": 157286400
+   },
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "8.23.4",
+     "source": "npm",
+     "max": 104857600,
+     "past_it": {
+      "kind": "error",
+      "what_happens": "connection closed with code 1009."
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "ws maxpayload 1009 max payload size exceeded Max payload size exceeded WS_ERR_UNSUPPORTED_MESSAGE_LENGTH 1009",
+   "url": "https://navjotsingh-ca.github.io/real-limits/ws/#message-size",
+   "summary": "ws (WebSocket library) 8.23.4: largest message the server accepts: 104,857,600 bytes (100 MB). Past that: connection closed with code 1009."
+  }
+ ]
+}

@@ -1,0 +1,527 @@
+{
+ "meta": {
+  "name": "Real Limits",
+  "about": "The limits software really has by default, found by running it until it breaks.",
+  "website": "https://navjotsingh-ca.github.io/real-limits",
+  "source": "https://github.com/NavjotSingh-ca/real-limits",
+  "license": "CC0-1.0 (data), MIT (code)",
+  "measured_on": "2026-12-21",
+  "limits": 692,
+  "measurements": 912,
+  "programs": 101,
+  "how_to_read": "max is the largest value that worked in the version named. The next larger whole value failed; what_happens says how. max null means nothing failed up to tested_to. silent true means there was no error, so data is lost or changed without warning. fix was tested: it made tested_with work."
+ },
+ "program": {
+  "id": "nginx",
+  "name": "nginx",
+  "group": "web",
+  "also_called": [],
+  "setup": "Run as a reverse proxy in front of a small app, with no limits set in its configuration.",
+  "url": "https://navjotsingh-ca.github.io/real-limits/nginx/"
+ },
+ "limits": [
+  {
+   "id": "nginx.url-length",
+   "program": "nginx",
+   "program_name": "nginx",
+   "group": "web",
+   "limit": "url-length",
+   "title": "Longest URL",
+   "counts": "Characters after the host name: path and query together, in one GET request.",
+   "unit": "characters",
+   "version": "1.31.11",
+   "max": 8177,
+   "silent": false,
+   "what_happens": "HTTP 414 Request-URI Too Large.",
+   "setting": "large_client_header_buffers (4 8k)",
+   "fix": {
+    "code": "large_client_header_buffers 8 256k;",
+    "language": "nginx",
+    "tested_with": 60000
+   },
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "1.31.11",
+     "source": "conda-forge",
+     "max": 8177,
+     "past_it": {
+      "kind": "error",
+      "what_happens": "HTTP 414 Request-URI Too Large."
+     },
+     "measured_on": "2026-12-21"
+    },
+    {
+     "version": "1.24.0",
+     "source": "Ubuntu 24.04 package",
+     "max": 8177,
+     "package": "1.24.0-2ubuntu7.23",
+     "past_it": {
+      "kind": "error",
+      "what_happens": "HTTP 414 Request-URI Too Large."
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "elsewhere": [
+    {
+     "who": "URLEncodeDecode",
+     "url": "https://urlencodedecode.com/blog/url-length-limits-by-browser.html",
+     "says": "4,096 bytes",
+     "verdict": "too low"
+    }
+   ],
+   "search_words": "max url length uri too long 414 request line query string client sent too long uri while reading client request line",
+   "url": "https://navjotsingh-ca.github.io/real-limits/nginx/#url-length",
+   "summary": "nginx 1.31.11: longest URL: 8,177 characters. Past that: HTTP 414 Request-URI Too Large."
+  },
+  {
+   "id": "nginx.header-size",
+   "program": "nginx",
+   "program_name": "nginx",
+   "group": "web",
+   "limit": "header-size",
+   "title": "Largest single request header",
+   "counts": "Characters in one header's value (a cookie or token, for example). The whole request had only the usual few headers besides this.",
+   "unit": "characters",
+   "version": "1.31.11",
+   "max": 8182,
+   "silent": false,
+   "what_happens": "HTTP 400 Request Header Or Cookie Too Large.",
+   "setting": "large_client_header_buffers (4 8k)",
+   "fix": {
+    "code": "large_client_header_buffers 8 256k;",
+    "language": "nginx",
+    "tested_with": 60000
+   },
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "1.31.11",
+     "source": "conda-forge",
+     "max": 8182,
+     "past_it": {
+      "kind": "error",
+      "what_happens": "HTTP 400 Request Header Or Cookie Too Large."
+     },
+     "measured_on": "2026-12-21"
+    },
+    {
+     "version": "1.24.0",
+     "source": "Ubuntu 24.04 package",
+     "max": 8182,
+     "package": "1.24.0-2ubuntu7.23",
+     "past_it": {
+      "kind": "error",
+      "what_happens": "HTTP 400 Request Header Or Cookie Too Large."
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "max header size cookie too large 431 400 bad request authorization jwt token client sent too long header line while reading client request headers 494 #400",
+   "url": "https://navjotsingh-ca.github.io/real-limits/nginx/#header-size",
+   "summary": "nginx 1.31.11: largest single request header: 8,182 characters. Past that: HTTP 400 Request Header Or Cookie Too Large."
+  },
+  {
+   "id": "nginx.headers-total",
+   "program": "nginx",
+   "program_name": "nginx",
+   "group": "web",
+   "limit": "headers-total",
+   "title": "All request headers together",
+   "counts": "Bytes in all header lines, names and line endings included, sent as lines of up to 4,000 bytes.",
+   "unit": "bytes",
+   "version": "1.31.11",
+   "max": 32207,
+   "silent": false,
+   "what_happens": "HTTP 400 Request Header Or Cookie Too Large.",
+   "setting": "large_client_header_buffers (4 8k)",
+   "fix": {
+    "code": "large_client_header_buffers 8 256k;",
+    "language": "nginx",
+    "tested_with": 200000
+   },
+   "note": "Four buffers of 8 KB. Each header must fit in one buffer, so the total you reach depends on how well your headers fill them.",
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "1.31.11",
+     "source": "conda-forge",
+     "max": 32207,
+     "past_it": {
+      "kind": "error",
+      "what_happens": "HTTP 400 Request Header Or Cookie Too Large."
+     },
+     "measured_on": "2026-12-21"
+    },
+    {
+     "version": "1.24.0",
+     "source": "Ubuntu 24.04 package",
+     "max": 32207,
+     "package": "1.24.0-2ubuntu7.23",
+     "past_it": {
+      "kind": "error",
+      "what_happens": "HTTP 400 Request Header Or Cookie Too Large."
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "total header size limit 431 request header fields too large",
+   "url": "https://navjotsingh-ca.github.io/real-limits/nginx/#headers-total",
+   "summary": "nginx 1.31.11: all request headers together: 32,207 bytes (about 31.5 KB). Past that: HTTP 400 Request Header Or Cookie Too Large."
+  },
+  {
+   "id": "nginx.header-count",
+   "program": "nginx",
+   "program_name": "nginx",
+   "group": "web",
+   "limit": "header-count",
+   "title": "Number of request headers",
+   "counts": "Header lines in one request, Host included.",
+   "unit": "headers",
+   "version": "1.31.11",
+   "max": 1000,
+   "silent": false,
+   "what_happens": "HTTP 400 Request Header Or Cookie Too Large.",
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "1.31.11",
+     "source": "conda-forge",
+     "max": 1000,
+     "past_it": {
+      "kind": "error",
+      "what_happens": "HTTP 400 Request Header Or Cookie Too Large."
+     },
+     "measured_on": "2026-12-21"
+    },
+    {
+     "version": "1.24.0",
+     "source": "Ubuntu 24.04 package",
+     "max": 1000,
+     "package": "1.24.0-2ubuntu7.23",
+     "past_it": {
+      "kind": "error",
+      "what_happens": "HTTP 400 Request Header Or Cookie Too Large."
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "max number of headers too many headers",
+   "url": "https://navjotsingh-ca.github.io/real-limits/nginx/#header-count",
+   "summary": "nginx 1.31.11: number of request headers: 1,000 headers. Past that: HTTP 400 Request Header Or Cookie Too Large."
+  },
+  {
+   "id": "nginx.body-size",
+   "program": "nginx",
+   "program_name": "nginx",
+   "group": "web",
+   "limit": "body-size",
+   "title": "Largest request body",
+   "counts": "Bytes in one POST body.",
+   "unit": "bytes",
+   "version": "1.31.11",
+   "max": 1048576,
+   "silent": false,
+   "what_happens": "HTTP 413 Request Entity Too Large.",
+   "setting": "client_max_body_size (1m)",
+   "fix": {
+    "code": "client_max_body_size 100m;  # 0 means no limit",
+    "language": "nginx",
+    "tested_with": 52428800
+   },
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "1.31.11",
+     "source": "conda-forge",
+     "max": 1048576,
+     "past_it": {
+      "kind": "error",
+      "what_happens": "HTTP 413 Request Entity Too Large."
+     },
+     "measured_on": "2026-12-21"
+    },
+    {
+     "version": "1.24.0",
+     "source": "Ubuntu 24.04 package",
+     "max": 1048576,
+     "package": "1.24.0-2ubuntu7.23",
+     "past_it": {
+      "kind": "error",
+      "what_happens": "HTTP 413 Request Entity Too Large."
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "max upload size body too large 413 payload too large file upload client intended to send too large body",
+   "url": "https://navjotsingh-ca.github.io/real-limits/nginx/#body-size",
+   "summary": "nginx 1.31.11: largest request body: 1,048,576 bytes (1 MB). Past that: HTTP 413 Request Entity Too Large."
+  },
+  {
+   "id": "nginx.response-header-size",
+   "program": "nginx",
+   "program_name": "nginx",
+   "group": "web",
+   "limit": "response-header-size",
+   "title": "Largest response header",
+   "counts": "Characters in one header of the answer.",
+   "unit": "characters",
+   "version": "1.31.11",
+   "max": 4015,
+   "silent": true,
+   "what_happens": "HTTP 200, but the page arrived empty or damaged (0 bytes)",
+   "setting": "proxy_buffer_size (4k or 8k, one memory page)",
+   "fix": {
+    "code": "proxy_buffer_size 256k;\nproxy_buffers 8 256k;\nproxy_busy_buffers_size 512k;",
+    "language": "nginx",
+    "tested_with": 60000
+   },
+   "note": "At exactly one character over, nginx answers 200 OK but the page arrives empty. From the next character on it answers 502. The exact number depends on what other headers the app sends: all of them share one 4,096 byte buffer here. On systems with larger memory pages the default is 8k.",
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "1.31.11",
+     "source": "conda-forge",
+     "max": 4015,
+     "past_it": {
+      "kind": "silent",
+      "what_happens": "HTTP 200, but the page arrived empty or damaged (0 bytes)",
+      "further_on": "HTTP 502 Bad Gateway."
+     },
+     "measured_on": "2026-12-21"
+    },
+    {
+     "version": "1.24.0",
+     "source": "Ubuntu 24.04 package",
+     "max": 4015,
+     "package": "1.24.0-2ubuntu7.23",
+     "past_it": {
+      "kind": "silent",
+      "what_happens": "HTTP 200, but the page arrived empty or damaged (0 bytes)",
+      "further_on": "HTTP 502 Bad Gateway."
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "upstream sent too big header 502 bad gateway set-cookie large response header overflow upstream sent too big header while reading response header from upstream 502",
+   "url": "https://navjotsingh-ca.github.io/real-limits/nginx/#response-header-size",
+   "summary": "nginx 1.31.11: largest response header: 4,015 characters. Past that: HTTP 200, but the page arrived empty or damaged (0 bytes)"
+  },
+  {
+   "id": "nginx.response-header-count",
+   "program": "nginx",
+   "program_name": "nginx",
+   "group": "web",
+   "limit": "response-header-count",
+   "title": "Number of response headers",
+   "counts": "Header lines in one answer.",
+   "unit": "headers",
+   "version": "1.31.11",
+   "max": 377,
+   "silent": false,
+   "what_happens": "HTTP 502 Bad Gateway.",
+   "setting": "proxy_buffer_size (4k or 8k)",
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "1.31.11",
+     "source": "conda-forge",
+     "max": 377,
+     "past_it": {
+      "kind": "error",
+      "what_happens": "HTTP 502 Bad Gateway."
+     },
+     "measured_on": "2026-12-21"
+    },
+    {
+     "version": "1.24.0",
+     "source": "Ubuntu 24.04 package",
+     "max": 377,
+     "package": "1.24.0-2ubuntu7.23",
+     "past_it": {
+      "kind": "error",
+      "what_happens": "HTTP 502 Bad Gateway."
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "too many response headers",
+   "url": "https://navjotsingh-ca.github.io/real-limits/nginx/#response-header-count",
+   "summary": "nginx 1.31.11: number of response headers: 377 headers. Past that: HTTP 502 Bad Gateway."
+  },
+  {
+   "id": "nginx.keepalive-idle",
+   "program": "nginx",
+   "program_name": "nginx",
+   "group": "web",
+   "limit": "keepalive-idle",
+   "title": "Idle time before a connection is closed",
+   "counts": "Seconds an open connection may sit unused after a request.",
+   "unit": "seconds",
+   "version": "1.31.11",
+   "max": 75,
+   "silent": false,
+   "what_happens": "The connection is closed.",
+   "setting": "keepalive_timeout (75s)",
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "1.31.11",
+     "source": "conda-forge",
+     "max": 75,
+     "past_it": {
+      "kind": "disconnect",
+      "what_happens": "The connection is closed."
+     },
+     "measured_on": "2026-12-21"
+    },
+    {
+     "version": "1.24.0",
+     "source": "Ubuntu 24.04 package",
+     "max": 75,
+     "package": "1.24.0-2ubuntu7.23",
+     "past_it": {
+      "kind": "disconnect",
+      "what_happens": "The connection is closed."
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "keep-alive timeout idle connection reset 502 econnreset",
+   "url": "https://navjotsingh-ca.github.io/real-limits/nginx/#keepalive-idle",
+   "summary": "nginx 1.31.11: idle time before a connection is closed: about 75 seconds. Past that: The connection is closed."
+  },
+  {
+   "id": "nginx.slow-request-headers",
+   "program": "nginx",
+   "program_name": "nginx",
+   "group": "web",
+   "limit": "slow-request-headers",
+   "title": "Time allowed to finish sending headers",
+   "counts": "Seconds from connecting until the server gives up on headers that never finish.",
+   "unit": "seconds",
+   "version": "1.31.11",
+   "max": 60,
+   "silent": false,
+   "what_happens": "The connection is closed.",
+   "setting": "client_header_timeout (60s)",
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "1.31.11",
+     "source": "conda-forge",
+     "max": 60,
+     "past_it": {
+      "kind": "timeout",
+      "what_happens": "The connection is closed."
+     },
+     "measured_on": "2026-12-21"
+    },
+    {
+     "version": "1.24.0",
+     "source": "Ubuntu 24.04 package",
+     "max": 60,
+     "package": "1.24.0-2ubuntu7.23",
+     "past_it": {
+      "kind": "timeout",
+      "what_happens": "The connection is closed."
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "slowloris header timeout 408 request timeout",
+   "url": "https://navjotsingh-ca.github.io/real-limits/nginx/#slow-request-headers",
+   "summary": "nginx 1.31.11: time allowed to finish sending headers: about 60 seconds. Past that: The connection is closed."
+  },
+  {
+   "id": "nginx.requests-per-connection",
+   "program": "nginx",
+   "program_name": "nginx",
+   "group": "web",
+   "limit": "requests-per-connection",
+   "title": "Requests per connection",
+   "counts": "Requests one connection gets before the server closes it.",
+   "unit": "requests",
+   "version": "1.31.11",
+   "max": 1000,
+   "silent": false,
+   "what_happens": "The connection is closed after the answer.",
+   "setting": "keepalive_requests (1000)",
+   "fix": {
+    "code": "keepalive_requests 100000;",
+    "language": "nginx",
+    "tested_with": 3000
+   },
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "1.31.11",
+     "source": "conda-forge",
+     "max": 1000,
+     "past_it": {
+      "kind": "disconnect",
+      "what_happens": "The connection is closed after the answer."
+     },
+     "measured_on": "2026-12-21"
+    },
+    {
+     "version": "1.24.0",
+     "source": "Ubuntu 24.04 package",
+     "max": 1000,
+     "package": "1.24.0-2ubuntu7.23",
+     "past_it": {
+      "kind": "disconnect",
+      "what_happens": "The connection is closed after the answer."
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "keepalive_requests max keep alive requests",
+   "url": "https://navjotsingh-ca.github.io/real-limits/nginx/#requests-per-connection",
+   "summary": "nginx 1.31.11: requests per connection: 1,000 requests. Past that: The connection is closed after the answer."
+  },
+  {
+   "id": "nginx.app-response-wait",
+   "program": "nginx",
+   "program_name": "nginx",
+   "group": "web",
+   "limit": "app-response-wait",
+   "title": "Wait for a slow app",
+   "counts": "Seconds the proxy waits for the app behind it to start answering.",
+   "unit": "seconds",
+   "version": "1.31.11",
+   "max": 60,
+   "silent": false,
+   "what_happens": "HTTP 504.",
+   "setting": "proxy_read_timeout (60s)",
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "1.31.11",
+     "source": "conda-forge",
+     "max": 60,
+     "past_it": {
+      "kind": "timeout",
+      "what_happens": "HTTP 504."
+     },
+     "measured_on": "2026-12-21"
+    },
+    {
+     "version": "1.24.0",
+     "source": "Ubuntu 24.04 package",
+     "max": 60,
+     "package": "1.24.0-2ubuntu7.23",
+     "past_it": {
+      "kind": "timeout",
+      "what_happens": "HTTP 504."
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "504 gateway timeout proxy_read_timeout slow backend upstream timed out upstream timed out 110 connection timed out while reading response header from upstream",
+   "url": "https://navjotsingh-ca.github.io/real-limits/nginx/#app-response-wait",
+   "summary": "nginx 1.31.11: wait for a slow app: about 60 seconds. Past that: HTTP 504."
+  }
+ ]
+}

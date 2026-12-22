@@ -1,0 +1,19 @@
+name: Check
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with: { node-version: 24 }
+      - name: The website and data files match the results
+        run: python3 site/build.py && git diff --exit-code
+      - name: The data follows its schema
+        run: pipx run check-jsonschema --schemafile data/limits.schema.json data/limits.json
+      - run: npm test

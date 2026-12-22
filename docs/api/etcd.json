@@ -1,0 +1,118 @@
+{
+ "meta": {
+  "name": "Real Limits",
+  "about": "The limits software really has by default, found by running it until it breaks.",
+  "website": "https://navjotsingh-ca.github.io/real-limits",
+  "source": "https://github.com/NavjotSingh-ca/real-limits",
+  "license": "CC0-1.0 (data), MIT (code)",
+  "measured_on": "2026-12-21",
+  "limits": 692,
+  "measurements": 912,
+  "programs": 101,
+  "how_to_read": "max is the largest value that worked in the version named. The next larger whole value failed; what_happens says how. max null means nothing failed up to tested_to. silent true means there was no error, so data is lost or changed without warning. fix was tested: it made tested_with work."
+ },
+ "program": {
+  "id": "etcd",
+  "name": "etcd",
+  "group": "broker",
+  "also_called": [],
+  "setup": "One node, default flags.",
+  "url": "https://navjotsingh-ca.github.io/real-limits/etcd/"
+ },
+ "limits": [
+  {
+   "id": "etcd.value-size",
+   "program": "etcd",
+   "program_name": "etcd",
+   "group": "broker",
+   "limit": "value-size",
+   "title": "Largest value",
+   "counts": "Bytes in one value, with a 1 letter key.",
+   "unit": "bytes",
+   "version": "3.7.5",
+   "max": 1572840,
+   "silent": false,
+   "what_happens": "etcdserver: request is too large.",
+   "setting": "--max-request-bytes (1572864)",
+   "fix": {
+    "code": "etcd --max-request-bytes 10485760",
+    "language": "sh",
+    "tested_with": 5242880
+   },
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "3.7.5",
+     "source": "conda-forge",
+     "max": 1572840,
+     "past_it": {
+      "kind": "error",
+      "what_happens": "etcdserver: request is too large."
+     },
+     "measured_on": "2026-12-21"
+    },
+    {
+     "version": "3.4.30",
+     "source": "Ubuntu 24.04 package",
+     "max": 1572840,
+     "package": "3.4.30-1ubuntu0.24.04.3",
+     "past_it": {
+      "kind": "error",
+      "what_happens": "etcdserver: request is too large."
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "etcdserver: request is too large 1.5mb etcdserver request is too large trying to send message larger than max kubernetes configmap",
+   "url": "https://navjotsingh-ca.github.io/real-limits/etcd/#value-size",
+   "summary": "etcd 3.7.5: largest value: 1,572,840 bytes (about 1.5 MB). Past that: etcdserver: request is too large."
+  },
+  {
+   "id": "etcd.operations-per-transaction",
+   "program": "etcd",
+   "program_name": "etcd",
+   "group": "broker",
+   "limit": "operations-per-transaction",
+   "title": "Operations in a transaction",
+   "counts": "Puts in one transaction.",
+   "unit": "operations",
+   "version": "3.7.5",
+   "max": 128,
+   "silent": false,
+   "what_happens": "etcdserver: too many operations in txn request.",
+   "setting": "--max-txn-ops (128)",
+   "fix": {
+    "code": "etcd --max-txn-ops 1000",
+    "language": "sh",
+    "tested_with": 500
+   },
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "3.7.5",
+     "source": "conda-forge",
+     "max": 128,
+     "past_it": {
+      "kind": "error",
+      "what_happens": "etcdserver: too many operations in txn request."
+     },
+     "measured_on": "2026-12-21"
+    },
+    {
+     "version": "3.4.30",
+     "source": "Ubuntu 24.04 package",
+     "max": 128,
+     "package": "3.4.30-1ubuntu0.24.04.3",
+     "past_it": {
+      "kind": "error",
+      "what_happens": "etcdserver: too many operations in txn request."
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "too many operations in txn request",
+   "url": "https://navjotsingh-ca.github.io/real-limits/etcd/#operations-per-transaction",
+   "summary": "etcd 3.7.5: operations in a transaction: 128 operations. Past that: etcdserver: too many operations in txn request."
+  }
+ ]
+}

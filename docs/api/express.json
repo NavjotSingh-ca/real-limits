@@ -1,0 +1,205 @@
+{
+ "meta": {
+  "name": "Real Limits",
+  "about": "The limits software really has by default, found by running it until it breaks.",
+  "website": "https://navjotsingh-ca.github.io/real-limits",
+  "source": "https://github.com/NavjotSingh-ca/real-limits",
+  "license": "CC0-1.0 (data), MIT (code)",
+  "measured_on": "2026-12-21",
+  "limits": 692,
+  "measurements": 912,
+  "programs": 101,
+  "how_to_read": "max is the largest value that worked in the version named. The next larger whole value failed; what_happens says how. max null means nothing failed up to tested_to. silent true means there was no error, so data is lost or changed without warning. fix was tested: it made tested_with work."
+ },
+ "program": {
+  "id": "express",
+  "name": "Express",
+  "group": "framework",
+  "also_called": [],
+  "setup": "express.json(), express.urlencoded() and friends with no options.",
+  "url": "https://navjotsingh-ca.github.io/real-limits/express/"
+ },
+ "limits": [
+  {
+   "id": "express.json-body-size",
+   "program": "express",
+   "program_name": "Express",
+   "group": "framework",
+   "limit": "json-body-size",
+   "title": "Largest JSON body",
+   "counts": "Bytes in the whole JSON body.",
+   "unit": "bytes",
+   "version": "5.3.0",
+   "max": 102400,
+   "silent": false,
+   "what_happens": "HTTP 413 PayloadTooLargeError: request entity too large.",
+   "setting": "limit ('100kb')",
+   "fix": {
+    "code": "app.use(express.json({ limit: '10mb' }));",
+    "language": "js",
+    "tested_with": 5242880
+   },
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "5.3.0",
+     "source": "npm",
+     "max": 102400,
+     "past_it": {
+      "kind": "error",
+      "what_happens": "HTTP 413 PayloadTooLargeError: request entity too large."
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "payload too large 413 request entity too large json limit PayloadTooLargeError entity.too.large body-parser",
+   "url": "https://navjotsingh-ca.github.io/real-limits/express/#json-body-size",
+   "summary": "Express 5.3.0: largest JSON body: 102,400 bytes (100 KB). Past that: HTTP 413 PayloadTooLargeError: request entity too large."
+  },
+  {
+   "id": "express.urlencoded-body-size",
+   "program": "express",
+   "program_name": "Express",
+   "group": "framework",
+   "limit": "urlencoded-body-size",
+   "title": "Largest form body (urlencoded)",
+   "counts": "Bytes in the whole form body.",
+   "unit": "bytes",
+   "version": "5.3.0",
+   "max": 102400,
+   "silent": false,
+   "what_happens": "HTTP 413 PayloadTooLargeError: request entity too large.",
+   "setting": "limit ('100kb')",
+   "fix": {
+    "code": "app.use(express.urlencoded({ extended: false, limit: '10mb' }));",
+    "language": "js",
+    "tested_with": 5242880
+   },
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "5.3.0",
+     "source": "npm",
+     "max": 102400,
+     "past_it": {
+      "kind": "error",
+      "what_happens": "HTTP 413 PayloadTooLargeError: request entity too large."
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "form post too large 413 urlencoded limit",
+   "url": "https://navjotsingh-ca.github.io/real-limits/express/#urlencoded-body-size",
+   "summary": "Express 5.3.0: largest form body (urlencoded): 102,400 bytes (100 KB). Past that: HTTP 413 PayloadTooLargeError: request entity too large."
+  },
+  {
+   "id": "express.text-body-size",
+   "program": "express",
+   "program_name": "Express",
+   "group": "framework",
+   "limit": "text-body-size",
+   "title": "Largest text body",
+   "counts": "Bytes in the whole body.",
+   "unit": "bytes",
+   "version": "5.3.0",
+   "max": 102400,
+   "silent": false,
+   "what_happens": "HTTP 413 PayloadTooLargeError: request entity too large.",
+   "setting": "limit ('100kb')",
+   "fix": {
+    "code": "app.use(express.text({ limit: '10mb' }));",
+    "language": "js",
+    "tested_with": 5242880
+   },
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "5.3.0",
+     "source": "npm",
+     "max": 102400,
+     "past_it": {
+      "kind": "error",
+      "what_happens": "HTTP 413 PayloadTooLargeError: request entity too large."
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "payload too large text",
+   "url": "https://navjotsingh-ca.github.io/real-limits/express/#text-body-size",
+   "summary": "Express 5.3.0: largest text body: 102,400 bytes (100 KB). Past that: HTTP 413 PayloadTooLargeError: request entity too large."
+  },
+  {
+   "id": "express.raw-body-size",
+   "program": "express",
+   "program_name": "Express",
+   "group": "framework",
+   "limit": "raw-body-size",
+   "title": "Largest raw body",
+   "counts": "Bytes in the whole body.",
+   "unit": "bytes",
+   "version": "5.3.0",
+   "max": 102400,
+   "silent": false,
+   "what_happens": "HTTP 413 PayloadTooLargeError: request entity too large.",
+   "setting": "limit ('100kb')",
+   "fix": {
+    "code": "app.use(express.raw({ limit: '10mb' }));",
+    "language": "js",
+    "tested_with": 5242880
+   },
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "5.3.0",
+     "source": "npm",
+     "max": 102400,
+     "past_it": {
+      "kind": "error",
+      "what_happens": "HTTP 413 PayloadTooLargeError: request entity too large."
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "payload too large raw buffer webhook",
+   "url": "https://navjotsingh-ca.github.io/real-limits/express/#raw-body-size",
+   "summary": "Express 5.3.0: largest raw body: 102,400 bytes (100 KB). Past that: HTTP 413 PayloadTooLargeError: request entity too large."
+  },
+  {
+   "id": "express.urlencoded-fields",
+   "program": "express",
+   "program_name": "Express",
+   "group": "framework",
+   "limit": "urlencoded-fields",
+   "title": "Form fields",
+   "counts": "Fields in one urlencoded form.",
+   "unit": "fields",
+   "version": "5.3.0",
+   "max": 1000,
+   "silent": false,
+   "what_happens": "HTTP 413 PayloadTooLargeError: too many parameters.",
+   "setting": "parameterLimit (1000)",
+   "fix": {
+    "code": "app.use(express.urlencoded({ extended: false, parameterLimit: 10000 }));",
+    "language": "js",
+    "tested_with": 5000
+   },
+   "note": "This one also answers 413, even though the body is small.",
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "5.3.0",
+     "source": "npm",
+     "max": 1000,
+     "past_it": {
+      "kind": "error",
+      "what_happens": "HTTP 413 PayloadTooLargeError: too many parameters."
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "too many parameters parameterLimit too many parameters parameters.too.many",
+   "url": "https://navjotsingh-ca.github.io/real-limits/express/#urlencoded-fields",
+   "summary": "Express 5.3.0: form fields: 1,000 fields. Past that: HTTP 413 PayloadTooLargeError: too many parameters."
+  }
+ ]
+}

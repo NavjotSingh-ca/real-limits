@@ -1,0 +1,451 @@
+{
+ "meta": {
+  "name": "Real Limits",
+  "about": "The limits software really has by default, found by running it until it breaks.",
+  "website": "https://navjotsingh-ca.github.io/real-limits",
+  "source": "https://github.com/NavjotSingh-ca/real-limits",
+  "license": "CC0-1.0 (data), MIT (code)",
+  "measured_on": "2026-12-21",
+  "limits": 692,
+  "measurements": 912,
+  "programs": 101,
+  "how_to_read": "max is the largest value that worked in the version named. The next larger whole value failed; what_happens says how. max null means nothing failed up to tested_to. silent true means there was no error, so data is lost or changed without warning. fix was tested: it made tested_with work."
+ },
+ "program": {
+  "id": "php",
+  "name": "PHP",
+  "group": "framework",
+  "also_called": [],
+  "setup": "php -n, so PHP's own defaults with no php.ini. A php.ini from your system may differ.",
+  "url": "https://navjotsingh-ca.github.io/real-limits/php/"
+ },
+ "limits": [
+  {
+   "id": "php.form-fields",
+   "program": "php",
+   "program_name": "PHP",
+   "group": "framework",
+   "limit": "form-fields",
+   "title": "Form fields",
+   "counts": "Fields in one form.",
+   "unit": "fields",
+   "version": "8.6.1",
+   "max": 1001,
+   "silent": true,
+   "what_happens": "No error. Only 1001 of 1002 fields arrive.",
+   "setting": "max_input_vars (1000)",
+   "fix": {
+    "code": "max_input_vars = 10000  ; php.ini",
+    "language": "ini",
+    "tested_with": 5000
+   },
+   "note": "The setting is 1,000, but the check comes after adding a field, so 1,001 get in. The extra ones are missing from $_POST, with only a warning in the log.",
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "8.6.1",
+     "source": "conda-forge",
+     "max": 1001,
+     "past_it": {
+      "kind": "silent",
+      "what_happens": "No error. Only 1001 of 1002 fields arrive."
+     },
+     "measured_on": "2026-12-21"
+    },
+    {
+     "version": "8.3.6",
+     "source": "Ubuntu 24.04 package",
+     "max": 1001,
+     "package": "8.3.6-0ubuntu0.24.04.15",
+     "past_it": {
+      "kind": "silent",
+      "what_happens": "No error. Only 1001 of 1002 fields arrive."
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "too many form fields max_input_vars Input variables exceeded 1000 missing post fields",
+   "url": "https://navjotsingh-ca.github.io/real-limits/php/#form-fields",
+   "summary": "PHP 8.6.1: form fields: 1,001 fields. Past that: No error. Only 1001 of 1002 fields arrive."
+  },
+  {
+   "id": "php.upload-file-size",
+   "program": "php",
+   "program_name": "PHP",
+   "group": "framework",
+   "limit": "upload-file-size",
+   "title": "Largest uploaded file",
+   "counts": "Bytes in one uploaded file.",
+   "unit": "bytes",
+   "version": "8.6.1",
+   "max": 2097152,
+   "silent": true,
+   "what_happens": "No error. $_FILES has size 0 and error code 1.",
+   "setting": "upload_max_filesize (2M)",
+   "fix": {
+    "code": "upload_max_filesize = 32M  ; php.ini\npost_max_size = 64M  ; must be at least as big",
+    "language": "ini",
+    "tested_with": 20971520
+   },
+   "note": "$_FILES['f']['error'] is 1 and the size is 0. Nothing else tells you.",
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "8.6.1",
+     "source": "conda-forge",
+     "max": 2097152,
+     "past_it": {
+      "kind": "silent",
+      "what_happens": "No error. $_FILES has size 0 and error code 1."
+     },
+     "measured_on": "2026-12-21"
+    },
+    {
+     "version": "8.3.6",
+     "source": "Ubuntu 24.04 package",
+     "max": 2097152,
+     "package": "8.3.6-0ubuntu0.24.04.15",
+     "past_it": {
+      "kind": "silent",
+      "what_happens": "No error. $_FILES has size 0 and error code 1."
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "upload_max_filesize exceeds UPLOAD_ERR_INI_SIZE exceeds the upload_max_filesize directive in php.ini",
+   "url": "https://navjotsingh-ca.github.io/real-limits/php/#upload-file-size",
+   "summary": "PHP 8.6.1: largest uploaded file: 2,097,152 bytes (2 MB). Past that: No error. $_FILES has size 0 and error code 1."
+  },
+  {
+   "id": "php.post-body-size",
+   "program": "php",
+   "program_name": "PHP",
+   "group": "framework",
+   "limit": "post-body-size",
+   "title": "Largest POST body",
+   "counts": "Bytes in the whole form body.",
+   "unit": "bytes",
+   "version": "8.6.1",
+   "max": 8388608,
+   "silent": false,
+   "what_happens": "HTTP 413 Request Entity Too Large.",
+   "setting": "post_max_size (8M)",
+   "fix": {
+    "code": "post_max_size = 64M  ; php.ini",
+    "language": "ini",
+    "tested_with": 20971520
+   },
+   "note": "Changed: PHP 8.3 carries on with an empty $_POST. PHP 8.6's built-in server answers 413.",
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "8.6.1",
+     "source": "conda-forge",
+     "max": 8388608,
+     "past_it": {
+      "kind": "error",
+      "what_happens": "HTTP 413 Request Entity Too Large."
+     },
+     "measured_on": "2026-12-21"
+    },
+    {
+     "version": "8.3.6",
+     "source": "Ubuntu 24.04 package",
+     "max": 8388608,
+     "package": "8.3.6-0ubuntu0.24.04.15",
+     "past_it": {
+      "kind": "silent",
+      "what_happens": "No error. $_POST arrives empty."
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "post_max_size empty $_POST POST Content-Length exceeds the limit of 8388608 bytes",
+   "url": "https://navjotsingh-ca.github.io/real-limits/php/#post-body-size",
+   "summary": "PHP 8.6.1: largest POST body: 8,388,608 bytes (8 MB). Past that: HTTP 413 Request Entity Too Large."
+  },
+  {
+   "id": "php.files-per-request",
+   "program": "php",
+   "program_name": "PHP",
+   "group": "framework",
+   "limit": "files-per-request",
+   "title": "Files per upload",
+   "counts": "Files in one form.",
+   "unit": "files",
+   "version": "8.6.1",
+   "max": 20,
+   "silent": true,
+   "what_happens": "No error. Only 20 of 21 files arrive.",
+   "setting": "max_file_uploads (20)",
+   "fix": {
+    "code": "max_file_uploads = 200  ; php.ini",
+    "language": "ini",
+    "tested_with": 100
+   },
+   "note": "The extra files are missing from $_FILES. There is only a warning in the log.",
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "8.6.1",
+     "source": "conda-forge",
+     "max": 20,
+     "past_it": {
+      "kind": "silent",
+      "what_happens": "No error. Only 20 of 21 files arrive."
+     },
+     "measured_on": "2026-12-21"
+    },
+    {
+     "version": "8.3.6",
+     "source": "Ubuntu 24.04 package",
+     "max": 20,
+     "package": "8.3.6-0ubuntu0.24.04.15",
+     "past_it": {
+      "kind": "silent",
+      "what_happens": "No error. Only 20 of 21 files arrive."
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "max_file_uploads missing files Maximum number of allowable file uploads has been exceeded",
+   "url": "https://navjotsingh-ca.github.io/real-limits/php/#files-per-request",
+   "summary": "PHP 8.6.1: files per upload: 20 files. Past that: No error. Only 20 of 21 files arrive."
+  },
+  {
+   "id": "php.form-array-nesting",
+   "program": "php",
+   "program_name": "PHP",
+   "group": "framework",
+   "limit": "form-array-nesting",
+   "title": "Nesting of form arrays",
+   "counts": "Levels in a field name such as a[b][c].",
+   "unit": "levels",
+   "version": "8.6.1",
+   "max": 64,
+   "silent": true,
+   "what_happens": "No error. The field is dropped.",
+   "setting": "max_input_nesting_level (64)",
+   "fix": {
+    "code": "max_input_nesting_level = 200  ; php.ini",
+    "language": "ini",
+    "tested_with": 100
+   },
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "8.6.1",
+     "source": "conda-forge",
+     "max": 64,
+     "past_it": {
+      "kind": "silent",
+      "what_happens": "No error. The field is dropped."
+     },
+     "measured_on": "2026-12-21"
+    },
+    {
+     "version": "8.3.6",
+     "source": "Ubuntu 24.04 package",
+     "max": 64,
+     "package": "8.3.6-0ubuntu0.24.04.15",
+     "past_it": {
+      "kind": "silent",
+      "what_happens": "No error. The field is dropped."
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "max_input_nesting_level",
+   "url": "https://navjotsingh-ca.github.io/real-limits/php/#form-array-nesting",
+   "summary": "PHP 8.6.1: nesting of form arrays: 64 levels. Past that: No error. The field is dropped."
+  },
+  {
+   "id": "php.json-decode-depth",
+   "program": "php",
+   "program_name": "PHP",
+   "group": "framework",
+   "limit": "json-decode-depth",
+   "title": "json_decode() nesting",
+   "counts": "Arrays inside each other, with one number in the innermost.",
+   "unit": "levels",
+   "version": "8.6.1",
+   "max": 511,
+   "silent": true,
+   "what_happens": "No error. json_decode() returns null (Maximum stack depth exceeded near location 1:512)",
+   "setting": "the depth argument (512)",
+   "fix": {
+    "code": "json_decode($text, true, 5000);",
+    "language": "php",
+    "tested_with": 2000
+   },
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "8.6.1",
+     "source": "conda-forge",
+     "max": 511,
+     "past_it": {
+      "kind": "silent",
+      "what_happens": "No error. json_decode() returns null (Maximum stack depth exceeded near location 1:512)"
+     },
+     "measured_on": "2026-12-21"
+    },
+    {
+     "version": "8.3.6",
+     "source": "Ubuntu 24.04 package",
+     "max": 511,
+     "package": "8.3.6-0ubuntu0.24.04.15",
+     "past_it": {
+      "kind": "silent",
+      "what_happens": "No error. json_decode() returns null (Maximum stack depth exceeded)"
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "json_decode returns null maximum stack depth exceeded 512",
+   "url": "https://navjotsingh-ca.github.io/real-limits/php/#json-decode-depth",
+   "summary": "PHP 8.6.1: json_decode() nesting: 511 levels. Past that: No error. json_decode() returns null (Maximum stack depth exceeded near location 1:512)"
+  },
+  {
+   "id": "php.json-encode-depth",
+   "program": "php",
+   "program_name": "PHP",
+   "group": "framework",
+   "limit": "json-encode-depth",
+   "title": "json_encode() nesting",
+   "counts": "Arrays inside each other, with one number in the innermost.",
+   "unit": "levels",
+   "version": "8.6.1",
+   "max": 512,
+   "silent": true,
+   "what_happens": "No error. json_encode() returns false (Maximum stack depth exceeded)",
+   "setting": "the depth argument (512)",
+   "fix": {
+    "code": "json_encode($data, 0, 5000);",
+    "language": "php",
+    "tested_with": 2000
+   },
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "8.6.1",
+     "source": "conda-forge",
+     "max": 512,
+     "past_it": {
+      "kind": "silent",
+      "what_happens": "No error. json_encode() returns false (Maximum stack depth exceeded)"
+     },
+     "measured_on": "2026-12-21"
+    },
+    {
+     "version": "8.3.6",
+     "source": "Ubuntu 24.04 package",
+     "max": 512,
+     "package": "8.3.6-0ubuntu0.24.04.15",
+     "past_it": {
+      "kind": "silent",
+      "what_happens": "No error. json_encode() returns false (Maximum stack depth exceeded)"
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "json_encode returns false maximum stack depth exceeded",
+   "url": "https://navjotsingh-ca.github.io/real-limits/php/#json-encode-depth",
+   "summary": "PHP 8.6.1: json_encode() nesting: 512 levels. Past that: No error. json_encode() returns false (Maximum stack depth exceeded)"
+  },
+  {
+   "id": "php.memory-one-string-bytes",
+   "program": "php",
+   "program_name": "PHP",
+   "group": "framework",
+   "limit": "memory-one-string-bytes",
+   "title": "Largest string before memory runs out",
+   "counts": "Bytes in one string in an otherwise empty script.",
+   "unit": "bytes",
+   "version": "8.6.1",
+   "max": 132120544,
+   "silent": false,
+   "what_happens": "Fatal error: Allowed memory size of 134217728 bytes exhausted (tried to allocate 132124672 bytes) in …/rt/php8.6.1-memory-one-string-bytes.php on line 3.",
+   "setting": "memory_limit (128M)",
+   "fix": {
+    "code": "memory_limit = 512M  ; php.ini",
+    "language": "ini",
+    "tested_with": 314572800
+   },
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "8.6.1",
+     "source": "conda-forge",
+     "max": 132120544,
+     "past_it": {
+      "kind": "error",
+      "what_happens": "Fatal error: Allowed memory size of 134217728 bytes exhausted (tried to allocate 132124672 bytes) in …/rt/php8.6.1-memory-one-string-bytes.php on line 3."
+     },
+     "measured_on": "2026-12-21"
+    },
+    {
+     "version": "8.3.6",
+     "source": "Ubuntu 24.04 package",
+     "max": 132120544,
+     "package": "8.3.6-0ubuntu0.24.04.15",
+     "past_it": {
+      "kind": "error",
+      "what_happens": "Fatal error: Allowed memory size of 134217728 bytes exhausted (tried to allocate 132124672 bytes) in …/rt/php8.3.6-memory-one-string-bytes.php on line 3."
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "allowed memory size of 134217728 bytes exhausted",
+   "url": "https://navjotsingh-ca.github.io/real-limits/php/#memory-one-string-bytes",
+   "summary": "PHP 8.6.1: largest string before memory runs out: 132,120,544 bytes (126 MB). Past that: Fatal error: Allowed memory size of 134217728 bytes exhausted (tried to allocate 132124672 bytes) in …/rt/php8.6.1-memory-one-string-bytes.php on line 3."
+  },
+  {
+   "id": "php.password-hash-bytes",
+   "program": "php",
+   "program_name": "PHP",
+   "group": "framework",
+   "limit": "password-hash-bytes",
+   "title": "Password bytes that count (password_hash)",
+   "counts": "Bytes of the password that are actually checked with PASSWORD_BCRYPT.",
+   "unit": "bytes",
+   "version": "8.6.1",
+   "max": 72,
+   "silent": true,
+   "what_happens": "No error. The rest of the password is ignored, so a different password also logs in.",
+   "fix": {
+    "code": "password_hash(base64_encode(hash('sha256', $password, true)), PASSWORD_BCRYPT);  // and the same for password_verify()",
+    "language": "php",
+    "tested_with": 200
+   },
+   "note": "Two passwords that share their first 72 bytes both log in. This matters if you add a long pepper in front, or use long passphrases. Emoji and accented letters take 2 to 4 bytes each.",
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "8.6.1",
+     "source": "conda-forge",
+     "max": 72,
+     "past_it": {
+      "kind": "silent",
+      "what_happens": "No error. The rest of the password is ignored, so a different password also logs in."
+     },
+     "measured_on": "2026-12-21"
+    },
+    {
+     "version": "8.3.6",
+     "source": "Ubuntu 24.04 package",
+     "max": 72,
+     "package": "8.3.6-0ubuntu0.24.04.15",
+     "past_it": {
+      "kind": "silent",
+      "what_happens": "No error. The rest of the password is ignored, so a different password also logs in."
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "password_hash bcrypt 72 bytes truncation",
+   "url": "https://navjotsingh-ca.github.io/real-limits/php/#password-hash-bytes",
+   "summary": "PHP 8.6.1: password bytes that count (password_hash): 72 bytes. Past that: No error. The rest of the password is ignored, so a different password also logs in."
+  }
+ ]
+}

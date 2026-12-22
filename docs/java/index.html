@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Java (javac) limits: real default numbers, tested</title>
+<meta name="description" content="Java (javac) default limits found by testing. Array dimensions: 255 dimensions; Longest string literal: 65,534 bytes; Method parameters: 255 parameters; Items in an int array literal: 10,943 items">
+<link rel="canonical" href="https://navjotsingh-ca.github.io/real-limits/java/">
+<meta property="og:title" content="Java (javac) limits: real default numbers, tested">
+<meta property="og:description" content="Java (javac) default limits found by testing. Array dimensions: 255 dimensions; Longest string literal: 65,534 bytes; Method parameters: 255 parameters; Items in an int array literal: 10,943 items">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://navjotsingh-ca.github.io/real-limits/java/">
+<meta name="theme-color" content="#ffc800">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="preload" href="../overpass.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../style.css">
+<link rel="alternate" type="text/markdown" href="https://navjotsingh-ca.github.io/real-limits/java.md">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<header class="top small"><nav class="bar"><a href="../">Real Limits</a></nav><h1>Java (javac) limits</h1><p>Small generated classes compiled with javac. Tested version 27.0.1.1 on <time datetime="2026-12-21">21 December 2026</time>.</p></header><main id="main" class="program"><ul class="toc"><li><a href="#array-dimensions">Array dimensions</a> <span>255 dimensions</span></li><li><a href="#string-literal-bytes">Longest string literal</a> <span>65,534 bytes</span></li><li><a href="#method-parameters">Method parameters</a> <span>255 parameters</span></li><li><a href="#array-literal-ints">Items in an int array literal</a> <span>10,943 items</span></li><li><a href="#enum-constants">Enum constants</a> <span>4,103 constants</span></li><li><a href="#fields-per-class">Fields in a class</a> <span>65,521 fields</span></li></ul><article id="array-dimensions"><h2><a href="#array-dimensions">Array dimensions</a></h2>
+<div class="plate loud"><div class="ok"><strong>255</strong><span>dimensions</span></div><div class="over"><b>At 256</b><span>array type has too many dimensions.</span></div></div>
+<p>Pairs of [] in one type.</p>
+</article><article id="string-literal-bytes"><h2><a href="#string-literal-bytes">Longest string literal</a></h2>
+<div class="plate loud"><div class="ok"><strong>65,534</strong><span>bytes, 64 KB</span></div><div class="over"><b>At 65,535</b><span>constant string too long.</span></div></div>
+<p>Bytes in one constant.</p>
+</article><article id="method-parameters"><h2><a href="#method-parameters">Method parameters</a></h2>
+<div class="plate loud"><div class="ok"><strong>255</strong><span>parameters</span></div><div class="over"><b>At 256</b><span>too many parameters.</span></div></div>
+<p>int parameters of a static method.</p>
+</article><article id="array-literal-ints"><h2><a href="#array-literal-ints">Items in an int array literal</a></h2>
+<div class="plate loud"><div class="ok"><strong>10,943</strong><span>items</span></div><div class="over"><b>At 10,944</b><span>code too large.</span></div></div>
+<p>Numbers in one static int[] = {…}.</p>
+<p class="note">A method may be 64 KB of bytecode, and each number costs a few bytes. Bigger numbers mean fewer items.</p>
+</article><article id="enum-constants"><h2><a href="#enum-constants">Enum constants</a></h2>
+<div class="plate loud"><div class="ok"><strong>4,103</strong><span>constants</span></div><div class="over"><b>At 4,104</b><span>code too large.</span></div></div>
+<p>Constants with short names in one enum.</p>
+<p class="note">The same 64 KB method limit. Longer names or constructor arguments mean fewer constants.</p>
+</article><article id="fields-per-class"><h2><a href="#fields-per-class">Fields in a class</a></h2>
+<div class="plate loud"><div class="ok"><strong>65,521</strong><span>fields</span></div><div class="over"><b>At 65,522</b><span>too many constants.</span></div></div>
+<p>Static int fields with short names.</p>
+</article><p class="raw">Same data for programs: <a href="../api/java.json">JSON</a>, <a href="../java.md">Markdown</a></p></main>
+<footer>
+<p>Measured by running the software on Linux. Defaults change with versions, settings and hosting, so run the test yourself before you rely on a number.</p>
+<p>Built with Claude, an AI. <a href="https://github.com/NavjotSingh-ca/real-limits">Code and raw results on GitHub</a>. The data is free to use for anything (CC0).</p>
+</footer>
+</body>
+</html>

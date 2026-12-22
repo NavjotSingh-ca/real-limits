@@ -1,0 +1,330 @@
+{
+ "meta": {
+  "name": "Real Limits",
+  "about": "The limits software really has by default, found by running it until it breaks.",
+  "website": "https://navjotsingh-ca.github.io/real-limits",
+  "source": "https://github.com/NavjotSingh-ca/real-limits",
+  "license": "CC0-1.0 (data), MIT (code)",
+  "measured_on": "2026-12-21",
+  "limits": 692,
+  "measurements": 912,
+  "programs": 101,
+  "how_to_read": "max is the largest value that worked in the version named. The next larger whole value failed; what_happens says how. max null means nothing failed up to tested_to. silent true means there was no error, so data is lost or changed without warning. fix was tested: it made tested_with work."
+ },
+ "program": {
+  "id": "minio",
+  "name": "MinIO (S3 API)",
+  "group": "broker",
+  "also_called": [
+   "s3",
+   "amazon s3",
+   "aws",
+   "object storage"
+  ],
+  "setup": "One node, default settings. MinIO follows Amazon S3's documented limits, but this is not a test of Amazon S3.",
+  "url": "https://navjotsingh-ca.github.io/real-limits/minio/"
+ },
+ "limits": [
+  {
+   "id": "minio.object-key-length",
+   "program": "minio",
+   "program_name": "MinIO (S3 API)",
+   "group": "broker",
+   "limit": "object-key-length",
+   "title": "Longest object key",
+   "counts": "Bytes.",
+   "unit": "bytes",
+   "version": "2025-10-15",
+   "max": 1024,
+   "silent": false,
+   "what_happens": "KeyTooLongError: Your key is too long.",
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "2025-10-15",
+     "source": "conda-forge",
+     "max": 1024,
+     "past_it": {
+      "kind": "error",
+      "what_happens": "KeyTooLongError: Your key is too long."
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "keytoolongerror s3 key 1024 KeyTooLongError",
+   "url": "https://navjotsingh-ca.github.io/real-limits/minio/#object-key-length",
+   "summary": "MinIO (S3 API) 2025-10-15: longest object key: 1,024 bytes. Past that: KeyTooLongError: Your key is too long."
+  },
+  {
+   "id": "minio.bucket-name-length",
+   "program": "minio",
+   "program_name": "MinIO (S3 API)",
+   "group": "broker",
+   "limit": "bucket-name-length",
+   "title": "Longest bucket name",
+   "counts": "Characters.",
+   "unit": "characters",
+   "version": "2025-10-15",
+   "max": 63,
+   "silent": false,
+   "what_happens": "InvalidBucketName: The specified bucket is not valid.",
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "2025-10-15",
+     "source": "conda-forge",
+     "max": 63,
+     "past_it": {
+      "kind": "error",
+      "what_happens": "InvalidBucketName: The specified bucket is not valid."
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "invalid bucket name 63",
+   "url": "https://navjotsingh-ca.github.io/real-limits/minio/#bucket-name-length",
+   "summary": "MinIO (S3 API) 2025-10-15: longest bucket name: 63 characters. Past that: InvalidBucketName: The specified bucket is not valid."
+  },
+  {
+   "id": "minio.metadata-size",
+   "program": "minio",
+   "program_name": "MinIO (S3 API)",
+   "group": "broker",
+   "limit": "metadata-size",
+   "title": "User metadata on an object",
+   "counts": "Characters in one metadata value with a 1 letter name.",
+   "unit": "characters",
+   "version": "2025-10-15",
+   "max": 2037,
+   "silent": false,
+   "what_happens": "MetadataTooLarge: Your metadata headers exceed the maximum allowed metadata size.",
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "2025-10-15",
+     "source": "conda-forge",
+     "max": 2037,
+     "past_it": {
+      "kind": "error",
+      "what_happens": "MetadataTooLarge: Your metadata headers exceed the maximum allowed metadata size."
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "metadatatoolarge 2kb x-amz-meta",
+   "url": "https://navjotsingh-ca.github.io/real-limits/minio/#metadata-size",
+   "summary": "MinIO (S3 API) 2025-10-15: user metadata on an object: 2,037 characters. Past that: MetadataTooLarge: Your metadata headers exceed the maximum allowed metadata size."
+  },
+  {
+   "id": "minio.tags-per-object",
+   "program": "minio",
+   "program_name": "MinIO (S3 API)",
+   "group": "broker",
+   "limit": "tags-per-object",
+   "title": "Tags on an object",
+   "counts": "Tags.",
+   "unit": "tags",
+   "version": "2025-10-15",
+   "max": 10,
+   "silent": false,
+   "what_happens": "BadRequest: Tags cannot be more than 10.",
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "2025-10-15",
+     "source": "conda-forge",
+     "max": 10,
+     "past_it": {
+      "kind": "error",
+      "what_happens": "BadRequest: Tags cannot be more than 10."
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "object tags cannot be greater than 10",
+   "url": "https://navjotsingh-ca.github.io/real-limits/minio/#tags-per-object",
+   "summary": "MinIO (S3 API) 2025-10-15: tags on an object: 10 tags. Past that: BadRequest: Tags cannot be more than 10."
+  },
+  {
+   "id": "minio.tag-key-length",
+   "program": "minio",
+   "program_name": "MinIO (S3 API)",
+   "group": "broker",
+   "limit": "tag-key-length",
+   "title": "Longest tag name",
+   "counts": "Characters.",
+   "unit": "characters",
+   "version": "2025-10-15",
+   "max": 128,
+   "silent": false,
+   "what_happens": "InvalidTag: The TagKey you have provided is invalid.",
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "2025-10-15",
+     "source": "conda-forge",
+     "max": 128,
+     "past_it": {
+      "kind": "error",
+      "what_happens": "InvalidTag: The TagKey you have provided is invalid."
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "invalid tag key 128",
+   "url": "https://navjotsingh-ca.github.io/real-limits/minio/#tag-key-length",
+   "summary": "MinIO (S3 API) 2025-10-15: longest tag name: 128 characters. Past that: InvalidTag: The TagKey you have provided is invalid."
+  },
+  {
+   "id": "minio.tag-value-length",
+   "program": "minio",
+   "program_name": "MinIO (S3 API)",
+   "group": "broker",
+   "limit": "tag-value-length",
+   "title": "Longest tag value",
+   "counts": "Characters.",
+   "unit": "characters",
+   "version": "2025-10-15",
+   "max": 256,
+   "silent": false,
+   "what_happens": "InvalidTag: The TagValue you have provided is invalid.",
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "2025-10-15",
+     "source": "conda-forge",
+     "max": 256,
+     "past_it": {
+      "kind": "error",
+      "what_happens": "InvalidTag: The TagValue you have provided is invalid."
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "invalid tag value 256",
+   "url": "https://navjotsingh-ca.github.io/real-limits/minio/#tag-value-length",
+   "summary": "MinIO (S3 API) 2025-10-15: longest tag value: 256 characters. Past that: InvalidTag: The TagValue you have provided is invalid."
+  },
+  {
+   "id": "minio.multipart-part-number",
+   "program": "minio",
+   "program_name": "MinIO (S3 API)",
+   "group": "broker",
+   "limit": "multipart-part-number",
+   "title": "Parts in a multipart upload",
+   "counts": "The highest part number.",
+   "unit": "parts",
+   "version": "2025-10-15",
+   "max": 10000,
+   "silent": false,
+   "what_happens": "InvalidArgument: Part number must be an integer between 1 and 10000, inclusive.",
+   "note": "The same number Amazon documents for S3.",
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "2025-10-15",
+     "source": "conda-forge",
+     "max": 10000,
+     "past_it": {
+      "kind": "error",
+      "what_happens": "InvalidArgument: Part number must be an integer between 1 and 10000, inclusive."
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "part number must be between 1 and 10000",
+   "url": "https://navjotsingh-ca.github.io/real-limits/minio/#multipart-part-number",
+   "summary": "MinIO (S3 API) 2025-10-15: parts in a multipart upload: 10,000 parts. Past that: InvalidArgument: Part number must be an integer between 1 and 10000, inclusive."
+  },
+  {
+   "id": "minio.delete-objects-per-request",
+   "program": "minio",
+   "program_name": "MinIO (S3 API)",
+   "group": "broker",
+   "limit": "delete-objects-per-request",
+   "title": "Objects in one DeleteObjects call",
+   "counts": "Keys in one request.",
+   "unit": "objects",
+   "version": "2025-10-15",
+   "max": 1000,
+   "silent": false,
+   "what_happens": "MalformedXML: The XML you provided was not well-formed or did not validate against our published schema.",
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "2025-10-15",
+     "source": "conda-forge",
+     "max": 1000,
+     "past_it": {
+      "kind": "error",
+      "what_happens": "MalformedXML: The XML you provided was not well-formed or did not validate against our published schema."
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "malformedxml delete objects 1000",
+   "url": "https://navjotsingh-ca.github.io/real-limits/minio/#delete-objects-per-request",
+   "summary": "MinIO (S3 API) 2025-10-15: objects in one DeleteObjects call: 1,000 objects. Past that: MalformedXML: The XML you provided was not well-formed or did not validate against our published schema."
+  },
+  {
+   "id": "minio.presigned-url-seconds",
+   "program": "minio",
+   "program_name": "MinIO (S3 API)",
+   "group": "broker",
+   "limit": "presigned-url-seconds",
+   "title": "Lifetime of a presigned URL",
+   "counts": "Seconds. The limit is 7 days.",
+   "unit": "seconds",
+   "version": "2025-10-15",
+   "max": 604800,
+   "silent": false,
+   "what_happens": "AuthorizationQueryParametersError: X-Amz-Expires must be less than a week (in seconds); that is, the given X-Amz-Expires must be less than 604800 seconds.",
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "2025-10-15",
+     "source": "conda-forge",
+     "max": 604800,
+     "past_it": {
+      "kind": "error",
+      "what_happens": "AuthorizationQueryParametersError: X-Amz-Expires must be less than a week (in seconds); that is, the given X-Amz-Expires must be less than 604800 seconds."
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "x-amz-expires must be less than a week 604800 AuthorizationQueryParametersError X-Amz-Expires",
+   "url": "https://navjotsingh-ca.github.io/real-limits/minio/#presigned-url-seconds",
+   "summary": "MinIO (S3 API) 2025-10-15: lifetime of a presigned URL: 604,800 seconds (7 days). Past that: AuthorizationQueryParametersError: X-Amz-Expires must be less than a week (in seconds); that is, the given X-Amz-Expires must be less than 604800 seconds."
+  },
+  {
+   "id": "minio.list-objects-page",
+   "program": "minio",
+   "program_name": "MinIO (S3 API)",
+   "group": "broker",
+   "limit": "list-objects-page",
+   "title": "Objects in one listing page",
+   "counts": "Objects returned by one ListObjectsV2 call.",
+   "unit": "objects",
+   "version": "2025-10-15",
+   "max": 1000,
+   "silent": true,
+   "what_happens": "No error. The page has only 1000.",
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "2025-10-15",
+     "source": "conda-forge",
+     "max": 1000,
+     "past_it": {
+      "kind": "silent",
+      "what_happens": "No error. The page has only 1000."
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "list objects only 1000 pagination maxkeys",
+   "url": "https://navjotsingh-ca.github.io/real-limits/minio/#list-objects-page",
+   "summary": "MinIO (S3 API) 2025-10-15: objects in one listing page: 1,000 objects. Past that: No error. The page has only 1000."
+  }
+ ]
+}

@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Python limits: real default numbers, tested</title>
+<meta name="description" content="Python default limits found by testing. JSON nesting: 52,008 levels; Digits when turning text into an int: 4,300 digits; Largest CSV field: 131,072 characters; Nested brackets in source code">
+<link rel="canonical" href="https://navjotsingh-ca.github.io/real-limits/python/">
+<meta property="og:title" content="Python limits: real default numbers, tested">
+<meta property="og:description" content="Python default limits found by testing. JSON nesting: 52,008 levels; Digits when turning text into an int: 4,300 digits; Largest CSV field: 131,072 characters; Nested brackets in source code">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://navjotsingh-ca.github.io/real-limits/python/">
+<meta name="theme-color" content="#ffc800">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="preload" href="../overpass.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../style.css">
+<link rel="alternate" type="text/markdown" href="https://navjotsingh-ca.github.io/real-limits/python.md">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<header class="top small"><nav class="bar"><a href="../">Real Limits</a></nav><h1>Python limits</h1><p>CPython, no flags. Tested versions 3.15.3, 3.12.3, 3.10.22 on <time datetime="2026-12-21">21 December 2026</time>.</p></header><main id="main" class="program"><ul class="toc"><li><a href="#function-arguments">Function arguments</a> <span>none found</span></li><li><a href="#json-nesting">JSON nesting</a> <span>52,008 levels</span></li><li><a href="#int-text-digits">Digits when turning text into an int</a> <span>4,300 digits</span></li><li><a href="#csv-field-size">Largest CSV field</a> <span>131,072 characters</span></li><li><a href="#source-nested-brackets">Nested brackets in source code</a> <span>200 levels</span></li><li><a href="#source-nested-loops">Nested loops in source code</a> <span>21 levels</span></li><li><a href="#source-indent-levels">Indentation levels</a> <span>99 levels</span></li><li><a href="#datetime-year">Latest year in datetime</a> <span>9,999</span></li><li><a href="#recursion-depth">Recursion depth</a> <span>999 calls</span></li></ul><article id="function-arguments"><h2><a href="#function-arguments">Function arguments</a></h2>
+<div class="plate open"><div class="ok"><strong>No limit found</strong><span>tested up to 100,000 arguments</span></div></div>
+<p>Arguments in one call.</p>
+<details><summary>Versions tested</summary><div class="scroll"><table><tr><th>Version</th><th class="n">Limit</th><th>Installed from</th></tr><tr><td>3.15.3</td><td class="n">none up to 100,000</td><td>conda-forge</td></tr><tr><td>3.12.3</td><td class="n">none up to 100,000</td><td>Ubuntu 24.04 package (3.12.3-1ubuntu0.18)</td></tr><tr><td>3.10.22</td><td class="n">none up to 100,000</td><td>conda-forge</td></tr></table></div></details>
+</article><article id="json-nesting"><h2><a href="#json-nesting">JSON nesting</a></h2>
+<div class="plate loud"><div class="ok"><strong>52,008</strong><span>levels</span></div><div class="over"><b>At 52,009</b><span>RecursionError: Stack overflow (used 8136 kB) while decoding a JSON array from a unicode string.</span></div></div>
+<p>Arrays inside each other, with one number in the innermost.</p>
+<p class="note">Changed: about 995 in Python 3.10 and 9,997 in 3.12, which had fixed limits. Python 3.15 stops when the stack is really full, so it depends on the machine. Measured twice: 52,008 and 52,012. The lower one is shown.</p>
+<details open><summary>Changed between versions</summary><div class="scroll"><table><tr><th>Version</th><th class="n">Limit</th><th>Installed from</th></tr><tr><td>3.15.3</td><td class="n">52,008</td><td>conda-forge</td></tr><tr><td>3.12.3</td><td class="n">9,997</td><td>Ubuntu 24.04 package (3.12.3-1ubuntu0.18)</td></tr><tr><td>3.10.22</td><td class="n">995</td><td>conda-forge</td></tr></table></div></details>
+</article><article id="int-text-digits"><h2><a href="#int-text-digits">Digits when turning text into an int</a></h2>
+<div class="plate loud"><div class="ok"><strong>4,300</strong><span>digits</span></div><div class="over"><b>At 4,301</b><span>ValueError: Exceeds the limit (4300 digits) for integer string conversion: value has 4301 digits; use sys.set_int_max_str_digits() to increase the limit.</span></div></div>
+<p>Digits in int(&#x27;999…&#x27;).</p>
+<div class="fix"><h3>Fix</h3><pre><code>sys.set_int_max_str_digits(0)  # 0 means no limit</code></pre><p>We ran this, and 50,000 digits worked.</p></div>
+<p>Setting: <code>sys.set_int_max_str_digits() (4300)</code></p>
+<details><summary>Versions tested</summary><div class="scroll"><table><tr><th>Version</th><th class="n">Limit</th><th>Installed from</th></tr><tr><td>3.15.3</td><td class="n">4,300</td><td>conda-forge</td></tr><tr><td>3.12.3</td><td class="n">4,300</td><td>Ubuntu 24.04 package (3.12.3-1ubuntu0.18)</td></tr><tr><td>3.10.22</td><td class="n">4,300</td><td>conda-forge</td></tr></table></div></details>
+</article><article id="csv-field-size"><h2><a href="#csv-field-size">Largest CSV field</a></h2>
+<div class="plate loud"><div class="ok"><strong>131,072</strong><span>characters, 128 KB</span></div><div class="over"><b>At 131,073</b><span>Error: field larger than field limit (131072)</span></div></div>
+<p>Characters in one field.</p>
+<div class="fix"><h3>Fix</h3><pre><code>csv.field_size_limit(10 * 1024 * 1024)</code></pre><p>We ran this, and 5,242,880 characters worked.</p></div>
+<p>Setting: <code>csv.field_size_limit() (131072)</code></p>
+<details><summary>Versions tested</summary><div class="scroll"><table><tr><th>Version</th><th class="n">Limit</th><th>Installed from</th></tr><tr><td>3.15.3</td><td class="n">131,072</td><td>conda-forge</td></tr><tr><td>3.12.3</td><td class="n">131,072</td><td>Ubuntu 24.04 package (3.12.3-1ubuntu0.18)</td></tr><tr><td>3.10.22</td><td class="n">131,072</td><td>conda-forge</td></tr></table></div></details>
+</article><article id="source-nested-brackets"><h2><a href="#source-nested-brackets">Nested brackets in source code</a></h2>
+<div class="plate loud"><div class="ok"><strong>200</strong><span>levels</span></div><div class="over"><b>At 201</b><span>SyntaxError: too many nested parentheses.</span></div></div>
+<p>Brackets inside each other.</p>
+<details><summary>Versions tested</summary><div class="scroll"><table><tr><th>Version</th><th class="n">Limit</th><th>Installed from</th></tr><tr><td>3.15.3</td><td class="n">200</td><td>conda-forge</td></tr><tr><td>3.12.3</td><td class="n">200</td><td>Ubuntu 24.04 package (3.12.3-1ubuntu0.18)</td></tr><tr><td>3.10.22</td><td class="n">200</td><td>conda-forge</td></tr></table></div></details>
+</article><article id="source-nested-loops"><h2><a href="#source-nested-loops">Nested loops in source code</a></h2>
+<div class="plate loud"><div class="ok"><strong>21</strong><span>levels</span></div><div class="over"><b>At 22</b><span>SyntaxError: too many statically nested blocks.</span></div></div>
+<p>for loops inside each other.</p>
+<p class="note">Changed: 20 in Python 3.10 and 3.12.</p>
+<details open><summary>Changed between versions</summary><div class="scroll"><table><tr><th>Version</th><th class="n">Limit</th><th>Installed from</th></tr><tr><td>3.15.3</td><td class="n">21</td><td>conda-forge</td></tr><tr><td>3.12.3</td><td class="n">20</td><td>Ubuntu 24.04 package (3.12.3-1ubuntu0.18)</td></tr><tr><td>3.10.22</td><td class="n">20</td><td>conda-forge</td></tr></table></div></details>
+</article><article id="source-indent-levels"><h2><a href="#source-indent-levels">Indentation levels</a></h2>
+<div class="plate loud"><div class="ok"><strong>99</strong><span>levels</span></div><div class="over"><b>At 100</b><span>IndentationError: too many levels of indentation.</span></div></div>
+<p>Levels of indentation.</p>
+<details><summary>Versions tested</summary><div class="scroll"><table><tr><th>Version</th><th class="n">Limit</th><th>Installed from</th></tr><tr><td>3.15.3</td><td class="n">99</td><td>conda-forge</td></tr><tr><td>3.12.3</td><td class="n">99</td><td>Ubuntu 24.04 package (3.12.3-1ubuntu0.18)</td></tr><tr><td>3.10.22</td><td class="n">99</td><td>conda-forge</td></tr></table></div></details>
+</article><article id="datetime-year"><h2><a href="#datetime-year">Latest year in datetime</a></h2>
+<div class="plate loud"><div class="ok"><strong>9,999</strong><span></span></div><div class="over"><b>At 10,000</b><span>ValueError: year must be in 1..9999, not 10000.</span></div></div>
+<p>The year.</p>
+<details><summary>Versions tested</summary><div class="scroll"><table><tr><th>Version</th><th class="n">Limit</th><th>Installed from</th></tr><tr><td>3.15.3</td><td class="n">9,999</td><td>conda-forge</td></tr><tr><td>3.12.3</td><td class="n">9,999</td><td>Ubuntu 24.04 package (3.12.3-1ubuntu0.18)</td></tr><tr><td>3.10.22</td><td class="n">9,999</td><td>conda-forge</td></tr></table></div></details>
+</article><article id="recursion-depth"><h2><a href="#recursion-depth">Recursion depth</a></h2>
+<div class="plate loud"><div class="ok"><strong>999</strong><span>calls</span></div><div class="over"><b>At 1,000</b><span>RecursionError: maximum recursion depth exceeded.</span></div></div>
+<p>Calls of a tiny function inside itself.</p>
+<div class="fix"><h3>Fix</h3><pre><code>sys.setrecursionlimit(10000)</code></pre><p>We ran this, and 5,000 calls worked.</p></div>
+<p>Setting: <code>sys.setrecursionlimit() (1000)</code></p>
+<details open><summary>Changed between versions</summary><div class="scroll"><table><tr><th>Version</th><th class="n">Limit</th><th>Installed from</th></tr><tr><td>3.15.3</td><td class="n">999</td><td>conda-forge</td></tr><tr><td>3.12.3</td><td class="n">999</td><td>Ubuntu 24.04 package (3.12.3-1ubuntu0.18)</td></tr><tr><td>3.10.22</td><td class="n">998</td><td>conda-forge</td></tr></table></div></details>
+</article><p class="raw">Same data for programs: <a href="../api/python.json">JSON</a>, <a href="../python.md">Markdown</a></p></main>
+<footer>
+<p>Measured by running the software on Linux. Defaults change with versions, settings and hosting, so run the test yourself before you rely on a number.</p>
+<p>Built with Claude, an AI. <a href="https://github.com/NavjotSingh-ca/real-limits">Code and raw results on GitHub</a>. The data is free to use for anything (CC0).</p>
+</footer>
+</body>
+</html>

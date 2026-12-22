@@ -1,0 +1,486 @@
+{
+ "meta": {
+  "name": "Real Limits",
+  "about": "The limits software really has by default, found by running it until it breaks.",
+  "website": "https://navjotsingh-ca.github.io/real-limits",
+  "source": "https://github.com/NavjotSingh-ca/real-limits",
+  "license": "CC0-1.0 (data), MIT (code)",
+  "measured_on": "2026-12-21",
+  "limits": 692,
+  "measurements": 912,
+  "programs": 101,
+  "how_to_read": "max is the largest value that worked in the version named. The next larger whole value failed; what_happens says how. max null means nothing failed up to tested_to. silent true means there was no error, so data is lost or changed without warning. fix was tested: it made tested_with work."
+ },
+ "program": {
+  "id": "lighttpd",
+  "name": "lighttpd",
+  "group": "web",
+  "also_called": [],
+  "setup": "Run as a reverse proxy in front of a small app, with no limits set in its configuration.",
+  "url": "https://navjotsingh-ca.github.io/real-limits/lighttpd/"
+ },
+ "limits": [
+  {
+   "id": "lighttpd.url-length",
+   "program": "lighttpd",
+   "program_name": "lighttpd",
+   "group": "web",
+   "limit": "url-length",
+   "title": "Longest URL",
+   "counts": "Characters after the host name: path and query together, in one GET request.",
+   "unit": "characters",
+   "version": "1.4.84",
+   "max": 8158,
+   "silent": false,
+   "what_happens": "HTTP 431 Request Header Fields Too Large.",
+   "setting": "server.max-request-field-size (8192)",
+   "fix": {
+    "code": "server.max-request-field-size = 65535",
+    "language": "lighttpd",
+    "tested_with": 40000
+   },
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "1.4.84",
+     "source": "conda-forge",
+     "max": 8158,
+     "past_it": {
+      "kind": "error",
+      "what_happens": "HTTP 431 Request Header Fields Too Large."
+     },
+     "measured_on": "2026-12-21"
+    },
+    {
+     "version": "1.4.74",
+     "source": "Ubuntu 24.04 package",
+     "max": 8158,
+     "package": "1.4.74-1ubuntu3",
+     "past_it": {
+      "kind": "error",
+      "what_happens": "HTTP 431 Request Header Fields Too Large."
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "max url length uri too long 414 request line query string",
+   "url": "https://navjotsingh-ca.github.io/real-limits/lighttpd/#url-length",
+   "summary": "lighttpd 1.4.84: longest URL: 8,158 characters. Past that: HTTP 431 Request Header Fields Too Large."
+  },
+  {
+   "id": "lighttpd.header-size",
+   "program": "lighttpd",
+   "program_name": "lighttpd",
+   "group": "web",
+   "limit": "header-size",
+   "title": "Largest single request header",
+   "counts": "Characters in one header's value (a cookie or token, for example). The whole request had only the usual few headers besides this.",
+   "unit": "characters",
+   "version": "1.4.84",
+   "max": 8147,
+   "silent": false,
+   "what_happens": "HTTP 431 Request Header Fields Too Large.",
+   "setting": "server.max-request-field-size (8192)",
+   "fix": {
+    "code": "server.max-request-field-size = 65535",
+    "language": "lighttpd",
+    "tested_with": 40000
+   },
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "1.4.84",
+     "source": "conda-forge",
+     "max": 8147,
+     "past_it": {
+      "kind": "error",
+      "what_happens": "HTTP 431 Request Header Fields Too Large."
+     },
+     "measured_on": "2026-12-21"
+    },
+    {
+     "version": "1.4.74",
+     "source": "Ubuntu 24.04 package",
+     "max": 8147,
+     "package": "1.4.74-1ubuntu3",
+     "past_it": {
+      "kind": "error",
+      "what_happens": "HTTP 431 Request Header Fields Too Large."
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "max header size cookie too large 431 400 bad request authorization jwt token",
+   "url": "https://navjotsingh-ca.github.io/real-limits/lighttpd/#header-size",
+   "summary": "lighttpd 1.4.84: largest single request header: 8,147 characters. Past that: HTTP 431 Request Header Fields Too Large."
+  },
+  {
+   "id": "lighttpd.headers-total",
+   "program": "lighttpd",
+   "program_name": "lighttpd",
+   "group": "web",
+   "limit": "headers-total",
+   "title": "All request headers together",
+   "counts": "Bytes in all header lines, names and line endings included, sent as lines of up to 4,000 bytes.",
+   "unit": "bytes",
+   "version": "1.4.84",
+   "max": 8174,
+   "silent": false,
+   "what_happens": "HTTP 431 Request Header Fields Too Large.",
+   "setting": "server.max-request-field-size (8192)",
+   "fix": {
+    "code": "server.max-request-field-size = 65535",
+    "language": "lighttpd",
+    "tested_with": 40000
+   },
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "1.4.84",
+     "source": "conda-forge",
+     "max": 8174,
+     "past_it": {
+      "kind": "error",
+      "what_happens": "HTTP 431 Request Header Fields Too Large."
+     },
+     "measured_on": "2026-12-21"
+    },
+    {
+     "version": "1.4.74",
+     "source": "Ubuntu 24.04 package",
+     "max": 8174,
+     "package": "1.4.74-1ubuntu3",
+     "past_it": {
+      "kind": "error",
+      "what_happens": "HTTP 431 Request Header Fields Too Large."
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "total header size limit 431 request header fields too large",
+   "url": "https://navjotsingh-ca.github.io/real-limits/lighttpd/#headers-total",
+   "summary": "lighttpd 1.4.84: all request headers together: 8,174 bytes. Past that: HTTP 431 Request Header Fields Too Large."
+  },
+  {
+   "id": "lighttpd.header-count",
+   "program": "lighttpd",
+   "program_name": "lighttpd",
+   "group": "web",
+   "limit": "header-count",
+   "title": "Number of request headers",
+   "counts": "Header lines in one request, Host included.",
+   "unit": "headers",
+   "version": "1.4.84",
+   "max": 752,
+   "silent": false,
+   "what_happens": "HTTP 431 Request Header Fields Too Large.",
+   "setting": "server.max-request-field-size (8192)",
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "1.4.84",
+     "source": "conda-forge",
+     "max": 752,
+     "past_it": {
+      "kind": "error",
+      "what_happens": "HTTP 431 Request Header Fields Too Large."
+     },
+     "measured_on": "2026-12-21"
+    },
+    {
+     "version": "1.4.74",
+     "source": "Ubuntu 24.04 package",
+     "max": 752,
+     "package": "1.4.74-1ubuntu3",
+     "past_it": {
+      "kind": "error",
+      "what_happens": "HTTP 431 Request Header Fields Too Large."
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "max number of headers too many headers",
+   "url": "https://navjotsingh-ca.github.io/real-limits/lighttpd/#header-count",
+   "summary": "lighttpd 1.4.84: number of request headers: 752 headers. Past that: HTTP 431 Request Header Fields Too Large."
+  },
+  {
+   "id": "lighttpd.body-size",
+   "program": "lighttpd",
+   "program_name": "lighttpd",
+   "group": "web",
+   "limit": "body-size",
+   "title": "Largest request body",
+   "counts": "Bytes in one POST body.",
+   "unit": "bytes",
+   "version": "1.4.84",
+   "max": null,
+   "silent": false,
+   "tested_to": 2147483648,
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "1.4.84",
+     "source": "conda-forge",
+     "max": null,
+     "tested_to": 2147483648,
+     "measured_on": "2026-12-21"
+    },
+    {
+     "version": "1.4.74",
+     "source": "Ubuntu 24.04 package",
+     "max": null,
+     "package": "1.4.74-1ubuntu3",
+     "tested_to": 2147483648,
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "max upload size body too large 413 payload too large file upload",
+   "url": "https://navjotsingh-ca.github.io/real-limits/lighttpd/#body-size",
+   "summary": "lighttpd 1.4.84: no limit found for \"largest request body\", tested up to 2,147,483,648 bytes."
+  },
+  {
+   "id": "lighttpd.response-header-size",
+   "program": "lighttpd",
+   "program_name": "lighttpd",
+   "group": "web",
+   "limit": "response-header-size",
+   "title": "Largest response header",
+   "counts": "Characters in one header of the answer.",
+   "unit": "characters",
+   "version": "1.4.84",
+   "max": 65455,
+   "silent": false,
+   "what_happens": "HTTP 502 Bad Gateway.",
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "1.4.84",
+     "source": "conda-forge",
+     "max": 65455,
+     "past_it": {
+      "kind": "error",
+      "what_happens": "HTTP 502 Bad Gateway."
+     },
+     "measured_on": "2026-12-21"
+    },
+    {
+     "version": "1.4.74",
+     "source": "Ubuntu 24.04 package",
+     "max": 65455,
+     "package": "1.4.74-1ubuntu3",
+     "past_it": {
+      "kind": "error",
+      "what_happens": "HTTP 502 Bad Gateway."
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "upstream sent too big header 502 bad gateway set-cookie large response header overflow",
+   "url": "https://navjotsingh-ca.github.io/real-limits/lighttpd/#response-header-size",
+   "summary": "lighttpd 1.4.84: largest response header: 65,455 characters (about 63.9 KB). Past that: HTTP 502 Bad Gateway."
+  },
+  {
+   "id": "lighttpd.response-header-count",
+   "program": "lighttpd",
+   "program_name": "lighttpd",
+   "group": "web",
+   "limit": "response-header-count",
+   "title": "Number of response headers",
+   "counts": "Header lines in one answer.",
+   "unit": "headers",
+   "version": "1.4.84",
+   "max": 5549,
+   "silent": false,
+   "what_happens": "HTTP 502 Bad Gateway.",
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "1.4.84",
+     "source": "conda-forge",
+     "max": 5549,
+     "past_it": {
+      "kind": "error",
+      "what_happens": "HTTP 502 Bad Gateway."
+     },
+     "measured_on": "2026-12-21"
+    },
+    {
+     "version": "1.4.74",
+     "source": "Ubuntu 24.04 package",
+     "max": 5549,
+     "package": "1.4.74-1ubuntu3",
+     "past_it": {
+      "kind": "error",
+      "what_happens": "HTTP 502 Bad Gateway."
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "too many response headers",
+   "url": "https://navjotsingh-ca.github.io/real-limits/lighttpd/#response-header-count",
+   "summary": "lighttpd 1.4.84: number of response headers: 5,549 headers. Past that: HTTP 502 Bad Gateway."
+  },
+  {
+   "id": "lighttpd.keepalive-idle",
+   "program": "lighttpd",
+   "program_name": "lighttpd",
+   "group": "web",
+   "limit": "keepalive-idle",
+   "title": "Idle time before a connection is closed",
+   "counts": "Seconds an open connection may sit unused after a request.",
+   "unit": "seconds",
+   "version": "1.4.84",
+   "max": 6,
+   "silent": false,
+   "what_happens": "The connection is closed.",
+   "setting": "server.max-keep-alive-idle (5)",
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "1.4.84",
+     "source": "conda-forge",
+     "max": 6,
+     "past_it": {
+      "kind": "disconnect",
+      "what_happens": "The connection is closed."
+     },
+     "measured_on": "2026-12-21"
+    },
+    {
+     "version": "1.4.74",
+     "source": "Ubuntu 24.04 package",
+     "max": 6,
+     "package": "1.4.74-1ubuntu3",
+     "past_it": {
+      "kind": "disconnect",
+      "what_happens": "The connection is closed."
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "keep-alive timeout idle connection reset 502 econnreset",
+   "url": "https://navjotsingh-ca.github.io/real-limits/lighttpd/#keepalive-idle",
+   "summary": "lighttpd 1.4.84: idle time before a connection is closed: about 6 seconds. Past that: The connection is closed."
+  },
+  {
+   "id": "lighttpd.slow-request-headers",
+   "program": "lighttpd",
+   "program_name": "lighttpd",
+   "group": "web",
+   "limit": "slow-request-headers",
+   "title": "Time allowed to finish sending headers",
+   "counts": "Seconds from connecting until the server gives up on headers that never finish.",
+   "unit": "seconds",
+   "version": "1.4.84",
+   "max": 62,
+   "silent": false,
+   "what_happens": "The connection is closed.",
+   "setting": "server.max-read-idle (60)",
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "1.4.84",
+     "source": "conda-forge",
+     "max": 62,
+     "past_it": {
+      "kind": "timeout",
+      "what_happens": "The connection is closed."
+     },
+     "measured_on": "2026-12-21"
+    },
+    {
+     "version": "1.4.74",
+     "source": "Ubuntu 24.04 package",
+     "max": 62,
+     "package": "1.4.74-1ubuntu3",
+     "past_it": {
+      "kind": "timeout",
+      "what_happens": "The connection is closed."
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "slowloris header timeout 408 request timeout",
+   "url": "https://navjotsingh-ca.github.io/real-limits/lighttpd/#slow-request-headers",
+   "summary": "lighttpd 1.4.84: time allowed to finish sending headers: about 62 seconds. Past that: The connection is closed."
+  },
+  {
+   "id": "lighttpd.requests-per-connection",
+   "program": "lighttpd",
+   "program_name": "lighttpd",
+   "group": "web",
+   "limit": "requests-per-connection",
+   "title": "Requests per connection",
+   "counts": "Requests one connection gets before the server closes it.",
+   "unit": "requests",
+   "version": "1.4.84",
+   "max": 1001,
+   "silent": false,
+   "what_happens": "The connection is closed after the answer.",
+   "setting": "server.max-keep-alive-requests (1000)",
+   "note": "The setting counts the requests after the first one, so 1000 means 1,001.",
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "1.4.84",
+     "source": "conda-forge",
+     "max": 1001,
+     "past_it": {
+      "kind": "disconnect",
+      "what_happens": "The connection is closed after the answer."
+     },
+     "measured_on": "2026-12-21"
+    },
+    {
+     "version": "1.4.74",
+     "source": "Ubuntu 24.04 package",
+     "max": 1001,
+     "package": "1.4.74-1ubuntu3",
+     "past_it": {
+      "kind": "disconnect",
+      "what_happens": "The connection is closed after the answer."
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "keepalive_requests max keep alive requests",
+   "url": "https://navjotsingh-ca.github.io/real-limits/lighttpd/#requests-per-connection",
+   "summary": "lighttpd 1.4.84: requests per connection: 1,001 requests. Past that: The connection is closed after the answer."
+  },
+  {
+   "id": "lighttpd.app-response-wait",
+   "program": "lighttpd",
+   "program_name": "lighttpd",
+   "group": "web",
+   "limit": "app-response-wait",
+   "title": "Wait for a slow app",
+   "counts": "Seconds the proxy waits for the app behind it to start answering.",
+   "unit": "seconds",
+   "version": "1.4.84",
+   "max": null,
+   "silent": false,
+   "tested_to": 400,
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "1.4.84",
+     "source": "conda-forge",
+     "max": null,
+     "tested_to": 400,
+     "measured_on": "2026-12-21"
+    },
+    {
+     "version": "1.4.74",
+     "source": "Ubuntu 24.04 package",
+     "max": null,
+     "package": "1.4.74-1ubuntu3",
+     "tested_to": 400,
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "504 gateway timeout proxy_read_timeout slow backend upstream timed out",
+   "url": "https://navjotsingh-ca.github.io/real-limits/lighttpd/#app-response-wait",
+   "summary": "lighttpd 1.4.84: no limit found for \"wait for a slow app\", tested up to 400 seconds."
+  }
+ ]
+}
