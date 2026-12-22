@@ -5,9 +5,9 @@
   "website": "https://navjotsingh-ca.github.io/real-limits",
   "source": "https://github.com/NavjotSingh-ca/real-limits",
   "license": "CC0-1.0 (data), MIT (code)",
-  "measured_on": "2026-12-21",
+  "measured_on": "2026-12-22",
   "limits": 777,
-  "measurements": 997,
+  "measurements": 1063,
   "programs": 112,
   "how_to_read": "max is the largest value that worked in the version named. The next larger whole value failed; what_happens says how. max null means nothing failed up to tested_to. silent true means there was no error, so data is lost or changed without warning. fix was tested: it made tested_with work."
  },
@@ -62,6 +62,17 @@
      "measured_on": "2026-12-21"
     },
     {
+     "version": "16.16",
+     "source": "Ubuntu 24.04 package",
+     "max": 63,
+     "package": "16.16-0ubuntu0.24.04.1",
+     "past_it": {
+      "kind": "silent",
+      "what_happens": "No error. The name was cut to 63 bytes."
+     },
+     "measured_on": "2026-12-22"
+    },
+    {
      "version": "16.15",
      "source": "Ubuntu 24.04 package",
      "max": 63,
@@ -111,6 +122,17 @@
       "what_happens": "No error. The name was cut to 63 bytes."
      },
      "measured_on": "2026-12-21"
+    },
+    {
+     "version": "16.16",
+     "source": "Ubuntu 24.04 package",
+     "max": 63,
+     "package": "16.16-0ubuntu0.24.04.1",
+     "past_it": {
+      "kind": "silent",
+      "what_happens": "No error. The name was cut to 63 bytes."
+     },
+     "measured_on": "2026-12-22"
     },
     {
      "version": "16.15",
@@ -164,6 +186,17 @@
      "measured_on": "2026-12-21"
     },
     {
+     "version": "16.16",
+     "source": "Ubuntu 24.04 package",
+     "max": 1600,
+     "package": "16.16-0ubuntu0.24.04.1",
+     "past_it": {
+      "kind": "error",
+      "what_happens": "tables can have at most 1600 columns."
+     },
+     "measured_on": "2026-12-22"
+    },
+    {
      "version": "16.15",
      "source": "Ubuntu 24.04 package",
      "max": 1600,
@@ -213,6 +246,17 @@
       "what_happens": "target lists can have at most 1664 entries."
      },
      "measured_on": "2026-12-21"
+    },
+    {
+     "version": "16.16",
+     "source": "Ubuntu 24.04 package",
+     "max": 1664,
+     "package": "16.16-0ubuntu0.24.04.1",
+     "past_it": {
+      "kind": "error",
+      "what_happens": "target lists can have at most 1664 entries."
+     },
+     "measured_on": "2026-12-22"
     },
     {
      "version": "16.15",
@@ -266,6 +310,17 @@
      "measured_on": "2026-12-21"
     },
     {
+     "version": "16.16",
+     "source": "Ubuntu 24.04 package",
+     "max": 1017,
+     "package": "16.16-0ubuntu0.24.04.1",
+     "past_it": {
+      "kind": "error",
+      "what_happens": "row is too big: size 8168, maximum size 8160."
+     },
+     "measured_on": "2026-12-22"
+    },
+    {
      "version": "16.15",
      "source": "Ubuntu 24.04 package",
      "max": 1017,
@@ -316,6 +371,17 @@
       "what_happens": "length for type varchar cannot exceed 10485760."
      },
      "measured_on": "2026-12-21"
+    },
+    {
+     "version": "16.16",
+     "source": "Ubuntu 24.04 package",
+     "max": 10485760,
+     "package": "16.16-0ubuntu0.24.04.1",
+     "past_it": {
+      "kind": "error",
+      "what_happens": "length for type varchar cannot exceed 10485760."
+     },
+     "measured_on": "2026-12-22"
     },
     {
      "version": "16.15",
@@ -375,6 +441,17 @@
      "measured_on": "2026-12-21"
     },
     {
+     "version": "16.16",
+     "source": "Ubuntu 24.04 package",
+     "max": 2692,
+     "package": "16.16-0ubuntu0.24.04.1",
+     "past_it": {
+      "kind": "error",
+      "what_happens": "index row size 2712 exceeds btree version 4 maximum 2704 for index \"lim_x_key\" DETAIL: Index row references tuple (0,1) in relation \"lim\". HINT: Values larger than 1/3 of a buffer page cannot be indexed. Consider a function index of an MD5…"
+     },
+     "measured_on": "2026-12-22"
+    },
+    {
      "version": "16.15",
      "source": "Ubuntu 24.04 package",
      "max": 2692,
@@ -424,6 +501,17 @@
       "what_happens": "invalid memory alloc request size 1073741824."
      },
      "measured_on": "2026-12-21"
+    },
+    {
+     "version": "16.16",
+     "source": "Ubuntu 24.04 package",
+     "max": 1073741771,
+     "package": "16.16-0ubuntu0.24.04.1",
+     "past_it": {
+      "kind": "error",
+      "what_happens": "invalid memory alloc request size 1073741824."
+     },
+     "measured_on": "2026-12-22"
     },
     {
      "version": "16.15",
@@ -477,6 +565,17 @@
      "measured_on": "2026-12-21"
     },
     {
+     "version": "16.16",
+     "source": "Ubuntu 24.04 package",
+     "max": 65535,
+     "package": "16.16-0ubuntu0.24.04.1",
+     "past_it": {
+      "kind": "error",
+      "what_happens": "executing query failed: number of parameters must be between 0 and 65535."
+     },
+     "measured_on": "2026-12-22"
+    },
+    {
      "version": "16.15",
      "source": "Ubuntu 24.04 package",
      "max": 65535,
@@ -526,6 +625,17 @@
       "what_happens": "functions cannot have more than 100 arguments."
      },
      "measured_on": "2026-12-21"
+    },
+    {
+     "version": "16.16",
+     "source": "Ubuntu 24.04 package",
+     "max": 100,
+     "package": "16.16-0ubuntu0.24.04.1",
+     "past_it": {
+      "kind": "error",
+      "what_happens": "functions cannot have more than 100 arguments."
+     },
+     "measured_on": "2026-12-22"
     },
     {
      "version": "16.15",
@@ -579,6 +689,17 @@
      "measured_on": "2026-12-21"
     },
     {
+     "version": "16.16",
+     "source": "Ubuntu 24.04 package",
+     "max": 32,
+     "package": "16.16-0ubuntu0.24.04.1",
+     "past_it": {
+      "kind": "error",
+      "what_happens": "cannot use more than 32 columns in an index."
+     },
+     "measured_on": "2026-12-22"
+    },
+    {
      "version": "16.15",
      "source": "Ubuntu 24.04 package",
      "max": 32,
@@ -628,6 +749,17 @@
       "what_happens": "invalid enum label \"aaa…\"."
      },
      "measured_on": "2026-12-21"
+    },
+    {
+     "version": "16.16",
+     "source": "Ubuntu 24.04 package",
+     "max": 63,
+     "package": "16.16-0ubuntu0.24.04.1",
+     "past_it": {
+      "kind": "error",
+      "what_happens": "invalid enum label \"aaa…\"."
+     },
+     "measured_on": "2026-12-22"
     },
     {
      "version": "16.15",
@@ -681,6 +813,17 @@
      "measured_on": "2026-12-21"
     },
     {
+     "version": "16.16",
+     "source": "Ubuntu 24.04 package",
+     "max": 1000,
+     "package": "16.16-0ubuntu0.24.04.1",
+     "past_it": {
+      "kind": "error",
+      "what_happens": "NUMERIC precision 1001 must be between 1 and 1000."
+     },
+     "measured_on": "2026-12-22"
+    },
+    {
      "version": "16.15",
      "source": "Ubuntu 24.04 package",
      "max": 1000,
@@ -732,6 +875,17 @@
      "measured_on": "2026-12-21"
     },
     {
+     "version": "16.16",
+     "source": "Ubuntu 24.04 package",
+     "max": 6,
+     "package": "16.16-0ubuntu0.24.04.1",
+     "past_it": {
+      "kind": "error",
+      "what_happens": "number of array dimensions (7) exceeds the maximum allowed (6) LINE 1: select '{{{{{{{1}}}}}}}'::int[] ^."
+     },
+     "measured_on": "2026-12-22"
+    },
+    {
      "version": "16.15",
      "source": "Ubuntu 24.04 package",
      "max": 6,
@@ -781,6 +935,17 @@
       "what_happens": "payload string too long."
      },
      "measured_on": "2026-12-21"
+    },
+    {
+     "version": "16.16",
+     "source": "Ubuntu 24.04 package",
+     "max": 7999,
+     "package": "16.16-0ubuntu0.24.04.1",
+     "past_it": {
+      "kind": "error",
+      "what_happens": "payload string too long."
+     },
+     "measured_on": "2026-12-22"
     },
     {
      "version": "16.15",
@@ -835,6 +1000,17 @@
      "measured_on": "2026-12-21"
     },
     {
+     "version": "16.16",
+     "source": "Ubuntu 24.04 package",
+     "max": 16361,
+     "package": "16.16-0ubuntu0.24.04.1",
+     "past_it": {
+      "kind": "error",
+      "what_happens": "stack depth limit exceeded HINT: Increase the configuration parameter \"max_stack_depth\" (currently 2048kB), after ensuring the platform's stack depth limit is adequate."
+     },
+     "measured_on": "2026-12-22"
+    },
+    {
      "version": "16.15",
      "source": "Ubuntu 24.04 package",
      "max": 16362,
@@ -885,6 +1061,17 @@
       "what_happens": "word is too long (2048 bytes, max 2047 bytes)"
      },
      "measured_on": "2026-12-21"
+    },
+    {
+     "version": "16.16",
+     "source": "Ubuntu 24.04 package",
+     "max": 2047,
+     "package": "16.16-0ubuntu0.24.04.1",
+     "past_it": {
+      "kind": "error",
+      "what_happens": "word is too long (2048 bytes, max 2047 bytes)"
+     },
+     "measured_on": "2026-12-22"
     },
     {
      "version": "16.15",
@@ -938,6 +1125,17 @@
      "measured_on": "2026-12-21"
     },
     {
+     "version": "16.16",
+     "source": "Ubuntu 24.04 package",
+     "max": 63,
+     "package": "16.16-0ubuntu0.24.04.1",
+     "past_it": {
+      "kind": "silent",
+      "what_happens": "No error. The name was cut."
+     },
+     "measured_on": "2026-12-22"
+    },
+    {
      "version": "16.15",
      "source": "Ubuntu 24.04 package",
      "max": 63,
@@ -987,6 +1185,17 @@
       "what_happens": "timestamp out of range: \"294277-01-01\"."
      },
      "measured_on": "2026-12-21"
+    },
+    {
+     "version": "16.16",
+     "source": "Ubuntu 24.04 package",
+     "max": 294276,
+     "package": "16.16-0ubuntu0.24.04.1",
+     "past_it": {
+      "kind": "error",
+      "what_happens": "timestamp out of range: \"294277-01-01\"."
+     },
+     "measured_on": "2026-12-22"
     },
     {
      "version": "16.15",
@@ -1045,6 +1254,17 @@
       "what_happens": "remaining connection slots are reserved for roles with the SUPERUSER attribute."
      },
      "measured_on": "2026-12-21"
+    },
+    {
+     "version": "16.16",
+     "source": "Ubuntu 24.04 package",
+     "max": 97,
+     "package": "16.16-0ubuntu0.24.04.1",
+     "past_it": {
+      "kind": "error",
+      "what_happens": "remaining connection slots are reserved for roles with the SUPERUSER attribute."
+     },
+     "measured_on": "2026-12-22"
     },
     {
      "version": "16.15",

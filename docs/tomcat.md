@@ -1,6 +1,6 @@
 # Tomcat: default limits, tested
 
-> Measured 2026-12-21 by running the program until it broke. One plain HTTP connector with no attributes set.
+> Measured 2026-12-22 by running the program until it broke. One plain HTTP connector with no attributes set.
 > All data: https://navjotsingh-ca.github.io/real-limits/limits.json
 
 ## Longest URL

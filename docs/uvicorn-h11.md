@@ -1,6 +1,6 @@
 # Uvicorn (h11 parser): default limits, tested
 
-> Measured 2026-12-21 by running the program until it broke. --http h11. This is what you get when you install plain uvicorn without [standard].
+> Measured 2026-12-22 by running the program until it broke. --http h11. This is what you get when you install plain uvicorn without [standard].
 > All data: https://navjotsingh-ca.github.io/real-limits/limits.json
 
 ## Longest URL

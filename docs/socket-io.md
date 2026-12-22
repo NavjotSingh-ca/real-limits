@@ -1,6 +1,6 @@
 # Socket.IO: default limits, tested
 
-> Measured 2026-12-21 by running the program until it broke. Default server, WebSocket transport.
+> Measured 2026-12-22 by running the program until it broke. Default server, WebSocket transport.
 > All data: https://navjotsingh-ca.github.io/real-limits/limits.json
 
 ## Largest message the server accepts

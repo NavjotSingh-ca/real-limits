@@ -1,6 +1,6 @@
 # Git: default limits, tested
 
-> Measured 2026-12-21 by running the program until it broke. A new repository on ext4.
+> Measured 2026-12-22 by running the program until it broke. A new repository on ext4.
 > All data: https://navjotsingh-ca.github.io/real-limits/limits.json
 
 ## Longest branch name

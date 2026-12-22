@@ -1,0 +1,831 @@
+{
+ "machine": "Linux 7.0.0-1020-azure x86_64",
+ "results": [
+  {
+   "id": "chromium.bigint-bits",
+   "version": "161.0.8219.4",
+   "source": "playwright",
+   "max": 1073741760,
+   "over": {
+    "kind": "error",
+    "detail": "RangeError: Maximum BigInt size exceeded"
+   },
+   "calls": 52,
+   "seconds": 1.6,
+   "measured_on": "2026-12-22"
+  },
+  {
+   "id": "chromium.call-depth",
+   "version": "161.0.8219.4",
+   "source": "playwright",
+   "max": 19902,
+   "over": {
+    "kind": "error",
+    "detail": "RangeError: Maximum call stack size exceeded"
+   },
+   "measured_on": "2026-12-22"
+  },
+  {
+   "id": "chromium.canvas-height",
+   "version": "161.0.8219.4",
+   "source": "playwright",
+   "max": 65535,
+   "over": {
+    "kind": "silent",
+    "detail": "no error: the canvas stays blank"
+   },
+   "calls": 38,
+   "seconds": 0.0,
+   "measured_on": "2026-12-22"
+  },
+  {
+   "id": "chromium.canvas-square-side",
+   "version": "161.0.8219.4",
+   "source": "playwright",
+   "max": 16384,
+   "over": {
+    "kind": "silent",
+    "detail": "no error: the canvas stays blank"
+   },
+   "calls": 20,
+   "seconds": 0.0,
+   "measured_on": "2026-12-22"
+  },
+  {
+   "id": "chromium.canvas-width",
+   "version": "161.0.8219.4",
+   "source": "playwright",
+   "max": 65535,
+   "over": {
+    "kind": "silent",
+    "detail": "no error: the canvas stays blank"
+   },
+   "calls": 38,
+   "seconds": 0.0,
+   "measured_on": "2026-12-22"
+  },
+  {
+   "id": "chromium.connections-per-host",
+   "version": "161.0.8219.4",
+   "source": "playwright",
+   "max": 6,
+   "over": {
+    "kind": "timeout",
+    "detail": "no error: further requests wait in a queue"
+   },
+   "measured_on": "2026-12-22"
+  },
+  {
+   "id": "chromium.cookie-lifetime-days",
+   "version": "161.0.8219.4",
+   "source": "playwright",
+   "max": 400,
+   "over": {
+    "kind": "silent",
+    "detail": "no error: it was shortened to 400 days"
+   },
+   "calls": 24,
+   "seconds": 3.9,
+   "measured_on": "2026-12-22"
+  },
+  {
+   "id": "chromium.cookie-path-length",
+   "version": "161.0.8219.4",
+   "source": "playwright",
+   "max": 1024,
+   "over": {
+    "kind": "silent",
+    "detail": "no error: the path was ignored, so the cookie went to the whole site"
+   },
+   "calls": 27,
+   "seconds": 3.9,
+   "measured_on": "2026-12-22"
+  },
+  {
+   "id": "chromium.cookie-size",
+   "version": "161.0.8219.4",
+   "source": "playwright",
+   "max": 4096,
+   "over": {
+    "kind": "silent",
+    "detail": "no error: the cookie was not saved"
+   },
+   "calls": 31,
+   "seconds": 0.2,
+   "measured_on": "2026-12-22"
+  },
+  {
+   "id": "chromium.cookies-per-site",
+   "version": "161.0.8219.4",
+   "source": "playwright",
+   "max": 180,
+   "over": {
+    "kind": "silent",
+    "detail": "no error: only 150 of 181 cookies were kept"
+   },
+   "calls": 22,
+   "seconds": 7.6,
+   "measured_on": "2026-12-22"
+  },
+  {
+   "id": "chromium.element-height-px",
+   "version": "161.0.8219.4",
+   "source": "playwright",
+   "max": 33554428,
+   "over": {
+    "kind": "silent",
+    "detail": "no error: anything taller is drawn at this height"
+   },
+   "measured_on": "2026-12-22"
+  },
+  {
+   "id": "chromium.fetch-keepalive-body-size",
+   "version": "161.0.8219.4",
+   "source": "playwright",
+   "max": 65536,
+   "over": {
+    "kind": "error",
+    "detail": "TypeError: Failed to fetch"
+   },
+   "calls": 40,
+   "seconds": 0.1,
+   "measured_on": "2026-12-22"
+  },
+  {
+   "id": "chromium.fetch-redirects",
+   "version": "161.0.8219.4",
+   "source": "playwright",
+   "max": 20,
+   "over": {
+    "kind": "error",
+    "detail": "TypeError: Failed to fetch"
+   },
+   "calls": 16,
+   "seconds": 0.2,
+   "measured_on": "2026-12-22"
+  },
+  {
+   "id": "chromium.fetch-request-header-size",
+   "version": "161.0.8219.4",
+   "source": "playwright",
+   "max": null,
+   "tested_to": 33554432,
+   "calls": 26,
+   "seconds": 2.5,
+   "measured_on": "2026-12-22"
+  },
+  {
+   "id": "chromium.fetch-response-header-size",
+   "version": "161.0.8219.4",
+   "source": "playwright",
+   "max": 262039,
+   "over": {
+    "kind": "error",
+    "detail": "TypeError: Failed to fetch"
+   },
+   "calls": 42,
+   "seconds": 0.3,
+   "measured_on": "2026-12-22"
+  },
+  {
+   "id": "chromium.fetch-url-length",
+   "version": "161.0.8219.4",
+   "source": "playwright",
+   "max": 2097152,
+   "over": {
+    "kind": "error",
+    "detail": "TypeError: Failed to fetch"
+   },
+   "calls": 43,
+   "seconds": 3.7,
+   "measured_on": "2026-12-22"
+  },
+  {
+   "id": "chromium.get-random-values-bytes",
+   "version": "161.0.8219.4",
+   "source": "playwright",
+   "max": 65536,
+   "over": {
+    "kind": "error",
+    "detail": "QuotaExceededError: Failed to execute 'getRandomValues' on 'Crypto': The ArrayBufferView's byte length (65537) exceeds the number of bytes of entropy available via this API (65536)."
+   },
+   "calls": 40,
+   "seconds": 0.0,
+   "measured_on": "2026-12-22"
+  },
+  {
+   "id": "chromium.history-entries",
+   "version": "161.0.8219.4",
+   "source": "playwright",
+   "max": 50,
+   "over": {
+    "kind": "silent",
+    "detail": "no error: the oldest entry is forgotten"
+   },
+   "measured_on": "2026-12-22"
+  },
+  {
+   "id": "chromium.html-nesting-depth",
+   "version": "161.0.8219.4",
+   "source": "playwright",
+   "max": 512,
+   "over": {
+    "kind": "silent",
+    "detail": "no error: only 512 levels were nested, the rest became siblings"
+   },
+   "calls": 26,
+   "seconds": 0.1,
+   "measured_on": "2026-12-22"
+  },
+  {
+   "id": "chromium.iframes-per-page",
+   "version": "161.0.8219.4",
+   "source": "playwright",
+   "max": 1000,
+   "over": {
+    "kind": "silent",
+    "detail": "no error: the iframe has no window"
+   },
+   "measured_on": "2026-12-22"
+  },
+  {
+   "id": "chromium.json-parse-nesting",
+   "version": "161.0.8219.4",
+   "source": "playwright",
+   "max": null,
+   "tested_to": 4194304,
+   "calls": 23,
+   "seconds": 0.9,
+   "measured_on": "2026-12-22"
+  },
+  {
+   "id": "chromium.localstorage-characters",
+   "version": "161.0.8219.4",
+   "source": "playwright",
+   "max": 5242880,
+   "over": {
+    "kind": "error",
+    "detail": "QuotaExceededError: Failed to execute 'setItem' on 'Storage': Setting the value of 'k' exceeded the quota."
+   },
+   "calls": 51,
+   "seconds": 0.3,
+   "measured_on": "2026-12-22"
+  },
+  {
+   "id": "chromium.map-entries",
+   "version": "161.0.8219.4",
+   "source": "playwright",
+   "max": 16777216,
+   "over": {
+    "kind": "error",
+    "detail": "RangeError: Map maximum size exceeded"
+   },
+   "measured_on": "2026-12-22"
+  },
+  {
+   "id": "chromium.page-redirects",
+   "version": "161.0.8219.4",
+   "source": "playwright",
+   "max": 19,
+   "over": {
+    "kind": "error",
+    "detail": "Page.goto: net::ERR_TOO_MANY_REDIRECTS"
+   },
+   "calls": 16,
+   "seconds": 1.6,
+   "measured_on": "2026-12-22"
+  },
+  {
+   "id": "chromium.page-url-length",
+   "version": "161.0.8219.4",
+   "source": "playwright",
+   "max": 2097152,
+   "over": {
+    "kind": "error",
+    "detail": "Page.goto: net::ERR_ABORTED"
+   },
+   "calls": 43,
+   "seconds": 30.3,
+   "measured_on": "2026-12-22"
+  },
+  {
+   "id": "chromium.pushstate-calls-in-a-burst",
+   "version": "161.0.8219.4",
+   "source": "playwright",
+   "max": 200,
+   "over": {
+    "kind": "silent",
+    "detail": "no error in the script: the call does nothing"
+   },
+   "measured_on": "2026-12-22"
+  },
+  {
+   "id": "chromium.resource-timing-entries",
+   "version": "161.0.8219.4",
+   "source": "playwright",
+   "max": 250,
+   "over": {
+    "kind": "silent",
+    "detail": "no error: later requests are not recorded"
+   },
+   "measured_on": "2026-12-22"
+  },
+  {
+   "id": "chromium.send-beacon-size",
+   "version": "161.0.8219.4",
+   "source": "playwright",
+   "max": 65536,
+   "over": {
+    "kind": "error",
+    "detail": "sendBeacon() returns false and sends nothing"
+   },
+   "calls": 40,
+   "seconds": 0.2,
+   "measured_on": "2026-12-22"
+  },
+  {
+   "id": "chromium.sessionstorage-characters",
+   "version": "161.0.8219.4",
+   "source": "playwright",
+   "max": 5242880,
+   "over": {
+    "kind": "error",
+    "detail": "QuotaExceededError: Failed to execute 'setItem' on 'Storage': Setting the value of 'k' exceeded the quota."
+   },
+   "calls": 51,
+   "seconds": 0.4,
+   "measured_on": "2026-12-22"
+  },
+  {
+   "id": "chromium.settimeout-delay-ms",
+   "version": "161.0.8219.4",
+   "source": "playwright",
+   "max": 2147483647,
+   "over": {
+    "kind": "silent",
+    "detail": "no error: it fires immediately"
+   },
+   "calls": 52,
+   "seconds": 3.2,
+   "measured_on": "2026-12-22"
+  },
+  {
+   "id": "chromium.spread-arguments",
+   "version": "161.0.8219.4",
+   "source": "playwright",
+   "max": 124535,
+   "over": {
+    "kind": "error",
+    "detail": "RangeError: Maximum call stack size exceeded"
+   },
+   "calls": 40,
+   "seconds": 0.0,
+   "measured_on": "2026-12-22"
+  },
+  {
+   "id": "chromium.string-length",
+   "version": "161.0.8219.4",
+   "source": "playwright",
+   "max": 536870888,
+   "over": {
+    "kind": "error",
+    "detail": "RangeError: Invalid string length"
+   },
+   "calls": 44,
+   "seconds": 0.0,
+   "measured_on": "2026-12-22"
+  },
+  {
+   "id": "chromium.websockets-per-host",
+   "version": "161.0.8219.4",
+   "source": "playwright",
+   "max": 255,
+   "over": {
+    "kind": "error",
+    "detail": "945 of 1200 sockets failed to open"
+   },
+   "measured_on": "2026-12-22"
+  },
+  {
+   "id": "chromium.z-index",
+   "version": "161.0.8219.4",
+   "source": "playwright",
+   "max": 2147483647,
+   "over": {
+    "kind": "silent",
+    "detail": "no error: it becomes 2147483647"
+   },
+   "calls": 48,
+   "seconds": 0.0,
+   "measured_on": "2026-12-22"
+  },
+  {
+   "id": "firefox.bigint-bits",
+   "version": "162.0",
+   "source": "conda-forge",
+   "max": 1048576,
+   "over": {
+    "kind": "error",
+    "detail": "RangeError: BigInt is too large to allocate"
+   },
+   "calls": 34,
+   "seconds": 0.0,
+   "measured_on": "2026-12-22"
+  },
+  {
+   "id": "firefox.call-depth",
+   "version": "162.0",
+   "source": "conda-forge",
+   "max": 33951,
+   "over": {
+    "kind": "error",
+    "detail": "InternalError: too much recursion"
+   },
+   "measured_on": "2026-12-22"
+  },
+  {
+   "id": "firefox.canvas-height",
+   "version": "162.0",
+   "source": "conda-forge",
+   "max": 65535,
+   "over": {
+    "kind": "error",
+    "detail": "[Exception... \"Failure\" nsresult: \"0x80004005 (NS_ERROR_FAILURE)\" location: \"JS frame :: http://127.0.0.1:32799/page line 3 > eval :: <TOP_LEVEL> :: line 2\" data: no]"
+   },
+   "calls": 38,
+   "seconds": 0.1,
+   "measured_on": "2026-12-22"
+  },
+  {
+   "id": "firefox.canvas-square-side",
+   "version": "162.0",
+   "source": "conda-forge",
+   "max": 23168,
+   "over": {
+    "kind": "error",
+    "detail": "[Exception... \"Failure\" nsresult: \"0x80004005 (NS_ERROR_FAILURE)\" location: \"JS frame :: http://127.0.0.1:32799/page line 3 > eval :: <TOP_LEVEL> :: line 2\" data: no]"
+   },
+   "calls": 21,
+   "seconds": 0.6,
+   "measured_on": "2026-12-22"
+  },
+  {
+   "id": "firefox.canvas-width",
+   "version": "162.0",
+   "source": "conda-forge",
+   "max": 65535,
+   "over": {
+    "kind": "error",
+    "detail": "[Exception... \"Failure\" nsresult: \"0x80004005 (NS_ERROR_FAILURE)\" location: \"JS frame :: http://127.0.0.1:32799/page line 3 > eval :: <TOP_LEVEL> :: line 2\" data: no]"
+   },
+   "calls": 38,
+   "seconds": 0.1,
+   "measured_on": "2026-12-22"
+  },
+  {
+   "id": "firefox.connections-per-host",
+   "version": "162.0",
+   "source": "conda-forge",
+   "max": 6,
+   "over": {
+    "kind": "timeout",
+    "detail": "no error: further requests wait in a queue"
+   },
+   "measured_on": "2026-12-22"
+  },
+  {
+   "id": "firefox.cookie-lifetime-days",
+   "version": "162.0",
+   "source": "conda-forge",
+   "max": 400,
+   "over": {
+    "kind": "silent",
+    "detail": "no error: it was shortened to 400 days"
+   },
+   "calls": 24,
+   "seconds": 0.7,
+   "measured_on": "2026-12-22"
+  },
+  {
+   "id": "firefox.cookie-path-length",
+   "version": "162.0",
+   "source": "conda-forge",
+   "max": 1024,
+   "over": {
+    "kind": "silent",
+    "detail": "no error: the path was ignored, so the cookie went to the whole site"
+   },
+   "calls": 27,
+   "seconds": 1.8,
+   "measured_on": "2026-12-22"
+  },
+  {
+   "id": "firefox.cookie-size",
+   "version": "162.0",
+   "source": "conda-forge",
+   "max": 4096,
+   "over": {
+    "kind": "silent",
+    "detail": "no error: the cookie was not saved"
+   },
+   "calls": 31,
+   "seconds": 0.3,
+   "measured_on": "2026-12-22"
+  },
+  {
+   "id": "firefox.cookies-per-site",
+   "version": "162.0",
+   "source": "conda-forge",
+   "max": 180,
+   "over": {
+    "kind": "silent",
+    "detail": "no error: only 150 of 181 cookies were kept"
+   },
+   "calls": 22,
+   "seconds": 5.2,
+   "measured_on": "2026-12-22"
+  },
+  {
+   "id": "firefox.element-height-px",
+   "version": "162.0",
+   "source": "conda-forge",
+   "max": 17844342,
+   "over": {
+    "kind": "silent",
+    "detail": "no error: it is drawn 17844340px tall"
+   },
+   "calls": 56,
+   "seconds": 0.5,
+   "measured_on": "2026-12-22"
+  },
+  {
+   "id": "firefox.fetch-keepalive-body-size",
+   "version": "162.0",
+   "source": "conda-forge",
+   "max": 65536,
+   "over": {
+    "kind": "error",
+    "detail": "TypeError: NetworkError when attempting to fetch resource."
+   },
+   "calls": 40,
+   "seconds": 0.1,
+   "measured_on": "2026-12-22"
+  },
+  {
+   "id": "firefox.fetch-redirects",
+   "version": "162.0",
+   "source": "conda-forge",
+   "max": 20,
+   "over": {
+    "kind": "error",
+    "detail": "TypeError: NetworkError when attempting to fetch resource."
+   },
+   "calls": 16,
+   "seconds": 0.2,
+   "measured_on": "2026-12-22"
+  },
+  {
+   "id": "firefox.fetch-request-header-size",
+   "version": "162.0",
+   "source": "conda-forge",
+   "max": null,
+   "tested_to": 33554432,
+   "calls": 26,
+   "seconds": 1.0,
+   "measured_on": "2026-12-22"
+  },
+  {
+   "id": "firefox.fetch-response-header-size",
+   "version": "162.0",
+   "source": "conda-forge",
+   "max": 393111,
+   "over": {
+    "kind": "error",
+    "detail": "TypeError: NetworkError when attempting to fetch resource."
+   },
+   "calls": 44,
+   "seconds": 0.1,
+   "measured_on": "2026-12-22"
+  },
+  {
+   "id": "firefox.fetch-url-length",
+   "version": "162.0",
+   "source": "conda-forge",
+   "max": 1048572,
+   "over": {
+    "kind": "error",
+    "detail": "TypeError: Window.fetch: /aaa… is not a valid URL."
+   },
+   "calls": 41,
+   "seconds": 1.5,
+   "measured_on": "2026-12-22"
+  },
+  {
+   "id": "firefox.get-random-values-bytes",
+   "version": "162.0",
+   "source": "conda-forge",
+   "max": 65536,
+   "over": {
+    "kind": "error",
+    "detail": "QuotaExceededError: Crypto.getRandomValues: getRandomValues can only generate maximum 65536 bytes"
+   },
+   "calls": 40,
+   "seconds": 0.0,
+   "measured_on": "2026-12-22"
+  },
+  {
+   "id": "firefox.history-entries",
+   "version": "162.0",
+   "source": "conda-forge",
+   "max": 50,
+   "over": {
+    "kind": "silent",
+    "detail": "no error: the oldest entry is forgotten"
+   },
+   "measured_on": "2026-12-22"
+  },
+  {
+   "id": "firefox.html-nesting-depth",
+   "version": "162.0",
+   "source": "conda-forge",
+   "max": 512,
+   "over": {
+    "kind": "silent",
+    "detail": "no error: only 512 levels were nested, the rest became siblings"
+   },
+   "calls": 26,
+   "seconds": 0.0,
+   "measured_on": "2026-12-22"
+  },
+  {
+   "id": "firefox.iframes-per-page",
+   "version": "162.0",
+   "source": "conda-forge",
+   "max": null,
+   "tested_to": 1300,
+   "measured_on": "2026-12-22"
+  },
+  {
+   "id": "firefox.json-parse-nesting",
+   "version": "162.0",
+   "source": "conda-forge",
+   "max": null,
+   "tested_to": 4194304,
+   "calls": 23,
+   "seconds": 1.9,
+   "measured_on": "2026-12-22"
+  },
+  {
+   "id": "firefox.localstorage-characters",
+   "version": "162.0",
+   "source": "conda-forge",
+   "max": 5242880,
+   "over": {
+    "kind": "error",
+    "detail": "QuotaExceededError: The quota has been exceeded."
+   },
+   "calls": 51,
+   "seconds": 0.5,
+   "measured_on": "2026-12-22"
+  },
+  {
+   "id": "firefox.map-entries",
+   "version": "162.0",
+   "source": "conda-forge",
+   "max": null,
+   "tested_to": 40000000,
+   "measured_on": "2026-12-22"
+  },
+  {
+   "id": "firefox.page-redirects",
+   "version": "162.0",
+   "source": "conda-forge",
+   "max": 20,
+   "over": {
+    "kind": "error",
+    "detail": "Message: Reached error page: about:neterror?e=redirectLoop&u=http%3A//127.0.0.1%3A32799/redirect/1&c=UTF-8&captivePortalState=unknown&d=Firefox%20has%20detected%20that%20the%20server%20is%20redirectin"
+   },
+   "calls": 16,
+   "seconds": 7.1,
+   "measured_on": "2026-12-22"
+  },
+  {
+   "id": "firefox.page-url-length",
+   "version": "162.0",
+   "source": "conda-forge",
+   "max": 1048572,
+   "over": {
+    "kind": "error",
+    "detail": "Message: Expected \"url\" to be a valid URL, got http://127.0.0.1:32799/aaa… ... aaa…"
+   },
+   "calls": 41,
+   "seconds": 13.3,
+   "measured_on": "2026-12-22"
+  },
+  {
+   "id": "firefox.pushstate-calls-in-a-burst",
+   "version": "162.0",
+   "source": "conda-forge",
+   "max": null,
+   "tested_to": 1500,
+   "measured_on": "2026-12-22"
+  },
+  {
+   "id": "firefox.resource-timing-entries",
+   "version": "162.0",
+   "source": "conda-forge",
+   "max": 250,
+   "over": {
+    "kind": "silent",
+    "detail": "no error: later requests are not recorded"
+   },
+   "measured_on": "2026-12-22"
+  },
+  {
+   "id": "firefox.send-beacon-size",
+   "version": "162.0",
+   "source": "conda-forge",
+   "max": null,
+   "tested_to": 16777216,
+   "calls": 25,
+   "seconds": 1.3,
+   "measured_on": "2026-12-22"
+  },
+  {
+   "id": "firefox.sessionstorage-characters",
+   "version": "162.0",
+   "source": "conda-forge",
+   "max": 5242880,
+   "over": {
+    "kind": "error",
+    "detail": "QuotaExceededError: The quota has been exceeded."
+   },
+   "calls": 51,
+   "seconds": 0.3,
+   "measured_on": "2026-12-22"
+  },
+  {
+   "id": "firefox.settimeout-delay-ms",
+   "version": "162.0",
+   "source": "conda-forge",
+   "max": 2147483647,
+   "over": {
+    "kind": "silent",
+    "detail": "no error: it fires immediately"
+   },
+   "calls": 52,
+   "seconds": 3.3,
+   "measured_on": "2026-12-22"
+  },
+  {
+   "id": "firefox.spread-arguments",
+   "version": "162.0",
+   "source": "conda-forge",
+   "max": 500000,
+   "over": {
+    "kind": "error",
+    "detail": "RangeError: too many function arguments"
+   },
+   "calls": 44,
+   "seconds": 0.2,
+   "measured_on": "2026-12-22"
+  },
+  {
+   "id": "firefox.string-length",
+   "version": "162.0",
+   "source": "conda-forge",
+   "max": 1073741822,
+   "over": {
+    "kind": "error",
+    "detail": "RangeError: repeat count must be less than infinity and not overflow maximum string size"
+   },
+   "calls": 46,
+   "seconds": 0.1,
+   "measured_on": "2026-12-22"
+  },
+  {
+   "id": "firefox.websockets-per-host",
+   "version": "162.0",
+   "source": "conda-forge",
+   "max": 200,
+   "over": {
+    "kind": "error",
+    "detail": "1000 of 1200 sockets failed to open"
+   },
+   "measured_on": "2026-12-22"
+  },
+  {
+   "id": "firefox.z-index",
+   "version": "162.0",
+   "source": "conda-forge",
+   "max": 2147483647,
+   "over": {
+    "kind": "silent",
+    "detail": "no error: it becomes 2147483647"
+   },
+   "calls": 48,
+   "seconds": 0.2,
+   "measured_on": "2026-12-22"
+  }
+ ]
+}

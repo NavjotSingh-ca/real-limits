@@ -1,6 +1,6 @@
 # Wget: default limits, tested
 
-> Measured 2026-12-21 by running the program until it broke. wget -t 1.
+> Measured 2026-12-22 by running the program until it broke. wget -t 1.
 > All data: https://navjotsingh-ca.github.io/real-limits/limits.json
 
 ## Largest response header

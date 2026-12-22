@@ -1,6 +1,6 @@
 # Gunicorn (gthread workers): default limits, tested
 
-> Measured 2026-12-21 by running the program until it broke. -k gthread --threads 8.
+> Measured 2026-12-22 by running the program until it broke. -k gthread --threads 8.
 > All data: https://navjotsingh-ca.github.io/real-limits/limits.json
 
 ## Longest URL

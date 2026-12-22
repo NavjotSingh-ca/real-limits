@@ -1,0 +1,1287 @@
+{
+ "machine": "Linux 7.0.0-1020-azure x86_64",
+ "results": [
+  {
+   "id": "bcrypt-npm.password-bytes",
+   "version": "6.0.0",
+   "source": "npm",
+   "max": 72,
+   "over": {
+    "kind": "silent",
+    "detail": "no error: the rest of the password is ignored, so a different password also logs in"
+   },
+   "calls": 20,
+   "seconds": 1.8,
+   "measured_on": "2026-12-22"
+  },
+  {
+   "id": "bcrypt-pypi.password-bytes",
+   "version": "5.1.0",
+   "source": "pypi",
+   "max": 72,
+   "over": {
+    "kind": "error",
+    "detail": "ValueError: password cannot be longer than 72 bytes, truncate manually if necessary (e.g. my_password[:72])"
+   },
+   "calls": 20,
+   "seconds": 0.2,
+   "measured_on": "2026-12-22"
+  },
+  {
+   "id": "bcryptjs-npm.password-bytes",
+   "version": "3.0.3",
+   "source": "npm",
+   "max": 72,
+   "over": {
+    "kind": "silent",
+    "detail": "no error: the rest of the password is ignored, so a different password also logs in"
+   },
+   "calls": 20,
+   "seconds": 1.9,
+   "measured_on": "2026-12-22"
+  },
+  {
+   "id": "bun.bigint-bits",
+   "version": "1.4.5",
+   "source": "conda-forge",
+   "max": 1073741824,
+   "over": {
+    "kind": "error",
+    "detail": "RangeError: Out of memory: BigInt generated from this operation is too big"
+   },
+   "calls": 54,
+   "seconds": 1.0,
+   "measured_on": "2026-12-22"
+  },
+  {
+   "id": "bun.call-depth",
+   "version": "1.4.5",
+   "source": "conda-forge",
+   "max": 68381,
+   "over": {
+    "kind": "error",
+    "detail": "RangeError: Maximum call stack size exceeded."
+   },
+   "measured_on": "2026-12-22"
+  },
+  {
+   "id": "bun.exec-output-bytes",
+   "version": "1.4.5",
+   "source": "conda-forge",
+   "max": 1048576,
+   "over": {
+    "kind": "error",
+    "detail": "stdout maxBuffer length exceeded"
+   },
+   "calls": 46,
+   "seconds": 1.3,
+   "measured_on": "2026-12-22"
+  },
+  {
+   "id": "bun.get-random-values-bytes",
+   "version": "1.4.5",
+   "source": "conda-forge",
+   "max": null,
+   "tested_to": 1048576,
+   "calls": 21,
+   "seconds": 0.2,
+   "measured_on": "2026-12-22"
+  },
+  {
+   "id": "bun.json-parse-nesting",
+   "version": "1.4.5",
+   "source": "conda-forge",
+   "max": null,
+   "tested_to": 4194304,
+   "calls": 23,
+   "seconds": 1.0,
+   "measured_on": "2026-12-22"
+  },
+  {
+   "id": "bun.map-entries",
+   "version": "1.4.5",
+   "source": "conda-forge",
+   "max": null,
+   "tested_to": 40000000,
+   "measured_on": "2026-12-22"
+  },
+  {
+   "id": "bun.settimeout-delay-ms",
+   "version": "1.4.5",
+   "source": "conda-forge",
+   "max": 2147483647,
+   "over": {
+    "kind": "silent",
+    "detail": "no error: it fires immediately"
+   },
+   "calls": 52,
+   "seconds": 2.7,
+   "measured_on": "2026-12-22"
+  },
+  {
+   "id": "bun.spread-arguments",
+   "version": "1.4.5",
+   "source": "conda-forge",
+   "max": 638530,
+   "over": {
+    "kind": "error",
+    "detail": "RangeError: Maximum call stack size exceeded."
+   },
+   "calls": 46,
+   "seconds": 0.7,
+   "measured_on": "2026-12-22"
+  },
+  {
+   "id": "bun.string-length",
+   "version": "1.4.5",
+   "source": "conda-forge",
+   "max": 2147483647,
+   "over": {
+    "kind": "error",
+    "detail": "RangeError: Out of memory"
+   },
+   "calls": 47,
+   "seconds": 37.0,
+   "measured_on": "2026-12-22"
+  },
+  {
+   "id": "deno.bigint-bits",
+   "version": "2.9.8",
+   "source": "conda-forge",
+   "max": 1073741760,
+   "over": {
+    "kind": "error",
+    "detail": "RangeError: Maximum BigInt size exceeded"
+   },
+   "calls": 52,
+   "seconds": 3.3,
+   "measured_on": "2026-12-22"
+  },
+  {
+   "id": "deno.call-depth",
+   "version": "2.9.8",
+   "source": "conda-forge",
+   "max": 12966,
+   "over": {
+    "kind": "error",
+    "detail": "RangeError: Maximum call stack size exceeded"
+   },
+   "measured_on": "2026-12-22"
+  },
+  {
+   "id": "deno.exec-output-bytes",
+   "version": "2.9.8",
+   "source": "conda-forge",
+   "max": 1048576,
+   "over": {
+    "kind": "error",
+    "detail": "stdout maxBuffer length exceeded"
+   },
+   "calls": 46,
+   "seconds": 2.2,
+   "measured_on": "2026-12-22"
+  },
+  {
+   "id": "deno.get-random-values-bytes",
+   "version": "2.9.8",
+   "source": "conda-forge",
+   "max": 65536,
+   "over": {
+    "kind": "error",
+    "detail": "QuotaExceededError: The ArrayBufferView's byte length (65537) exceeds the number of bytes of entropy available via this API (65536)"
+   },
+   "calls": 40,
+   "seconds": 1.5,
+   "measured_on": "2026-12-22"
+  },
+  {
+   "id": "deno.json-parse-nesting",
+   "version": "2.9.8",
+   "source": "conda-forge",
+   "max": null,
+   "tested_to": 4194304,
+   "calls": 23,
+   "seconds": 2.3,
+   "measured_on": "2026-12-22"
+  },
+  {
+   "id": "deno.map-entries",
+   "version": "2.9.8",
+   "source": "conda-forge",
+   "max": 16777216,
+   "over": {
+    "kind": "error",
+    "detail": "RangeError: Map maximum size exceeded"
+   },
+   "measured_on": "2026-12-22"
+  },
+  {
+   "id": "deno.settimeout-delay-ms",
+   "version": "2.9.8",
+   "source": "conda-forge",
+   "max": 2147483647,
+   "over": {
+    "kind": "silent",
+    "detail": "no error: it fires immediately"
+   },
+   "calls": 52,
+   "seconds": 3.8,
+   "measured_on": "2026-12-22"
+  },
+  {
+   "id": "deno.spread-arguments",
+   "version": "2.9.8",
+   "source": "conda-forge",
+   "max": 129652,
+   "over": {
+    "kind": "error",
+    "detail": "RangeError: Maximum call stack size exceeded"
+   },
+   "calls": 40,
+   "seconds": 1.5,
+   "measured_on": "2026-12-22"
+  },
+  {
+   "id": "deno.string-length",
+   "version": "2.9.8",
+   "source": "conda-forge",
+   "max": 536870888,
+   "over": {
+    "kind": "error",
+    "detail": "RangeError: Invalid string length"
+   },
+   "calls": 44,
+   "seconds": 2.4,
+   "measured_on": "2026-12-22"
+  },
+  {
+   "id": "go.json-nesting",
+   "version": "1.27.5",
+   "source": "conda-forge",
+   "max": 10000,
+   "over": {
+    "kind": "error",
+    "detail": "exceeded max depth"
+   },
+   "calls": 34,
+   "seconds": 0.2,
+   "measured_on": "2026-12-22"
+  },
+  {
+   "id": "go.scanner-line-bytes",
+   "version": "1.27.5",
+   "source": "conda-forge",
+   "max": 65535,
+   "over": {
+    "kind": "silent",
+    "detail": "no error: Scan() returns false. The reason is only in s.Err(): bufio.Scanner: token too long"
+   },
+   "calls": 38,
+   "seconds": 0.1,
+   "measured_on": "2026-12-22"
+  },
+  {
+   "id": "java.array-dimensions",
+   "version": "27.0.1.1",
+   "source": "conda-forge",
+   "max": 255,
+   "over": {
+    "kind": "error",
+    "detail": "array type has too many dimensions"
+   },
+   "calls": 22,
+   "seconds": 8.9,
+   "measured_on": "2026-12-22"
+  },
+  {
+   "id": "java.array-literal-ints",
+   "version": "27.0.1.1",
+   "source": "conda-forge",
+   "max": 10943,
+   "over": {
+    "kind": "error",
+    "detail": "code too large"
+   },
+   "calls": 34,
+   "seconds": 16.4,
+   "measured_on": "2026-12-22"
+  },
+  {
+   "id": "java.enum-constants",
+   "version": "27.0.1.1",
+   "source": "conda-forge",
+   "max": 4103,
+   "over": {
+    "kind": "error",
+    "detail": "code too large"
+   },
+   "calls": 30,
+   "seconds": 24.4,
+   "measured_on": "2026-12-22"
+  },
+  {
+   "id": "java.fields-per-class",
+   "version": "27.0.1.1",
+   "source": "conda-forge",
+   "max": 65521,
+   "over": {
+    "kind": "error",
+    "detail": "too many constants"
+   },
+   "calls": 36,
+   "seconds": 28.6,
+   "measured_on": "2026-12-22"
+  },
+  {
+   "id": "java.method-parameters",
+   "version": "27.0.1.1",
+   "source": "conda-forge",
+   "max": 255,
+   "over": {
+    "kind": "error",
+    "detail": "too many parameters"
+   },
+   "calls": 22,
+   "seconds": 9.0,
+   "measured_on": "2026-12-22"
+  },
+  {
+   "id": "java.string-literal-bytes",
+   "version": "27.0.1.1",
+   "source": "conda-forge",
+   "max": 65534,
+   "over": {
+    "kind": "error",
+    "detail": "constant string too long"
+   },
+   "calls": 38,
+   "seconds": 16.7,
+   "measured_on": "2026-12-22"
+  },
+  {
+   "id": "node.bigint-bits",
+   "version": "18.20.5",
+   "source": "conda-forge",
+   "max": 1073741824,
+   "over": {
+    "kind": "error",
+    "detail": "RangeError: Maximum BigInt size exceeded"
+   },
+   "calls": 54,
+   "seconds": 4.4,
+   "measured_on": "2026-12-22"
+  },
+  {
+   "id": "node.bigint-bits",
+   "version": "20.20.2",
+   "source": "conda-forge",
+   "max": 1073741824,
+   "over": {
+    "kind": "error",
+    "detail": "RangeError: Maximum BigInt size exceeded"
+   },
+   "calls": 54,
+   "seconds": 4.7,
+   "measured_on": "2026-12-22"
+  },
+  {
+   "id": "node.bigint-bits",
+   "version": "24.24.0",
+   "source": "conda-forge",
+   "max": 1073741824,
+   "over": {
+    "kind": "error",
+    "detail": "RangeError: Maximum BigInt size exceeded"
+   },
+   "calls": 54,
+   "seconds": 4.1,
+   "measured_on": "2026-12-22"
+  },
+  {
+   "id": "node.bigint-bits",
+   "version": "26.15.1",
+   "source": "conda-forge",
+   "max": 1073741824,
+   "over": {
+    "kind": "error",
+    "detail": "RangeError: Maximum BigInt size exceeded"
+   },
+   "calls": 54,
+   "seconds": 4.4,
+   "measured_on": "2026-12-22"
+  },
+  {
+   "id": "node.call-depth",
+   "version": "18.20.5",
+   "source": "conda-forge",
+   "max": 13680,
+   "over": {
+    "kind": "error",
+    "detail": "RangeError: Maximum call stack size exceeded"
+   },
+   "measured_on": "2026-12-22"
+  },
+  {
+   "id": "node.call-depth",
+   "version": "20.20.2",
+   "source": "conda-forge",
+   "max": 13681,
+   "over": {
+    "kind": "error",
+    "detail": "RangeError: Maximum call stack size exceeded"
+   },
+   "measured_on": "2026-12-22"
+  },
+  {
+   "id": "node.call-depth",
+   "version": "24.24.0",
+   "source": "conda-forge",
+   "max": 12517,
+   "over": {
+    "kind": "error",
+    "detail": "RangeError: Maximum call stack size exceeded"
+   },
+   "measured_on": "2026-12-22"
+  },
+  {
+   "id": "node.call-depth",
+   "version": "26.15.1",
+   "source": "conda-forge",
+   "max": 12523,
+   "over": {
+    "kind": "error",
+    "detail": "RangeError: Maximum call stack size exceeded"
+   },
+   "measured_on": "2026-12-22"
+  },
+  {
+   "id": "node.exec-output-bytes",
+   "version": "18.20.5",
+   "source": "conda-forge",
+   "max": 1048576,
+   "over": {
+    "kind": "error",
+    "detail": "stdout maxBuffer length exceeded"
+   },
+   "calls": 46,
+   "seconds": 4.1,
+   "measured_on": "2026-12-22"
+  },
+  {
+   "id": "node.exec-output-bytes",
+   "version": "20.20.2",
+   "source": "conda-forge",
+   "max": 1048576,
+   "over": {
+    "kind": "error",
+    "detail": "stdout maxBuffer length exceeded"
+   },
+   "calls": 46,
+   "seconds": 4.4,
+   "measured_on": "2026-12-22"
+  },
+  {
+   "id": "node.exec-output-bytes",
+   "version": "24.24.0",
+   "source": "conda-forge",
+   "max": 1048576,
+   "over": {
+    "kind": "error",
+    "detail": "stdout maxBuffer length exceeded"
+   },
+   "calls": 46,
+   "seconds": 3.9,
+   "measured_on": "2026-12-22"
+  },
+  {
+   "id": "node.exec-output-bytes",
+   "version": "26.15.1",
+   "source": "conda-forge",
+   "max": 1048576,
+   "over": {
+    "kind": "error",
+    "detail": "stdout maxBuffer length exceeded"
+   },
+   "calls": 46,
+   "seconds": 4.0,
+   "measured_on": "2026-12-22"
+  },
+  {
+   "id": "node.get-random-values-bytes",
+   "version": "20.20.2",
+   "source": "conda-forge",
+   "max": 65536,
+   "over": {
+    "kind": "error",
+    "detail": "QuotaExceededError: The requested length exceeds 65,536 bytes"
+   },
+   "calls": 40,
+   "seconds": 3.5,
+   "measured_on": "2026-12-22"
+  },
+  {
+   "id": "node.get-random-values-bytes",
+   "version": "24.24.0",
+   "source": "conda-forge",
+   "max": 65536,
+   "over": {
+    "kind": "error",
+    "detail": "QuotaExceededError: The requested length exceeds 65,536 bytes"
+   },
+   "calls": 40,
+   "seconds": 3.2,
+   "measured_on": "2026-12-22"
+  },
+  {
+   "id": "node.get-random-values-bytes",
+   "version": "26.15.1",
+   "source": "conda-forge",
+   "max": 65536,
+   "over": {
+    "kind": "error",
+    "detail": "QuotaExceededError: The requested length exceeds 65,536 bytes"
+   },
+   "calls": 40,
+   "seconds": 3.4,
+   "measured_on": "2026-12-22"
+  },
+  {
+   "id": "node.json-parse-nesting",
+   "version": "18.20.5",
+   "source": "conda-forge",
+   "max": null,
+   "tested_to": 4194304,
+   "calls": 23,
+   "seconds": 4.4,
+   "measured_on": "2026-12-22"
+  },
+  {
+   "id": "node.json-parse-nesting",
+   "version": "20.20.2",
+   "source": "conda-forge",
+   "max": null,
+   "tested_to": 4194304,
+   "calls": 23,
+   "seconds": 4.8,
+   "measured_on": "2026-12-22"
+  },
+  {
+   "id": "node.json-parse-nesting",
+   "version": "24.24.0",
+   "source": "conda-forge",
+   "max": null,
+   "tested_to": 4194304,
+   "calls": 23,
+   "seconds": 3.6,
+   "measured_on": "2026-12-22"
+  },
+  {
+   "id": "node.json-parse-nesting",
+   "version": "26.15.1",
+   "source": "conda-forge",
+   "max": null,
+   "tested_to": 4194304,
+   "calls": 23,
+   "seconds": 3.5,
+   "measured_on": "2026-12-22"
+  },
+  {
+   "id": "node.map-entries",
+   "version": "18.20.5",
+   "source": "conda-forge",
+   "max": 16777216,
+   "over": {
+    "kind": "error",
+    "detail": "RangeError: Map maximum size exceeded"
+   },
+   "measured_on": "2026-12-22"
+  },
+  {
+   "id": "node.map-entries",
+   "version": "20.20.2",
+   "source": "conda-forge",
+   "max": 16777216,
+   "over": {
+    "kind": "error",
+    "detail": "RangeError: Map maximum size exceeded"
+   },
+   "measured_on": "2026-12-22"
+  },
+  {
+   "id": "node.map-entries",
+   "version": "24.24.0",
+   "source": "conda-forge",
+   "max": 16777216,
+   "over": {
+    "kind": "error",
+    "detail": "RangeError: Map maximum size exceeded"
+   },
+   "measured_on": "2026-12-22"
+  },
+  {
+   "id": "node.map-entries",
+   "version": "26.15.1",
+   "source": "conda-forge",
+   "max": 16777216,
+   "over": {
+    "kind": "error",
+    "detail": "RangeError: Map maximum size exceeded"
+   },
+   "measured_on": "2026-12-22"
+  },
+  {
+   "id": "node.settimeout-delay-ms",
+   "version": "18.20.5",
+   "source": "conda-forge",
+   "max": 2147483647,
+   "over": {
+    "kind": "silent",
+    "detail": "no error: it fires immediately"
+   },
+   "calls": 52,
+   "seconds": 5.9,
+   "measured_on": "2026-12-22"
+  },
+  {
+   "id": "node.settimeout-delay-ms",
+   "version": "20.20.2",
+   "source": "conda-forge",
+   "max": 2147483647,
+   "over": {
+    "kind": "silent",
+    "detail": "no error: it fires immediately"
+   },
+   "calls": 52,
+   "seconds": 6.2,
+   "measured_on": "2026-12-22"
+  },
+  {
+   "id": "node.settimeout-delay-ms",
+   "version": "24.24.0",
+   "source": "conda-forge",
+   "max": 2147483647,
+   "over": {
+    "kind": "silent",
+    "detail": "no error: it fires immediately"
+   },
+   "calls": 52,
+   "seconds": 5.7,
+   "measured_on": "2026-12-22"
+  },
+  {
+   "id": "node.settimeout-delay-ms",
+   "version": "26.15.1",
+   "source": "conda-forge",
+   "max": 2147483647,
+   "over": {
+    "kind": "silent",
+    "detail": "no error: it fires immediately"
+   },
+   "calls": 52,
+   "seconds": 5.9,
+   "measured_on": "2026-12-22"
+  },
+  {
+   "id": "node.spread-arguments",
+   "version": "18.20.5",
+   "source": "conda-forge",
+   "max": 123108,
+   "over": {
+    "kind": "error",
+    "detail": "RangeError: Maximum call stack size exceeded"
+   },
+   "calls": 40,
+   "seconds": 3.1,
+   "measured_on": "2026-12-22"
+  },
+  {
+   "id": "node.spread-arguments",
+   "version": "20.20.2",
+   "source": "conda-forge",
+   "max": 123114,
+   "over": {
+    "kind": "error",
+    "detail": "RangeError: Maximum call stack size exceeded"
+   },
+   "calls": 40,
+   "seconds": 3.4,
+   "measured_on": "2026-12-22"
+  },
+  {
+   "id": "node.spread-arguments",
+   "version": "24.24.0",
+   "source": "conda-forge",
+   "max": 125162,
+   "over": {
+    "kind": "error",
+    "detail": "RangeError: Maximum call stack size exceeded"
+   },
+   "calls": 40,
+   "seconds": 2.9,
+   "measured_on": "2026-12-22"
+  },
+  {
+   "id": "node.spread-arguments",
+   "version": "26.15.1",
+   "source": "conda-forge",
+   "max": 125218,
+   "over": {
+    "kind": "error",
+    "detail": "RangeError: Maximum call stack size exceeded"
+   },
+   "calls": 40,
+   "seconds": 3.1,
+   "measured_on": "2026-12-22"
+  },
+  {
+   "id": "node.string-length",
+   "version": "18.20.5",
+   "source": "conda-forge",
+   "max": 536870888,
+   "over": {
+    "kind": "error",
+    "detail": "RangeError: Invalid string length"
+   },
+   "calls": 44,
+   "seconds": 3.6,
+   "measured_on": "2026-12-22"
+  },
+  {
+   "id": "node.string-length",
+   "version": "20.20.2",
+   "source": "conda-forge",
+   "max": 536870888,
+   "over": {
+    "kind": "error",
+    "detail": "RangeError: Invalid string length"
+   },
+   "calls": 44,
+   "seconds": 4.0,
+   "measured_on": "2026-12-22"
+  },
+  {
+   "id": "node.string-length",
+   "version": "24.24.0",
+   "source": "conda-forge",
+   "max": 536870888,
+   "over": {
+    "kind": "error",
+    "detail": "RangeError: Invalid string length"
+   },
+   "calls": 44,
+   "seconds": 3.2,
+   "measured_on": "2026-12-22"
+  },
+  {
+   "id": "node.string-length",
+   "version": "26.15.1",
+   "source": "conda-forge",
+   "max": 536870888,
+   "over": {
+    "kind": "error",
+    "detail": "RangeError: Invalid string length"
+   },
+   "calls": 44,
+   "seconds": 3.5,
+   "measured_on": "2026-12-22"
+  },
+  {
+   "id": "php.json-decode-depth",
+   "version": "8.6.1",
+   "source": "conda-forge",
+   "max": 511,
+   "over": {
+    "kind": "silent",
+    "detail": "no error: json_decode() returns null (Maximum stack depth exceeded near location 1:512)"
+   },
+   "calls": 24,
+   "seconds": 0.6,
+   "measured_on": "2026-12-22"
+  },
+  {
+   "id": "php.json-decode-depth",
+   "version": "8.3.6",
+   "source": "ubuntu-24.04",
+   "max": 511,
+   "over": {
+    "kind": "silent",
+    "detail": "no error: json_decode() returns null (Maximum stack depth exceeded)"
+   },
+   "calls": 24,
+   "seconds": 0.5,
+   "package": "8.3.6-0ubuntu0.24.04.15",
+   "measured_on": "2026-12-22"
+  },
+  {
+   "id": "php.json-encode-depth",
+   "version": "8.6.1",
+   "source": "conda-forge",
+   "max": 512,
+   "over": {
+    "kind": "silent",
+    "detail": "no error: json_encode() returns false (Maximum stack depth exceeded)"
+   },
+   "calls": 26,
+   "seconds": 0.5,
+   "measured_on": "2026-12-22"
+  },
+  {
+   "id": "php.json-encode-depth",
+   "version": "8.3.6",
+   "source": "ubuntu-24.04",
+   "max": 512,
+   "over": {
+    "kind": "silent",
+    "detail": "no error: json_encode() returns false (Maximum stack depth exceeded)"
+   },
+   "calls": 26,
+   "seconds": 0.2,
+   "package": "8.3.6-0ubuntu0.24.04.15",
+   "measured_on": "2026-12-22"
+  },
+  {
+   "id": "php.memory-one-string-bytes",
+   "version": "8.6.1",
+   "source": "conda-forge",
+   "max": 132120544,
+   "over": {
+    "kind": "error",
+    "detail": "Fatal error: Allowed memory size of 134217728 bytes exhausted (tried to allocate 132124672 bytes) in …/rt/php8.6.1-memory-one-string-bytes.php on line 3"
+   },
+   "calls": 40,
+   "seconds": 2.3,
+   "measured_on": "2026-12-22"
+  },
+  {
+   "id": "php.memory-one-string-bytes",
+   "version": "8.3.6",
+   "source": "ubuntu-24.04",
+   "max": 132120544,
+   "over": {
+    "kind": "error",
+    "detail": "Fatal error: Allowed memory size of 134217728 bytes exhausted (tried to allocate 132124672 bytes) in …/rt/php8.3.6-memory-one-string-bytes.php on line 3"
+   },
+   "calls": 40,
+   "seconds": 1.9,
+   "package": "8.3.6-0ubuntu0.24.04.15",
+   "measured_on": "2026-12-22"
+  },
+  {
+   "id": "php.password-hash-bytes",
+   "version": "8.6.1",
+   "source": "conda-forge",
+   "max": 72,
+   "over": {
+    "kind": "silent",
+    "detail": "no error: the rest of the password is ignored, so a different password also logs in"
+   },
+   "calls": 20,
+   "seconds": 0.4,
+   "measured_on": "2026-12-22"
+  },
+  {
+   "id": "php.password-hash-bytes",
+   "version": "8.3.6",
+   "source": "ubuntu-24.04",
+   "max": 72,
+   "over": {
+    "kind": "silent",
+    "detail": "no error: the rest of the password is ignored, so a different password also logs in"
+   },
+   "calls": 20,
+   "seconds": 0.2,
+   "package": "8.3.6-0ubuntu0.24.04.15",
+   "measured_on": "2026-12-22"
+  },
+  {
+   "id": "python.csv-field-size",
+   "version": "3.10.22",
+   "source": "conda-forge",
+   "max": 131072,
+   "over": {
+    "kind": "error",
+    "detail": "Error: field larger than field limit (131072)"
+   },
+   "calls": 42,
+   "seconds": 0.6,
+   "measured_on": "2026-12-22"
+  },
+  {
+   "id": "python.csv-field-size",
+   "version": "3.15.3",
+   "source": "conda-forge",
+   "max": 131072,
+   "over": {
+    "kind": "error",
+    "detail": "Error: field larger than field limit (131072)"
+   },
+   "calls": 42,
+   "seconds": 0.5,
+   "measured_on": "2026-12-22"
+  },
+  {
+   "id": "python.csv-field-size",
+   "version": "3.12.3",
+   "source": "ubuntu-24.04",
+   "max": 131072,
+   "over": {
+    "kind": "error",
+    "detail": "Error: field larger than field limit (131072)"
+   },
+   "calls": 42,
+   "seconds": 0.7,
+   "package": "3.12.3-1ubuntu0.19",
+   "measured_on": "2026-12-22"
+  },
+  {
+   "id": "python.datetime-year",
+   "version": "3.10.22",
+   "source": "conda-forge",
+   "max": 9999,
+   "over": {
+    "kind": "error",
+    "detail": "ValueError: year 10000 is out of range"
+   },
+   "calls": 34,
+   "seconds": 0.3,
+   "measured_on": "2026-12-22"
+  },
+  {
+   "id": "python.datetime-year",
+   "version": "3.15.3",
+   "source": "conda-forge",
+   "max": 9999,
+   "over": {
+    "kind": "error",
+    "detail": "ValueError: year must be in 1..9999, not 10000"
+   },
+   "calls": 34,
+   "seconds": 0.4,
+   "measured_on": "2026-12-22"
+  },
+  {
+   "id": "python.datetime-year",
+   "version": "3.12.3",
+   "source": "ubuntu-24.04",
+   "max": 9999,
+   "over": {
+    "kind": "error",
+    "detail": "ValueError: year 10000 is out of range"
+   },
+   "calls": 34,
+   "seconds": 0.3,
+   "package": "3.12.3-1ubuntu0.19",
+   "measured_on": "2026-12-22"
+  },
+  {
+   "id": "python.function-arguments",
+   "version": "3.10.22",
+   "source": "conda-forge",
+   "max": null,
+   "tested_to": 100000,
+   "calls": 18,
+   "seconds": 0.4,
+   "measured_on": "2026-12-22"
+  },
+  {
+   "id": "python.function-arguments",
+   "version": "3.15.3",
+   "source": "conda-forge",
+   "max": null,
+   "tested_to": 100000,
+   "calls": 18,
+   "seconds": 0.5,
+   "measured_on": "2026-12-22"
+  },
+  {
+   "id": "python.function-arguments",
+   "version": "3.12.3",
+   "source": "ubuntu-24.04",
+   "max": null,
+   "tested_to": 100000,
+   "calls": 18,
+   "seconds": 0.5,
+   "package": "3.12.3-1ubuntu0.19",
+   "measured_on": "2026-12-22"
+  },
+  {
+   "id": "python.int-text-digits",
+   "version": "3.10.22",
+   "source": "conda-forge",
+   "max": 4300,
+   "over": {
+    "kind": "error",
+    "detail": "ValueError: Exceeds the limit (4300) for integer string conversion: value has 4301 digits; use sys.set_int_max_str_digits() to increase the limit"
+   },
+   "calls": 32,
+   "seconds": 0.3,
+   "measured_on": "2026-12-22"
+  },
+  {
+   "id": "python.int-text-digits",
+   "version": "3.15.3",
+   "source": "conda-forge",
+   "max": 4300,
+   "over": {
+    "kind": "error",
+    "detail": "ValueError: Exceeds the limit (4300 digits) for integer string conversion: value has 4301 digits; use sys.set_int_max_str_digits() to increase the limit"
+   },
+   "calls": 32,
+   "seconds": 0.3,
+   "measured_on": "2026-12-22"
+  },
+  {
+   "id": "python.int-text-digits",
+   "version": "3.12.3",
+   "source": "ubuntu-24.04",
+   "max": 4300,
+   "over": {
+    "kind": "error",
+    "detail": "ValueError: Exceeds the limit (4300 digits) for integer string conversion: value has 4301 digits; use sys.set_int_max_str_digits() to increase the limit"
+   },
+   "calls": 32,
+   "seconds": 0.3,
+   "package": "3.12.3-1ubuntu0.19",
+   "measured_on": "2026-12-22"
+  },
+  {
+   "id": "python.json-nesting",
+   "version": "3.10.22",
+   "source": "conda-forge",
+   "max": 995,
+   "over": {
+    "kind": "error",
+    "detail": "RecursionError: maximum recursion depth exceeded while decoding a JSON array from a unicode string"
+   },
+   "calls": 24,
+   "seconds": 0.3,
+   "measured_on": "2026-12-22"
+  },
+  {
+   "id": "python.json-nesting",
+   "version": "3.15.3",
+   "source": "conda-forge",
+   "max": 104597,
+   "over": {
+    "kind": "error",
+    "detail": "RecursionError: Stack overflow (used 16348 kB) while decoding a JSON array from a unicode string"
+   },
+   "calls": 38,
+   "seconds": 1.1,
+   "measured_on": "2026-12-22"
+  },
+  {
+   "id": "python.json-nesting",
+   "version": "3.12.3",
+   "source": "ubuntu-24.04",
+   "max": 9997,
+   "over": {
+    "kind": "error",
+    "detail": "RecursionError: maximum recursion depth exceeded while decoding a JSON array from a unicode string"
+   },
+   "calls": 32,
+   "seconds": 0.6,
+   "package": "3.12.3-1ubuntu0.19",
+   "measured_on": "2026-12-22"
+  },
+  {
+   "id": "python.recursion-depth",
+   "version": "3.10.22",
+   "source": "conda-forge",
+   "max": 998,
+   "over": {
+    "kind": "error",
+    "detail": "RecursionError: maximum recursion depth exceeded in comparison"
+   },
+   "calls": 26,
+   "seconds": 0.2,
+   "measured_on": "2026-12-22"
+  },
+  {
+   "id": "python.recursion-depth",
+   "version": "3.15.3",
+   "source": "conda-forge",
+   "max": 999,
+   "over": {
+    "kind": "error",
+    "detail": "RecursionError: maximum recursion depth exceeded"
+   },
+   "calls": 26,
+   "seconds": 0.3,
+   "measured_on": "2026-12-22"
+  },
+  {
+   "id": "python.recursion-depth",
+   "version": "3.12.3",
+   "source": "ubuntu-24.04",
+   "max": 999,
+   "over": {
+    "kind": "error",
+    "detail": "RecursionError: maximum recursion depth exceeded"
+   },
+   "calls": 26,
+   "seconds": 0.2,
+   "package": "3.12.3-1ubuntu0.19",
+   "measured_on": "2026-12-22"
+  },
+  {
+   "id": "python.source-indent-levels",
+   "version": "3.10.22",
+   "source": "conda-forge",
+   "max": 99,
+   "over": {
+    "kind": "error",
+    "detail": "IndentationError: too many levels of indentation (x, line 101)"
+   },
+   "calls": 20,
+   "seconds": 0.2,
+   "measured_on": "2026-12-22"
+  },
+  {
+   "id": "python.source-indent-levels",
+   "version": "3.15.3",
+   "source": "conda-forge",
+   "max": 99,
+   "over": {
+    "kind": "error",
+    "detail": "IndentationError: too many levels of indentation (x, line 101)"
+   },
+   "calls": 20,
+   "seconds": 0.2,
+   "measured_on": "2026-12-22"
+  },
+  {
+   "id": "python.source-indent-levels",
+   "version": "3.12.3",
+   "source": "ubuntu-24.04",
+   "max": 99,
+   "over": {
+    "kind": "error",
+    "detail": "IndentationError: too many levels of indentation (x, line 101)"
+   },
+   "calls": 20,
+   "seconds": 0.2,
+   "package": "3.12.3-1ubuntu0.19",
+   "measured_on": "2026-12-22"
+  },
+  {
+   "id": "python.source-nested-brackets",
+   "version": "3.10.22",
+   "source": "conda-forge",
+   "max": 200,
+   "over": {
+    "kind": "error",
+    "detail": "SyntaxError: too many nested parentheses (x, line 1)"
+   },
+   "calls": 22,
+   "seconds": 0.2,
+   "measured_on": "2026-12-22"
+  },
+  {
+   "id": "python.source-nested-brackets",
+   "version": "3.15.3",
+   "source": "conda-forge",
+   "max": 200,
+   "over": {
+    "kind": "error",
+    "detail": "SyntaxError: too many nested parentheses (x, line 1)"
+   },
+   "calls": 22,
+   "seconds": 0.2,
+   "measured_on": "2026-12-22"
+  },
+  {
+   "id": "python.source-nested-brackets",
+   "version": "3.12.3",
+   "source": "ubuntu-24.04",
+   "max": 200,
+   "over": {
+    "kind": "error",
+    "detail": "SyntaxError: too many nested parentheses (x, line 1)"
+   },
+   "calls": 22,
+   "seconds": 0.2,
+   "package": "3.12.3-1ubuntu0.19",
+   "measured_on": "2026-12-22"
+  },
+  {
+   "id": "python.source-nested-loops",
+   "version": "3.10.22",
+   "source": "conda-forge",
+   "max": 20,
+   "over": {
+    "kind": "error",
+    "detail": "SyntaxError: too many statically nested blocks (x, line 21)"
+   },
+   "calls": 16,
+   "seconds": 0.2,
+   "measured_on": "2026-12-22"
+  },
+  {
+   "id": "python.source-nested-loops",
+   "version": "3.15.3",
+   "source": "conda-forge",
+   "max": 21,
+   "over": {
+    "kind": "error",
+    "detail": "SyntaxError: too many statically nested blocks (x, line 22)"
+   },
+   "calls": 16,
+   "seconds": 0.2,
+   "measured_on": "2026-12-22"
+  },
+  {
+   "id": "python.source-nested-loops",
+   "version": "3.12.3",
+   "source": "ubuntu-24.04",
+   "max": 20,
+   "over": {
+    "kind": "error",
+    "detail": "SyntaxError: too many statically nested blocks (x, line 21)"
+   },
+   "calls": 16,
+   "seconds": 0.2,
+   "package": "3.12.3-1ubuntu0.19",
+   "measured_on": "2026-12-22"
+  },
+  {
+   "id": "ruby.json-generate-nesting",
+   "version": "4.0.10",
+   "source": "conda-forge",
+   "max": 100,
+   "over": {
+    "kind": "error",
+    "detail": "JSON::NestingError: nesting of 100 is too deep. Did you try to serialize objects with circular references?"
+   },
+   "calls": 20,
+   "seconds": 1.0,
+   "measured_on": "2026-12-22"
+  },
+  {
+   "id": "ruby.json-nesting",
+   "version": "4.0.10",
+   "source": "conda-forge",
+   "max": 100,
+   "over": {
+    "kind": "error",
+    "detail": "JSON::NestingError: nesting of 101 is too deep"
+   },
+   "calls": 20,
+   "seconds": 1.0,
+   "measured_on": "2026-12-22"
+  },
+  {
+   "id": "ruby.recursion-depth",
+   "version": "4.0.10",
+   "source": "conda-forge",
+   "max": 10920,
+   "over": {
+    "kind": "error",
+    "detail": "SystemStackError: stack level too deep"
+   },
+   "calls": 34,
+   "seconds": 1.5,
+   "measured_on": "2026-12-22"
+  }
+ ]
+}

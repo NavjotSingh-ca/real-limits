@@ -119,6 +119,19 @@
    "measured_on": "2026-12-21"
   },
   {
+   "id": "linux.all-arguments-bytes",
+   "version": "kernel 7.0.0",
+   "source": "this machine",
+   "max": 4156863,
+   "over": {
+    "kind": "error",
+    "detail": "Argument list too long"
+   },
+   "calls": 50,
+   "seconds": 0.2,
+   "measured_on": "2026-12-22"
+  },
+  {
    "id": "linux.filename-bytes",
    "version": "kernel 6.18.44",
    "source": "this machine",
@@ -130,6 +143,19 @@
    "calls": 22,
    "seconds": 0.0,
    "measured_on": "2026-12-21"
+  },
+  {
+   "id": "linux.filename-bytes",
+   "version": "kernel 7.0.0",
+   "source": "this machine",
+   "max": 255,
+   "over": {
+    "kind": "error",
+    "detail": "File name too long"
+   },
+   "calls": 22,
+   "seconds": 0.0,
+   "measured_on": "2026-12-22"
   },
   {
    "id": "linux.hostname-characters",
@@ -145,6 +171,19 @@
    "measured_on": "2026-12-21"
   },
   {
+   "id": "linux.hostname-characters",
+   "version": "kernel 7.0.0",
+   "source": "this machine",
+   "max": 64,
+   "over": {
+    "kind": "error",
+    "detail": "hostname: name too long"
+   },
+   "calls": 20,
+   "seconds": 0.0,
+   "measured_on": "2026-12-22"
+  },
+  {
    "id": "linux.one-argument-bytes",
    "version": "kernel 6.18.44",
    "source": "this machine",
@@ -156,6 +195,19 @@
    "calls": 40,
    "seconds": 0.0,
    "measured_on": "2026-12-21"
+  },
+  {
+   "id": "linux.one-argument-bytes",
+   "version": "kernel 7.0.0",
+   "source": "this machine",
+   "max": 131071,
+   "over": {
+    "kind": "error",
+    "detail": "Argument list too long"
+   },
+   "calls": 40,
+   "seconds": 0.0,
+   "measured_on": "2026-12-22"
   },
   {
    "id": "linux.path-bytes",
@@ -171,6 +223,19 @@
    "measured_on": "2026-12-21"
   },
   {
+   "id": "linux.path-bytes",
+   "version": "kernel 7.0.0",
+   "source": "this machine",
+   "max": 4095,
+   "over": {
+    "kind": "error",
+    "detail": "File name too long"
+   },
+   "calls": 26,
+   "seconds": 0.0,
+   "measured_on": "2026-12-22"
+  },
+  {
    "id": "linux.pipe-buffer-bytes",
    "version": "kernel 6.18.44",
    "source": "this machine",
@@ -182,6 +247,19 @@
    "calls": 40,
    "seconds": 0.0,
    "measured_on": "2026-12-21"
+  },
+  {
+   "id": "linux.pipe-buffer-bytes",
+   "version": "kernel 7.0.0",
+   "source": "this machine",
+   "max": 65536,
+   "over": {
+    "kind": "timeout",
+    "detail": "the writer waits until someone reads"
+   },
+   "calls": 40,
+   "seconds": 0.0,
+   "measured_on": "2026-12-22"
   },
   {
    "id": "linux.process-name-characters",
@@ -197,6 +275,19 @@
    "measured_on": "2026-12-21"
   },
   {
+   "id": "linux.process-name-characters",
+   "version": "kernel 7.0.0",
+   "source": "this machine",
+   "max": 15,
+   "over": {
+    "kind": "silent",
+    "detail": "no error: the name was cut to 15 characters"
+   },
+   "calls": 14,
+   "seconds": 0.0,
+   "measured_on": "2026-12-22"
+  },
+  {
    "id": "linux.shebang-line-characters",
    "version": "kernel 6.18.44",
    "source": "this machine",
@@ -208,6 +299,19 @@
    "calls": 17,
    "seconds": 0.2,
    "measured_on": "2026-12-21"
+  },
+  {
+   "id": "linux.shebang-line-characters",
+   "version": "kernel 7.0.0",
+   "source": "this machine",
+   "max": 255,
+   "over": {
+    "kind": "silent",
+    "detail": "no error: the line was cut, so the program gets a shorter argument"
+   },
+   "calls": 17,
+   "seconds": 0.1,
+   "measured_on": "2026-12-22"
   },
   {
    "id": "linux.symlinks-in-a-row",
@@ -223,6 +327,19 @@
    "measured_on": "2026-12-21"
   },
   {
+   "id": "linux.symlinks-in-a-row",
+   "version": "kernel 7.0.0",
+   "source": "this machine",
+   "max": 40,
+   "over": {
+    "kind": "error",
+    "detail": "Too many levels of symbolic links"
+   },
+   "calls": 18,
+   "seconds": 0.0,
+   "measured_on": "2026-12-22"
+  },
+  {
    "id": "linux.terminal-line-characters",
    "version": "kernel 6.18.44",
    "source": "this machine",
@@ -234,6 +351,19 @@
    "calls": 30,
    "seconds": 0.6,
    "measured_on": "2026-12-21"
+  },
+  {
+   "id": "linux.terminal-line-characters",
+   "version": "kernel 7.0.0",
+   "source": "this machine",
+   "max": 4095,
+   "over": {
+    "kind": "silent",
+    "detail": "no error: the program receives only 4095 characters"
+   },
+   "calls": 30,
+   "seconds": 0.6,
+   "measured_on": "2026-12-22"
   },
   {
    "id": "linux.unix-socket-path-bytes",
@@ -249,6 +379,19 @@
    "measured_on": "2026-12-21"
   },
   {
+   "id": "linux.unix-socket-path-bytes",
+   "version": "kernel 7.0.0",
+   "source": "this machine",
+   "max": 107,
+   "over": {
+    "kind": "error",
+    "detail": "AF_UNIX path too long"
+   },
+   "calls": 17,
+   "seconds": 0.0,
+   "measured_on": "2026-12-22"
+  },
+  {
    "id": "linux.user-name-characters",
    "version": "kernel 6.18.44",
    "source": "this machine",
@@ -260,6 +403,19 @@
    "calls": 18,
    "seconds": 0.1,
    "measured_on": "2026-12-21"
+  },
+  {
+   "id": "linux.user-name-characters",
+   "version": "kernel 7.0.0",
+   "source": "this machine",
+   "max": 32,
+   "over": {
+    "kind": "error",
+    "detail": "useradd: invalid user name 'aaa…': use --badname to ignore"
+   },
+   "calls": 18,
+   "seconds": 0.1,
+   "measured_on": "2026-12-22"
   },
   {
    "id": "mawk.sprintf-characters",

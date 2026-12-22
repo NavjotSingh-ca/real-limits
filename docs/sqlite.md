@@ -1,6 +1,6 @@
 # SQLite: default limits, tested
 
-> Measured 2026-12-21 by running the program until it broke. The sqlite3 command line program. SQLite's limits are chosen when it is compiled, so the copy inside your language or phone can differ.
+> Measured 2026-12-22 by running the program until it broke. The sqlite3 command line program. SQLite's limits are chosen when it is compiled, so the copy inside your language or phone can differ.
 > All data: https://navjotsingh-ca.github.io/real-limits/limits.json
 
 ## Longest table name

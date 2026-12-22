@@ -1,7 +1,7 @@
 # Real Limits: every limit in one line
 
 > max is the largest value that worked in the version named. The next larger whole value failed; what_happens says how. max null means nothing failed up to tested_to. silent true means there was no error, so data is lost or changed without warning. fix was tested: it made tested_with work.
-> Measured 2026-12-21. Details and fixes: https://navjotsingh-ca.github.io/real-limits/<program>.md
+> Measured 2026-12-22. Details and fixes: https://navjotsingh-ca.github.io/real-limits/<program>.md
 
 ## nginx
 
@@ -725,40 +725,40 @@ Setup: The usual data guards: Json, String, Form and Vec<u8>. No Rocket.toml.
 
 Setup: Headless, fresh profile. Chrome, Edge, Brave and Opera are built on it.
 
-- Chromium 158.0.8127.107: largest cookie: 4,096 characters. Past that: No error. The cookie was not saved.
-- Chromium 158.0.8127.107: longest cookie attribute: 1,024 characters. Past that: No error. The path was ignored, so the cookie went to the whole site.
-- Chromium 158.0.8127.107: cookies per site: 180 cookies. Past that: No error. Only 150 of 181 cookies were kept. Note: Cookie number 181 makes the browser throw away the oldest ones until 150 are left. A login cookie can be among them.
-- Chromium 158.0.8127.107: longest cookie lifetime: 400 days. Past that: No error. It was shortened to 400 days.
-- Chromium 158.0.8127.107: localStorage size: 5,242,880 characters (5 MB). Past that: QuotaExceededError: Failed to execute 'setItem' on 'Storage': Setting the value of 'k' exceeded the quota. Note: Counted in characters, not bytes. That is 5 MB of English text by one count and 10 MB in memory by another, which is why guides disagree.
-- Chromium 158.0.8127.107: sessionStorage size: 5,242,880 characters (5 MB). Past that: QuotaExceededError: Failed to execute 'setItem' on 'Storage': Setting the value of 'k' exceeded the quota.
-- Chromium 158.0.8127.107: longest URL in fetch(): 2,097,152 characters (2 MB). Past that: TypeError: Failed to fetch.
-- Chromium 158.0.8127.107: longest page address: 2,097,152 characters (2 MB). Past that: The page does not open (net::ERR_ABORTED)
-- Chromium 158.0.8127.107: no limit found for "largest request header in fetch()", tested up to 33,554,432 characters.
-- Chromium 158.0.8127.107: largest response header a page can receive: 262,039 characters (about 255.9 KB). Past that: TypeError: Failed to fetch.
-- Chromium 158.0.8127.107: redirects followed by fetch(): 20 redirects. Past that: TypeError: Failed to fetch.
-- Chromium 158.0.8127.107: redirects followed when opening a page: 19 redirects. Past that: net::ERR_TOO_MANY_REDIRECTS. Note: One fewer than fetch(), which follows 20.
-- Chromium 158.0.8127.107: navigator.sendBeacon() size: 65,536 characters (64 KB). Past that: sendBeacon() returns false and sends nothing.
-- Chromium 158.0.8127.107: fetch() with keepalive: body size: 65,536 bytes (64 KB). Past that: TypeError: Failed to fetch.
-- Chromium 158.0.8127.107: requests at the same time to one host (HTTP/1.1): 6 requests. Past that: No error. Further requests wait in a queue.
-- Chromium 158.0.8127.107: open WebSockets to one host: 255 sockets. Past that: 945 of 1200 sockets failed to open.
-- Chromium 158.0.8127.107: resource timing entries: 250 entries. Past that: No error. Later requests are not recorded.
-- Chromium 158.0.8127.107: pages in the history: 50 entries. Past that: No error. The oldest entry is forgotten.
-- Chromium 158.0.8127.107: history.pushState() calls in a burst: 200 calls. Past that: No error. No error in the script: the call does nothing. Note: Further calls do nothing until some time has passed. Only a console warning says so.
-- Chromium 158.0.8127.107: nesting of HTML elements: 512 levels. Past that: No error. Only 512 levels were nested, the rest became siblings.
-- Chromium 158.0.8127.107: iframes on one page: 1,000 iframes. Past that: No error. The iframe has no window.
-- Chromium 158.0.8127.107: tallest element: 33,554,428 pixels. Past that: No error. Anything taller is drawn at this height.
-- Chromium 158.0.8127.107: highest z-index: 2,147,483,647. Past that: No error. It becomes 2147483647.
-- Chromium 158.0.8127.107: widest canvas: 65,535 pixels. Past that: No error. The canvas stays blank.
-- Chromium 158.0.8127.107: tallest canvas: 65,535 pixels. Past that: No error. The canvas stays blank.
-- Chromium 158.0.8127.107: largest square canvas: 16,384 pixels. Past that: No error. The canvas stays blank.
-- Chromium 158.0.8127.107: longest setTimeout() delay: 2,147,483,647 milliseconds (about 24.8 days). Past that: No error. It fires immediately. Note: 2,147,483,647 ms is about 24.8 days. One more and it runs straight away.
-- Chromium 158.0.8127.107: longest string: 536,870,888 characters (512 MB). Past that: RangeError: Invalid string length.
-- Chromium 158.0.8127.107: crypto.getRandomValues() size: 65,536 bytes (64 KB). Past that: QuotaExceededError: Failed to execute 'getRandomValues' on 'Crypto': The ArrayBufferView's byte length (65537) exceeds the number of bytes of entropy available via this API (65536).
-- Chromium 158.0.8127.107: arguments when spreading an array: 124,579 arguments. Past that: RangeError: Maximum call stack size exceeded.
-- Chromium 158.0.8127.107: largest BigInt: 1,073,741,760 bits. Past that: RangeError: Maximum BigInt size exceeded.
-- Chromium 158.0.8127.107: recursion depth: 12,459 calls. Past that: RangeError: Maximum call stack size exceeded. Note: Measured twice: 12,459 and 18,874. The lower one is shown.
-- Chromium 158.0.8127.107: entries in a Map: 16,777,216 entries. Past that: RangeError: Map maximum size exceeded.
-- Chromium 158.0.8127.107: no limit found for "JSON.parse() nesting", tested up to 4,194,304 levels.
+- Chromium 161.0.8219.4: largest cookie: 4,096 characters. Past that: No error. The cookie was not saved.
+- Chromium 161.0.8219.4: longest cookie attribute: 1,024 characters. Past that: No error. The path was ignored, so the cookie went to the whole site.
+- Chromium 161.0.8219.4: cookies per site: 180 cookies. Past that: No error. Only 150 of 181 cookies were kept. Note: Cookie number 181 makes the browser throw away the oldest ones until 150 are left. A login cookie can be among them.
+- Chromium 161.0.8219.4: longest cookie lifetime: 400 days. Past that: No error. It was shortened to 400 days.
+- Chromium 161.0.8219.4: localStorage size: 5,242,880 characters (5 MB). Past that: QuotaExceededError: Failed to execute 'setItem' on 'Storage': Setting the value of 'k' exceeded the quota. Note: Counted in characters, not bytes. That is 5 MB of English text by one count and 10 MB in memory by another, which is why guides disagree.
+- Chromium 161.0.8219.4: sessionStorage size: 5,242,880 characters (5 MB). Past that: QuotaExceededError: Failed to execute 'setItem' on 'Storage': Setting the value of 'k' exceeded the quota.
+- Chromium 161.0.8219.4: longest URL in fetch(): 2,097,152 characters (2 MB). Past that: TypeError: Failed to fetch.
+- Chromium 161.0.8219.4: longest page address: 2,097,152 characters (2 MB). Past that: The page does not open (net::ERR_ABORTED)
+- Chromium 161.0.8219.4: no limit found for "largest request header in fetch()", tested up to 33,554,432 characters.
+- Chromium 161.0.8219.4: largest response header a page can receive: 262,039 characters (about 255.9 KB). Past that: TypeError: Failed to fetch.
+- Chromium 161.0.8219.4: redirects followed by fetch(): 20 redirects. Past that: TypeError: Failed to fetch.
+- Chromium 161.0.8219.4: redirects followed when opening a page: 19 redirects. Past that: net::ERR_TOO_MANY_REDIRECTS. Note: One fewer than fetch(), which follows 20.
+- Chromium 161.0.8219.4: navigator.sendBeacon() size: 65,536 characters (64 KB). Past that: sendBeacon() returns false and sends nothing.
+- Chromium 161.0.8219.4: fetch() with keepalive: body size: 65,536 bytes (64 KB). Past that: TypeError: Failed to fetch.
+- Chromium 161.0.8219.4: requests at the same time to one host (HTTP/1.1): 6 requests. Past that: No error. Further requests wait in a queue.
+- Chromium 161.0.8219.4: open WebSockets to one host: 255 sockets. Past that: 945 of 1200 sockets failed to open.
+- Chromium 161.0.8219.4: resource timing entries: 250 entries. Past that: No error. Later requests are not recorded.
+- Chromium 161.0.8219.4: pages in the history: 50 entries. Past that: No error. The oldest entry is forgotten.
+- Chromium 161.0.8219.4: history.pushState() calls in a burst: 200 calls. Past that: No error. No error in the script: the call does nothing. Note: Further calls do nothing until some time has passed. Only a console warning says so.
+- Chromium 161.0.8219.4: nesting of HTML elements: 512 levels. Past that: No error. Only 512 levels were nested, the rest became siblings.
+- Chromium 161.0.8219.4: iframes on one page: 1,000 iframes. Past that: No error. The iframe has no window.
+- Chromium 161.0.8219.4: tallest element: 33,554,428 pixels. Past that: No error. Anything taller is drawn at this height.
+- Chromium 161.0.8219.4: highest z-index: 2,147,483,647. Past that: No error. It becomes 2147483647.
+- Chromium 161.0.8219.4: widest canvas: 65,535 pixels. Past that: No error. The canvas stays blank.
+- Chromium 161.0.8219.4: tallest canvas: 65,535 pixels. Past that: No error. The canvas stays blank.
+- Chromium 161.0.8219.4: largest square canvas: 16,384 pixels. Past that: No error. The canvas stays blank.
+- Chromium 161.0.8219.4: longest setTimeout() delay: 2,147,483,647 milliseconds (about 24.8 days). Past that: No error. It fires immediately. Note: 2,147,483,647 ms is about 24.8 days. One more and it runs straight away.
+- Chromium 161.0.8219.4: longest string: 536,870,888 characters (512 MB). Past that: RangeError: Invalid string length.
+- Chromium 161.0.8219.4: crypto.getRandomValues() size: 65,536 bytes (64 KB). Past that: QuotaExceededError: Failed to execute 'getRandomValues' on 'Crypto': The ArrayBufferView's byte length (65537) exceeds the number of bytes of entropy available via this API (65536).
+- Chromium 161.0.8219.4: arguments when spreading an array: 124,535 arguments. Past that: RangeError: Maximum call stack size exceeded. Other versions: 158.0.8127.107: 124,579.
+- Chromium 161.0.8219.4: largest BigInt: 1,073,741,760 bits. Past that: RangeError: Maximum BigInt size exceeded.
+- Chromium 161.0.8219.4: recursion depth: 19,902 calls. Past that: RangeError: Maximum call stack size exceeded. Other versions: 158.0.8127.107: 12,459.
+- Chromium 161.0.8219.4: entries in a Map: 16,777,216 entries. Past that: RangeError: Map maximum size exceeded.
+- Chromium 161.0.8219.4: no limit found for "JSON.parse() nesting", tested up to 4,194,304 levels.
 
 ## Firefox
 
@@ -810,7 +810,7 @@ Setup: A fresh database made by initdb, no settings changed.
 - PostgreSQL 19.0: BIGINT columns you can fill in one row: 1,017 columns. Past that: row is too big: size 8168, maximum size 8160.
 - PostgreSQL 19.0: largest VARCHAR(n): 10,485,760 characters (10 MB). Past that: length for type varchar cannot exceed 10485760. Note: Plain text or varchar without a number holds up to about 1 GB.
 - PostgreSQL 19.0: longest text in a unique index: 2,692 characters. Past that: index row size 2712 exceeds btree version 4 maximum 2704 for index "lim_x_key" DETAIL: Index row references tuple (0,1) in relation "lim". HINT: Values larger than 1/3 of a buffer page cannot be indexed. Consider a function index of an MD5… Tested fix: `CREATE UNIQUE INDEX ON t (sha256(token::bytea));` Note: Text that repeats a lot compresses, so it can be longer. Tokens and hashes do not.
-- PostgreSQL 19.0: largest text value: 1,069,547,496 bytes (1020 MB). Past that: invalid memory alloc request size 1073741824. Other versions: 18.7: 1,073,741,771, 16.15: 1,073,741,771.
+- PostgreSQL 19.0: largest text value: 1,069,547,496 bytes (1020 MB). Past that: invalid memory alloc request size 1073741824. Other versions: 18.7: 1,073,741,771, 16.16: 1,073,741,771, 16.15: 1,073,741,771.
 - PostgreSQL 19.0: parameters in a query: 65,535 parameters. Past that: executing query failed: number of parameters must be between 0 and 65535.
 - PostgreSQL 19.0: function arguments: 100 arguments. Past that: functions cannot have more than 100 arguments.
 - PostgreSQL 19.0: columns in an index: 32 columns. Past that: cannot use more than 32 columns in an index.
@@ -818,7 +818,7 @@ Setup: A fresh database made by initdb, no settings changed.
 - PostgreSQL 19.0: NUMERIC precision: 1,000 digits. Past that: NUMERIC precision 1001 must be between 1 and 1000.
 - PostgreSQL 19.0: array dimensions: 6 dimensions. Past that: number of array dimensions exceeds the maximum allowed (6) LINE 1: select '{{{{{{{1}}}}}}}'::int[] ^.
 - PostgreSQL 19.0: NOTIFY payload: 7,999 characters. Past that: payload string too long.
-- PostgreSQL 19.0: JSON nesting: 16,327 levels. Past that: stack depth limit exceeded HINT: Increase the configuration parameter "max_stack_depth" (currently 2048kB), after ensuring the platform's stack depth limit is adequate. Setting: max_stack_depth (2MB). Other versions: 18.7: 16,337, 16.15: 16,362.
+- PostgreSQL 19.0: JSON nesting: 16,327 levels. Past that: stack depth limit exceeded HINT: Increase the configuration parameter "max_stack_depth" (currently 2048kB), after ensuring the platform's stack depth limit is adequate. Setting: max_stack_depth (2MB). Other versions: 18.7: 16,337, 16.16: 16,361, 16.15: 16,362.
 - PostgreSQL 19.0: longest word in full text search: 2,047 bytes. Past that: word is too long (2048 bytes, max 2047 bytes) Note: PostgreSQL 16 stops at 2,046. Other versions: 16.15: 2,046.
 - PostgreSQL 19.0: application_name length: 63 characters. Past that: No error. The name was cut.
 - PostgreSQL 19.0: latest year in a timestamp: 294,276. Past that: timestamp out of range: "294277-01-01".
@@ -1272,18 +1272,18 @@ Setup: php -n, so no php.ini.
 
 Setup: Plain system calls on an ext4 disk.
 
-- Linux (kernel 6.18.44): longest file name: 255 bytes. Past that: File name too long.
-- Linux (kernel 6.18.44): longest path: 4,095 bytes. Past that: File name too long.
-- Linux (kernel 6.18.44): symlinks in a row: 40 links. Past that: Too many levels of symbolic links.
-- Linux (kernel 6.18.44): one command line argument: 131,071 bytes (128 KB). Past that: Argument list too long.
-- Linux (kernel 6.18.44): all command line arguments: 2,078,413 bytes (about 2 MB). Past that: Argument list too long. Note: 2 MB in total, but every argument also costs 8 bytes for its pointer. A quarter of the stack limit (ulimit -s) decides, so it can differ.
-- Linux (kernel 6.18.44): unix socket path: 107 bytes. Past that: AF_UNIX path too long.
-- Linux (kernel 6.18.44): pipe buffer: 65,536 bytes (64 KB). Past that: the writer waits until someone reads. Note: This is why a program can hang when you start it, wait for it to finish, and only then read its output.
-- Linux (kernel 6.18.44): line typed or pasted into a terminal: 4,095 characters. Past that: No error. The program receives only 4095 characters. Note: Long tokens pasted into a prompt lose their end. Use a file or a pipe instead.
-- Linux (kernel 6.18.44): process and thread name: 15 characters. Past that: No error. The name was cut to 15 characters.
-- Linux (kernel 6.18.44): host name: 64 characters. Past that: hostname: name too long.
-- Linux (kernel 6.18.44): the #! line of a script: 255 characters. Past that: No error. The line was cut, so the program gets a shorter argument. Note: The rest of the line is cut off without an error. If the cut falls inside the interpreter's path, the script does not start.
-- Linux (kernel 6.18.44): user name: 32 characters. Past that: useradd: invalid user name 'aaa…': use --badname to ignore.
+- Linux (kernel 7.0.0): longest file name: 255 bytes. Past that: File name too long.
+- Linux (kernel 7.0.0): longest path: 4,095 bytes. Past that: File name too long.
+- Linux (kernel 7.0.0): symlinks in a row: 40 links. Past that: Too many levels of symbolic links.
+- Linux (kernel 7.0.0): one command line argument: 131,071 bytes (128 KB). Past that: Argument list too long.
+- Linux (kernel 7.0.0): all command line arguments: 4,156,863 bytes (about 4 MB). Past that: Argument list too long. Note: 2 MB in total, but every argument also costs 8 bytes for its pointer. A quarter of the stack limit (ulimit -s) decides, so it can differ. Other versions: kernel 6.18.44: 2,078,413.
+- Linux (kernel 7.0.0): unix socket path: 107 bytes. Past that: AF_UNIX path too long.
+- Linux (kernel 7.0.0): pipe buffer: 65,536 bytes (64 KB). Past that: the writer waits until someone reads. Note: This is why a program can hang when you start it, wait for it to finish, and only then read its output.
+- Linux (kernel 7.0.0): line typed or pasted into a terminal: 4,095 characters. Past that: No error. The program receives only 4095 characters. Note: Long tokens pasted into a prompt lose their end. Use a file or a pipe instead.
+- Linux (kernel 7.0.0): process and thread name: 15 characters. Past that: No error. The name was cut to 15 characters.
+- Linux (kernel 7.0.0): host name: 64 characters. Past that: hostname: name too long.
+- Linux (kernel 7.0.0): the #! line of a script: 255 characters. Past that: No error. The line was cut, so the program gets a shorter argument. Note: The rest of the line is cut off without an error. If the cut falls inside the interpreter's path, the script does not start.
+- Linux (kernel 7.0.0): user name: 32 characters. Past that: useradd: invalid user name 'aaa…': use --badname to ignore.
 
 ## Bash
 

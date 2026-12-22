@@ -1,6 +1,6 @@
 # MinIO (S3 API): default limits, tested
 
-> Measured 2026-12-21 by running the program until it broke. One node, default settings. MinIO follows Amazon S3's documented limits, but this is not a test of Amazon S3.
+> Measured 2026-12-22 by running the program until it broke. One node, default settings. MinIO follows Amazon S3's documented limits, but this is not a test of Amazon S3.
 > All data: https://navjotsingh-ca.github.io/real-limits/limits.json
 
 ## Longest object key

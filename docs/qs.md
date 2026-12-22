@@ -1,6 +1,6 @@
 # qs (query string parser): default limits, tested
 
-> Measured 2026-12-21 by running the program until it broke. qs.parse() with no options. Express uses it for extended forms.
+> Measured 2026-12-22 by running the program until it broke. qs.parse() with no options. Express uses it for extended forms.
 > All data: https://navjotsingh-ca.github.io/real-limits/limits.json
 
 ## Items in an array
