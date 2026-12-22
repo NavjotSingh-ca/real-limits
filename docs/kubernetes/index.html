@@ -39,7 +39,6 @@
 <p class="differ"><a href="https://github.com/NavjotSingh-ca/real-limits/issues/new?template=report.yml&amp;title=%5Breport%5D+kubernetes.kubectl-apply-size&amp;limit=kubernetes.kubectl-apply-size">Saw a different number?</a></p>
 </article><article id="label-value-length"><h2><a href="#label-value-length">Longest label value</a></h2>
 <div class="plate loud"><div class="ok"><strong>63</strong><span>characters</span></div><div class="over"><b>At 64</b><span>metadata.labels: Invalid value: &quot;aaa…&quot;: must be no more than 63 bytes.</span></div></div>
-<p>Characters.</p>
 <p class="differ"><a href="https://github.com/NavjotSingh-ca/real-limits/issues/new?template=report.yml&amp;title=%5Breport%5D+kubernetes.label-value-length&amp;limit=kubernetes.label-value-length">Saw a different number?</a></p>
 </article><article id="label-name-length"><h2><a href="#label-name-length">Longest label name</a></h2>
 <div class="plate loud"><div class="ok"><strong>63</strong><span>characters</span></div><div class="over"><b>At 64</b><span>metadata.labels: Invalid value: &quot;aaa…&quot;: name part must be no more than 63 bytes.</span></div></div>
@@ -51,20 +50,16 @@
 <p class="differ"><a href="https://github.com/NavjotSingh-ca/real-limits/issues/new?template=report.yml&amp;title=%5Breport%5D+kubernetes.object-name-length&amp;limit=kubernetes.object-name-length">Saw a different number?</a></p>
 </article><article id="configmap-key-length"><h2><a href="#configmap-key-length">Longest ConfigMap key</a></h2>
 <div class="plate loud"><div class="ok"><strong>253</strong><span>characters</span></div><div class="over"><b>At 254</b><span>data[aaa…]: Invalid value: &quot;aaa…</span></div></div>
-<p>Characters.</p>
 <p class="differ"><a href="https://github.com/NavjotSingh-ca/real-limits/issues/new?template=report.yml&amp;title=%5Breport%5D+kubernetes.configmap-key-length&amp;limit=kubernetes.configmap-key-length">Saw a different number?</a></p>
 </article><article id="namespace-name-length"><h2><a href="#namespace-name-length">Longest namespace name</a></h2>
 <div class="plate loud"><div class="ok"><strong>63</strong><span>characters</span></div><div class="over"><b>At 64</b><span>[metadata.name: Invalid value: &quot;aaa…&quot;: must be no more than 63 characters, metadata.labels: Invalid value: &quot;aaa…&quot;: must be no more than 63 bytes].</span></div></div>
-<p>Characters.</p>
 <p class="differ"><a href="https://github.com/NavjotSingh-ca/real-limits/issues/new?template=report.yml&amp;title=%5Breport%5D+kubernetes.namespace-name-length&amp;limit=kubernetes.namespace-name-length">Saw a different number?</a></p>
 </article><article id="service-name-length"><h2><a href="#service-name-length">Longest Service name</a></h2>
 <div class="plate loud"><div class="ok"><strong>63</strong><span>characters</span></div><div class="over"><b>At 64</b><span>metadata.name: Invalid value: &quot;aaa…&quot;: must be no more than 63 characters.</span></div></div>
-<p>Characters.</p>
 <p class="note">Service names become part of a domain name, and one part of a domain name can have 63 characters.</p>
 <p class="differ"><a href="https://github.com/NavjotSingh-ca/real-limits/issues/new?template=report.yml&amp;title=%5Breport%5D+kubernetes.service-name-length&amp;limit=kubernetes.service-name-length">Saw a different number?</a></p>
 </article><article id="container-name-length"><h2><a href="#container-name-length">Longest container name</a></h2>
 <div class="plate loud"><div class="ok"><strong>63</strong><span>characters</span></div><div class="over"><b>At 64</b><span>spec.containers[0].name: Invalid value: &quot;aaa…&quot;: must be no more than 63 characters.</span></div></div>
-<p>Characters.</p>
 <p class="differ"><a href="https://github.com/NavjotSingh-ca/real-limits/issues/new?template=report.yml&amp;title=%5Breport%5D+kubernetes.container-name-length&amp;limit=kubernetes.container-name-length">Saw a different number?</a></p>
 </article><article id="port-name-length"><h2><a href="#port-name-length">Longest port name</a></h2>
 <div class="plate loud"><div class="ok"><strong>15</strong><span>characters</span></div><div class="over"><b>At 16</b><span>spec.containers[0].ports[0].name: Invalid value: &quot;aaaaaaaaaaaaaaaa&quot;: must be no more than 15 characters.</span></div></div>
@@ -76,7 +71,6 @@
 <p class="differ"><a href="https://github.com/NavjotSingh-ca/real-limits/issues/new?template=report.yml&amp;title=%5Breport%5D+kubernetes.pod-hostname-length&amp;limit=kubernetes.pod-hostname-length">Saw a different number?</a></p>
 </article><article id="cronjob-name-length"><h2><a href="#cronjob-name-length">Longest CronJob name</a></h2>
 <div class="plate loud"><div class="ok"><strong>52</strong><span>characters</span></div><div class="over"><b>At 53</b><span>metadata.name: Invalid value: &quot;aaa…&quot;: must be no more than 52 characters.</span></div></div>
-<p>Characters.</p>
 <p class="note">Shorter than other names, because Kubernetes adds 11 characters for each job it starts.</p>
 <p class="differ"><a href="https://github.com/NavjotSingh-ca/real-limits/issues/new?template=report.yml&amp;title=%5Breport%5D+kubernetes.cronjob-name-length&amp;limit=kubernetes.cronjob-name-length">Saw a different number?</a></p>
 </article><article id="node-port"><h2><a href="#node-port">Highest NodePort</a></h2>

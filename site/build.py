@@ -381,7 +381,9 @@ def report_link(i):
 
 
 def limit_html(i):
-    parts = [f'<article id="{i["limit"]}"><h2><a href="#{i["limit"]}">{e(i["title"])}</a></h2>', plate(i), f'<p>{e(i["counts"])}</p>']
+    parts = [f'<article id="{i["limit"]}"><h2><a href="#{i["limit"]}">{e(i["title"])}</a></h2>', plate(i)]
+    if i["counts"].lower() != i["unit"] + ".":  # the sign already says that
+        parts.append(f'<p>{e(i["counts"])}</p>')
     if i.get("note"):
         parts.append(f'<p class="note">{e(i["note"])}</p>')
     if "fix" in i:

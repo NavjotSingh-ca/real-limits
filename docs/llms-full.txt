@@ -246,18 +246,18 @@ Setup: net/http's ListenAndServe and the standard library.
 - Go 1.27.5: JSON nesting: 10,000 levels. Past that: exceeded max depth.
 - Go 1.27.5: bufio.Scanner line: 65,535 bytes (64 KB). Past that: No error. Scan() returns false. The reason is only in s.Err(): bufio.Scanner: token too long. Setting: bufio.MaxScanTokenSize (64 * 1024). Tested fix: `scanner.Buffer(nil, 10*1024*1024) // before the first Scan()`
 
-## Java HttpServer (com.sun.net.httpserver)
+## Java HttpServer
 
-Setup: Serving a small app directly, with default settings.
+Setup: com.sun.net.httpserver, the small server that comes with Java. Serving a small app directly, with default settings.
 
-- Java HttpServer (com.sun.net.httpserver) 27.0.1.1: longest URL: 389,027 characters (about 379.9 KB). Past that: The connection is dropped with no answer.
-- Java HttpServer (com.sun.net.httpserver) 27.0.1.1: largest single request header: 388,985 characters (about 379.9 KB). Past that: The connection is dropped with no answer.
-- Java HttpServer (com.sun.net.httpserver) 27.0.1.1: all request headers together: 386,036 bytes (about 377 KB). Past that: The connection is dropped with no answer.
-- Java HttpServer (com.sun.net.httpserver) 27.0.1.1: number of request headers: 200 headers. Past that: The connection is dropped with no answer.
-- Java HttpServer (com.sun.net.httpserver) 27.0.1.1: no limit found for "largest request body", tested up to 2,147,483,648 bytes.
-- Java HttpServer (com.sun.net.httpserver) 27.0.1.1: idle time before a connection is closed: about 31 seconds. Past that: The connection is closed. Note: Checked every 10 seconds, so it lands between 30 and 40. Measured twice: 31 and 40. The lower one is shown.
-- Java HttpServer (com.sun.net.httpserver) 27.0.1.1: no limit found for "time allowed to finish sending headers", tested up to 400 seconds.
-- Java HttpServer (com.sun.net.httpserver) 27.0.1.1: no limit found for "requests per connection", tested up to 5,000 requests.
+- Java HttpServer 27.0.1.1: longest URL: 389,027 characters (about 379.9 KB). Past that: The connection is dropped with no answer.
+- Java HttpServer 27.0.1.1: largest single request header: 388,985 characters (about 379.9 KB). Past that: The connection is dropped with no answer.
+- Java HttpServer 27.0.1.1: all request headers together: 386,036 bytes (about 377 KB). Past that: The connection is dropped with no answer.
+- Java HttpServer 27.0.1.1: number of request headers: 200 headers. Past that: The connection is dropped with no answer.
+- Java HttpServer 27.0.1.1: no limit found for "largest request body", tested up to 2,147,483,648 bytes.
+- Java HttpServer 27.0.1.1: idle time before a connection is closed: about 31 seconds. Past that: The connection is closed. Note: Checked every 10 seconds, so it lands between 30 and 40. Measured twice: 31 and 40. The lower one is shown.
+- Java HttpServer 27.0.1.1: no limit found for "time allowed to finish sending headers", tested up to 400 seconds.
+- Java HttpServer 27.0.1.1: no limit found for "requests per connection", tested up to 5,000 requests.
 
 ## Tomcat
 

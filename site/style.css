@@ -58,14 +58,14 @@ td.n { font-weight: 700; }
 .groups { columns: 3 15rem; column-gap: 2rem; margin-top: 1rem; }
 .groups section { break-inside: avoid; margin: 0 0 1.6rem; }
 .groups ul { list-style: none; padding: 0; margin: 0; }
-.groups li a { display: inline-block; padding: .28rem 0; }
+.groups li a { display: inline-block; padding: .28rem 0; overflow-wrap: anywhere; }
 .links { padding: 0; list-style: none; }
 .links li { padding: .3rem 0; }
 .links a { font-weight: 700; }
 .links span, .toc span { color: var(--soft); }
 
 pre { tab-size: 2; background: var(--code); padding: .9rem 1rem; border-radius: .4rem; overflow-x: auto; margin: .5rem 0; max-width: 46rem; }
-code { font: 500 .9375rem/1.5 "Overpass Mono", ui-monospace, monospace; overflow-wrap: anywhere; }
+code { font: 500 .9375rem/1.5 "Overpass Mono", ui-monospace, monospace; font-variant-ligatures: none; overflow-wrap: anywhere; }
 pre code { overflow-wrap: normal; }
 
 fieldset { border: 0; padding: 0; margin: 1rem 0; min-width: 0; }

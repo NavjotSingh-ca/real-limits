@@ -140,12 +140,12 @@
   },
   {
    "id": "java-httpserver",
-   "name": "Java HttpServer (com.sun.net.httpserver)",
+   "name": "Java HttpServer",
    "group": "app",
    "also_called": [
     "java"
    ],
-   "setup": "Serving a small app directly, with default settings.",
+   "setup": "com.sun.net.httpserver, the small server that comes with Java. Serving a small app directly, with default settings.",
    "url": "https://navjotsingh-ca.github.io/real-limits/java-httpserver/"
   },
   {
@@ -7405,7 +7405,7 @@
   {
    "id": "java-httpserver.url-length",
    "program": "java-httpserver",
-   "program_name": "Java HttpServer (com.sun.net.httpserver)",
+   "program_name": "Java HttpServer",
    "group": "app",
    "limit": "url-length",
    "title": "Longest URL",
@@ -7430,12 +7430,12 @@
    ],
    "search_words": "max url length uri too long 414 request line query string",
    "url": "https://navjotsingh-ca.github.io/real-limits/java-httpserver/#url-length",
-   "summary": "Java HttpServer (com.sun.net.httpserver) 27.0.1.1: longest URL: 389,027 characters (about 379.9 KB). Past that: The connection is dropped with no answer."
+   "summary": "Java HttpServer 27.0.1.1: longest URL: 389,027 characters (about 379.9 KB). Past that: The connection is dropped with no answer."
   },
   {
    "id": "java-httpserver.header-size",
    "program": "java-httpserver",
-   "program_name": "Java HttpServer (com.sun.net.httpserver)",
+   "program_name": "Java HttpServer",
    "group": "app",
    "limit": "header-size",
    "title": "Largest single request header",
@@ -7460,12 +7460,12 @@
    ],
    "search_words": "max header size cookie too large 431 400 bad request authorization jwt token",
    "url": "https://navjotsingh-ca.github.io/real-limits/java-httpserver/#header-size",
-   "summary": "Java HttpServer (com.sun.net.httpserver) 27.0.1.1: largest single request header: 388,985 characters (about 379.9 KB). Past that: The connection is dropped with no answer."
+   "summary": "Java HttpServer 27.0.1.1: largest single request header: 388,985 characters (about 379.9 KB). Past that: The connection is dropped with no answer."
   },
   {
    "id": "java-httpserver.headers-total",
    "program": "java-httpserver",
-   "program_name": "Java HttpServer (com.sun.net.httpserver)",
+   "program_name": "Java HttpServer",
    "group": "app",
    "limit": "headers-total",
    "title": "All request headers together",
@@ -7490,12 +7490,12 @@
    ],
    "search_words": "total header size limit 431 request header fields too large",
    "url": "https://navjotsingh-ca.github.io/real-limits/java-httpserver/#headers-total",
-   "summary": "Java HttpServer (com.sun.net.httpserver) 27.0.1.1: all request headers together: 386,036 bytes (about 377 KB). Past that: The connection is dropped with no answer."
+   "summary": "Java HttpServer 27.0.1.1: all request headers together: 386,036 bytes (about 377 KB). Past that: The connection is dropped with no answer."
   },
   {
    "id": "java-httpserver.header-count",
    "program": "java-httpserver",
-   "program_name": "Java HttpServer (com.sun.net.httpserver)",
+   "program_name": "Java HttpServer",
    "group": "app",
    "limit": "header-count",
    "title": "Number of request headers",
@@ -7520,12 +7520,12 @@
    ],
    "search_words": "max number of headers too many headers",
    "url": "https://navjotsingh-ca.github.io/real-limits/java-httpserver/#header-count",
-   "summary": "Java HttpServer (com.sun.net.httpserver) 27.0.1.1: number of request headers: 200 headers. Past that: The connection is dropped with no answer."
+   "summary": "Java HttpServer 27.0.1.1: number of request headers: 200 headers. Past that: The connection is dropped with no answer."
   },
   {
    "id": "java-httpserver.body-size",
    "program": "java-httpserver",
-   "program_name": "Java HttpServer (com.sun.net.httpserver)",
+   "program_name": "Java HttpServer",
    "group": "app",
    "limit": "body-size",
    "title": "Largest request body",
@@ -7547,12 +7547,12 @@
    ],
    "search_words": "max upload size body too large 413 payload too large file upload",
    "url": "https://navjotsingh-ca.github.io/real-limits/java-httpserver/#body-size",
-   "summary": "Java HttpServer (com.sun.net.httpserver) 27.0.1.1: no limit found for \"largest request body\", tested up to 2,147,483,648 bytes."
+   "summary": "Java HttpServer 27.0.1.1: no limit found for \"largest request body\", tested up to 2,147,483,648 bytes."
   },
   {
    "id": "java-httpserver.keepalive-idle",
    "program": "java-httpserver",
-   "program_name": "Java HttpServer (com.sun.net.httpserver)",
+   "program_name": "Java HttpServer",
    "group": "app",
    "limit": "keepalive-idle",
    "title": "Idle time before a connection is closed",
@@ -7579,12 +7579,12 @@
    ],
    "search_words": "keep-alive timeout idle connection reset 502 econnreset",
    "url": "https://navjotsingh-ca.github.io/real-limits/java-httpserver/#keepalive-idle",
-   "summary": "Java HttpServer (com.sun.net.httpserver) 27.0.1.1: idle time before a connection is closed: about 31 seconds. Past that: The connection is closed."
+   "summary": "Java HttpServer 27.0.1.1: idle time before a connection is closed: about 31 seconds. Past that: The connection is closed."
   },
   {
    "id": "java-httpserver.slow-request-headers",
    "program": "java-httpserver",
-   "program_name": "Java HttpServer (com.sun.net.httpserver)",
+   "program_name": "Java HttpServer",
    "group": "app",
    "limit": "slow-request-headers",
    "title": "Time allowed to finish sending headers",
@@ -7606,12 +7606,12 @@
    ],
    "search_words": "slowloris header timeout 408 request timeout",
    "url": "https://navjotsingh-ca.github.io/real-limits/java-httpserver/#slow-request-headers",
-   "summary": "Java HttpServer (com.sun.net.httpserver) 27.0.1.1: no limit found for \"time allowed to finish sending headers\", tested up to 400 seconds."
+   "summary": "Java HttpServer 27.0.1.1: no limit found for \"time allowed to finish sending headers\", tested up to 400 seconds."
   },
   {
    "id": "java-httpserver.requests-per-connection",
    "program": "java-httpserver",
-   "program_name": "Java HttpServer (com.sun.net.httpserver)",
+   "program_name": "Java HttpServer",
    "group": "app",
    "limit": "requests-per-connection",
    "title": "Requests per connection",
@@ -7633,7 +7633,7 @@
    ],
    "search_words": "keepalive_requests max keep alive requests",
    "url": "https://navjotsingh-ca.github.io/real-limits/java-httpserver/#requests-per-connection",
-   "summary": "Java HttpServer (com.sun.net.httpserver) 27.0.1.1: no limit found for \"requests per connection\", tested up to 5,000 requests."
+   "summary": "Java HttpServer 27.0.1.1: no limit found for \"requests per connection\", tested up to 5,000 requests."
   },
   {
    "id": "tomcat.url-length",

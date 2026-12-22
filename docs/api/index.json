@@ -167,12 +167,12 @@
   },
   {
    "id": "java-httpserver",
-   "name": "Java HttpServer (com.sun.net.httpserver)",
+   "name": "Java HttpServer",
    "group": "app",
    "also_called": [
     "java"
    ],
-   "setup": "Serving a small app directly, with default settings.",
+   "setup": "com.sun.net.httpserver, the small server that comes with Java. Serving a small app directly, with default settings.",
    "url": "https://navjotsingh-ca.github.io/real-limits/java-httpserver/",
    "api": "https://navjotsingh-ca.github.io/real-limits/api/java-httpserver.json",
    "limits": 8

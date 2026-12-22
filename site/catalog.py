@@ -12,7 +12,7 @@ P = {
     "squid": ("Squid", "web", "Run as a reverse proxy (accelerator) with caching off."), "h2o": ("H2O", "web", PROXY), "trafficserver": ("Apache Traffic Server", "web", PROXY + " Caching was off."),
     # App servers
     "node": ("Node.js", "app", "Built-in http server and runtime, no flags."), "bun": ("Bun", "app", "Bun.serve() and runtime, no flags."), "deno": ("Deno", "app", "Deno.serve() and runtime, no flags."),
-    "go": ("Go", "app", "net/http's ListenAndServe and the standard library."), "java-httpserver": ("Java HttpServer (com.sun.net.httpserver)", "app", DIRECT),
+    "go": ("Go", "app", "net/http's ListenAndServe and the standard library."), "java-httpserver": ("Java HttpServer", "app", "com.sun.net.httpserver, the small server that comes with Java. " + DIRECT),
     "tomcat": ("Tomcat", "app", "One plain HTTP connector with no attributes set."), "jetty": ("Jetty", "app", "The http module with default settings."), "kestrel": ("ASP.NET Core (Kestrel)", "app", DIRECT),
     "puma": ("Puma", "app", DIRECT), "php-builtin": ("PHP built-in server (php -S)", "app", "php -n -S, so no php.ini. Meant for development."), "python-http.server": ("Python http.server", "app", "ThreadingHTTPServer. Meant for development."),
     "uwsgi": ("uWSGI", "app", "--http-socket with a WSGI app."), "gunicorn": ("Gunicorn", "app", "Default sync workers."), "gunicorn-gthread": ("Gunicorn (gthread workers)", "app", "-k gthread --threads 8."),
