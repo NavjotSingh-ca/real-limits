@@ -158,6 +158,7 @@ Past that: No error. Only 512 levels were nested, the rest became siblings. **Th
 Past that: No error. It is drawn 17895690px tall. **This one is silent.**
 
 - Counted: Height in CSS pixels.
+- Note: On GitHub's computers the same test gave 17,844,342. To be safe, stay under 17,800,000.
 
 ## Highest z-index
 

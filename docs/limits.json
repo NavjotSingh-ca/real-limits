@@ -17812,6 +17812,7 @@
    "max": 17895692,
    "silent": true,
    "what_happens": "No error. It is drawn 17895690px tall.",
+   "note": "On GitHub's computers the same test gave 17,844,342. To be safe, stay under 17,800,000.",
    "changed_between_versions": false,
    "results": [
     {

@@ -58,6 +58,8 @@ Or as a plugin, which adds the skill too: `/plugin install real-limits --marketp
 }
 ```
 
+It is also in the official [MCP Registry](https://registry.modelcontextprotocol.io/?q=real-limits) as `io.github.NavjotSingh-ca/real-limits`.
+
 It has seven tools:
 
 | Tool | What it answers |
