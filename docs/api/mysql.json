@@ -361,7 +361,7 @@
      "measured_on": "2026-12-21"
     }
    ],
-   "search_words": "varchar max length 65535 row size too large",
+   "search_words": "varchar max length 65535 row size too large ERROR 1118 Row size too large the maximum row size for the used table type not counting BLOBs is 65535",
    "url": "https://navjotsingh-ca.github.io/real-limits/mysql/#varchar-latin1-declared",
    "summary": "MySQL 9.7.4: largest VARCHAR(n) in latin1: 65,532 characters (64 KB). Past that: Row size too large. The maximum row size for the used table type, not counting BLOBs, is 65535. This includes storage overhead, check the manual. You have to change some columns to TEXT or BLOBs."
   },

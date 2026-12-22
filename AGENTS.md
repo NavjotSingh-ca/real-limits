@@ -10,6 +10,7 @@ Do not guess and do not read the test code. Ask the tool, from any folder:
 npx -y github:NavjotSingh-ca/real-limits nginx cookie too large    # words or an error message
 npx -y github:NavjotSingh-ca/real-limits postgres 16               # one program, one version
 npx -y github:NavjotSingh-ca/real-limits check express.json-body-size 500000
+npx -y github:NavjotSingh-ca/real-limits stack cookie chromium nginx node 4000   # does a cookie this long get through?
 ```
 
 Inside this repository use `node bin/real-limits.mjs` instead. Add `--json` for JSON.

@@ -15,7 +15,12 @@
   "id": "express",
   "name": "Express",
   "group": "framework",
-  "also_called": [],
+  "also_called": [
+   "express.js",
+   "expressjs",
+   "body-parser",
+   "raw-body"
+  ],
   "setup": "express.json(), express.urlencoded() and friends with no options.",
   "url": "https://navjotsingh-ca.github.io/real-limits/express/"
  },
@@ -52,7 +57,7 @@
      "measured_on": "2026-12-21"
     }
    ],
-   "search_words": "payload too large 413 request entity too large json limit PayloadTooLargeError entity.too.large body-parser",
+   "search_words": "payload too large 413 request entity too large json limit PayloadTooLargeError entity.too.large body-parser upload",
    "url": "https://navjotsingh-ca.github.io/real-limits/express/#json-body-size",
    "summary": "Express 5.3.0: largest JSON body: 102,400 bytes (100 KB). Past that: HTTP 413 PayloadTooLargeError: request entity too large."
   },
@@ -160,7 +165,7 @@
      "measured_on": "2026-12-21"
     }
    ],
-   "search_words": "payload too large raw buffer webhook",
+   "search_words": "payload too large raw buffer webhook PayloadTooLargeError entity.too.large body-parser upload",
    "url": "https://navjotsingh-ca.github.io/real-limits/express/#raw-body-size",
    "summary": "Express 5.3.0: largest raw body: 102,400 bytes (100 KB). Past that: HTTP 413 PayloadTooLargeError: request entity too large."
   },

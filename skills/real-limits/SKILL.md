@@ -22,11 +22,12 @@ npx -y github:NavjotSingh-ca/real-limits <words, a program, or an error message>
 | All limits of one program, or of one version | `nginx` or `postgres 16` |
 | Whether a value fits (exit code 0 yes, 1 no, 3 unknown) | `check nginx.header-size 9000` |
 | What stops a request first | `stack body chromium caddy node express 5000000` |
+| Whether a cookie or token of some size gets through | `stack cookie chromium nginx node 4000` or `stack token nginx node 9000` |
 | Only limits that fail without an error | `--silent` or `--silent php` |
 | The real limits of a server on this computer | `measure http://localhost:3000` |
 | JSON | add `--json` |
 
-`stack` takes one of: `url`, `header`, `all_headers`, `header_count`, `body`, `upload`, `response_header`, `wait`, `redirects`.
+`stack` takes one of: `cookie`, `token`, `url`, `header`, `all_headers`, `header_count`, `body`, `upload`, `response_header`, `wait`, `redirects`.
 
 If you cannot run commands, read `https://navjotsingh-ca.github.io/real-limits/<program>.md`, or `https://navjotsingh-ca.github.io/real-limits/llms-full.txt` for everything in one file.
 

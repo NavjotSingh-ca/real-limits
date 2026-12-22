@@ -28,7 +28,7 @@ function ask(at, lines, { method = "GET", path = at.path, body = 0, seconds = 20
     });
     // A server can hang up right after its answer. Give the answer a moment to arrive.
     open.on("error", (e) => setTimeout(() => end({ why: e.code === "ECONNREFUSED" ? "nothing is listening there" : "connection reset" }), 50));
-    open.on("close", () => setTimeout(() => end({ why: "connection closed" }), 20));
+    open.on("close", (failed) => failed || setTimeout(() => end({ why: "connection closed" }), 20)); // after an error, the line above answers
   });
 }
 

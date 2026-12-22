@@ -2,7 +2,7 @@
 import { all, el, plate, say } from "./plate.js";
 
 const WHAT = {
-  "One header, such as a cookie or token": ["header-size", "fetch-request-header-size"], "The URL": ["url-length", "page-url-length"],
+  "A cookie": ["cookie-size", "header-size", "response-header-size"], "One header, such as a login token": ["header-size", "fetch-request-header-size"], "The URL": ["url-length", "page-url-length"],
   "The body, such as JSON or an upload": ["body-size", "json-body-size", "route-handler-body-size", "post-body-size"], "The wait for a slow answer": ["app-response-wait", "wait-for-response"],
 };
 const PARTS = ["chromium", "firefox", "axios", "requests", "nginx", "apache", "caddy", "haproxy", "traefik", "varnish", "node", "bun", "deno", "go", "gunicorn", "uvicorn", "uwsgi", "puma", "tomcat", "kestrel", "express", "nestjs", "fastify", "nextjs", "axum", "actix", "django", "flask", "fastapi", "php"];
@@ -36,6 +36,7 @@ function show() {
   const ul = el("ul", "rows");
   for (const [, r] of known) { const li = el("li"), a = el("a"); a.href = r[2]; a.append(el("b", "", r[0]), " " + r[1]); li.append(a, plate(r)); ul.append(li); }
   out.append(ul);
+  if (section.querySelector("[name=what]:checked").value === "A cookie" && known.length) out.append(el("p", "", "A cookie travels twice: in the answer that sets it, and in every request after that. Leave about 200 characters of room for its attributes and the other headers. Several smaller cookies get past the browser, but nginx still counts them together."));
   if (without.length) out.append(el("p", "", `No limit of its own measured for this: ${without.join(", ")}.`));
 }
 section.addEventListener("change", show);

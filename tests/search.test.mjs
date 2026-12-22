@@ -26,3 +26,21 @@ for (const [question, id] of Object.entries(ASK)) {
     assert.ok(found.includes(id), `wanted ${id}, got ${found.join(", ")}`);
   });
 }
+
+// These must be right at the first place: agents often read only one answer.
+const FIRST = {
+  "413 Request Entity Too Large nginx": /^nginx\.body-size/, "431 cookies": /^(caddy|node|bun)\.header-size/, "ERR_CONNECTION_RESET upload 5 MB express": /^express\.(json|raw)-body-size/, "OSError: [Errno 36] File name too long": /^linux\.filename-bytes/, "Argument list too long": /^linux\..*argument/,
+  "java.lang.IllegalArgumentException: Request header is too large": /^tomcat\.header/, "Error: request entity too large at readStream (/app/node_modules/raw-body/index.js:163:17)": /^express\.(json|raw)/, "node18 max header size": /^node\.header/, "requests hangs forever": /^requests\.wait/, "maximum number of cookies per domain": /^chromium\.cookies-per-site/,
+  "psycopg2.errors.StringDataRightTruncation: value too long for type character varying(255)": /^postgresql\.varchar/, "prisma P2035 too many bind variables in prepared statement, expected maximum of 32767, received 32768": /^postgresql\.query-parameters/, "Row size too large 65535 mysql": /^mysql\.varchar-latin1/, "Nginx returns 502 after login when setting a big cookie": /^nginx\.response-header-size/,
+};
+const ask = (question) => JSON.parse(execFileSync("node", [cli, "--json", ...question.split(" ")], { encoding: "utf8", maxBuffer: 1e8 }));
+for (const [question, id] of Object.entries(FIRST)) test(`first: ${question}`, () => assert.match(ask(question).limits[0]?.id ?? "nothing", id));
+
+test("no wrong matches for hosting platforms and open files", () => {
+  for (const [question, says] of Object.entries({ "payload too large lambda": /AWS Lambda/, "cloudflare 413 upload 100MB": /Cloudflare/, "too many open files": /ulimit/ })) {
+    const r = ask(question);
+    assert.match(r.not_in_this_data, says);
+    assert.equal(r.limits.length, 0);
+  }
+  assert.equal(ask("cloudflare in front of nginx 413").limits[0].id, "nginx.body-size");
+});

@@ -94,6 +94,7 @@
     "language": "nginx",
     "tested_with": 60000
    },
+   "note": "A cookie must also fit in the answer that sets it, and there nginx stops much earlier: see the largest response header.",
    "changed_between_versions": false,
    "results": [
     {
@@ -304,7 +305,7 @@
      "measured_on": "2026-12-21"
     }
    ],
-   "search_words": "upstream sent too big header 502 bad gateway set-cookie large response header overflow upstream sent too big header while reading response header from upstream 502",
+   "search_words": "upstream sent too big header 502 bad gateway set-cookie large response header overflow upstream sent too big header while reading response header from upstream 502 after login setting a big cookie set-cookie",
    "url": "https://navjotsingh-ca.github.io/real-limits/nginx/#response-header-size",
    "summary": "nginx 1.31.11: largest response header: 4,015 characters. Past that: HTTP 200, but the page arrived empty or damaged (0 bytes)"
   },

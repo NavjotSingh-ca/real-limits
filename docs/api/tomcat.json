@@ -364,7 +364,7 @@
      "measured_on": "2026-12-21"
     }
    ],
-   "search_words": "form post too large empty parameters",
+   "search_words": "form post too large empty parameters multi-part request contained parameter data excluding uploaded files that exceeded the limit for maxPostSize",
    "url": "https://navjotsingh-ca.github.io/real-limits/tomcat/#form-body-size",
    "summary": "Tomcat 10.1.63: largest form body (urlencoded): 2,097,152 bytes (2 MB). Past that: No error. getParameter() returns nothing."
   }

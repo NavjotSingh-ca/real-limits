@@ -40,6 +40,27 @@ test("check_stack finds the weakest part", () => {
   assert.match(r.result.content[0].text, /^500,000 is too much for: Express \(102,400\)\./);
 });
 
+test("check_stack follows a cookie both ways", () => {
+  // Checked with a real browser: Chromium drops 4,097, and nginx answers 502 when an app sets 4,656, also in two halves.
+  const [one, split, small, token] = talk(call(1, "check_stack", { programs: ["chrome", "nginx", "node"], what: "cookie", value: 4656 }), call(2, "check_stack", { programs: ["nginx", "node"], what: "cookie", value: 4656 }), call(3, "check_stack", { programs: ["chrome", "nginx", "node"], what: "cookie", value: 3500 }), call(4, "check_stack", { programs: ["chrome", "nginx", "node"], what: "token", value: 4656 }));
+  assert.match(one.result.content[0].text, /^4,656 is too much for: nginx \(4,015\), Chromium \(4,096\)\./);
+  assert.match(split.result.content[0].text, /^4,656 is too much for: nginx[^]*502[^]*proxy_buffer_size/);
+  assert.match(small.result.content[0].text, /^3,500 fits/);
+  assert.match(token.result.content[0].text, /^4,656 fits[^]*14 characters/);
+});
+
+test("what is not in the data is said, not guessed", () => {
+  const [stack, upload, version, minus] = talk(call(1, "check_stack", { programs: ["cloudflare", "nginx"], what: "body", value: 5000000 }), call(2, "check_stack", { programs: ["caddy", "express"], what: "upload", value: 5000000 }), call(3, "list_program_limits", { program: "postgres 99" }), call(4, "check_value", { id: "nginx.header-size", value: -5 }));
+  assert.match(stack.result.content[0].text, /too much for: nginx.*Not known for: cloudflare/);
+  assert.match(upload.result.content[0].text, /Not known for: Express[^]*express\.json-body-size/);
+  assert.match(version.result.content[0].text, /Version 99 was not tested/);
+  assert.ok(minus.result.isError);
+  assert.match(run("measure", "localhost:1").stderr, /nothing is listening/);
+  assert.match(run("check", "nginx.header-size", "9k").stderr, /without a unit/);
+  assert.match(run("stack", "header", "nginx", "node", "18", "9000").stdout, /Node\.js 18\./);
+  assert.match(run("node18").stdout, /Node\.js 18\./);
+});
+
 test("command line exit codes", () => {
   assert.equal(run("check", "nginx.header-size", "8182").status, 0);
   assert.equal(run("check", "nginx.header-size", "8183").status, 1);

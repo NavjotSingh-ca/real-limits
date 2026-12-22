@@ -16,8 +16,6 @@
   "name": "DNS names",
   "group": "system",
   "also_called": [
-   "domain",
-   "subdomain",
    "dig"
   ],
   "setup": "As checked by dig before it sends anything.",

@@ -27,6 +27,7 @@ Past that: HTTP 400 Request Header Or Cookie Too Large.
 - Counted: Characters in one header's value (a cookie or token, for example). The whole request had only the usual few headers besides this.
 - Setting: large_client_header_buffers (4 8k)
 - Versions: 1.31.11 (conda-forge): 8,182; 1.24.0 (Ubuntu 24.04 package): 8,182
+- Note: A cookie must also fit in the answer that sets it, and there nginx stops much earlier: see the largest response header.
 
 Fix, tested with 60,000:
 

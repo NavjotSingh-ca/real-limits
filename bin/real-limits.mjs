@@ -5,7 +5,7 @@
 import { execFileSync } from "node:child_process";
 import { readFileSync } from "node:fs";
 import { createInterface } from "node:readline";
-import { find, row } from "./find.js";
+import { find, missing, row } from "./find.js";
 import { measure, PARTS } from "./measure.js";
 import { REPO, compare, write } from "./report.js";
 
@@ -24,7 +24,7 @@ const newerFirst = (a, b) => b.localeCompare(a, "en", { numeric: true });
 
 /** "nginx", "Postgres 16" or "node@18" to a program and, when given, a version. */
 function program(text) {
-  const [, name, version] = plain(text).replace("@", " ").match(/^(.*?)(?:[ @]v?(\d[\w.]*))?$/) ?? [];
+  const [, name, version] = plain(text).replace("@", " ").replace(/^([a-z]{3,})(\d[\d.]*)$/, "$1 $2").match(/^(.*?)(?:[ @]v?(\d[\w.]*))?$/) ?? [];
   for (const wanted of [plain(text), name]) {
     const p = programs.find((x) => x.id === wanted) ?? programs.find((x) => plain(x.name) === wanted) ?? programs.find((x) => x.also_called.includes(wanted));
     if (p) return { ...p, version: wanted === name ? version : undefined };
@@ -35,9 +35,11 @@ function program(text) {
   throw new Error(`No program called "${text}".${close.length ? ` Did you mean: ${close.map((x) => x.id).join(", ")}?` : " Use list_programs (or: real-limits programs) to see all of them."}`);
 }
 
+const matches = (tested, asked) => tested === asked || tested.startsWith(asked + ".");
+
 /** The result for the version asked for, or the newest one. */
 function pick(l, version) {
-  const r = version && l.results.find((x) => x.version === version || x.version.startsWith(version + "."));
+  const r = version && l.results.find((x) => matches(x.version, version));
   return r ?? l.results[0];
 }
 
@@ -76,55 +78,78 @@ const ASK = "If you run into a different number in practice, call report_differe
 
 // ---- the questions it can answer ------------------------------------------------------------------
 
+// A question about whether a cookie or token of some size fits, not only what the limit is.
+const COOKIE_FITS = /\b(cookie|token|jwt)s?\b.*(\d{3,}|\d ?kb|through|fits?\b)|(\d{3,}|\d ?kb).*\b(cookie|token|jwt)s?\b/i;
+
 function search({ query, program: name, silent_only = false, max_results = 8 }) {
-  let hits = find(rows, query, limits.length).map((i) => limits[i]);
+  const gap = missing(query, rows);
+  let hits = gap?.only && !name ? [] : find(rows, query, limits.length).map((i) => limits[i]);
   if (name) { const p = program(name); hits = hits.filter((l) => l.program === p.id); if (!hits.length) hits = limits.filter((l) => l.program === p.id); }
   if (silent_only) hits = hits.filter((l) => l.silent);
   hits = hits.slice(0, Math.min(Math.max(1, max_results), 50));
-  if (!hits.length) return { text: `Nothing found for "${query}". Try the program's name, or one word from the error message.`, data: { limits: [] } };
-  return { text: [...hits.map((l, i) => (i < 3 ? full(l) : line(l))), ...(agent ? [ASK] : [])].join("\n\n"), data: { limits: hits.map(slim) } };
+  const size = COOKIE_FITS.test(query) ? `To see if a cookie or token of a certain size gets through every step, ${agent ? 'use check_stack with "what": "cookie" or "token"' : "use for example: real-limits stack cookie chromium nginx node 4000"}.` : null;
+  const first = [gap?.text, size].filter(Boolean);
+  if (!hits.length) return { text: gap?.text ?? `Nothing found for "${query}". Try the program's name, or one word from the error message.`, data: { ...(gap ? { not_in_this_data: gap.text } : {}), limits: [] } };
+  return { text: [...first, ...hits.map((l, i) => (i < 3 ? full(l) : line(l))), ...(agent ? [ASK] : [])].join("\n\n"), data: { ...(gap ? { not_in_this_data: gap.text } : {}), limits: hits.map(slim) } };
 }
 
 function list(name) {
   const p = program(name), own = limits.filter((l) => l.program === p.id);
-  return { text: `${p.name}. ${p.setup}\n\n${own.map((l) => line(l, p.version)).join("\n")}\n\n${p.url}`, data: { program: p, limits: own.map(slim) } };
+  const tested = [...new Set(own.flatMap((l) => l.results.map((r) => r.version)))].sort(newerFirst), other = p.version && !tested.some((v) => matches(v, p.version)) ? `Version ${p.version} was not tested. These numbers are for ${tested.join(", ")}.\n\n` : "";
+  return { text: `${p.name}. ${p.setup}\n\n${other}${own.map((l) => line(l, p.version)).join("\n")}\n\n${p.url}`, data: { program: p, limits: own.map(slim) } };
 }
 
 function check({ id, value, version }) {
   const l = limit(id), r = pick(l, version);
   const n = Number(value);
-  if (!Number.isFinite(n)) throw new Error("value must be a number");
-  const asked = version && !(r.version === version || r.version.startsWith(version + ".")) ? ` Version ${version} was not tested, so this is about ${r.version}.` : "";
+  if (!Number.isFinite(n) || n < 0) throw new Error(`"${value}" is not a number I can check. Write it in full and without a unit, for example 9216 instead of 9 KB. This limit is counted in ${l.unit}.`);
+  const asked = version && !matches(r.version, version) ? ` Version ${version} was not tested, so this is about ${r.version}.` : "";
   const fits = r.max === null ? (n <= r.tested_to ? true : null) : n <= r.max;
   const text = (fits === null ? `Unknown: ${l.program_name} ${r.version} worked up to ${say(r.tested_to)}${unit(l)}, and larger was not tested.` : fits ? `Fits: ${say(n)} is within what ${l.program_name} ${r.version} accepts by default (${r.max === null ? `no limit found up to ${say(r.tested_to)}` : say(r.max)}${unit(l)}).` : `Too much: ${say(n)} is over the default of ${l.program_name} ${r.version}, which is ${say(r.max)}${unit(l)}. What happens: ${r.past_it.what_happens}`) + asked;
   return { text: fits === false ? `${text}\n\n${full(l, version)}` : text, data: { fits, value: n, limit: slim(l), version: r.version } };
 }
 
+// What to look at in each program. The lowest one counts. A cookie travels twice: in the answer that sets it, and in every request after that.
 const PATHS = {
+  cookie: ["cookie-size", "header-size", "response-header-size"], token: ["header-size", "fetch-request-header-size"],
   url: ["url-length", "page-url-length"], header: ["header-size", "fetch-request-header-size"], all_headers: ["headers-total"], header_count: ["header-count"],
   body: ["body-size", "json-body-size", "route-handler-body-size"], upload: ["file-size", "upload-file-size", "body-size", "post-body-size"], response_header: ["response-header-size", "fetch-response-header-size"],
   wait: ["app-response-wait", "wait-for-response"], redirects: ["redirects", "page-redirects"],
 };
 
+const ROOM = {
+  cookie: "Leave about 200 characters of room: the cookie's attributes (Path, HttpOnly and so on) and the other headers of the same answer count too. A cookie split into several gets past the browser, but in nginx the parts still share one buffer. To check that, leave the browser out and give the size of all parts together.",
+  token: "Sent as \"Authorization: Bearer ...\", a token has 14 characters less than this. Cookies and other headers can take from the same space.",
+};
+// These read JSON and forms. Files go through another library, so their limit for a body is worth a mention.
+const PARSERS = ["json-body-size", "route-handler-body-size"];
+
 function stack({ programs: names, what, value }) {
   const keys = PATHS[what];
   if (!keys) throw new Error(`"what" must be one of: ${Object.keys(PATHS).join(", ")}`);
-  const steps = names.map((name) => {
-    const p = program(name);
+  const unknown = [];
+  const steps = names.flatMap((name) => {
+    let p;
+    try { p = program(name); } catch (error) { unknown.push({ name, why: error.message }); return []; }
     const own = keys.map((k) => byId.get(`${p.id}.${k}`)).filter(Boolean).map((l) => ({ l, r: pick(l, p.version) }));
     const best = own.sort((a, b) => (a.r.max ?? Infinity) - (b.r.max ?? Infinity))[0];
-    return { name: p.name, ...best };
+    return [{ name: p.name, id: p.id, asked: p.version, ...best }];
   });
+  if (!steps.length) throw new Error(unknown[0].why);
   const known = steps.filter((s) => s.l && s.r.max !== null).sort((a, b) => a.r.max - b.r.max);
-  const lines = steps.map((s) => (s.l ? `- ${line(s.l, s.r.version)}` : `- ${s.name}: not measured for "${what}"`));
-  const weakest = known[0];
+  const parser = (s) => what === "upload" && PARSERS.map((k) => byId.get(`${s.id}.${k}`)).find((l) => l && l.max !== null);
+  const lines = steps.map((s) => (s.l ? `- ${line(s.l, s.r.version)}${value > s.r.max && s.r.past_it?.further_on ? ` Further past it: ${s.r.past_it.further_on}` : ""}${s.asked && !matches(s.r.version, s.asked) ? ` (Version ${s.asked} was not tested.)` : ""}` : `- ${s.name}: not measured for "${what}"${parser(s) ? `, but its limit for a JSON body is ${say(parser(s).max)} bytes (${parser(s).id}). That one counts if the upload is sent as JSON, for example in base64` : ""}`));
+  for (const u of unknown) lines.push(`- ${u.name}: ${missing(u.name)?.text ?? u.why}`);
+  const weakest = known[0], blank = [...steps.filter((s) => !s.l).map((s) => s.name), ...unknown.map((u) => u.name)];
   let head = weakest ? `First to give up: ${weakest.name} ${weakest.r.version}, at ${say(weakest.r.max)}${unit(weakest.l, weakest.r.max)}.` : "No limit found in any of these.";
   const over = value === undefined ? [] : known.filter((s) => value > s.r.max);
   if (value !== undefined) head = over.length ? `${say(value)} is too much for: ${over.map((s) => `${s.name} (${say(s.r.max)})`).join(", ")}.` : `${say(value)} fits everywhere it was measured.${weakest ? ` The lowest is ${weakest.name} with ${say(weakest.r.max)}${unit(weakest.l, weakest.r.max)}.` : ""}`;
+  if (blank.length) head += ` Not known for: ${blank.join(", ")}.`;
+  if (ROOM[what]) lines.push("", ROOM[what]);
   const fixes = (value === undefined ? known.slice(0, 1) : over).filter((s) => s.l.fix).map((s) => `Tested fix for ${s.name}:\n${s.l.fix.code}`);
   return {
     text: [head, "", ...lines, ...(fixes.length ? ["", ...fixes] : [])].join("\n"),
-    data: { what, value: value ?? null, too_much_for: over.map((s) => s.l.id), lowest: weakest ? { id: weakest.l.id, version: weakest.r.version, max: weakest.r.max, unit: weakest.l.unit } : null, steps: steps.map((s) => ({ program: s.name, id: s.l?.id ?? null, version: s.r?.version ?? null, max: s.r?.max ?? null, tested_to: s.r?.tested_to ?? null })) },
+    data: { what, value: value ?? null, too_much_for: over.map((s) => s.l.id), lowest: weakest ? { id: weakest.l.id, version: weakest.r.version, max: weakest.r.max, unit: weakest.l.unit } : null, steps: steps.map((s) => ({ program: s.name, id: s.l?.id ?? null, version: s.r?.version ?? null, max: s.r?.max ?? null, tested_to: s.r?.tested_to ?? null })), not_in_this_data: unknown.map((u) => u.name) },
   };
 }
 
@@ -187,8 +212,8 @@ const TOOLS = [
     description: "Does this value fit within a program's default limit? Says what happens and how to raise the limit if it does not.",
     inputSchema: { type: "object", properties: { id: text("Limit id from search_limits, for example \"nginx.header-size\""), value: { type: "number", description: "The value you plan to use, in the limit's unit" }, version: text("Optional version, for example \"16\"") }, required: ["id", "value"], additionalProperties: false } },
   { name: "check_stack", title: "Find what breaks first in a stack", run: stack,
-    description: "Follow a request through several programs and find which one gives up first, for example chromium, nginx, node and express for a request body.",
-    inputSchema: { type: "object", properties: { programs: { type: "array", items: { type: "string" }, minItems: 1, maxItems: 20, description: "In the order the request passes them, for example [\"chromium\", \"caddy\", \"node 20\", \"express\"]" }, what: { type: "string", enum: Object.keys(PATHS), description: "What grows: url, header (one header, such as a cookie or token), all_headers, header_count, body, upload, response_header, wait (seconds for a slow answer) or redirects" }, value: { type: "number", description: "Optional. The size, count or seconds you need" } }, required: ["programs", "what"], additionalProperties: false } },
+    description: "Follow a request through several programs and find which one gives up first, for example chromium, nginx, node and express for a request body. Also answers whether a cookie or login token of N characters gets through.",
+    inputSchema: { type: "object", properties: { programs: { type: "array", items: { type: "string" }, minItems: 1, maxItems: 20, description: "In the order the request passes them, for example [\"chromium\", \"caddy\", \"node 20\", \"express\"]" }, what: { type: "string", enum: Object.keys(PATHS), description: "What grows: url, cookie (from the login answer to the next request), token (in the Authorization header), header (any one header), all_headers, header_count, body, upload, response_header, wait (seconds for a slow answer) or redirects" }, value: { type: "number", description: "Optional. The size, count or seconds you need" } }, required: ["programs", "what"], additionalProperties: false } },
   { name: "list_programs", title: "List programs", run: everyProgram,
     description: "All programs that were measured, with the versions tested.",
     inputSchema: { type: "object", properties: { group: { type: "string", enum: GROUPS, description: "Optional. Only this kind of program" } }, additionalProperties: false } },
@@ -271,6 +296,8 @@ const USAGE = `Real Limits ${VERSION}: ${meta.limits} default limits of ${meta.p
                                           does it fit? exit code 0 yes, 1 no, 3 unknown
   real-limits stack header chromium caddy node
                                           which one gives up first? (${Object.keys(PATHS).join(", ")})
+  real-limits stack cookie chromium nginx node 4000
+                                          does a cookie of 4,000 characters get through?
   real-limits programs                    everything that was measured
   real-limits measure http://localhost:3000
                                           find the limits of your own server, and compare
@@ -327,14 +354,18 @@ async function main(argv) {
     return show(r, r.data.results.some((x) => x.equal === false) ? 1 : 0);
   }
   if (first === "stack") {
-    const last = rest.at(-1)?.replace(/[,_]/g, ""), value = rest.length > 2 && /^\d+$/.test(last) ? Number(last) : undefined;
-    const r = stack({ what: rest[0], programs: value === undefined ? rest.slice(1) : rest.slice(1, -1), value });
+    if (rest.length < 2) throw new Error(`Use: real-limits stack <${Object.keys(PATHS).join("|")}> <program> <program> ... [value]`);
+    const last = rest.at(-1).replace(/[,_]/g, ""), value = rest.length > 2 && /^\d+$/.test(last) ? Number(last) : undefined;
+    if (/^\d[\d.]* ?[kmg]i?b?$/i.test(last)) throw new Error(`Write "${last}" in full and without a unit, for example 9216 instead of 9 KB.`);
+    // "node 18 9000": a number right after a name is its version.
+    const names = (value === undefined ? rest.slice(1) : rest.slice(1, -1)).reduce((all, w) => (/^v?\d[\d.]*$/.test(w) && all.length ? [...all.slice(0, -1), `${all.at(-1)} ${w}`] : [...all, w]), []);
+    const r = stack({ what: rest[0], programs: names, value });
     return show(r, r.data.too_much_for.length ? 1 : 0);
   }
   if (args.length === 1 && byId.has(first)) return show({ text: full(byId.get(first)), data: slim(byId.get(first)) });
   if (!silent && args.join(" ").match(/^[\w.+-]+(?:[ @]v?\d[\w.]*)?$/)) { try { return show(list(args.join(" "))); } catch { /* not a program: search */ } }
   const r = search({ query: args.join(" "), silent_only: silent, max_results: 10 });
-  show(r, r.data.limits.length ? 0 : 1);
+  show(r, r.data.limits.length || r.data.not_in_this_data ? 0 : 1);
 }
 
 main(process.argv.slice(2)).catch((error) => { process.stderr.write(error.message + "\n"); process.exitCode = 2; });

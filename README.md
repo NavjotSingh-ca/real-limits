@@ -66,7 +66,7 @@ It has seven tools:
 | --- | --- |
 | `search_limits` | "nginx cookie too large", or a pasted error message |
 | `check_value` | Does 9,000 fit in nginx's header limit? If not, how do I raise it? |
-| `check_stack` | A 5 MB upload goes through Chrome, Caddy, Node and Express. Which one stops it? |
+| `check_stack` | 5 MB of JSON goes through Chrome, Caddy, Node and Express. Which one stops it? Does a cookie of 4,000 characters get through? |
 | `list_program_limits` | Everything about PostgreSQL 16 |
 | `list_programs` | What was measured |
 | `measure_server` | What does the server on my own computer really accept? |
@@ -86,8 +86,18 @@ It has seven tools:
 npx -y github:NavjotSingh-ca/real-limits cookie too large
 npx -y github:NavjotSingh-ca/real-limits postgres 16
 npx -y github:NavjotSingh-ca/real-limits stack header chromium caddy node
+npx -y github:NavjotSingh-ca/real-limits stack cookie chromium nginx node 4000   # does a login cookie of this size get through?
 npx -y github:NavjotSingh-ca/real-limits check nginx.header-size 9000   # exit code 1: does not fit
 ```
+
+### Will this cookie or token get through?
+
+Login tokens grow, for example when their signatures become [quantum-safe](https://github.com/NavjotSingh-ca/quantum-crash-test). Two things surprise people:
+
+- A browser drops a cookie of more than 4,096 characters without an error.
+- A cookie also has to fit in the answer that sets it. nginx, with its defaults, answers 502 there at about 4,000 characters, long before its limit for requests (about 8,000). Splitting the cookie does not help against that.
+
+`stack cookie` checks both ways, for any programs you name. `stack token` does the same for a token in the `Authorization` header.
 
 ### Measure your own server
 

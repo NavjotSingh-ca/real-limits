@@ -630,7 +630,7 @@
      "measured_on": "2026-12-21"
     }
    ],
-   "search_words": "invalid string length max string size",
+   "search_words": "invalid string length max string size ERR_STRING_TOO_LONG cannot create a string longer than 0x1fffffe8 characters",
    "url": "https://navjotsingh-ca.github.io/real-limits/node/#string-length",
    "summary": "Node.js 26.15.1: longest string: 536,870,888 characters (512 MB). Past that: RangeError: Invalid string length."
   },
@@ -860,7 +860,7 @@
      "measured_on": "2026-12-21"
     }
    ],
-   "search_words": "maximum call stack size exceeded recursion RangeError Maximum call stack size exceeded",
+   "search_words": "maximum call stack size exceeded recursion RangeError Maximum call stack size exceeded recursive function",
    "url": "https://navjotsingh-ca.github.io/real-limits/node/#call-depth",
    "summary": "Node.js 26.15.1: recursion depth: 12,523 calls. Past that: RangeError: Maximum call stack size exceeded."
   },

@@ -399,7 +399,12 @@
    "id": "express",
    "name": "Express",
    "group": "framework",
-   "also_called": [],
+   "also_called": [
+    "express.js",
+    "expressjs",
+    "body-parser",
+    "raw-body"
+   ],
    "setup": "express.json(), express.urlencoded() and friends with no options.",
    "url": "https://navjotsingh-ca.github.io/real-limits/express/",
    "api": "https://navjotsingh-ca.github.io/real-limits/api/express.json",
@@ -691,7 +696,9 @@
    "also_called": [
     "postgres",
     "pg",
-    "psql"
+    "psql",
+    "psycopg",
+    "psycopg2"
    ],
    "setup": "A fresh database made by initdb, no settings changed.",
    "url": "https://navjotsingh-ca.github.io/real-limits/postgresql/",
@@ -1304,8 +1311,6 @@
    "name": "DNS names",
    "group": "system",
    "also_called": [
-    "domain",
-    "subdomain",
     "dig"
    ],
    "setup": "As checked by dig before it sends anything.",
