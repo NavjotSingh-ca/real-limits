@@ -2,8 +2,8 @@
   "manifest_version": "0.3",
   "name": "real-limits",
   "display_name": "Real Limits",
-  "version": "1.2.0",
-  "description": "The real default limits of about 110 programs, measured by running them until they broke.",
+  "version": "1.2.1",
+  "description": "The real default limits of 112 programs, measured by running them until they broke.",
   "long_description": "Ask why something fails near a size, count or time limit, or how large something may be. Covers web servers, app servers, frameworks, browsers, databases, message brokers, Kubernetes, search, gRPC, HTTP clients, programming languages and Linux. Every number comes from running the program, with what happens one step past it and often a tested fix. Works offline.",
   "author": {
     "name": "Navjot Singh",
