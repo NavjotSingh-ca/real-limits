@@ -18,7 +18,7 @@
 </head>
 <body>
 <a class="skip" href="#main">Skip to the content</a>
-<header class="top small"><nav class="bar"><a href="../">Real Limits</a></nav><h1>Busboy limits</h1><p>busboy() with only headers. Tested version 1.6.0 on <time datetime="2026-12-21">21 December 2026</time>.</p></header><main id="main" class="program"><ul class="toc"><li><a href="#field-value-size">Largest text field</a> <span>1,048,576 bytes</span></li><li><a href="#field-name-length">Longest field name</a> <span>16,340 characters</span></li></ul><article id="field-value-size"><h2><a href="#field-value-size">Largest text field</a></h2>
+<header class="top small"><nav class="bar"><a href="../">Real Limits</a></nav><h1>Busboy limits</h1><p>busboy() with only headers. Tested version 1.6.0 on <time datetime="2026-12-22">22 December 2026</time>.</p></header><main id="main" class="program"><ul class="toc"><li><a href="#field-value-size">Largest text field</a> <span>1,048,576 bytes</span></li><li><a href="#field-name-length">Longest field name</a> <span>16,340 characters</span></li></ul><article id="field-value-size"><h2><a href="#field-value-size">Largest text field</a></h2>
 <div class="plate silent"><div class="ok"><strong>1,048,576</strong><span>bytes, 1 MB</span></div><div class="over"><b>At 1,048,577: no error</b><span>The app saw 1048576 of 1048577.</span></div></div>
 <p>Bytes in one non-file field.</p>
 <div class="fix"><h3>Fix</h3><pre><code>busboy({ headers: req.headers, limits: { fieldSize: 10 * 1024 * 1024 } })</code></pre><p>We ran this, and 5,242,880 bytes worked.</p></div>

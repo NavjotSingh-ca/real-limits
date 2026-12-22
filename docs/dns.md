@@ -1,6 +1,6 @@
 # DNS names: default limits, tested
 
-> Measured 2026-12-21 by running the program until it broke. As checked by dig before it sends anything.
+> Measured 2026-12-22 by running the program until it broke. As checked by dig before it sends anything.
 > All data: https://navjotsingh-ca.github.io/real-limits/limits.json
 
 ## One part of a domain name

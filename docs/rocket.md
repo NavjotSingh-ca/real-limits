@@ -1,6 +1,6 @@
 # Rocket (Rust): default limits, tested
 
-> Measured 2026-12-21 by running the program until it broke. The usual data guards: Json, String, Form and Vec<u8>. No Rocket.toml.
+> Measured 2026-12-22 by running the program until it broke. The usual data guards: Json, String, Form and Vec<u8>. No Rocket.toml.
 > All data: https://navjotsingh-ca.github.io/real-limits/limits.json
 
 ## Longest URL

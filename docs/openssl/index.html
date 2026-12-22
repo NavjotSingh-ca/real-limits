@@ -18,7 +18,7 @@
 </head>
 <body>
 <a class="skip" href="#main">Skip to the content</a>
-<header class="top small"><nav class="bar"><a href="../">Real Limits</a></nav><h1>OpenSSL limits</h1><p>openssl req -x509. Tested version 3.0.13 on <time datetime="2026-12-21">21 December 2026</time>.</p></header><main id="main" class="program"><ul class="toc"><li><a href="#common-name-characters">Certificate common name (CN)</a> <span>64 characters</span></li></ul><article id="common-name-characters"><h2><a href="#common-name-characters">Certificate common name (CN)</a></h2>
+<header class="top small"><nav class="bar"><a href="../">Real Limits</a></nav><h1>OpenSSL limits</h1><p>openssl req -x509. Tested version 3.0.13 on <time datetime="2026-12-22">22 December 2026</time>.</p></header><main id="main" class="program"><ul class="toc"><li><a href="#common-name-characters">Certificate common name (CN)</a> <span>64 characters</span></li></ul><article id="common-name-characters"><h2><a href="#common-name-characters">Certificate common name (CN)</a></h2>
 <div class="plate loud"><div class="ok"><strong>64</strong><span>characters</span></div><div class="over"><b>At 65</b><span>error:06800097:asn1 encoding routines:ASN1_mbstring_ncopy:string too long: maxsize=64.</span></div></div>
 <p class="note">Put long names in the subject alternative name (SAN) instead.</p>
 <details><summary>Versions tested</summary><div class="scroll"><table><tr><th>Version</th><th class="n">Limit</th><th>Installed from</th></tr><tr><td>3.0.13</td><td class="n">64</td><td>Ubuntu 24.04 package (3.0.13-0ubuntu3.18)</td></tr></table></div></details>

@@ -1,6 +1,6 @@
 # Postfix: default limits, tested
 
-> Measured 2026-12-21 by running the program until it broke. Postfix's own defaults, not those of a distribution's main.cf. Every message was thrown away after it was accepted.
+> Measured 2026-12-22 by running the program until it broke. Postfix's own defaults, not those of a distribution's main.cf. Every message was thrown away after it was accepted.
 > All data: https://navjotsingh-ca.github.io/real-limits/limits.json
 
 ## Largest email

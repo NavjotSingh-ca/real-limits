@@ -1,0 +1,356 @@
+{
+ "machine": "Linux 7.0.0-1020-azure x86_64",
+ "results": [
+  {
+   "id": "bash.exit-code",
+   "version": "5.2.21",
+   "source": "ubuntu-24.04",
+   "max": 255,
+   "over": {
+    "kind": "silent",
+    "detail": "no error: exit 256 becomes exit code 0"
+   },
+   "calls": 22,
+   "seconds": 0.0,
+   "measured_on": "2026-12-22"
+  },
+  {
+   "id": "curl.url-length",
+   "version": "8.24.0",
+   "source": "conda-forge",
+   "max": 1048519,
+   "over": {
+    "kind": "error",
+    "detail": "curl: (100) HTTP request too large"
+   },
+   "calls": 39,
+   "seconds": 0.5,
+   "measured_on": "2026-12-22"
+  },
+  {
+   "id": "curl.url-length",
+   "version": "8.5.0",
+   "source": "ubuntu-24.04",
+   "max": 131017,
+   "over": {
+    "kind": "timeout",
+    "detail": "no answer after 20 seconds"
+   },
+   "calls": 33,
+   "seconds": 240.4,
+   "package": "8.5.0-2ubuntu10.17",
+   "measured_on": "2026-12-22"
+  },
+  {
+   "id": "dash.exit-code",
+   "version": "0.5.12",
+   "source": "ubuntu-24.04",
+   "max": 255,
+   "over": {
+    "kind": "silent",
+    "detail": "no error: exit 256 becomes exit code 0"
+   },
+   "calls": 22,
+   "seconds": 0.0,
+   "measured_on": "2026-12-22"
+  },
+  {
+   "id": "dns.label-characters",
+   "version": "dig 9.18.39",
+   "source": "ubuntu-24.04",
+   "max": 63,
+   "over": {
+    "kind": "error",
+    "detail": "the name is not a legal name (label too long)"
+   },
+   "calls": 18,
+   "seconds": 0.2,
+   "measured_on": "2026-12-22"
+  },
+  {
+   "id": "dns.name-characters",
+   "version": "dig 9.18.39",
+   "source": "ubuntu-24.04",
+   "max": 253,
+   "over": {
+    "kind": "error",
+    "detail": "the name is not a legal name (ran out of space)"
+   },
+   "calls": 22,
+   "seconds": 0.3,
+   "measured_on": "2026-12-22"
+  },
+  {
+   "id": "git.branch-name-characters",
+   "version": "2.56.1",
+   "source": "conda-forge",
+   "max": 250,
+   "over": {
+    "kind": "error",
+    "detail": "fatal: cannot lock ref 'refs/heads/aaa…': Unable to create '…/repo2.56.1/.git/refs/heads/aaa….lock': File name too long"
+   },
+   "calls": 22,
+   "seconds": 0.1,
+   "measured_on": "2026-12-22"
+  },
+  {
+   "id": "git.branch-name-characters",
+   "version": "2.43.0",
+   "source": "ubuntu-24.04",
+   "max": 250,
+   "over": {
+    "kind": "error",
+    "detail": "fatal: cannot lock ref 'refs/heads/aaa…': Unable to create '…/repo2.43.0/.git/refs/heads/aaa….lock': File name too long"
+   },
+   "calls": 22,
+   "seconds": 0.1,
+   "package": "1:2.43.0-1ubuntu7.5",
+   "measured_on": "2026-12-22"
+  },
+  {
+   "id": "linux.all-arguments-bytes",
+   "version": "kernel 7.0.0",
+   "source": "this machine",
+   "max": 4156863,
+   "over": {
+    "kind": "error",
+    "detail": "Argument list too long"
+   },
+   "calls": 50,
+   "seconds": 0.2,
+   "measured_on": "2026-12-22"
+  },
+  {
+   "id": "linux.filename-bytes",
+   "version": "kernel 7.0.0",
+   "source": "this machine",
+   "max": 255,
+   "over": {
+    "kind": "error",
+    "detail": "File name too long"
+   },
+   "calls": 22,
+   "seconds": 0.0,
+   "measured_on": "2026-12-22"
+  },
+  {
+   "id": "linux.hostname-characters",
+   "version": "kernel 7.0.0",
+   "source": "this machine",
+   "max": 64,
+   "over": {
+    "kind": "error",
+    "detail": "hostname: name too long"
+   },
+   "calls": 20,
+   "seconds": 0.0,
+   "measured_on": "2026-12-22"
+  },
+  {
+   "id": "linux.one-argument-bytes",
+   "version": "kernel 7.0.0",
+   "source": "this machine",
+   "max": 131071,
+   "over": {
+    "kind": "error",
+    "detail": "Argument list too long"
+   },
+   "calls": 40,
+   "seconds": 0.0,
+   "measured_on": "2026-12-22"
+  },
+  {
+   "id": "linux.path-bytes",
+   "version": "kernel 7.0.0",
+   "source": "this machine",
+   "max": 4095,
+   "over": {
+    "kind": "error",
+    "detail": "File name too long"
+   },
+   "calls": 26,
+   "seconds": 0.0,
+   "measured_on": "2026-12-22"
+  },
+  {
+   "id": "linux.pipe-buffer-bytes",
+   "version": "kernel 7.0.0",
+   "source": "this machine",
+   "max": 65536,
+   "over": {
+    "kind": "timeout",
+    "detail": "the writer waits until someone reads"
+   },
+   "calls": 40,
+   "seconds": 0.0,
+   "measured_on": "2026-12-22"
+  },
+  {
+   "id": "linux.process-name-characters",
+   "version": "kernel 7.0.0",
+   "source": "this machine",
+   "max": 15,
+   "over": {
+    "kind": "silent",
+    "detail": "no error: the name was cut to 15 characters"
+   },
+   "calls": 14,
+   "seconds": 0.0,
+   "measured_on": "2026-12-22"
+  },
+  {
+   "id": "linux.shebang-line-characters",
+   "version": "kernel 7.0.0",
+   "source": "this machine",
+   "max": 255,
+   "over": {
+    "kind": "silent",
+    "detail": "no error: the line was cut, so the program gets a shorter argument"
+   },
+   "calls": 17,
+   "seconds": 0.1,
+   "measured_on": "2026-12-22"
+  },
+  {
+   "id": "linux.symlinks-in-a-row",
+   "version": "kernel 7.0.0",
+   "source": "this machine",
+   "max": 40,
+   "over": {
+    "kind": "error",
+    "detail": "Too many levels of symbolic links"
+   },
+   "calls": 18,
+   "seconds": 0.0,
+   "measured_on": "2026-12-22"
+  },
+  {
+   "id": "linux.terminal-line-characters",
+   "version": "kernel 7.0.0",
+   "source": "this machine",
+   "max": 4095,
+   "over": {
+    "kind": "silent",
+    "detail": "no error: the program receives only 4095 characters"
+   },
+   "calls": 30,
+   "seconds": 0.6,
+   "measured_on": "2026-12-22"
+  },
+  {
+   "id": "linux.unix-socket-path-bytes",
+   "version": "kernel 7.0.0",
+   "source": "this machine",
+   "max": 107,
+   "over": {
+    "kind": "error",
+    "detail": "AF_UNIX path too long"
+   },
+   "calls": 17,
+   "seconds": 0.0,
+   "measured_on": "2026-12-22"
+  },
+  {
+   "id": "linux.user-name-characters",
+   "version": "kernel 7.0.0",
+   "source": "this machine",
+   "max": 32,
+   "over": {
+    "kind": "error",
+    "detail": "useradd: invalid user name 'aaa…': use --badname to ignore"
+   },
+   "calls": 18,
+   "seconds": 0.1,
+   "measured_on": "2026-12-22"
+  },
+  {
+   "id": "mawk.sprintf-characters",
+   "version": "1.3.4.20240123",
+   "source": "ubuntu-24.04",
+   "max": 8190,
+   "over": {
+    "kind": "error",
+    "detail": "mawk: program limit exceeded: sprintf buffer size=8192"
+   },
+   "calls": 32,
+   "seconds": 0.1,
+   "measured_on": "2026-12-22"
+  },
+  {
+   "id": "node.json-whole-number",
+   "version": "18.20.5",
+   "source": "conda-forge",
+   "max": 9007199254740992,
+   "over": {
+    "kind": "silent",
+    "detail": "no error: 9007199254740993 becomes 9007199254740992"
+   },
+   "calls": 64,
+   "seconds": 4.0,
+   "measured_on": "2026-12-22"
+  },
+  {
+   "id": "node.json-whole-number",
+   "version": "26.15.1",
+   "source": "conda-forge",
+   "max": 9007199254740992,
+   "over": {
+    "kind": "silent",
+    "detail": "no error: 9007199254740993 becomes 9007199254740992"
+   },
+   "calls": 64,
+   "seconds": 4.5,
+   "measured_on": "2026-12-22"
+  },
+  {
+   "id": "npm.package-name-characters",
+   "version": "11.21.3",
+   "source": "conda-forge",
+   "max": 214,
+   "over": {
+    "kind": "error",
+    "detail": "name can no longer contain more than 214 characters"
+   },
+   "calls": 22,
+   "seconds": 1.4,
+   "measured_on": "2026-12-22"
+  },
+  {
+   "id": "openssl.common-name-characters",
+   "version": "3.0.13",
+   "source": "ubuntu-24.04",
+   "max": 64,
+   "over": {
+    "kind": "error",
+    "detail": "4077CF551F7F0000:error:06800097:asn1 encoding routines:ASN1_mbstring_ncopy:string too long:../crypto/asn1/a_mbstr.c:106:maxsize=64"
+   },
+   "calls": 20,
+   "seconds": 0.1,
+   "measured_on": "2026-12-22"
+  },
+  {
+   "id": "sshd.login-seconds",
+   "version": "9.6p1",
+   "source": "ubuntu-24.04",
+   "max": 120.0,
+   "over": {
+    "kind": "disconnect",
+    "detail": "the server closes the connection"
+   },
+   "measured_on": "2026-12-22"
+  },
+  {
+   "id": "zsh.exit-code",
+   "version": "5.9",
+   "source": "ubuntu-24.04",
+   "max": 255,
+   "over": {
+    "kind": "silent",
+    "detail": "no error: exit 256 becomes exit code 0"
+   },
+   "calls": 22,
+   "seconds": 0.0,
+   "measured_on": "2026-12-22"
+  }
+ ]
+}

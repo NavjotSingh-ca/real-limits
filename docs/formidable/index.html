@@ -18,7 +18,7 @@
 </head>
 <body>
 <a class="skip" href="#main">Skip to the content</a>
-<header class="top small"><nav class="bar"><a href="../">Real Limits</a></nav><h1>Formidable limits</h1><p>formidable({}). Tested version 3.5.4 on <time datetime="2026-12-21">21 December 2026</time>.</p></header><main id="main" class="program"><ul class="toc"><li><a href="#file-size">Largest file</a> <span>209,715,200 bytes</span></li><li><a href="#field-total-size">All text fields together</a> <span>20,971,520 bytes</span></li><li><a href="#fields">Form fields</a> <span>1,000 fields</span></li></ul><article id="file-size"><h2><a href="#file-size">Largest file</a></h2>
+<header class="top small"><nav class="bar"><a href="../">Real Limits</a></nav><h1>Formidable limits</h1><p>formidable({}). Tested version 3.5.4 on <time datetime="2026-12-22">22 December 2026</time>.</p></header><main id="main" class="program"><ul class="toc"><li><a href="#file-size">Largest file</a> <span>209,715,200 bytes</span></li><li><a href="#field-total-size">All text fields together</a> <span>20,971,520 bytes</span></li><li><a href="#fields">Form fields</a> <span>1,000 fields</span></li></ul><article id="file-size"><h2><a href="#file-size">Largest file</a></h2>
 <div class="plate loud"><div class="ok"><strong>209,715,200</strong><span>bytes, 200 MB</span></div><div class="over"><b>At 209,715,201</b><span>HTTP 413 {&quot;error&quot;:&quot;options.maxTotalFileSize (209715200 bytes) exceeded, received 209715201 bytes of file data&quot;}.</span></div></div>
 <p>Bytes in one uploaded file.</p>
 <div class="fix"><h3>Fix</h3><pre><code>formidable({ maxFileSize: 500 * 1024 * 1024, maxTotalFileSize: 500 * 1024 * 1024 })</code></pre><p>We ran this, and 262,144,000 bytes worked.</p></div>
