@@ -99,7 +99,7 @@ def load():
             if unit == "seconds" and isinstance(value, float):
                 value = round(value)
             row = {"version": r["version"], "source": SOURCES[r["source"]], "max": value}
-            package = PACKAGES.get(program)
+            package = r.get("package") or PACKAGES.get(program)
             if r["source"] == "ubuntu-24.04" and package:
                 row["package"] = package
             if value is None:

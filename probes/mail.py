@@ -7,7 +7,7 @@ import subprocess
 import sys
 import time
 
-from core import WORK, Fail, Recorder, run, wait_until, write
+from core import WORK, Fail, Recorder, ubuntu, wait_until, write
 from databases import UB, popen, port, stop_all
 
 
@@ -74,7 +74,7 @@ def message(p):
 
 def main():
     rec = Recorder("mail")
-    version = run(["postconf", "-h", "mail_version"]).stdout.strip()
+    version = ubuntu("postfix")
     m = lambda name, probe, **how: rec.measure(f"postfix.{name}", version, UB, probe, **how)
     try:
         p = start()

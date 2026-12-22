@@ -4,7 +4,7 @@ import json
 import os
 import sys
 
-from core import MM, WORK, Fail, Recorder, conda, run, write
+from core import MM, WORK, Fail, Recorder, conda, forge, run, ubuntu, write
 from http_apps import APPS, CF, PY, RUST, UB, go_binary, java_echo, jetty, pip_version, rust_version, simple, tomcat
 from http_proxies import Server, judge
 from runtimes import program
@@ -171,24 +171,24 @@ def main():
     ])
     app("quart", pip_version("quart"), "pypi", py("quart"), [("json-body-size", ("/json", JSON, json_body, minus8), json_size)])
 
-    app("kestrel", "11.0.0", CF, simple("env", f"DOTNET_ROOT={MM}/dn/lib/dotnet", "DOTNET_SYSTEM_GLOBALIZATION_INVARIANT=1", "/tmp/kestrel/out/kestrel"), [
+    app("kestrel", forge("dn", "dotnet-aspnetcore"), CF, simple("env", f"DOTNET_ROOT={MM}/dn/lib/dotnet", "DOTNET_SYSTEM_GLOBALIZATION_INVARIANT=1", "/tmp/kestrel/out/kestrel"), [
         ("form-fields", ("/form", FORM, fields, keys), dict(ceiling=20000)),
         ("form-value-size", ("/form", FORM, lambda n: b"a=" + b"a" * n), size),
         ("form-field-name-length", ("/form", FORM, lambda n: b"k" * n + b"=1", {"key": "name"}), dict(ceiling=1 << 20)),
         ("json-nesting", ("/json", JSON, lambda n: b"[" * n + b"1" + b"]" * n, {"want": lambda n: 1}), dict(ceiling=5000)),
     ])
     lost = {"lost": "no error: getParameter() returns nothing"}
-    app("tomcat", "10.1.63", UB, tomcat, [
+    app("tomcat", ubuntu("tomcat10"), UB, tomcat, [
         ("form-body-size", ("/form", FORM, form_body, {**minus2, **lost}), size),
         ("form-fields", ("/form", FORM, fields, keys), dict(ceiling=50000)),
     ])
-    app("jetty", "9.4.53", UB, jetty, [
+    app("jetty", ubuntu("jetty9"), UB, jetty, [
         ("form-body-size", ("/form", FORM, form_body, minus2), size),
         ("form-fields", ("/form", FORM, fields, keys), dict(ceiling=50000)),
     ])
-    app("go", "1.27.5", CF, simple(go_binary()), [("form-body-size", ("/form", FORM, form_body, {**minus2, "lost": "no error: r.FormValue() returns an empty string"}), size)])
+    app("go", forge("go", "go"), CF, simple(go_binary()), [("form-body-size", ("/form", FORM, form_body, {**minus2, "lost": "no error: r.FormValue() returns an empty string"}), size)])
 
-    for ver, src, binary in (("8.3.6", UB, "/usr/bin/php8.3"), ("8.6.1", CF, conda("php", "php"))):
+    for ver, src, binary in ((ubuntu("php8.3-cli"), UB, "/usr/bin/php8.3"), (forge("php", "php"), CF, conda("php", "php"))):
         nested = lambda n: b"d" + b"[a]" * n + b"=1"
         app("php", ver, src, simple(binary, "-n", "-d", "display_errors=0", "-S", "127.0.0.1:{port}", f"{APPS}/forms.php"), [
             ("upload-file-size", ("/", MULTI, multi_file, {"key": "file", "lost": "no error page: $_FILES has size {got} and error code 1"}), size),

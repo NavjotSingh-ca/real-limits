@@ -1,5 +1,6 @@
 """Chromium and Firefox, headless, with a fresh profile."""
 
+import glob
 import json
 import os
 import sys
@@ -13,6 +14,12 @@ from wire import HOST, Origin
 LOCK = threading.Lock()
 HANGING = {"now": 0, "most": 0}
 ARRIVED = []
+
+
+def chromium():
+    """The browser that Playwright installed."""
+    found = sorted(glob.glob(os.environ.get("PLAYWRIGHT_BROWSERS_PATH", "/opt/pw-browsers") + "/chromium-*/chrome-linux*/chrome"))
+    return os.environ.get("CHROMIUM") or found[-1]
 
 
 class Site(Origin):
@@ -58,7 +65,7 @@ class Chromium:
         from playwright.sync_api import sync_playwright
         self.pw = sync_playwright().start()
         # Playwright switches off two protections that real users have. Leave them on.
-        self.b = self.pw.chromium.launch(executable_path=os.environ.get('CHROMIUM', '/opt/pw-browsers/chromium-1243/chrome-linux64/chrome'), args=["--no-sandbox", "--headless=new"], ignore_default_args=["--disable-ipc-flooding-protection", "--disable-back-forward-cache"])
+        self.b = self.pw.chromium.launch(executable_path=chromium(), args=["--no-sandbox", "--headless=new"], ignore_default_args=["--disable-ipc-flooding-protection", "--disable-back-forward-cache"])
         self.version = self.b.version
         self.ctx = None
         self.fresh()

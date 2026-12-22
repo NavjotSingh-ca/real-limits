@@ -139,7 +139,7 @@ You can also [fill in the form yourself](https://github.com/NavjotSingh-ca/real-
 
 For web servers, the requests were sent twice: in one go, and in small pieces like on a slow connection. Where that changed the number, the lower one is published.
 
-Then everything was measured a second time: of <!--twice-->996<!--/--> numbers, <!--same-->980<!--/--> came out the same. The other <!--different-->16<!--/--> depend on timing or on free memory. For those the lower value is shown. Both runs are in [`data/runs`](data/runs) and [`data/first-run`](data/first-run).
+Then everything was measured a second time: of <!--twice-->997<!--/--> numbers, <!--same-->981<!--/--> came out the same. The other <!--different-->16<!--/--> depend on timing or on free memory. For those the lower value is shown. Both runs are in [`data/runs`](data/runs) and [`data/first-run`](data/first-run).
 
 As a further check, separate code in another language ([`bin/measure.js`](bin/measure.js)) measured 40 web servers again. 185 of 200 numbers were identical. The other 15 are limits that depend on how the data arrives, that differ between a long path and a long query, or that fail silently and can't be seen from outside. The notes on those limits say so.
 

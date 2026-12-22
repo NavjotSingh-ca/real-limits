@@ -11,7 +11,7 @@ import sys
 import time
 from concurrent.futures import ThreadPoolExecutor
 
-from core import MM, WORK, Fail, Recorder, conda, run, wait_until, write
+from core import MM, WORK, Fail, Recorder, conda, forge, run, ubuntu, wait_until, write
 from wire import HOST, Origin, exchange, head
 
 ORIGIN = Origin()
@@ -403,19 +403,19 @@ UB, CF = "ubuntu-24.04", "conda-forge"
 
 def catalogue():
     return [
-        ("nginx", "1.24.0", UB, nginx("/usr/sbin/nginx")),
-        ("nginx", "1.31.11", CF, nginx(conda("nginx", "nginx"))),
-        ("apache", "2.4.58", UB, apache),
-        ("haproxy", "2.8.30", UB, haproxy),
-        ("caddy", "2.6.2", UB, caddy("/usr/bin/caddy")),
-        ("caddy", "2.11.9", CF, caddy(conda("caddy", "caddy"))),
-        ("traefik", "3.8.3", CF, traefik),
-        ("lighttpd", "1.4.74", UB, lighttpd("/usr/sbin/lighttpd")),
-        ("lighttpd", "1.4.84", CF, lighttpd(conda("lighttpd", "lighttpd"), f"{MM}/lighttpd/lib")),
-        ("varnish", "7.1.1", UB, varnish),
-        ("squid", "6.14", UB, squid),
-        ("h2o", "2.2.5", UB, h2o),
-        ("trafficserver", "9.2.3", UB, ats),
+        ("nginx", ubuntu("nginx"), UB, nginx("/usr/sbin/nginx")),
+        ("nginx", forge("nginx", "nginx"), CF, nginx(conda("nginx", "nginx"))),
+        ("apache", ubuntu("apache2"), UB, apache),
+        ("haproxy", ubuntu("haproxy"), UB, haproxy),
+        ("caddy", ubuntu("caddy"), UB, caddy("/usr/bin/caddy")),
+        ("caddy", forge("caddy", "caddy"), CF, caddy(conda("caddy", "caddy"))),
+        ("traefik", forge("traefik", "traefik"), CF, traefik),
+        ("lighttpd", ubuntu("lighttpd"), UB, lighttpd("/usr/sbin/lighttpd")),
+        ("lighttpd", forge("lighttpd", "lighttpd"), CF, lighttpd(conda("lighttpd", "lighttpd"), f"{MM}/lighttpd/lib")),
+        ("varnish", ubuntu("varnish"), UB, varnish),
+        ("squid", ubuntu("squid"), UB, squid),
+        ("h2o", ubuntu("h2o"), UB, h2o),
+        ("trafficserver", ubuntu("trafficserver"), UB, ats),
     ]
 
 

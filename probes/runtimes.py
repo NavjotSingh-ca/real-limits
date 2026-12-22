@@ -4,7 +4,7 @@ import json
 import os
 import sys
 
-from core import MM, WORK, Fail, Recorder, conda, run, write
+from core import MM, WORK, Fail, Recorder, conda, forge, run, ubuntu, write
 
 UB, CF = "ubuntu-24.04", "conda-forge"
 
@@ -183,7 +183,7 @@ def bcrypt(rec):
     pv = run(["/opt/py/bin/python", "-c", "import bcrypt; print(bcrypt.__version__)"]).stdout.strip()
     rec.measure("bcrypt-pypi.password-bytes", pv, "pypi", program(["/opt/py/bin/python"], py, ".py", "bc-py"), ceiling=2000)
     ph = "<?php $n = (int) $argv[1]; $p = str_repeat('a', $n - 1); try { echo password_verify($p . 'Y', password_hash($p . 'X', PASSWORD_BCRYPT, ['cost' => 4])) ? 'SILENT " + note[10:] + "' : 'OK'; } catch (Throwable $e) { echo 'FAIL ' . $e->getMessage(); }"
-    for ver, src, binary in (("8.3.6", UB, "/usr/bin/php8.3"), ("8.6.1", CF, conda("php", "php"))):
+    for ver, src, binary in ((ubuntu("php8.3-cli"), UB, "/usr/bin/php8.3"), (forge("php", "php"), CF, conda("php", "php"))):
         rec.measure("php.password-hash-bytes", ver, src, program([binary, "-n"], ph, ".php", f"bc-php{ver}"), ceiling=2000)
 
 
@@ -193,14 +193,14 @@ if __name__ == "__main__":
     for env in ("node18", "node20", "node24", "node26"):
         javascript(rec, "node", ver(conda(env, "node"), "--version"), [conda(env, "node")])
     javascript(rec, "bun", ver(conda("bun", "bun"), "--version"), [conda("bun", "bun")])
-    javascript(rec, "deno", "2.9.8", [conda("deno", "deno"), "run", "-A"])
-    python(rec, "3.12.3", UB, "/usr/bin/python3.12")
+    javascript(rec, "deno", forge("deno", "deno"), [conda("deno", "deno"), "run", "-A"])
+    python(rec, ubuntu("python3.12"), UB, "/usr/bin/python3.12")
     python(rec, ver(conda("py310", "python"), "-c", "import platform; print(platform.python_version())"), CF, conda("py310", "python"))
-    python(rec, "3.15.3", CF, conda("py315", "python"))
-    php(rec, "8.3.6", UB, "/usr/bin/php8.3")
-    php(rec, "8.6.1", CF, conda("php", "php"))
-    go(rec, "1.27.5")
-    java(rec, "27.0.1.1")
-    ruby(rec, "4.0.10")
+    python(rec, forge("py315", "python"), CF, conda("py315", "python"))
+    php(rec, ubuntu("php8.3-cli"), UB, "/usr/bin/php8.3")
+    php(rec, forge("php", "php"), CF, conda("php", "php"))
+    go(rec, forge("go", "go"))
+    java(rec, forge("jdk", "openjdk"))
+    ruby(rec, forge("ruby", "ruby"))
     bcrypt(rec)
     rec.save()

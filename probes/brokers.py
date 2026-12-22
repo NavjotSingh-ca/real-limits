@@ -10,7 +10,7 @@ import time
 import urllib.error
 import urllib.request
 
-from core import MM, WORK, Fail, Recorder, conda, run, wait_until
+from core import MM, WORK, Fail, Recorder, conda, forge, run, ubuntu, wait_until
 from databases import CF, UB, popen, port, stop_all
 
 
@@ -224,15 +224,15 @@ def main():
     rec = Recorder("brokers")
     only = sys.argv[1:]
     jobs = [
-        ("rabbitmq", lambda: rabbitmq(rec, "3.12.1", UB, "/usr/lib/rabbitmq/bin/rabbitmq-server")),
-        ("rabbitmq", lambda: rabbitmq(rec, "4.4.2", CF, conda("rabbit", "rabbitmq-server"), f"{MM}/rabbit/bin:")),
-        ("nats", lambda: nats(rec, "2.10.7", UB, "/usr/sbin/nats-server")),
-        ("nats", lambda: nats(rec, "2.15.4", CF, conda("nats", "nats-server"))),
-        ("mosquitto", lambda: mosquitto(rec, "2.0.18", UB, "/usr/sbin/mosquitto")),
-        ("mosquitto", lambda: mosquitto(rec, "2.0.20", CF, f"{MM}/mosquitto/sbin/mosquitto")),
-        ("etcd", lambda: etcd(rec, "3.4.30", UB, "/usr/bin/etcd")),
-        ("etcd", lambda: etcd(rec, "3.7.5", CF, conda("etcd", "etcd"))),
-        ("minio", lambda: minio(rec, "2025-10-15", CF, conda("minio", "minio"))),
+        ("rabbitmq", lambda: rabbitmq(rec, ubuntu("rabbitmq-server"), UB, "/usr/lib/rabbitmq/bin/rabbitmq-server")),
+        ("rabbitmq", lambda: rabbitmq(rec, forge("rabbit", "rabbitmq-server"), CF, conda("rabbit", "rabbitmq-server"), f"{MM}/rabbit/bin:")),
+        ("nats", lambda: nats(rec, ubuntu("nats-server"), UB, "/usr/sbin/nats-server")),
+        ("nats", lambda: nats(rec, forge("nats", "nats-server"), CF, conda("nats", "nats-server"))),
+        ("mosquitto", lambda: mosquitto(rec, ubuntu("mosquitto"), UB, "/usr/sbin/mosquitto")),
+        ("mosquitto", lambda: mosquitto(rec, forge("mosquitto", "mosquitto"), CF, f"{MM}/mosquitto/sbin/mosquitto")),
+        ("etcd", lambda: etcd(rec, ubuntu("etcd-server"), UB, "/usr/bin/etcd")),
+        ("etcd", lambda: etcd(rec, forge("etcd", "etcd"), CF, conda("etcd", "etcd"))),
+        ("minio", lambda: minio(rec, "-".join(forge("minio", "minio-server").split(".")[:3]), CF, conda("minio", "minio"))),
     ]
     for key, job in jobs:
         if only and key not in only:

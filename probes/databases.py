@@ -2,6 +2,7 @@
 
 import os
 import random
+import re
 import shutil
 import signal
 import socket
@@ -10,7 +11,7 @@ import subprocess
 import sys
 import time
 
-from core import MM, WORK, Fail, Recorder, conda, run, wait_until
+from core import Version, MM, WORK, Fail, Recorder, conda, forge, run, ubuntu, wait_until
 
 ALPHABET = string.ascii_letters + string.digits + "-_"
 UB, CF = "ubuntu-24.04", "conda-forge"
@@ -448,18 +449,18 @@ def main():
     rec = Recorder("databases")
     only = sys.argv[1:]
     jobs = [
-        ("postgresql", lambda: postgres(rec, "16.15", UB, "/usr/lib/postgresql/16/bin")),
-        ("postgresql", lambda: postgres(rec, "18.7", CF, f"{MM}/pg18/bin")),
-        ("postgresql", lambda: postgres(rec, "19.0", CF, f"{MM}/pg19/bin")),
-        ("mysql", lambda: mysql(rec, "mysql", "8.0.46", UB, "/usr/sbin/mysqld", ["/usr/sbin/mysqld", "--no-defaults", "--initialize-insecure", "--user=mysql"], ["--mysqlx=OFF"])),
-        ("mysql", lambda: mysql(rec, "mysql", "9.7.4", CF, conda("mysql9", "mysqld"), [conda("mysql9", "mysqld"), "--no-defaults", "--initialize-insecure", "--user=mysql"], ["--mysqlx=OFF"])),
+        ("postgresql", lambda: postgres(rec, ubuntu("postgresql-16"), UB, "/usr/lib/postgresql/16/bin")),
+        ("postgresql", lambda: postgres(rec, forge("pg18", "postgresql"), CF, f"{MM}/pg18/bin")),
+        ("postgresql", lambda: postgres(rec, forge("pg19", "postgresql"), CF, f"{MM}/pg19/bin")),
+        ("mysql", lambda: mysql(rec, "mysql", ubuntu("mysql-server-8.0"), UB, "/usr/sbin/mysqld", ["/usr/sbin/mysqld", "--no-defaults", "--initialize-insecure", "--user=mysql"], ["--mysqlx=OFF"])),
+        ("mysql", lambda: mysql(rec, "mysql", forge("mysql9", "mysql-server"), CF, conda("mysql9", "mysqld"), [conda("mysql9", "mysqld"), "--no-defaults", "--initialize-insecure", "--user=mysql"], ["--mysqlx=OFF"])),
         ("mariadb", lambda: mariadb(rec)),
-        ("sqlite", lambda: sqlite(rec, "3.45.1", UB, "/usr/bin/sqlite3")),
-        ("sqlite", lambda: sqlite(rec, "3.55.0", CF, conda("sqlite", "sqlite3"))),
-        ("redis", lambda: redis_server(rec, "7.0.15", UB, "/usr/bin/redis-server")),
-        ("redis", lambda: redis_server(rec, "8.12.2", CF, conda("redis8", "redis-server"))),
-        ("memcached", lambda: memcached(rec, "1.6.24", UB)),
-        ("mongodb", lambda: mongodb(rec, "9.0.9", CF, conda("mongo9", "mongod"))),
+        ("sqlite", lambda: sqlite(rec, ubuntu("sqlite3"), UB, "/usr/bin/sqlite3")),
+        ("sqlite", lambda: sqlite(rec, forge("sqlite", "sqlite"), CF, conda("sqlite", "sqlite3"))),
+        ("redis", lambda: redis_server(rec, ubuntu("redis-server"), UB, "/usr/bin/redis-server")),
+        ("redis", lambda: redis_server(rec, forge("redis8", "redis-server"), CF, conda("redis8", "redis-server"))),
+        ("memcached", lambda: memcached(rec, ubuntu("memcached"), UB)),
+        ("mongodb", lambda: mongodb(rec, forge("mongo9", "mongodb"), CF, conda("mongo9", "mongod"))),
     ]
     for key, job in jobs:
         if only and key not in only:
@@ -483,7 +484,10 @@ def mariadb(rec):
             run(["dpkg-deb", "-x", f"/tmp/debs/{d}", root])
     basedir = f"{root}/usr"
     init = ["env", f"PATH={basedir}/bin:{basedir}/sbin:{os.environ['PATH']}", f"{basedir}/bin/mariadb-install-db", "--no-defaults", f"--basedir={basedir}", "--auth-root-authentication-method=normal", "--user=mysql", "--skip-test-db"]
-    mysql(rec, "mariadb", "10.11.14", UB, f"{basedir}/sbin/mariadbd", init, [f"--basedir={basedir}", f"--lc-messages-dir={basedir}/share/mysql"])
+    said = run([f"{basedir}/sbin/mariadbd", "--version"]).stdout  # it is only unpacked, so the package list does not know it
+    version = Version(re.search(r"Ver ([\d.]+)", said).group(1))
+    version.package = "1:" + version + re.search(r"-MariaDB(-\S+)", said).group(1)
+    mysql(rec, "mariadb", version, UB, f"{basedir}/sbin/mariadbd", init, [f"--basedir={basedir}", f"--lc-messages-dir={basedir}/share/mysql"])
 
 
 if __name__ == "__main__":

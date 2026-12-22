@@ -8,7 +8,7 @@ import sys
 import time
 from concurrent.futures import ThreadPoolExecutor
 
-from core import WORK, Fail, Recorder, conda, run, write
+from core import WORK, Fail, Recorder, conda, forge, run, ubuntu, write
 from http_apps import APPS, CF, PY, RUST, UB, pip_version, rust_version
 from wire import HOST, Origin
 
@@ -106,16 +106,16 @@ def catalogue():
     nv = lambda p: json.load(open(f"/opt/js/node_modules/{p}/package.json"))["version"]
     node = conda("node24", "node")
     out = [
-        ("curl", re.search(r"curl ([\d.]+)", ver("/usr/bin/curl", "--version")).group(1), UB, curl("/usr/bin/curl"), curl_got),
-        ("curl", re.search(r"curl ([\d.]+)", ver(conda("curl", "curl"), "--version")).group(1), CF, curl(conda("curl", "curl")), curl_got),
-        ("wget", re.search(r"Wget ([\d.]+)", ver("wget", "--version")).group(1), UB, lambda url: ["wget", "-t", "1", "-S", "-O", "/dev/null", url], wget_got),
-        ("node-fetch-builtin", "24.24.0", CF, script([node], NODE % FETCH, ".mjs", "fetch24"), parse_got),
-        ("node-fetch-builtin", "26.15.1", CF, script([conda("node26", "node")], NODE % FETCH, ".mjs", "fetch26"), parse_got),
-        ("node-http-get", "24.24.0", CF, script([node], NODE % NODE_HTTP, ".mjs", "nodehttp"), parse_got),
-        ("bun-fetch", "1.4.5", CF, script([conda("bun", "bun")], NODE % FETCH, ".mjs", "bun"), parse_got),
-        ("deno-fetch", "2.9.8", CF, script([conda("deno", "deno"), "run", "-A"], NODE % FETCH, ".mjs", "deno"), parse_got),
-        ("python-urllib", "3.12.3", UB, script(["/usr/bin/python3.12"], PYC % indent(URLLIB), ".py", "urllib312"), parse_got),
-        ("python-urllib", "3.15.3", CF, script([conda("py315", "python")], PYC % indent(URLLIB), ".py", "urllib315"), parse_got),
+        ("curl", ubuntu("curl"), UB, curl("/usr/bin/curl"), curl_got),
+        ("curl", forge("curl", "curl"), CF, curl(conda("curl", "curl")), curl_got),
+        ("wget", ubuntu("wget"), UB, lambda url: ["wget", "-t", "1", "-S", "-O", "/dev/null", url], wget_got),
+        ("node-fetch-builtin", forge("node24", "nodejs"), CF, script([node], NODE % FETCH, ".mjs", "fetch24"), parse_got),
+        ("node-fetch-builtin", forge("node26", "nodejs"), CF, script([conda("node26", "node")], NODE % FETCH, ".mjs", "fetch26"), parse_got),
+        ("node-http-get", forge("node24", "nodejs"), CF, script([node], NODE % NODE_HTTP, ".mjs", "nodehttp"), parse_got),
+        ("bun-fetch", forge("bun", "bun"), CF, script([conda("bun", "bun")], NODE % FETCH, ".mjs", "bun"), parse_got),
+        ("deno-fetch", forge("deno", "deno"), CF, script([conda("deno", "deno"), "run", "-A"], NODE % FETCH, ".mjs", "deno"), parse_got),
+        ("python-urllib", ubuntu("python3.12"), UB, script(["/usr/bin/python3.12"], PYC % indent(URLLIB), ".py", "urllib312"), parse_got),
+        ("python-urllib", forge("py315", "python"), CF, script([conda("py315", "python")], PYC % indent(URLLIB), ".py", "urllib315"), parse_got),
     ]
     for lib, src in JS.items():
         out.append((lib, nv(lib), "npm", script([node], NODE % src, ".mjs", lib), parse_got))
@@ -125,11 +125,11 @@ def catalogue():
     r = run([conda("go", "go"), "build", "-o", gobin, f"{APPS}/clients.go"], env={**os.environ, "HOME": WORK, "GO111MODULE": "off", "CGO_ENABLED": "0"}, timeout=300)
     assert not r.returncode, r.stderr
     out.append(("reqwest", rust_version("reqwest"), "crates.io", lambda url: [RUST, "get", url], parse_got))
-    out.append(("go-http-get", "1.27.5", CF, lambda url: [gobin, url], parse_got))
+    out.append(("go-http-get", forge("go", "go"), CF, lambda url: [gobin, url], parse_got))
     r = run([conda("jdk", "javac"), "-nowarn", "-d", WORK, f"{APPS}/Get.java"])
-    out.append(("java-httpclient", "27.0.1.1", CF, lambda url: [conda("jdk", "java"), "-cp", WORK, "Get", "client", url], parse_got))
-    out.append(("java-urlconnection", "27.0.1.1", CF, lambda url: [conda("jdk", "java"), "-cp", WORK, "Get", "conn", url], parse_got))
-    for v, src, b in (("8.3.6", UB, "/usr/bin/php8.3"), ("8.6.1", CF, conda("php", "php"))):
+    out.append(("java-httpclient", forge("jdk", "openjdk"), CF, lambda url: [conda("jdk", "java"), "-cp", WORK, "Get", "client", url], parse_got))
+    out.append(("java-urlconnection", forge("jdk", "openjdk"), CF, lambda url: [conda("jdk", "java"), "-cp", WORK, "Get", "conn", url], parse_got))
+    for v, src, b in ((ubuntu("php8.3-cli"), UB, "/usr/bin/php8.3"), (forge("php", "php"), CF, conda("php", "php"))):
         code = "<?php $r = @file_get_contents($argv[1], false, null, 0); $h = function_exists('http_get_last_response_headers') ? http_get_last_response_headers() : ($http_response_header ?? []); if ($r === false) { echo 'FAIL ' . (error_get_last()['message'] ?? 'returns false'); exit; } $big = 0; $n = 0; foreach ($h as $l) { if (str_starts_with($l, 'X-Big: ')) $big = strlen($l) - 7; if (str_starts_with($l, 'X-N')) $n++; } echo \"GOT 200 $big \" . ($n + 1) . ' ' . strlen($r);"
         out.append(("php-file-get-contents", v, src, script([b, "-n"], code, ".php", f"php{v}"), parse_got))
     return out

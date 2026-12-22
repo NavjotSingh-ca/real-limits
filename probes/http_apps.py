@@ -4,7 +4,7 @@ import os
 import subprocess
 import sys
 
-from core import MM, WORK, Recorder, conda, run
+from core import MM, WORK, Recorder, conda, forge, run, ubuntu
 from http_proxies import CF, UB, HOST, Server, measure_server, measure_times, write
 
 APPS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "apps")
@@ -84,16 +84,16 @@ def catalogue():
     out = [("node", v(conda(e, "node"), "--version"), CF, simple(conda(e, "node"), node)) for e in ("node18", "node20", "node24", "node26")]
     out += [
         ("bun", v(conda("bun", "bun"), "--version"), CF, simple(conda("bun", "bun"), "run", f"{APPS}/bun_serve.js")),
-        ("deno", "2.9.8", CF, simple(conda("deno", "deno"), "run", "-A", f"{APPS}/deno_serve.js")),
-        ("go", "1.27.5", CF, simple(go_binary())),
-        ("java-httpserver", "27.0.1.1", CF, simple(*java_echo())),
-        ("tomcat", "10.1.63", UB, tomcat),
-        ("jetty", "9.4.53", UB, jetty),
-        ("kestrel", "11.0.0", CF, simple("env", f"DOTNET_ROOT={MM}/dn/lib/dotnet", "DOTNET_SYSTEM_GLOBALIZATION_INVARIANT=1", "/tmp/kestrel/out/kestrel")),
-        ("puma", "6.4.2", UB, simple("puma", "-b", "tcp://127.0.0.1:{port}", f"{APPS}/config.ru")),
-        ("php-builtin", "8.6.1", CF, simple(conda("php", "php"), "-n", "-S", "127.0.0.1:{port}", f"{APPS}/echo.php")),
-        ("python-http.server", "3.15.3", CF, simple(conda("py315", "python"), f"{APPS}/pyapp.py", "http.server")),
-        ("uwsgi", "2.0.24", UB, uwsgi),
+        ("deno", forge("deno", "deno"), CF, simple(conda("deno", "deno"), "run", "-A", f"{APPS}/deno_serve.js")),
+        ("go", forge("go", "go"), CF, simple(go_binary())),
+        ("java-httpserver", forge("jdk", "openjdk"), CF, simple(*java_echo())),
+        ("tomcat", ubuntu("tomcat10"), UB, tomcat),
+        ("jetty", ubuntu("jetty9"), UB, jetty),
+        ("kestrel", forge("dn", "dotnet-aspnetcore"), CF, simple("env", f"DOTNET_ROOT={MM}/dn/lib/dotnet", "DOTNET_SYSTEM_GLOBALIZATION_INVARIANT=1", "/tmp/kestrel/out/kestrel")),
+        ("puma", ubuntu("puma"), UB, simple("puma", "-b", "tcp://127.0.0.1:{port}", f"{APPS}/config.ru")),
+        ("php-builtin", forge("php", "php"), CF, simple(conda("php", "php"), "-n", "-S", "127.0.0.1:{port}", f"{APPS}/echo.php")),
+        ("python-http.server", forge("py315", "python"), CF, simple(conda("py315", "python"), f"{APPS}/pyapp.py", "http.server")),
+        ("uwsgi", ubuntu("uwsgi-core"), UB, uwsgi),
         ("gunicorn", pip_version("gunicorn"), "pypi", simple("/opt/py/bin/gunicorn", "--chdir", APPS, "-w", "2", "-b", "127.0.0.1:{port}", "pyapp:wsgi")),
         ("gunicorn-gthread", pip_version("gunicorn"), "pypi", simple("/opt/py/bin/gunicorn", "--chdir", APPS, "-k", "gthread", "--threads", "8", "-b", "127.0.0.1:{port}", "pyapp:wsgi")),
         ("uvicorn", pip_version("uvicorn"), "pypi", simple("/opt/py/bin/uvicorn", "--app-dir", APPS, "--port", "{port}", "--log-level", "warning", "pyapp:asgi")),

@@ -1,0 +1,74 @@
+name: Measure everything
+# Installs about 110 programs from scratch on one of GitHub's computers and runs every test, in public.
+# Every month it does this with the newest versions, so the data keeps up by itself.
+on:
+  schedule:
+    - cron: "17 4 3 * *"
+  workflow_dispatch:
+    inputs:
+      latest:
+        description: Install the newest versions (otherwise the ones already published)
+        type: boolean
+        default: true
+  push:
+    branches: [measure, measure-latest]
+permissions:
+  contents: read
+env:
+  LATEST: ${{ (github.event_name == 'schedule' || inputs.latest || github.ref_name == 'measure-latest') && '1' || '' }}
+jobs:
+  measure:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { part: web, tests: http_proxies }
+          - { part: apps, tests: http_apps http_clients }
+          - { part: data, tests: databases browsers runtimes }
+          - { part: rest, tests: frameworks brokers platforms rpc mail system fixes }
+    steps:
+      - uses: actions/checkout@v5
+      - name: Make room
+        run: sudo rm -rf /usr/local/lib/android /usr/share/dotnet /opt/ghc /opt/hostedtoolcache/CodeQL /usr/local/.ghcup; df -h /
+      - name: Install and measure
+        run: |
+          mkdir -p out && chmod 777 out
+          docker run --rm --privileged --shm-size=1g --ulimit nofile=1048576:1048576 -e LATEST -e RUNS_DIR=/real-limits/out -v "$PWD:/real-limits" ubuntu:24.04 \
+            bash -c "/real-limits/probes/setup.sh && /real-limits/probes/run.sh ${{ matrix.tests }}"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: "results-${{ matrix.part }}", path: out, if-no-files-found: warn }
+
+  compare:
+    needs: measure
+    if: always()
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+      issues: write
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/download-artifact@v5
+        with: { path: out, merge-multiple: true }
+      - name: Compare with the published numbers
+        id: compare
+        run: |
+          python3 probes/compare.py out --add | tee report.md >> "$GITHUB_STEP_SUMMARY"
+          mkdir -p "$RUNNER_TEMP/keep" && cp -r out report.md "$RUNNER_TEMP/keep/"
+      - name: Put the new numbers on a branch and say so
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          VERSIONS: ${{ steps.compare.outputs.versions }}
+          DIFFERENT: ${{ steps.compare.outputs.different }}
+        run: |
+          branch="measured/$(date +%F)-$GITHUB_RUN_NUMBER"
+          rm -rf out report.md
+          python3 site/build.py
+          mkdir -p data/github-run && cp "$RUNNER_TEMP"/keep/out/*.json data/github-run/
+          git config user.name "github-actions[bot]" && git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -c "$branch" && git add -A && git commit -qm "Measured on GitHub: $VERSIONS numbers for new versions" && git push -q origin "$branch"
+          { cat "$RUNNER_TEMP/keep/report.md"; echo; echo "[Full log]($RUN)"; echo; echo "To publish the numbers for new versions, [look at the changes]($GITHUB_SERVER_URL/$GITHUB_REPOSITORY/compare/main...$branch?expand=1), then press \"Create pull request\" and \"Merge\"."; } | head -c 60000 > body.md
+          gh issue create --title "Measured on $(date +%F): $VERSIONS numbers for new versions, $DIFFERENT different" --body-file body.md --label measured || { gh label create measured --color ffc800 && gh issue create --title "Measured on $(date +%F): $VERSIONS numbers for new versions, $DIFFERENT different" --body-file body.md --label measured; }

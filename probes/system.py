@@ -10,7 +10,7 @@ import sys
 import termios
 import time
 
-from core import MM, WORK, Fail, Recorder, conda, run, write
+from core import MM, WORK, Fail, Recorder, conda, forge, run, ubuntu, write
 from http_proxies import seconds_until_closed, time_result
 from databases import popen, port, stop_all
 
@@ -191,7 +191,7 @@ def main():
     rec.measure("mawk.sprintf-characters", v, UB, mawk, ceiling=1 << 20)
 
     # git
-    for ver, src, git in (("2.43.0", UB, "/usr/bin/git"), ("2.56.1", CF, conda("git", "git"))):
+    for ver, src, git in ((ubuntu("git"), UB, "/usr/bin/git"), (forge("git", "git"), CF, conda("git", "git"))):
         d = f"{WORK}/repo{ver}"
         env = {**os.environ, "HOME": WORK, "GIT_AUTHOR_NAME": "a", "GIT_AUTHOR_EMAIL": "a@b", "GIT_COMMITTER_NAME": "a", "GIT_COMMITTER_EMAIL": "a@b"}
         run([git, "init", "-q", d], env=env)
@@ -207,7 +207,7 @@ def main():
 
     # curl: the address itself, read from a file so the shell's own limits don't matter
     from http_clients import BASE
-    for ver, src, curl in (("8.5.0", UB, "/usr/bin/curl"), ("8.24.0", CF, conda("curl", "curl"))):
+    for ver, src, curl in ((ubuntu("curl"), UB, "/usr/bin/curl"), (forge("curl", "curl"), CF, conda("curl", "curl"))):
         def url(n):
             p = write("box/curl.conf", f'url = "{BASE}/{"a" * (n - len(BASE) - 1)}"\n')
             r = run([curl, "-sS", "-K", p], timeout=20)

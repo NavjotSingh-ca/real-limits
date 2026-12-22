@@ -6,6 +6,7 @@ A probe is a function: probe(n) -> (ok, detail) or (ok, detail, kind).
   kind    How it failed: "error", "silent", "disconnect", "crash" or "timeout".
 """
 
+import glob
 import json
 import os
 import platform
@@ -127,6 +128,8 @@ class Recorder:
 
     def add(self, limit_id, version, source, result):
         row = {"id": limit_id, "version": version, "source": source, **result}
+        if getattr(version, "package", None):
+            row["package"] = version.package
         self.rows = [r for r in self.rows if (r["id"], r["version"], r["source"]) != (limit_id, version, source)]
         self.rows.append(row)
         over = row.get("over", {})
@@ -181,6 +184,29 @@ class Recorder:
         os.replace(self.path + ".tmp", self.path)
         if not quiet:
             print(f"saved {len(rows)} results, {len(self.errors)} errors -> {os.path.relpath(self.path, ROOT)}")
+
+
+# ---- versions --------------------------------------------------------------------------------
+
+class Version(str):
+    """A version that remembers the exact package it came from. Ubuntu's own patches can change a limit."""
+    package = None
+
+
+def ubuntu(package):
+    full = subprocess.run(["dpkg-query", "-W", "-f=${Version}", package], capture_output=True, text=True, check=True).stdout
+    v = Version(re.match(r"(?:\d+:)?([\d.]+)", full).group(1))
+    v.package = full
+    return v
+
+
+def forge(env, package):
+    """The version of a conda-forge package in one of the environments."""
+    for path in glob.glob(f"{MM}/{env}/conda-meta/{package}-*.json"):
+        meta = json.load(open(path))
+        if meta["name"] == package:
+            return Version(meta["version"])
+    raise RuntimeError(f"{package} is not installed in {env}")
 
 
 # ---- processes -------------------------------------------------------------------------------
