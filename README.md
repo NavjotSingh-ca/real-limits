@@ -36,7 +36,9 @@ claude mcp add real-limits -- npx -y github:NavjotSingh-ca/real-limits mcp
 
 Or as a plugin, which adds the skill too: `/plugin install real-limits --marketplace NavjotSingh-ca/real-limits`
 
-**Cursor, Windsurf, Claude Desktop, and most others** (in their MCP settings file)
+**Claude Desktop**: download `real-limits.mcpb` from the [latest release](https://github.com/NavjotSingh-ca/real-limits/releases/latest) and open it.
+
+**Cursor, Windsurf, and most others** (in their MCP settings file)
 
 ```json
 {

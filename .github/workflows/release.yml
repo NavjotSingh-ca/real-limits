@@ -1,0 +1,25 @@
+name: Release
+# A tag such as v1.2.0 makes a release with real-limits.mcpb, which MCP apps install with a click.
+on:
+  push:
+    tags: ["v*"]
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with: { node-version: 24 }
+      - run: npm test
+      - name: Build the bundle
+        run: |
+          version=${GITHUB_REF_NAME#v}
+          test "$version" = "$(jq -r .version package.json)"
+          ./mcpb/build.sh
+          jq --arg v "$version" --arg h "$(sha256sum real-limits.mcpb | cut -d' ' -f1)" --arg r "$GITHUB_REPOSITORY" \
+            '.version = $v | .packages[0].version = $v | .packages[0].fileSha256 = $h | .packages[0].identifier = "https://github.com/\($r)/releases/download/v\($v)/real-limits.mcpb"' server.json > server.filled && mv server.filled server.json
+      - name: Release
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: gh release create "$GITHUB_REF_NAME" real-limits.mcpb server.json data/limits.json data/limits.csv --title "Real Limits ${GITHUB_REF_NAME#v}" --notes-file mcpb/notes.md

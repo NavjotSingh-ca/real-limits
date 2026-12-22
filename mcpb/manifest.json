@@ -1,0 +1,81 @@
+{
+  "manifest_version": "0.3",
+  "name": "real-limits",
+  "display_name": "Real Limits",
+  "version": "1.2.0",
+  "description": "The real default limits of about 110 programs, measured by running them until they broke.",
+  "long_description": "Ask why something fails near a size, count or time limit, or how large something may be. Covers web servers, app servers, frameworks, browsers, databases, message brokers, Kubernetes, search, gRPC, HTTP clients, programming languages and Linux. Every number comes from running the program, with what happens one step past it and often a tested fix. Works offline.",
+  "author": {
+    "name": "Navjot Singh",
+    "url": "https://github.com/NavjotSingh-ca"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/NavjotSingh-ca/real-limits"
+  },
+  "homepage": "https://navjotsingh-ca.github.io/real-limits/",
+  "documentation": "https://github.com/NavjotSingh-ca/real-limits#readme",
+  "support": "https://github.com/NavjotSingh-ca/real-limits/issues",
+  "icon": "icon.png",
+  "server": {
+    "type": "node",
+    "entry_point": "bin/real-limits.mjs",
+    "mcp_config": {
+      "command": "node",
+      "args": [
+        "${__dirname}/bin/real-limits.mjs",
+        "mcp"
+      ],
+      "env": {}
+    }
+  },
+  "tools": [
+    {
+      "name": "search_limits",
+      "description": "Search software limits"
+    },
+    {
+      "name": "list_program_limits",
+      "description": "List all limits of one program"
+    },
+    {
+      "name": "check_value",
+      "description": "Check a value against a limit"
+    },
+    {
+      "name": "check_stack",
+      "description": "Find what breaks first in a stack"
+    },
+    {
+      "name": "list_programs",
+      "description": "List programs"
+    },
+    {
+      "name": "report_difference",
+      "description": "Report a number that does not match"
+    },
+    {
+      "name": "measure_server",
+      "description": "Measure a server on this computer"
+    }
+  ],
+  "keywords": [
+    "limits",
+    "debugging",
+    "nginx",
+    "postgresql",
+    "kubernetes",
+    "nodejs"
+  ],
+  "license": "MIT",
+  "compatibility": {
+    "platforms": [
+      "darwin",
+      "win32",
+      "linux"
+    ],
+    "runtimes": {
+      "node": ">=18.0.0"
+    }
+  }
+}

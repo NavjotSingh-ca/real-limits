@@ -1,0 +1,23 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.NavjotSingh-ca/real-limits",
+  "title": "Real Limits",
+  "description": "Real default limits of 110 programs (nginx, Postgres, Chrome, Kubernetes), measured, with fixes.",
+  "version": "1.2.0",
+  "websiteUrl": "https://navjotsingh-ca.github.io/real-limits/",
+  "repository": {
+    "url": "https://github.com/NavjotSingh-ca/real-limits",
+    "source": "github"
+  },
+  "packages": [
+    {
+      "registryType": "mcpb",
+      "identifier": "https://github.com/NavjotSingh-ca/real-limits/releases/download/v1.2.0/real-limits.mcpb",
+      "version": "1.2.0",
+      "fileSha256": "",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ]
+}
