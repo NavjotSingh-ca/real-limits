@@ -11,7 +11,7 @@ Past that: No error. Only 1001 of 1002 fields arrive. **This one is silent.**
 - Counted: Fields in one form.
 - Setting: max_input_vars (1000)
 - Versions: 8.6.1 (conda-forge): 1,001; 8.3.6 (Ubuntu 24.04 package): 1,001
-- Note: The setting is 1,000, but the check comes after adding a field, so 1,001 get in. The extra ones are missing from $_POST, with only a warning in the log.
+- Note: The setting is 1,000, but the check comes after adding a field, so 1,001 get in. The extra ones are missing from $_POST and your code is not told. PHP itself prints a startup warning: at the top of the page if display_errors is on, as it is without a php.ini, and otherwise only in the log.
 
 Fix, tested with 5,000:
 
@@ -60,7 +60,7 @@ Past that: No error. Only 20 of 21 files arrive. **This one is silent.**
 - Counted: Files in one form.
 - Setting: max_file_uploads (20)
 - Versions: 8.6.1 (conda-forge): 20; 8.3.6 (Ubuntu 24.04 package): 20
-- Note: The extra files are missing from $_FILES. There is only a warning in the log.
+- Note: The extra files are missing from $_FILES and your code is not told. PHP itself prints a startup warning: at the top of the page if display_errors is on, as it is without a php.ini, and otherwise only in the log.
 
 Fix, tested with 100:
 

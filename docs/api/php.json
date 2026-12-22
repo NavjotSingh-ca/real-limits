@@ -39,7 +39,7 @@
     "language": "ini",
     "tested_with": 5000
    },
-   "note": "The setting is 1,000, but the check comes after adding a field, so 1,001 get in. The extra ones are missing from $_POST, with only a warning in the log.",
+   "note": "The setting is 1,000, but the check comes after adding a field, so 1,001 get in. The extra ones are missing from $_POST and your code is not told. PHP itself prints a startup warning: at the top of the page if display_errors is on, as it is without a php.ini, and otherwise only in the log.",
    "changed_between_versions": false,
    "results": [
     {
@@ -183,7 +183,7 @@
     "language": "ini",
     "tested_with": 100
    },
-   "note": "The extra files are missing from $_FILES. There is only a warning in the log.",
+   "note": "The extra files are missing from $_FILES and your code is not told. PHP itself prints a startup warning: at the top of the page if display_errors is on, as it is without a php.ini, and otherwise only in the log.",
    "changed_between_versions": false,
    "results": [
     {
