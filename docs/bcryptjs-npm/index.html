@@ -24,6 +24,7 @@
 <p class="note">Two passwords that share their first 72 bytes both log in. This matters if you add a long pepper in front, or use long passphrases. Emoji and accented letters take 2 to 4 bytes each.</p>
 <div class="fix"><h3>Fix</h3><pre><code>import { createHash } from &#x27;node:crypto&#x27;;
 bcrypt.hash(createHash(&#x27;sha256&#x27;).update(password).digest(&#x27;base64&#x27;), 12)  // and the same for compare()</code></pre><p>We ran this, and 200 bytes worked.</p></div>
+<p class="differ"><a href="https://github.com/NavjotSingh-ca/real-limits/issues/new?template=report.yml&amp;title=%5Breport%5D+bcryptjs-npm.password-bytes&amp;limit=bcryptjs-npm.password-bytes">Saw a different number?</a></p>
 </article><p class="raw">Same data for programs: <a href="../api/bcryptjs-npm.json">JSON</a>, <a href="../bcryptjs-npm.md">Markdown</a></p></main>
 <footer>
 <p>Measured by running the software on Linux. Defaults change with versions, settings and hosting, so run the test yourself before you rely on a number.</p>

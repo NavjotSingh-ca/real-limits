@@ -22,83 +22,102 @@
 <div class="plate loud"><div class="ok"><strong>64</strong><span>characters</span></div><div class="over"><b>At 65</b><span>Incorrect table name &#x27;aaa…&#x27;.</span></div></div>
 <p>Characters (one byte each here).</p>
 <details><summary>Versions tested</summary><div class="scroll"><table><tr><th>Version</th><th class="n">Limit</th><th>Installed from</th></tr><tr><td>10.11.14</td><td class="n">64</td><td>Ubuntu 24.04 package (1:10.11.14-0ubuntu0.24.04.1)</td></tr></table></div></details>
+<p class="differ"><a href="https://github.com/NavjotSingh-ca/real-limits/issues/new?template=report.yml&amp;title=%5Breport%5D+mariadb.identifier-length&amp;limit=mariadb.identifier-length">Saw a different number?</a></p>
 </article><article id="columns-per-table"><h2><a href="#columns-per-table">Columns in a table</a></h2>
 <div class="plate loud"><div class="ok"><strong>1,017</strong><span>columns</span></div><div class="over"><b>At 1,018</b><span>Can&#x27;t create table `lim`.`t` (errno: 185 &quot;Too many columns&quot;)</span></div></div>
 <p>INT columns in one CREATE TABLE.</p>
 <details><summary>Versions tested</summary><div class="scroll"><table><tr><th>Version</th><th class="n">Limit</th><th>Installed from</th></tr><tr><td>10.11.14</td><td class="n">1,017</td><td>Ubuntu 24.04 package (1:10.11.14-0ubuntu0.24.04.1)</td></tr></table></div></details>
+<p class="differ"><a href="https://github.com/NavjotSingh-ca/real-limits/issues/new?template=report.yml&amp;title=%5Breport%5D+mariadb.columns-per-table&amp;limit=mariadb.columns-per-table">Saw a different number?</a></p>
 </article><article id="index-columns"><h2><a href="#index-columns">Columns in an index</a></h2>
 <div class="plate loud"><div class="ok"><strong>32</strong><span>columns</span></div><div class="over"><b>At 33</b><span>Too many key parts specified; max 32 parts allowed.</span></div></div>
 <p>Columns in one index.</p>
 <details><summary>Versions tested</summary><div class="scroll"><table><tr><th>Version</th><th class="n">Limit</th><th>Installed from</th></tr><tr><td>10.11.14</td><td class="n">32</td><td>Ubuntu 24.04 package (1:10.11.14-0ubuntu0.24.04.1)</td></tr></table></div></details>
+<p class="differ"><a href="https://github.com/NavjotSingh-ca/real-limits/issues/new?template=report.yml&amp;title=%5Breport%5D+mariadb.index-columns&amp;limit=mariadb.index-columns">Saw a different number?</a></p>
 </article><article id="json-nesting"><h2><a href="#json-nesting">JSON nesting</a></h2>
 <div class="plate loud"><div class="ok"><strong>31</strong><span>levels</span></div><div class="over"><b>At 32</b><span>json_valid() says the document is not valid.</span></div></div>
 <p>Arrays inside each other, with one number in the innermost.</p>
 <details><summary>Versions tested</summary><div class="scroll"><table><tr><th>Version</th><th class="n">Limit</th><th>Installed from</th></tr><tr><td>10.11.14</td><td class="n">31</td><td>Ubuntu 24.04 package (1:10.11.14-0ubuntu0.24.04.1)</td></tr></table></div></details>
+<p class="differ"><a href="https://github.com/NavjotSingh-ca/real-limits/issues/new?template=report.yml&amp;title=%5Breport%5D+mariadb.json-nesting&amp;limit=mariadb.json-nesting">Saw a different number?</a></p>
 </article><article id="connections"><h2><a href="#connections">Connections at the same time</a></h2>
 <div class="plate loud"><div class="ok"><strong>151</strong><span>connections</span></div><div class="over"><b>At 152</b><span>Too many connections.</span></div></div>
 <p>Open connections when a normal user is refused.</p>
 <p class="note">A normal user is refused after 151 connections.</p>
 <p>Setting: <code>max_connections (151)</code></p>
 <details><summary>Versions tested</summary><div class="scroll"><table><tr><th>Version</th><th class="n">Limit</th><th>Installed from</th></tr><tr><td>10.11.14</td><td class="n">151</td><td>Ubuntu 24.04 package (1:10.11.14-0ubuntu0.24.04.1)</td></tr></table></div></details>
+<p class="differ"><a href="https://github.com/NavjotSingh-ca/real-limits/issues/new?template=report.yml&amp;title=%5Breport%5D+mariadb.connections&amp;limit=mariadb.connections">Saw a different number?</a></p>
 </article><article id="column-alias-length"><h2><a href="#column-alias-length">Longest column alias</a></h2>
 <div class="plate silent"><div class="ok"><strong>255</strong><span>characters</span></div><div class="over"><b>At 256: no error</b><span>The name was cut to 255 characters.</span></div></div>
 <p>Characters in SELECT 1 AS alias.</p>
 <details><summary>Versions tested</summary><div class="scroll"><table><tr><th>Version</th><th class="n">Limit</th><th>Installed from</th></tr><tr><td>10.11.14</td><td class="n">255</td><td>Ubuntu 24.04 package (1:10.11.14-0ubuntu0.24.04.1)</td></tr></table></div></details>
+<p class="differ"><a href="https://github.com/NavjotSingh-ca/real-limits/issues/new?template=report.yml&amp;title=%5Breport%5D+mariadb.column-alias-length&amp;limit=mariadb.column-alias-length">Saw a different number?</a></p>
 </article><article id="varchar-utf8mb4-declared"><h2><a href="#varchar-utf8mb4-declared">Largest VARCHAR(n) in utf8mb4</a></h2>
 <div class="plate loud"><div class="ok"><strong>16,383</strong><span>characters, 16 KB</span></div><div class="over"><b>At 16,384</b><span>Column length too big for column &#x27;x&#x27; (max = 16383); use BLOB or TEXT instead.</span></div></div>
 <p>The n, for a table with only this column.</p>
 <details><summary>Versions tested</summary><div class="scroll"><table><tr><th>Version</th><th class="n">Limit</th><th>Installed from</th></tr><tr><td>10.11.14</td><td class="n">16,383</td><td>Ubuntu 24.04 package (1:10.11.14-0ubuntu0.24.04.1)</td></tr></table></div></details>
+<p class="differ"><a href="https://github.com/NavjotSingh-ca/real-limits/issues/new?template=report.yml&amp;title=%5Breport%5D+mariadb.varchar-utf8mb4-declared&amp;limit=mariadb.varchar-utf8mb4-declared">Saw a different number?</a></p>
 </article><article id="varchar-latin1-declared"><h2><a href="#varchar-latin1-declared">Largest VARCHAR(n) in latin1</a></h2>
 <div class="plate loud"><div class="ok"><strong>65,532</strong><span>characters, 64 KB</span></div><div class="over"><b>At 65,533</b><span>Column length too big for column &#x27;x&#x27; (max = 65532); use BLOB or TEXT instead.</span></div></div>
 <p>The n, for a table with only this column that allows NULL.</p>
 <details><summary>Versions tested</summary><div class="scroll"><table><tr><th>Version</th><th class="n">Limit</th><th>Installed from</th></tr><tr><td>10.11.14</td><td class="n">65,532</td><td>Ubuntu 24.04 package (1:10.11.14-0ubuntu0.24.04.1)</td></tr></table></div></details>
+<p class="differ"><a href="https://github.com/NavjotSingh-ca/real-limits/issues/new?template=report.yml&amp;title=%5Breport%5D+mariadb.varchar-latin1-declared&amp;limit=mariadb.varchar-latin1-declared">Saw a different number?</a></p>
 </article><article id="indexed-varchar-utf8mb4"><h2><a href="#indexed-varchar-utf8mb4">Largest indexed VARCHAR(n) in utf8mb4</a></h2>
 <div class="plate open"><div class="ok"><strong>No limit found</strong><span>tested up to 16,000 characters (about 15.6 KB)</span></div></div>
 <p>The n in a UNIQUE key.</p>
 <p class="note">MariaDB quietly uses a hash index for long unique keys. A normal (not unique) index still stops at 3,072 bytes.</p>
 <details><summary>Versions tested</summary><div class="scroll"><table><tr><th>Version</th><th class="n">Limit</th><th>Installed from</th></tr><tr><td>10.11.14</td><td class="n">none up to 16,000</td><td>Ubuntu 24.04 package (1:10.11.14-0ubuntu0.24.04.1)</td></tr></table></div></details>
+<p class="differ"><a href="https://github.com/NavjotSingh-ca/real-limits/issues/new?template=report.yml&amp;title=%5Breport%5D+mariadb.indexed-varchar-utf8mb4&amp;limit=mariadb.indexed-varchar-utf8mb4">Saw a different number?</a></p>
 </article><article id="text-column-size"><h2><a href="#text-column-size">TEXT column size</a></h2>
 <div class="plate loud"><div class="ok"><strong>65,535</strong><span>bytes, 64 KB</span></div><div class="over"><b>At 65,536</b><span>Data too long for column &#x27;x&#x27; at row 1.</span></div></div>
 <p>Bytes in one TEXT value.</p>
 <details><summary>Versions tested</summary><div class="scroll"><table><tr><th>Version</th><th class="n">Limit</th><th>Installed from</th></tr><tr><td>10.11.14</td><td class="n">65,535</td><td>Ubuntu 24.04 package (1:10.11.14-0ubuntu0.24.04.1)</td></tr></table></div></details>
+<p class="differ"><a href="https://github.com/NavjotSingh-ca/real-limits/issues/new?template=report.yml&amp;title=%5Breport%5D+mariadb.text-column-size&amp;limit=mariadb.text-column-size">Saw a different number?</a></p>
 </article><article id="indexes-per-table"><h2><a href="#indexes-per-table">Indexes per table</a></h2>
 <div class="plate loud"><div class="ok"><strong>64</strong><span>indexes</span></div><div class="over"><b>At 65</b><span>Too many keys specified; max 64 keys allowed.</span></div></div>
 <p>Secondary indexes on one table.</p>
 <details><summary>Versions tested</summary><div class="scroll"><table><tr><th>Version</th><th class="n">Limit</th><th>Installed from</th></tr><tr><td>10.11.14</td><td class="n">64</td><td>Ubuntu 24.04 package (1:10.11.14-0ubuntu0.24.04.1)</td></tr></table></div></details>
+<p class="differ"><a href="https://github.com/NavjotSingh-ca/real-limits/issues/new?template=report.yml&amp;title=%5Breport%5D+mariadb.indexes-per-table&amp;limit=mariadb.indexes-per-table">Saw a different number?</a></p>
 </article><article id="tables-per-join"><h2><a href="#tables-per-join">Tables in a join</a></h2>
 <div class="plate loud"><div class="ok"><strong>61</strong><span>tables</span></div><div class="over"><b>At 62</b><span>Too many tables; MariaDB can only use 61 tables in a join.</span></div></div>
 <p>Tables in one query.</p>
 <details><summary>Versions tested</summary><div class="scroll"><table><tr><th>Version</th><th class="n">Limit</th><th>Installed from</th></tr><tr><td>10.11.14</td><td class="n">61</td><td>Ubuntu 24.04 package (1:10.11.14-0ubuntu0.24.04.1)</td></tr></table></div></details>
+<p class="differ"><a href="https://github.com/NavjotSingh-ca/real-limits/issues/new?template=report.yml&amp;title=%5Breport%5D+mariadb.tables-per-join&amp;limit=mariadb.tables-per-join">Saw a different number?</a></p>
 </article><article id="group-concat-length"><h2><a href="#group-concat-length">GROUP_CONCAT() result</a></h2>
 <div class="plate silent"><div class="ok"><strong>1,048,576</strong><span>bytes, 1 MB</span></div><div class="over"><b>At 1,048,577: no error</b><span>The result was cut (Row 1 was cut by GROUP_CONCAT())</span></div></div>
 <p>Bytes in the result.</p>
 <p>Setting: <code>group_concat_max_len (1M)</code></p>
 <details><summary>Versions tested</summary><div class="scroll"><table><tr><th>Version</th><th class="n">Limit</th><th>Installed from</th></tr><tr><td>10.11.14</td><td class="n">1,048,576</td><td>Ubuntu 24.04 package (1:10.11.14-0ubuntu0.24.04.1)</td></tr></table></div></details>
+<p class="differ"><a href="https://github.com/NavjotSingh-ca/real-limits/issues/new?template=report.yml&amp;title=%5Breport%5D+mariadb.group-concat-length&amp;limit=mariadb.group-concat-length">Saw a different number?</a></p>
 </article><article id="query-size"><h2><a href="#query-size">Largest SQL statement</a></h2>
 <div class="plate loud"><div class="ok"><strong>16,777,214</strong><span>bytes, 16 MB</span></div><div class="over"><b>At 16,777,215</b><span>Got a packet bigger than &#x27;max_allowed_packet&#x27; bytes.</span></div></div>
 <p>Bytes in one statement.</p>
 <p>Setting: <code>max_allowed_packet (16M)</code></p>
 <details><summary>Versions tested</summary><div class="scroll"><table><tr><th>Version</th><th class="n">Limit</th><th>Installed from</th></tr><tr><td>10.11.14</td><td class="n">16,777,214</td><td>Ubuntu 24.04 package (1:10.11.14-0ubuntu0.24.04.1)</td></tr></table></div></details>
+<p class="differ"><a href="https://github.com/NavjotSingh-ca/real-limits/issues/new?template=report.yml&amp;title=%5Breport%5D+mariadb.query-size&amp;limit=mariadb.query-size">Saw a different number?</a></p>
 </article><article id="column-comment-length"><h2><a href="#column-comment-length">Column comment</a></h2>
 <div class="plate loud"><div class="ok"><strong>1,024</strong><span>characters</span></div><div class="over"><b>At 1,025</b><span>Comment for field &#x27;x&#x27; is too long (max = 1024)</span></div></div>
 <p>Characters.</p>
 <details><summary>Versions tested</summary><div class="scroll"><table><tr><th>Version</th><th class="n">Limit</th><th>Installed from</th></tr><tr><td>10.11.14</td><td class="n">1,024</td><td>Ubuntu 24.04 package (1:10.11.14-0ubuntu0.24.04.1)</td></tr></table></div></details>
+<p class="differ"><a href="https://github.com/NavjotSingh-ca/real-limits/issues/new?template=report.yml&amp;title=%5Breport%5D+mariadb.column-comment-length&amp;limit=mariadb.column-comment-length">Saw a different number?</a></p>
 </article><article id="table-comment-length"><h2><a href="#table-comment-length">Table comment</a></h2>
 <div class="plate loud"><div class="ok"><strong>2,048</strong><span>characters</span></div><div class="over"><b>At 2,049</b><span>Comment for table &#x27;t&#x27; is too long (max = 2048)</span></div></div>
 <p>Characters.</p>
 <details><summary>Versions tested</summary><div class="scroll"><table><tr><th>Version</th><th class="n">Limit</th><th>Installed from</th></tr><tr><td>10.11.14</td><td class="n">2,048</td><td>Ubuntu 24.04 package (1:10.11.14-0ubuntu0.24.04.1)</td></tr></table></div></details>
+<p class="differ"><a href="https://github.com/NavjotSingh-ca/real-limits/issues/new?template=report.yml&amp;title=%5Breport%5D+mariadb.table-comment-length&amp;limit=mariadb.table-comment-length">Saw a different number?</a></p>
 </article><article id="user-name-length"><h2><a href="#user-name-length">User name</a></h2>
 <div class="plate loud"><div class="ok"><strong>128</strong><span>characters</span></div><div class="over"><b>At 129</b><span>String &#x27;aaa…...&#x27; is too long for user name (should be no longer than 128)</span></div></div>
 <p>Characters.</p>
 <details><summary>Versions tested</summary><div class="scroll"><table><tr><th>Version</th><th class="n">Limit</th><th>Installed from</th></tr><tr><td>10.11.14</td><td class="n">128</td><td>Ubuntu 24.04 package (1:10.11.14-0ubuntu0.24.04.1)</td></tr></table></div></details>
+<p class="differ"><a href="https://github.com/NavjotSingh-ca/real-limits/issues/new?template=report.yml&amp;title=%5Breport%5D+mariadb.user-name-length&amp;limit=mariadb.user-name-length">Saw a different number?</a></p>
 </article><article id="prepared-placeholders"><h2><a href="#prepared-placeholders">Placeholders in a prepared statement</a></h2>
 <div class="plate loud"><div class="ok"><strong>65,535</strong><span>parameters</span></div><div class="over"><b>At 65,536</b><span>Prepared statement contains too many placeholders.</span></div></div>
 <p>? marks in one statement.</p>
 <details><summary>Versions tested</summary><div class="scroll"><table><tr><th>Version</th><th class="n">Limit</th><th>Installed from</th></tr><tr><td>10.11.14</td><td class="n">65,535</td><td>Ubuntu 24.04 package (1:10.11.14-0ubuntu0.24.04.1)</td></tr></table></div></details>
+<p class="differ"><a href="https://github.com/NavjotSingh-ca/real-limits/issues/new?template=report.yml&amp;title=%5Breport%5D+mariadb.prepared-placeholders&amp;limit=mariadb.prepared-placeholders">Saw a different number?</a></p>
 </article><article id="decimal-digits"><h2><a href="#decimal-digits">DECIMAL digits</a></h2>
 <div class="plate loud"><div class="ok"><strong>65</strong><span>digits</span></div><div class="over"><b>At 66</b><span>Too big precision specified for &#x27;x&#x27;. Maximum is 65.</span></div></div>
 <p>Digits in DECIMAL(n,0).</p>
 <details><summary>Versions tested</summary><div class="scroll"><table><tr><th>Version</th><th class="n">Limit</th><th>Installed from</th></tr><tr><td>10.11.14</td><td class="n">65</td><td>Ubuntu 24.04 package (1:10.11.14-0ubuntu0.24.04.1)</td></tr></table></div></details>
+<p class="differ"><a href="https://github.com/NavjotSingh-ca/real-limits/issues/new?template=report.yml&amp;title=%5Breport%5D+mariadb.decimal-digits&amp;limit=mariadb.decimal-digits">Saw a different number?</a></p>
 </article><p class="raw">Same data for programs: <a href="../api/mariadb.json">JSON</a>, <a href="../mariadb.md">Markdown</a></p></main>
 <footer>
 <p>Measured by running the software on Linux. Defaults change with versions, settings and hosting, so run the test yourself before you rely on a number.</p>

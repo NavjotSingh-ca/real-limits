@@ -24,11 +24,13 @@
 <div class="fix"><h3>Fix</h3><pre><code>max_payload: 8MB  # nats-server.conf</code></pre><p>We ran this, and 5,242,880 bytes worked.</p></div>
 <p>Setting: <code>max_payload (1MB)</code></p>
 <details><summary>Versions tested</summary><div class="scroll"><table><tr><th>Version</th><th class="n">Limit</th><th>Installed from</th></tr><tr><td>2.15.4</td><td class="n">1,048,576</td><td>conda-forge</td></tr><tr><td>2.10.7</td><td class="n">1,048,576</td><td>Ubuntu 24.04 package (2.10.7-1ubuntu0.3)</td></tr></table></div></details>
+<p class="differ"><a href="https://github.com/NavjotSingh-ca/real-limits/issues/new?template=report.yml&amp;title=%5Breport%5D+nats.message-size&amp;limit=nats.message-size">Saw a different number?</a></p>
 </article><article id="subject-length"><h2><a href="#subject-length">Longest subject</a></h2>
 <div class="plate loud"><div class="ok"><strong>4,094</strong><span>characters</span></div><div class="over"><b>At 4,095</b><span>-ERR &#x27;maximum control line exceeded&#x27;.</span></div></div>
 <p>Characters in a subject with no reply and a 1 digit size.</p>
 <p>Setting: <code>max_control_line (4KB)</code></p>
 <details><summary>Versions tested</summary><div class="scroll"><table><tr><th>Version</th><th class="n">Limit</th><th>Installed from</th></tr><tr><td>2.15.4</td><td class="n">4,094</td><td>conda-forge</td></tr><tr><td>2.10.7</td><td class="n">4,094</td><td>Ubuntu 24.04 package (2.10.7-1ubuntu0.3)</td></tr></table></div></details>
+<p class="differ"><a href="https://github.com/NavjotSingh-ca/real-limits/issues/new?template=report.yml&amp;title=%5Breport%5D+nats.subject-length&amp;limit=nats.subject-length">Saw a different number?</a></p>
 </article><p class="raw">Same data for programs: <a href="../api/nats.json">JSON</a>, <a href="../nats.md">Markdown</a></p></main>
 <footer>
 <p>Measured by running the software on Linux. Defaults change with versions, settings and hosting, so run the test yourself before you rely on a number.</p>

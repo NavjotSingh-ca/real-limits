@@ -23,11 +23,13 @@
 <p>Bytes in the whole JSON body.</p>
 <div class="fix"><h3>Fix</h3><pre><code>bottle.BaseRequest.MEMFILE_MAX = 10 * 1024 * 1024</code></pre><p>We ran this, and 5,242,880 bytes worked.</p></div>
 <p>Setting: <code>BaseRequest.MEMFILE_MAX (102400)</code></p>
+<p class="differ"><a href="https://github.com/NavjotSingh-ca/real-limits/issues/new?template=report.yml&amp;title=%5Breport%5D+bottle.json-body-size&amp;limit=bottle.json-body-size">Saw a different number?</a></p>
 </article><article id="urlencoded-body-size"><h2><a href="#urlencoded-body-size">Largest form body (urlencoded)</a></h2>
 <div class="plate loud"><div class="ok"><strong>102,400</strong><span>bytes, 100 KB</span></div><div class="over"><b>At 102,401</b><span>HTTP 413 Error: 413 Content Too Large.</span></div></div>
 <p>Bytes in the whole form body.</p>
 <div class="fix"><h3>Fix</h3><pre><code>bottle.BaseRequest.MEMFILE_MAX = 10 * 1024 * 1024</code></pre><p>We ran this, and 5,242,880 bytes worked.</p></div>
 <p>Setting: <code>BaseRequest.MEMFILE_MAX (102400)</code></p>
+<p class="differ"><a href="https://github.com/NavjotSingh-ca/real-limits/issues/new?template=report.yml&amp;title=%5Breport%5D+bottle.urlencoded-body-size&amp;limit=bottle.urlencoded-body-size">Saw a different number?</a></p>
 </article><p class="raw">Same data for programs: <a href="../api/bottle.json">JSON</a>, <a href="../bottle.md">Markdown</a></p></main>
 <footer>
 <p>Measured by running the software on Linux. Defaults change with versions, settings and hosting, so run the test yourself before you rely on a number.</p>

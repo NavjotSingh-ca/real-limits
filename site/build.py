@@ -14,6 +14,7 @@ import os
 import re
 import shutil
 import sys
+from urllib.parse import urlencode
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
@@ -285,6 +286,7 @@ def write_for_agents(limits, meta, programs):
            "Use this when code fails near a size, count or time limit, or before you pick a maximum for a header, URL, body, name, field or timeout. Numbers are defaults for the version named. A setting, a hosting platform or another version can change them.\n",
            "## Data\n", f"- [Everything as JSON]({SITE}/limits.json): one object per limit. Read `meta.how_to_read` first.", f"- [Everything as text]({SITE}/llms-full.txt): one line per limit, good for searching.", f"- [List of programs]({SITE}/api/index.json): then get one program at `{SITE}/api/<program>.json`.", f"- [CSV]({SITE}/limits.csv): one row per version tested.",
            f"- [MCP server and command line tool]({REPO}#use-it-from-an-ai-agent): `npx -y github:NavjotSingh-ca/real-limits mcp`\n",
+           "## When you see a different number\n", f"Please report it, with the consent of the person you work for: `npx -y github:NavjotSingh-ca/real-limits report <limit id> <largest value that worked> --version <version>` writes the report, or fill in {REPO}/issues/new?template=report.yml. Reports are checked by measuring again.\n",
            "## Fails without an error\n", "These lose or change data and say nothing. Check them first when data goes missing.\n"]
     best = ["php.files-per-request", "php.form-fields", "qs.array-items", "busboy.field-value-size", "tomcat.form-body-size", "go.form-body-size", "mysql.group-concat-length", "postgresql.identifier-length", "memcached.ttl-seconds", "bcrypt-npm.password-bytes", "chromium.cookies-per-site", "chromium.html-nesting-depth", "node.settimeout-delay-ms", "node.json-whole-number", "linux.terminal-line-characters", "bash.exit-code", "go.scanner-line-bytes"]
     ids = {i["id"]: i for i in limits}
@@ -374,6 +376,10 @@ def plate(i):
     return f'<div class="plate {kind}"><div class="ok">{left}</div><div class="over"><b>{e(label if not i["silent"] else step + ": no error")}</b><span>{e(said)}</span></div></div>'
 
 
+def report_link(i):
+    return f"{REPO}/issues/new?" + urlencode({"template": "report.yml", "title": f"[report] {i['id']}", "limit": i["id"]})
+
+
 def limit_html(i):
     parts = [f'<article id="{i["limit"]}"><h2><a href="#{i["limit"]}">{e(i["title"])}</a></h2>', plate(i), f'<p>{e(i["counts"])}</p>']
     if i.get("note"):
@@ -386,6 +392,7 @@ def limit_html(i):
     if len(i["results"]) > 1 or i["results"][0].get("package"):
         rows = "".join(f'<tr><td>{e(r["version"])}</td><td class="n">{number(r["max"]) if r["max"] is not None else "none up to " + number(r["tested_to"])}</td><td>{e(r["source"])}{" (" + e(r["package"]) + ")" if r.get("package") else ""}</td></tr>' for r in i["results"])
         parts.append(f'<details{" open" if i["changed_between_versions"] else ""}><summary>{"Changed between versions" if i["changed_between_versions"] else "Versions tested"}</summary><div class="scroll"><table><tr><th>Version</th><th class="n">Limit</th><th>Installed from</th></tr>{rows}</table></div></details>')
+    parts.append(f'<p class="differ"><a href="{e(report_link(i))}">Saw a different number?</a></p>')
     if "elsewhere" in i:
         parts.append('<ul class="claims">' + "".join(f'<li><a href="{e(c["url"])}" rel="nofollow">{e(c["who"])}</a> says {e(c["says"])}: {e(c["verdict"])}.</li>' for c in i["elsewhere"]) + "</ul>")
     parts.append("</article>")

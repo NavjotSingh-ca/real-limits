@@ -22,32 +22,40 @@
 <div class="plate loud"><div class="ok"><strong>16,966</strong><span>characters, about 16.6 KB</span></div><div class="over"><b>At 16,967</b><span>HTTP 431.</span></div></div>
 <p>Characters after the host name: path and query together, in one GET request.</p>
 <p class="note">Up to 65,502 can work when the request arrives in one go. On a slow connection it arrives in pieces, and then this lower number counts.</p>
+<p class="differ"><a href="https://github.com/NavjotSingh-ca/real-limits/issues/new?template=report.yml&amp;title=%5Breport%5D+hypercorn.url-length&amp;limit=hypercorn.url-length">Saw a different number?</a></p>
 </article><article id="header-size"><h2><a href="#header-size">Largest single request header</a></h2>
 <div class="plate loud"><div class="ok"><strong>16,955</strong><span>characters, about 16.6 KB</span></div><div class="over"><b>At 16,956</b><span>HTTP 431.</span></div></div>
 <p>Characters in one header&#x27;s value (a cookie or token, for example). The whole request had only the usual few headers besides this.</p>
 <p class="note">Up to 65,491 can work when the request arrives in one go. On a slow connection it arrives in pieces, and then this lower number counts.</p>
+<p class="differ"><a href="https://github.com/NavjotSingh-ca/real-limits/issues/new?template=report.yml&amp;title=%5Breport%5D+hypercorn.header-size&amp;limit=hypercorn.header-size">Saw a different number?</a></p>
 </article><article id="headers-total"><h2><a href="#headers-total">All request headers together</a></h2>
 <div class="plate loud"><div class="ok"><strong>16,982</strong><span>bytes, about 16.6 KB</span></div><div class="over"><b>At 16,983</b><span>HTTP 431.</span></div></div>
 <p>Bytes in all header lines, names and line endings included, sent as lines of up to 4,000 bytes.</p>
 <p class="note">Up to 65,518 can work when the request arrives in one go. On a slow connection it arrives in pieces, and then this lower number counts.</p>
+<p class="differ"><a href="https://github.com/NavjotSingh-ca/real-limits/issues/new?template=report.yml&amp;title=%5Breport%5D+hypercorn.headers-total&amp;limit=hypercorn.headers-total">Saw a different number?</a></p>
 </article><article id="header-count"><h2><a href="#header-count">Number of request headers</a></h2>
 <div class="plate loud"><div class="ok"><strong>1,507</strong><span>headers</span></div><div class="over"><b>At 1,508</b><span>HTTP 431.</span></div></div>
 <p>Header lines in one request, Host included.</p>
 <p class="note">Up to 5,551 can work when the request arrives in one go. On a slow connection it arrives in pieces, and then this lower number counts.</p>
+<p class="differ"><a href="https://github.com/NavjotSingh-ca/real-limits/issues/new?template=report.yml&amp;title=%5Breport%5D+hypercorn.header-count&amp;limit=hypercorn.header-count">Saw a different number?</a></p>
 </article><article id="body-size"><h2><a href="#body-size">Largest request body</a></h2>
 <div class="plate open"><div class="ok"><strong>No limit found</strong><span>tested up to 2,147,483,648 bytes (2 GB)</span></div></div>
 <p>Bytes in one POST body.</p>
+<p class="differ"><a href="https://github.com/NavjotSingh-ca/real-limits/issues/new?template=report.yml&amp;title=%5Breport%5D+hypercorn.body-size&amp;limit=hypercorn.body-size">Saw a different number?</a></p>
 </article><article id="keepalive-idle"><h2><a href="#keepalive-idle">Idle time before a connection is closed</a></h2>
 <div class="plate loud"><div class="ok"><strong>5</strong><span>seconds</span></div><div class="over"><b>After that</b><span>The connection is closed.</span></div></div>
 <p>Seconds an open connection may sit unused after a request.</p>
 <p>Setting: <code>keep_alive_timeout (5)</code></p>
+<p class="differ"><a href="https://github.com/NavjotSingh-ca/real-limits/issues/new?template=report.yml&amp;title=%5Breport%5D+hypercorn.keepalive-idle&amp;limit=hypercorn.keepalive-idle">Saw a different number?</a></p>
 </article><article id="slow-request-headers"><h2><a href="#slow-request-headers">Time allowed to finish sending headers</a></h2>
 <div class="plate loud"><div class="ok"><strong>5</strong><span>seconds</span></div><div class="over"><b>After that</b><span>The connection is closed.</span></div></div>
 <p>Seconds from connecting until the server gives up on headers that never finish.</p>
+<p class="differ"><a href="https://github.com/NavjotSingh-ca/real-limits/issues/new?template=report.yml&amp;title=%5Breport%5D+hypercorn.slow-request-headers&amp;limit=hypercorn.slow-request-headers">Saw a different number?</a></p>
 </article><article id="requests-per-connection"><h2><a href="#requests-per-connection">Requests per connection</a></h2>
 <div class="plate loud"><div class="ok"><strong>1,000</strong><span>requests</span></div><div class="over"><b>At 1,001</b><span>The connection is closed after the answer.</span></div></div>
 <p>Requests one connection gets before the server closes it.</p>
 <p>Setting: <code>keep_alive_max_requests (1000)</code></p>
+<p class="differ"><a href="https://github.com/NavjotSingh-ca/real-limits/issues/new?template=report.yml&amp;title=%5Breport%5D+hypercorn.requests-per-connection&amp;limit=hypercorn.requests-per-connection">Saw a different number?</a></p>
 </article><p class="raw">Same data for programs: <a href="../api/hypercorn.json">JSON</a>, <a href="../hypercorn.md">Markdown</a></p></main>
 <footer>
 <p>Measured by running the software on Linux. Defaults change with versions, settings and hosting, so run the test yourself before you rely on a number.</p>

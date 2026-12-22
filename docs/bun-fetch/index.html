@@ -22,15 +22,19 @@
 <div class="plate loud"><div class="ok"><strong>1,244,515</strong><span>characters, about 1.2 MB</span></div><div class="over"><b>At 1,244,516</b><span>ResponseHeadersTooLarge fetching &quot;http://localhost/…&quot;. For more information, pass `verbose: true` in the second argument to fetch() (ResponseHeadersTooLarge)</span></div></div>
 <p>Characters in one header of the answer.</p>
 <p class="note">Measured twice: 1,244,515 and 1,271,649. The lower one is shown.</p>
+<p class="differ"><a href="https://github.com/NavjotSingh-ca/real-limits/issues/new?template=report.yml&amp;title=%5Breport%5D+bun-fetch.response-header-size&amp;limit=bun-fetch.response-header-size">Saw a different number?</a></p>
 </article><article id="response-header-count"><h2><a href="#response-header-count">Number of response headers</a></h2>
 <div class="plate loud"><div class="ok"><strong>256</strong><span>headers</span></div><div class="over"><b>At 257</b><span>Malformed_HTTP_Response fetching &quot;http://localhost/…&quot;. For more information, pass `verbose: true` in the second argument to fetch() (Malformed_HTTP_Response)</span></div></div>
 <p>Header lines in one answer.</p>
+<p class="differ"><a href="https://github.com/NavjotSingh-ca/real-limits/issues/new?template=report.yml&amp;title=%5Breport%5D+bun-fetch.response-header-count&amp;limit=bun-fetch.response-header-count">Saw a different number?</a></p>
 </article><article id="redirects"><h2><a href="#redirects">Redirects followed</a></h2>
 <div class="plate loud"><div class="ok"><strong>126</strong><span>redirects</span></div><div class="over"><b>At 127</b><span>TooManyRedirects: The response redirected too many times. For more information, pass `verbose: true` in the second argument to fetch() (TooManyRedirects)</span></div></div>
 <p>Redirects in a row that still end in a normal answer.</p>
+<p class="differ"><a href="https://github.com/NavjotSingh-ca/real-limits/issues/new?template=report.yml&amp;title=%5Breport%5D+bun-fetch.redirects&amp;limit=bun-fetch.redirects">Saw a different number?</a></p>
 </article><article id="wait-for-response"><h2><a href="#wait-for-response">Wait for a response</a></h2>
 <div class="plate loud"><div class="ok"><strong>360</strong><span>seconds</span></div><div class="over"><b>After that</b><span>The operation timed out. (23)</span></div></div>
 <p>Seconds the client waits for a server that accepted the request but has not answered.</p>
+<p class="differ"><a href="https://github.com/NavjotSingh-ca/real-limits/issues/new?template=report.yml&amp;title=%5Breport%5D+bun-fetch.wait-for-response&amp;limit=bun-fetch.wait-for-response">Saw a different number?</a></p>
 </article><p class="raw">Same data for programs: <a href="../api/bun-fetch.json">JSON</a>, <a href="../bun-fetch.md">Markdown</a></p></main>
 <footer>
 <p>Measured by running the software on Linux. Defaults change with versions, settings and hosting, so run the test yourself before you rely on a number.</p>

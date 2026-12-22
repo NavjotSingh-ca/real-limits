@@ -25,6 +25,7 @@
 <div class="fix"><h3>Fix</h3><pre><code>max_input_vars = 10000  ; php.ini</code></pre><p>We ran this, and 5,000 fields worked.</p></div>
 <p>Setting: <code>max_input_vars (1000)</code></p>
 <details><summary>Versions tested</summary><div class="scroll"><table><tr><th>Version</th><th class="n">Limit</th><th>Installed from</th></tr><tr><td>8.6.1</td><td class="n">1,001</td><td>conda-forge</td></tr><tr><td>8.3.6</td><td class="n">1,001</td><td>Ubuntu 24.04 package (8.3.6-0ubuntu0.24.04.15)</td></tr></table></div></details>
+<p class="differ"><a href="https://github.com/NavjotSingh-ca/real-limits/issues/new?template=report.yml&amp;title=%5Breport%5D+php.form-fields&amp;limit=php.form-fields">Saw a different number?</a></p>
 </article><article id="upload-file-size"><h2><a href="#upload-file-size">Largest uploaded file</a></h2>
 <div class="plate silent"><div class="ok"><strong>2,097,152</strong><span>bytes, 2 MB</span></div><div class="over"><b>At 2,097,153: no error</b><span>$_FILES has size 0 and error code 1.</span></div></div>
 <p>Bytes in one uploaded file.</p>
@@ -33,6 +34,7 @@
 post_max_size = 64M  ; must be at least as big</code></pre><p>We ran this, and 20,971,520 bytes worked.</p></div>
 <p>Setting: <code>upload_max_filesize (2M)</code></p>
 <details><summary>Versions tested</summary><div class="scroll"><table><tr><th>Version</th><th class="n">Limit</th><th>Installed from</th></tr><tr><td>8.6.1</td><td class="n">2,097,152</td><td>conda-forge</td></tr><tr><td>8.3.6</td><td class="n">2,097,152</td><td>Ubuntu 24.04 package (8.3.6-0ubuntu0.24.04.15)</td></tr></table></div></details>
+<p class="differ"><a href="https://github.com/NavjotSingh-ca/real-limits/issues/new?template=report.yml&amp;title=%5Breport%5D+php.upload-file-size&amp;limit=php.upload-file-size">Saw a different number?</a></p>
 </article><article id="post-body-size"><h2><a href="#post-body-size">Largest POST body</a></h2>
 <div class="plate loud"><div class="ok"><strong>8,388,608</strong><span>bytes, 8 MB</span></div><div class="over"><b>At 8,388,609</b><span>HTTP 413 Request Entity Too Large.</span></div></div>
 <p>Bytes in the whole form body.</p>
@@ -40,6 +42,7 @@ post_max_size = 64M  ; must be at least as big</code></pre><p>We ran this, and 2
 <div class="fix"><h3>Fix</h3><pre><code>post_max_size = 64M  ; php.ini</code></pre><p>We ran this, and 20,971,520 bytes worked.</p></div>
 <p>Setting: <code>post_max_size (8M)</code></p>
 <details><summary>Versions tested</summary><div class="scroll"><table><tr><th>Version</th><th class="n">Limit</th><th>Installed from</th></tr><tr><td>8.6.1</td><td class="n">8,388,608</td><td>conda-forge</td></tr><tr><td>8.3.6</td><td class="n">8,388,608</td><td>Ubuntu 24.04 package (8.3.6-0ubuntu0.24.04.15)</td></tr></table></div></details>
+<p class="differ"><a href="https://github.com/NavjotSingh-ca/real-limits/issues/new?template=report.yml&amp;title=%5Breport%5D+php.post-body-size&amp;limit=php.post-body-size">Saw a different number?</a></p>
 </article><article id="files-per-request"><h2><a href="#files-per-request">Files per upload</a></h2>
 <div class="plate silent"><div class="ok"><strong>20</strong><span>files</span></div><div class="over"><b>At 21: no error</b><span>Only 20 of 21 files arrive.</span></div></div>
 <p>Files in one form.</p>
@@ -47,36 +50,42 @@ post_max_size = 64M  ; must be at least as big</code></pre><p>We ran this, and 2
 <div class="fix"><h3>Fix</h3><pre><code>max_file_uploads = 200  ; php.ini</code></pre><p>We ran this, and 100 files worked.</p></div>
 <p>Setting: <code>max_file_uploads (20)</code></p>
 <details><summary>Versions tested</summary><div class="scroll"><table><tr><th>Version</th><th class="n">Limit</th><th>Installed from</th></tr><tr><td>8.6.1</td><td class="n">20</td><td>conda-forge</td></tr><tr><td>8.3.6</td><td class="n">20</td><td>Ubuntu 24.04 package (8.3.6-0ubuntu0.24.04.15)</td></tr></table></div></details>
+<p class="differ"><a href="https://github.com/NavjotSingh-ca/real-limits/issues/new?template=report.yml&amp;title=%5Breport%5D+php.files-per-request&amp;limit=php.files-per-request">Saw a different number?</a></p>
 </article><article id="form-array-nesting"><h2><a href="#form-array-nesting">Nesting of form arrays</a></h2>
 <div class="plate silent"><div class="ok"><strong>64</strong><span>levels</span></div><div class="over"><b>At 65: no error</b><span>The field is dropped.</span></div></div>
 <p>Levels in a field name such as a[b][c].</p>
 <div class="fix"><h3>Fix</h3><pre><code>max_input_nesting_level = 200  ; php.ini</code></pre><p>We ran this, and 100 levels worked.</p></div>
 <p>Setting: <code>max_input_nesting_level (64)</code></p>
 <details><summary>Versions tested</summary><div class="scroll"><table><tr><th>Version</th><th class="n">Limit</th><th>Installed from</th></tr><tr><td>8.6.1</td><td class="n">64</td><td>conda-forge</td></tr><tr><td>8.3.6</td><td class="n">64</td><td>Ubuntu 24.04 package (8.3.6-0ubuntu0.24.04.15)</td></tr></table></div></details>
+<p class="differ"><a href="https://github.com/NavjotSingh-ca/real-limits/issues/new?template=report.yml&amp;title=%5Breport%5D+php.form-array-nesting&amp;limit=php.form-array-nesting">Saw a different number?</a></p>
 </article><article id="json-decode-depth"><h2><a href="#json-decode-depth">json_decode() nesting</a></h2>
 <div class="plate silent"><div class="ok"><strong>511</strong><span>levels</span></div><div class="over"><b>At 512: no error</b><span>json_decode() returns null (Maximum stack depth exceeded near location 1:512)</span></div></div>
 <p>Arrays inside each other, with one number in the innermost.</p>
 <div class="fix"><h3>Fix</h3><pre><code>json_decode($text, true, 5000);</code></pre><p>We ran this, and 2,000 levels worked.</p></div>
 <p>Setting: <code>the depth argument (512)</code></p>
 <details><summary>Versions tested</summary><div class="scroll"><table><tr><th>Version</th><th class="n">Limit</th><th>Installed from</th></tr><tr><td>8.6.1</td><td class="n">511</td><td>conda-forge</td></tr><tr><td>8.3.6</td><td class="n">511</td><td>Ubuntu 24.04 package (8.3.6-0ubuntu0.24.04.15)</td></tr></table></div></details>
+<p class="differ"><a href="https://github.com/NavjotSingh-ca/real-limits/issues/new?template=report.yml&amp;title=%5Breport%5D+php.json-decode-depth&amp;limit=php.json-decode-depth">Saw a different number?</a></p>
 </article><article id="json-encode-depth"><h2><a href="#json-encode-depth">json_encode() nesting</a></h2>
 <div class="plate silent"><div class="ok"><strong>512</strong><span>levels</span></div><div class="over"><b>At 513: no error</b><span>json_encode() returns false (Maximum stack depth exceeded)</span></div></div>
 <p>Arrays inside each other, with one number in the innermost.</p>
 <div class="fix"><h3>Fix</h3><pre><code>json_encode($data, 0, 5000);</code></pre><p>We ran this, and 2,000 levels worked.</p></div>
 <p>Setting: <code>the depth argument (512)</code></p>
 <details><summary>Versions tested</summary><div class="scroll"><table><tr><th>Version</th><th class="n">Limit</th><th>Installed from</th></tr><tr><td>8.6.1</td><td class="n">512</td><td>conda-forge</td></tr><tr><td>8.3.6</td><td class="n">512</td><td>Ubuntu 24.04 package (8.3.6-0ubuntu0.24.04.15)</td></tr></table></div></details>
+<p class="differ"><a href="https://github.com/NavjotSingh-ca/real-limits/issues/new?template=report.yml&amp;title=%5Breport%5D+php.json-encode-depth&amp;limit=php.json-encode-depth">Saw a different number?</a></p>
 </article><article id="memory-one-string-bytes"><h2><a href="#memory-one-string-bytes">Largest string before memory runs out</a></h2>
 <div class="plate loud"><div class="ok"><strong>132,120,544</strong><span>bytes, 126 MB</span></div><div class="over"><b>At 132,120,545</b><span>Fatal error: Allowed memory size of 134217728 bytes exhausted (tried to allocate 132124672 bytes) in …/rt/php8.6.1-memory-one-string-bytes.php on line 3.</span></div></div>
 <p>Bytes in one string in an otherwise empty script.</p>
 <div class="fix"><h3>Fix</h3><pre><code>memory_limit = 512M  ; php.ini</code></pre><p>We ran this, and 314,572,800 bytes worked.</p></div>
 <p>Setting: <code>memory_limit (128M)</code></p>
 <details><summary>Versions tested</summary><div class="scroll"><table><tr><th>Version</th><th class="n">Limit</th><th>Installed from</th></tr><tr><td>8.6.1</td><td class="n">132,120,544</td><td>conda-forge</td></tr><tr><td>8.3.6</td><td class="n">132,120,544</td><td>Ubuntu 24.04 package (8.3.6-0ubuntu0.24.04.15)</td></tr></table></div></details>
+<p class="differ"><a href="https://github.com/NavjotSingh-ca/real-limits/issues/new?template=report.yml&amp;title=%5Breport%5D+php.memory-one-string-bytes&amp;limit=php.memory-one-string-bytes">Saw a different number?</a></p>
 </article><article id="password-hash-bytes"><h2><a href="#password-hash-bytes">Password bytes that count (password_hash)</a></h2>
 <div class="plate silent"><div class="ok"><strong>72</strong><span>bytes</span></div><div class="over"><b>At 73: no error</b><span>The rest of the password is ignored, so a different password also logs in.</span></div></div>
 <p>Bytes of the password that are actually checked with PASSWORD_BCRYPT.</p>
 <p class="note">Two passwords that share their first 72 bytes both log in. This matters if you add a long pepper in front, or use long passphrases. Emoji and accented letters take 2 to 4 bytes each.</p>
 <div class="fix"><h3>Fix</h3><pre><code>password_hash(base64_encode(hash(&#x27;sha256&#x27;, $password, true)), PASSWORD_BCRYPT);  // and the same for password_verify()</code></pre><p>We ran this, and 200 bytes worked.</p></div>
 <details><summary>Versions tested</summary><div class="scroll"><table><tr><th>Version</th><th class="n">Limit</th><th>Installed from</th></tr><tr><td>8.6.1</td><td class="n">72</td><td>conda-forge</td></tr><tr><td>8.3.6</td><td class="n">72</td><td>Ubuntu 24.04 package (8.3.6-0ubuntu0.24.04.15)</td></tr></table></div></details>
+<p class="differ"><a href="https://github.com/NavjotSingh-ca/real-limits/issues/new?template=report.yml&amp;title=%5Breport%5D+php.password-hash-bytes&amp;limit=php.password-hash-bytes">Saw a different number?</a></p>
 </article><p class="raw">Same data for programs: <a href="../api/php.json">JSON</a>, <a href="../php.md">Markdown</a></p></main>
 <footer>
 <p>Measured by running the software on Linux. Defaults change with versions, settings and hosting, so run the test yourself before you rely on a number.</p>

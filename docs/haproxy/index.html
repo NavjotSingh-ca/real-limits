@@ -25,6 +25,7 @@
   tune.bufsize 262144</code></pre><p>We ran this, and 60,000 characters worked.</p></div>
 <p>Setting: <code>tune.bufsize (16384) minus tune.maxrewrite (1024)</code></p>
 <details><summary>Versions tested</summary><div class="scroll"><table><tr><th>Version</th><th class="n">Limit</th><th>Installed from</th></tr><tr><td>2.8.30</td><td class="n">15,243</td><td>Ubuntu 24.04 package (2.8.30-0ubuntu0.24.04.2)</td></tr></table></div></details>
+<p class="differ"><a href="https://github.com/NavjotSingh-ca/real-limits/issues/new?template=report.yml&amp;title=%5Breport%5D+haproxy.url-length&amp;limit=haproxy.url-length">Saw a different number?</a></p>
 </article><article id="header-size"><h2><a href="#header-size">Largest single request header</a></h2>
 <div class="plate loud"><div class="ok"><strong>15,228</strong><span>characters, about 14.9 KB</span></div><div class="over"><b>At 15,229</b><span>HTTP 400 Bad request Your browser sent an invalid request.</span></div></div>
 <p>Characters in one header&#x27;s value (a cookie or token, for example). The whole request had only the usual few headers besides this.</p>
@@ -32,6 +33,7 @@
   tune.bufsize 262144</code></pre><p>We ran this, and 60,000 characters worked.</p></div>
 <p>Setting: <code>tune.bufsize (16384)</code></p>
 <details><summary>Versions tested</summary><div class="scroll"><table><tr><th>Version</th><th class="n">Limit</th><th>Installed from</th></tr><tr><td>2.8.30</td><td class="n">15,228</td><td>Ubuntu 24.04 package (2.8.30-0ubuntu0.24.04.2)</td></tr></table></div></details>
+<p class="differ"><a href="https://github.com/NavjotSingh-ca/real-limits/issues/new?template=report.yml&amp;title=%5Breport%5D+haproxy.header-size&amp;limit=haproxy.header-size">Saw a different number?</a></p>
 </article><article id="headers-total"><h2><a href="#headers-total">All request headers together</a></h2>
 <div class="plate loud"><div class="ok"><strong>15,243</strong><span>bytes, about 14.9 KB</span></div><div class="over"><b>At 15,244</b><span>HTTP 400 Bad request Your browser sent an invalid request.</span></div></div>
 <p>Bytes in all header lines, names and line endings included, sent as lines of up to 4,000 bytes.</p>
@@ -39,6 +41,7 @@
   tune.bufsize 262144</code></pre><p>We ran this, and 100,000 bytes worked.</p></div>
 <p>Setting: <code>tune.bufsize (16384)</code></p>
 <details><summary>Versions tested</summary><div class="scroll"><table><tr><th>Version</th><th class="n">Limit</th><th>Installed from</th></tr><tr><td>2.8.30</td><td class="n">15,243</td><td>Ubuntu 24.04 package (2.8.30-0ubuntu0.24.04.2)</td></tr></table></div></details>
+<p class="differ"><a href="https://github.com/NavjotSingh-ca/real-limits/issues/new?template=report.yml&amp;title=%5Breport%5D+haproxy.headers-total&amp;limit=haproxy.headers-total">Saw a different number?</a></p>
 </article><article id="header-count"><h2><a href="#header-count">Number of request headers</a></h2>
 <div class="plate loud"><div class="ok"><strong>100</strong><span>headers</span></div><div class="over"><b>At 101</b><span>HTTP 400 Bad request Your browser sent an invalid request.</span></div></div>
 <p>Header lines in one request, Host included.</p>
@@ -47,10 +50,12 @@
   tune.http.maxhdr 5000</code></pre><p>We ran this, and 1,000 headers worked.</p></div>
 <p>Setting: <code>tune.http.maxhdr (101)</code></p>
 <details><summary>Versions tested</summary><div class="scroll"><table><tr><th>Version</th><th class="n">Limit</th><th>Installed from</th></tr><tr><td>2.8.30</td><td class="n">100</td><td>Ubuntu 24.04 package (2.8.30-0ubuntu0.24.04.2)</td></tr></table></div></details>
+<p class="differ"><a href="https://github.com/NavjotSingh-ca/real-limits/issues/new?template=report.yml&amp;title=%5Breport%5D+haproxy.header-count&amp;limit=haproxy.header-count">Saw a different number?</a></p>
 </article><article id="body-size"><h2><a href="#body-size">Largest request body</a></h2>
 <div class="plate open"><div class="ok"><strong>No limit found</strong><span>tested up to 2,147,483,648 bytes (2 GB)</span></div></div>
 <p>Bytes in one POST body.</p>
 <details><summary>Versions tested</summary><div class="scroll"><table><tr><th>Version</th><th class="n">Limit</th><th>Installed from</th></tr><tr><td>2.8.30</td><td class="n">none up to 2,147,483,648</td><td>Ubuntu 24.04 package (2.8.30-0ubuntu0.24.04.2)</td></tr></table></div></details>
+<p class="differ"><a href="https://github.com/NavjotSingh-ca/real-limits/issues/new?template=report.yml&amp;title=%5Breport%5D+haproxy.body-size&amp;limit=haproxy.body-size">Saw a different number?</a></p>
 </article><article id="response-header-size"><h2><a href="#response-header-size">Largest response header</a></h2>
 <div class="plate loud"><div class="ok"><strong>15,189</strong><span>characters, about 14.8 KB</span></div><div class="over"><b>At 15,190</b><span>HTTP 502 Bad Gateway The server returned an invalid or incomplete response.</span></div></div>
 <p>Characters in one header of the answer.</p>
@@ -58,30 +63,36 @@
   tune.bufsize 262144</code></pre><p>We ran this, and 60,000 characters worked.</p></div>
 <p>Setting: <code>tune.bufsize (16384)</code></p>
 <details><summary>Versions tested</summary><div class="scroll"><table><tr><th>Version</th><th class="n">Limit</th><th>Installed from</th></tr><tr><td>2.8.30</td><td class="n">15,189</td><td>Ubuntu 24.04 package (2.8.30-0ubuntu0.24.04.2)</td></tr></table></div></details>
+<p class="differ"><a href="https://github.com/NavjotSingh-ca/real-limits/issues/new?template=report.yml&amp;title=%5Breport%5D+haproxy.response-header-size&amp;limit=haproxy.response-header-size">Saw a different number?</a></p>
 </article><article id="response-header-count"><h2><a href="#response-header-count">Number of response headers</a></h2>
 <div class="plate loud"><div class="ok"><strong>100</strong><span>headers</span></div><div class="over"><b>At 101</b><span>HTTP 502 Bad Gateway The server returned an invalid or incomplete response.</span></div></div>
 <p>Header lines in one answer.</p>
 <p>Setting: <code>tune.http.maxhdr (101)</code></p>
 <details><summary>Versions tested</summary><div class="scroll"><table><tr><th>Version</th><th class="n">Limit</th><th>Installed from</th></tr><tr><td>2.8.30</td><td class="n">100</td><td>Ubuntu 24.04 package (2.8.30-0ubuntu0.24.04.2)</td></tr></table></div></details>
+<p class="differ"><a href="https://github.com/NavjotSingh-ca/real-limits/issues/new?template=report.yml&amp;title=%5Breport%5D+haproxy.response-header-count&amp;limit=haproxy.response-header-count">Saw a different number?</a></p>
 </article><article id="keepalive-idle"><h2><a href="#keepalive-idle">Idle time before a connection is closed</a></h2>
 <div class="plate loud"><div class="ok"><strong>60</strong><span>seconds</span></div><div class="over"><b>After that</b><span>The connection is closed.</span></div></div>
 <p>Seconds an open connection may sit unused after a request.</p>
 <p>Setting: <code>timeout client</code></p>
 <details><summary>Versions tested</summary><div class="scroll"><table><tr><th>Version</th><th class="n">Limit</th><th>Installed from</th></tr><tr><td>2.8.30</td><td class="n">60</td><td>Ubuntu 24.04 package (2.8.30-0ubuntu0.24.04.2)</td></tr></table></div></details>
+<p class="differ"><a href="https://github.com/NavjotSingh-ca/real-limits/issues/new?template=report.yml&amp;title=%5Breport%5D+haproxy.keepalive-idle&amp;limit=haproxy.keepalive-idle">Saw a different number?</a></p>
 </article><article id="slow-request-headers"><h2><a href="#slow-request-headers">Time allowed to finish sending headers</a></h2>
 <div class="plate loud"><div class="ok"><strong>60</strong><span>seconds</span></div><div class="over"><b>After that</b><span>HTTP/1.1 408 Request Time-out.</span></div></div>
 <p>Seconds from connecting until the server gives up on headers that never finish.</p>
 <p>Setting: <code>timeout client</code></p>
 <details><summary>Versions tested</summary><div class="scroll"><table><tr><th>Version</th><th class="n">Limit</th><th>Installed from</th></tr><tr><td>2.8.30</td><td class="n">60</td><td>Ubuntu 24.04 package (2.8.30-0ubuntu0.24.04.2)</td></tr></table></div></details>
+<p class="differ"><a href="https://github.com/NavjotSingh-ca/real-limits/issues/new?template=report.yml&amp;title=%5Breport%5D+haproxy.slow-request-headers&amp;limit=haproxy.slow-request-headers">Saw a different number?</a></p>
 </article><article id="requests-per-connection"><h2><a href="#requests-per-connection">Requests per connection</a></h2>
 <div class="plate open"><div class="ok"><strong>No limit found</strong><span>tested up to 5,000 requests</span></div></div>
 <p>Requests one connection gets before the server closes it.</p>
 <details><summary>Versions tested</summary><div class="scroll"><table><tr><th>Version</th><th class="n">Limit</th><th>Installed from</th></tr><tr><td>2.8.30</td><td class="n">none up to 5,000</td><td>Ubuntu 24.04 package (2.8.30-0ubuntu0.24.04.2)</td></tr></table></div></details>
+<p class="differ"><a href="https://github.com/NavjotSingh-ca/real-limits/issues/new?template=report.yml&amp;title=%5Breport%5D+haproxy.requests-per-connection&amp;limit=haproxy.requests-per-connection">Saw a different number?</a></p>
 </article><article id="app-response-wait"><h2><a href="#app-response-wait">Wait for a slow app</a></h2>
 <div class="plate loud"><div class="ok"><strong>60</strong><span>seconds</span></div><div class="over"><b>After that</b><span>HTTP 504.</span></div></div>
 <p>Seconds the proxy waits for the app behind it to start answering.</p>
 <p>Setting: <code>timeout server</code></p>
 <details><summary>Versions tested</summary><div class="scroll"><table><tr><th>Version</th><th class="n">Limit</th><th>Installed from</th></tr><tr><td>2.8.30</td><td class="n">60</td><td>Ubuntu 24.04 package (2.8.30-0ubuntu0.24.04.2)</td></tr></table></div></details>
+<p class="differ"><a href="https://github.com/NavjotSingh-ca/real-limits/issues/new?template=report.yml&amp;title=%5Breport%5D+haproxy.app-response-wait&amp;limit=haproxy.app-response-wait">Saw a different number?</a></p>
 </article><p class="raw">Same data for programs: <a href="../api/haproxy.json">JSON</a>, <a href="../haproxy.md">Markdown</a></p></main>
 <footer>
 <p>Measured by running the software on Linux. Defaults change with versions, settings and hosting, so run the test yourself before you rely on a number.</p>

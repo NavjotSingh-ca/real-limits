@@ -23,6 +23,7 @@ npx -y github:NavjotSingh-ca/real-limits <words, a program, or an error message>
 | Whether a value fits (exit code 0 yes, 1 no, 3 unknown) | `check nginx.header-size 9000` |
 | What stops a request first | `stack body chromium caddy node express 5000000` |
 | Only limits that fail without an error | `--silent` or `--silent php` |
+| The real limits of a server on this computer | `measure http://localhost:3000` |
 | JSON | add `--json` |
 
 `stack` takes one of: `url`, `header`, `all_headers`, `header_count`, `body`, `upload`, `response_header`, `wait`, `redirects`.
@@ -37,3 +38,13 @@ If you cannot run commands, read `https://navjotsingh-ca.github.io/real-limits/<
 4. Raise a limit only to what is needed. It often protects the server from abuse.
 5. "No limit found" means nothing failed up to the size tested. It does not mean unlimited, and it can mean anyone can fill the server's memory.
 6. Hosting platforms (Cloudflare, Vercel, AWS and others) add their own, often lower, limits. These are not included.
+
+## If you see a different number
+
+You ran something and it broke somewhere else than listed, or you measured a version that is not listed? That is worth reporting, because it is how this data gets corrected.
+
+```bash
+npx -y github:NavjotSingh-ca/real-limits report nginx.header-size 16000 --version 1.40.0 --installed "Docker image nginx:1.40" --after "HTTP 400" --how "<the command that shows it>" --who "<your name>"
+```
+
+This compares the number and prints a report with a link. It sends nothing. Show it to the person you work for and ask if you may send it. If they agree, give them the link, or add `--send` when the GitHub command line tool is signed in. Reports are public, so leave out passwords, keys, names and private addresses.

@@ -22,21 +22,25 @@
 <div class="plate loud"><div class="ok"><strong>65,488</strong><span>characters, about 64 KB</span></div><div class="over"><b>At 65,489</b><span>HTTP request sent, awaiting response... Read error (Cannot allocate memory) in headers.</span></div></div>
 <p>Characters in one header of the answer.</p>
 <details><summary>Versions tested</summary><div class="scroll"><table><tr><th>Version</th><th class="n">Limit</th><th>Installed from</th></tr><tr><td>1.21.4</td><td class="n">65,488</td><td>Ubuntu 24.04 package (1.21.4-1ubuntu4.6)</td></tr></table></div></details>
+<p class="differ"><a href="https://github.com/NavjotSingh-ca/real-limits/issues/new?template=report.yml&amp;title=%5Breport%5D+wget.response-header-size&amp;limit=wget.response-header-size">Saw a different number?</a></p>
 </article><article id="response-header-count"><h2><a href="#response-header-count">Number of response headers</a></h2>
 <div class="plate loud"><div class="ok"><strong>5,551</strong><span>headers</span></div><div class="over"><b>At 5,552</b><span>HTTP request sent, awaiting response... Read error (Cannot allocate memory) in headers.</span></div></div>
 <p>Header lines in one answer.</p>
 <details><summary>Versions tested</summary><div class="scroll"><table><tr><th>Version</th><th class="n">Limit</th><th>Installed from</th></tr><tr><td>1.21.4</td><td class="n">5,551</td><td>Ubuntu 24.04 package (1.21.4-1ubuntu4.6)</td></tr></table></div></details>
+<p class="differ"><a href="https://github.com/NavjotSingh-ca/real-limits/issues/new?template=report.yml&amp;title=%5Breport%5D+wget.response-header-count&amp;limit=wget.response-header-count">Saw a different number?</a></p>
 </article><article id="redirects"><h2><a href="#redirects">Redirects followed</a></h2>
 <div class="plate loud"><div class="ok"><strong>20</strong><span>redirects</span></div><div class="over"><b>At 21</b><span>20 redirections exceeded.</span></div></div>
 <p>Redirects in a row that still end in a normal answer.</p>
 <div class="fix"><h3>Fix</h3><pre><code>wget --max-redirect=100 https://example.com</code></pre><p>We ran this, and 80 redirects worked.</p></div>
 <p>Setting: <code>--max-redirect (20)</code></p>
 <details><summary>Versions tested</summary><div class="scroll"><table><tr><th>Version</th><th class="n">Limit</th><th>Installed from</th></tr><tr><td>1.21.4</td><td class="n">20</td><td>Ubuntu 24.04 package (1.21.4-1ubuntu4.6)</td></tr></table></div></details>
+<p class="differ"><a href="https://github.com/NavjotSingh-ca/real-limits/issues/new?template=report.yml&amp;title=%5Breport%5D+wget.redirects&amp;limit=wget.redirects">Saw a different number?</a></p>
 </article><article id="wait-for-response"><h2><a href="#wait-for-response">Wait for a response</a></h2>
 <div class="plate open"><div class="ok"><strong>No limit found</strong><span>tested up to 400 seconds</span></div></div>
 <p>Seconds the client waits for a server that accepted the request but has not answered.</p>
 <p>Setting: <code>--timeout (900)</code></p>
 <details><summary>Versions tested</summary><div class="scroll"><table><tr><th>Version</th><th class="n">Limit</th><th>Installed from</th></tr><tr><td>1.21.4</td><td class="n">none up to 400</td><td>Ubuntu 24.04 package (1.21.4-1ubuntu4.6)</td></tr></table></div></details>
+<p class="differ"><a href="https://github.com/NavjotSingh-ca/real-limits/issues/new?template=report.yml&amp;title=%5Breport%5D+wget.wait-for-response&amp;limit=wget.wait-for-response">Saw a different number?</a></p>
 </article><p class="raw">Same data for programs: <a href="../api/wget.json">JSON</a>, <a href="../wget.md">Markdown</a></p></main>
 <footer>
 <p>Measured by running the software on Linux. Defaults change with versions, settings and hosting, so run the test yourself before you rely on a number.</p>

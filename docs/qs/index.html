@@ -24,21 +24,25 @@
 <p class="note">The 21st item turns the whole array into an object with keys &quot;0&quot;, &quot;1&quot;, &quot;2&quot;…, so .map() and .length break.</p>
 <div class="fix"><h3>Fix</h3><pre><code>qs.parse(text, { arrayLimit: 1000 })</code></pre><p>We ran this, and 500 items worked.</p></div>
 <p>Setting: <code>arrayLimit (20)</code></p>
+<p class="differ"><a href="https://github.com/NavjotSingh-ca/real-limits/issues/new?template=report.yml&amp;title=%5Breport%5D+qs.array-items&amp;limit=qs.array-items">Saw a different number?</a></p>
 </article><article id="array-index"><h2><a href="#array-index">Highest array index</a></h2>
 <div class="plate silent"><div class="ok"><strong>19</strong><span></span></div><div class="over"><b>At 20: no error</b><span>The array becomes an object.</span></div></div>
 <p>The number in a[N]=x that still gives an array.</p>
 <div class="fix"><h3>Fix</h3><pre><code>qs.parse(text, { arrayLimit: 1000 })</code></pre><p>We ran this, and 500 worked.</p></div>
 <p>Setting: <code>arrayLimit (20)</code></p>
+<p class="differ"><a href="https://github.com/NavjotSingh-ca/real-limits/issues/new?template=report.yml&amp;title=%5Breport%5D+qs.array-index&amp;limit=qs.array-index">Saw a different number?</a></p>
 </article><article id="parameters"><h2><a href="#parameters">Parameters</a></h2>
 <div class="plate silent"><div class="ok"><strong>1,000</strong><span>parameters</span></div><div class="over"><b>At 1,001: no error</b><span>Only 1000 of 1001 were read.</span></div></div>
 <p>Parameters in one query string.</p>
 <div class="fix"><h3>Fix</h3><pre><code>qs.parse(text, { parameterLimit: 10000 })</code></pre><p>We ran this, and 5,000 parameters worked.</p></div>
 <p>Setting: <code>parameterLimit (1000)</code></p>
+<p class="differ"><a href="https://github.com/NavjotSingh-ca/real-limits/issues/new?template=report.yml&amp;title=%5Breport%5D+qs.parameters&amp;limit=qs.parameters">Saw a different number?</a></p>
 </article><article id="object-depth"><h2><a href="#object-depth">Nesting of objects</a></h2>
 <div class="plate silent"><div class="ok"><strong>5</strong><span>levels</span></div><div class="over"><b>At 6: no error</b><span>Only 5 levels were read, the rest is kept as one odd key.</span></div></div>
 <p>Levels in a[b][c]… below the first name.</p>
 <div class="fix"><h3>Fix</h3><pre><code>qs.parse(text, { depth: 20 })</code></pre><p>We ran this, and 15 levels worked.</p></div>
 <p>Setting: <code>depth (5)</code></p>
+<p class="differ"><a href="https://github.com/NavjotSingh-ca/real-limits/issues/new?template=report.yml&amp;title=%5Breport%5D+qs.object-depth&amp;limit=qs.object-depth">Saw a different number?</a></p>
 </article><p class="raw">Same data for programs: <a href="../api/qs.json">JSON</a>, <a href="../qs.md">Markdown</a></p></main>
 <footer>
 <p>Measured by running the software on Linux. Defaults change with versions, settings and hosting, so run the test yourself before you rely on a number.</p>

@@ -21,28 +21,36 @@
 <header class="top small"><nav class="bar"><a href="../">Real Limits</a></nav><h1>Java HttpServer (com.sun.net.httpserver) limits</h1><p>Serving a small app directly, with default settings. Tested version 27.0.1.1 on <time datetime="2026-12-21">21 December 2026</time>.</p></header><main id="main" class="program"><ul class="toc"><li><a href="#url-length">Longest URL</a> <span>389,027 characters</span></li><li><a href="#header-size">Largest single request header</a> <span>388,985 characters</span></li><li><a href="#headers-total">All request headers together</a> <span>386,036 bytes</span></li><li><a href="#header-count">Number of request headers</a> <span>200 headers</span></li><li><a href="#body-size">Largest request body</a> <span>none found</span></li><li><a href="#keepalive-idle">Idle time before a connection is closed</a> <span>31 seconds</span></li><li><a href="#slow-request-headers">Time allowed to finish sending headers</a> <span>none found</span></li><li><a href="#requests-per-connection">Requests per connection</a> <span>none found</span></li></ul><article id="url-length"><h2><a href="#url-length">Longest URL</a></h2>
 <div class="plate loud"><div class="ok"><strong>389,027</strong><span>characters, about 379.9 KB</span></div><div class="over"><b>At 389,028</b><span>The connection is dropped with no answer.</span></div></div>
 <p>Characters after the host name: path and query together, in one GET request.</p>
+<p class="differ"><a href="https://github.com/NavjotSingh-ca/real-limits/issues/new?template=report.yml&amp;title=%5Breport%5D+java-httpserver.url-length&amp;limit=java-httpserver.url-length">Saw a different number?</a></p>
 </article><article id="header-size"><h2><a href="#header-size">Largest single request header</a></h2>
 <div class="plate loud"><div class="ok"><strong>388,985</strong><span>characters, about 379.9 KB</span></div><div class="over"><b>At 388,986</b><span>The connection is dropped with no answer.</span></div></div>
 <p>Characters in one header&#x27;s value (a cookie or token, for example). The whole request had only the usual few headers besides this.</p>
+<p class="differ"><a href="https://github.com/NavjotSingh-ca/real-limits/issues/new?template=report.yml&amp;title=%5Breport%5D+java-httpserver.header-size&amp;limit=java-httpserver.header-size">Saw a different number?</a></p>
 </article><article id="headers-total"><h2><a href="#headers-total">All request headers together</a></h2>
 <div class="plate loud"><div class="ok"><strong>386,036</strong><span>bytes, about 377 KB</span></div><div class="over"><b>At 386,037</b><span>The connection is dropped with no answer.</span></div></div>
 <p>Bytes in all header lines, names and line endings included, sent as lines of up to 4,000 bytes.</p>
+<p class="differ"><a href="https://github.com/NavjotSingh-ca/real-limits/issues/new?template=report.yml&amp;title=%5Breport%5D+java-httpserver.headers-total&amp;limit=java-httpserver.headers-total">Saw a different number?</a></p>
 </article><article id="header-count"><h2><a href="#header-count">Number of request headers</a></h2>
 <div class="plate loud"><div class="ok"><strong>200</strong><span>headers</span></div><div class="over"><b>At 201</b><span>The connection is dropped with no answer.</span></div></div>
 <p>Header lines in one request, Host included.</p>
+<p class="differ"><a href="https://github.com/NavjotSingh-ca/real-limits/issues/new?template=report.yml&amp;title=%5Breport%5D+java-httpserver.header-count&amp;limit=java-httpserver.header-count">Saw a different number?</a></p>
 </article><article id="body-size"><h2><a href="#body-size">Largest request body</a></h2>
 <div class="plate open"><div class="ok"><strong>No limit found</strong><span>tested up to 2,147,483,648 bytes (2 GB)</span></div></div>
 <p>Bytes in one POST body.</p>
+<p class="differ"><a href="https://github.com/NavjotSingh-ca/real-limits/issues/new?template=report.yml&amp;title=%5Breport%5D+java-httpserver.body-size&amp;limit=java-httpserver.body-size">Saw a different number?</a></p>
 </article><article id="keepalive-idle"><h2><a href="#keepalive-idle">Idle time before a connection is closed</a></h2>
 <div class="plate loud"><div class="ok"><strong>31</strong><span>seconds</span></div><div class="over"><b>After that</b><span>The connection is closed.</span></div></div>
 <p>Seconds an open connection may sit unused after a request.</p>
 <p class="note">Checked every 10 seconds, so it lands between 30 and 40. Measured twice: 31 and 40. The lower one is shown.</p>
+<p class="differ"><a href="https://github.com/NavjotSingh-ca/real-limits/issues/new?template=report.yml&amp;title=%5Breport%5D+java-httpserver.keepalive-idle&amp;limit=java-httpserver.keepalive-idle">Saw a different number?</a></p>
 </article><article id="slow-request-headers"><h2><a href="#slow-request-headers">Time allowed to finish sending headers</a></h2>
 <div class="plate open"><div class="ok"><strong>No limit found</strong><span>tested up to 400 seconds</span></div></div>
 <p>Seconds from connecting until the server gives up on headers that never finish.</p>
+<p class="differ"><a href="https://github.com/NavjotSingh-ca/real-limits/issues/new?template=report.yml&amp;title=%5Breport%5D+java-httpserver.slow-request-headers&amp;limit=java-httpserver.slow-request-headers">Saw a different number?</a></p>
 </article><article id="requests-per-connection"><h2><a href="#requests-per-connection">Requests per connection</a></h2>
 <div class="plate open"><div class="ok"><strong>No limit found</strong><span>tested up to 5,000 requests</span></div></div>
 <p>Requests one connection gets before the server closes it.</p>
+<p class="differ"><a href="https://github.com/NavjotSingh-ca/real-limits/issues/new?template=report.yml&amp;title=%5Breport%5D+java-httpserver.requests-per-connection&amp;limit=java-httpserver.requests-per-connection">Saw a different number?</a></p>
 </article><p class="raw">Same data for programs: <a href="../api/java-httpserver.json">JSON</a>, <a href="../java-httpserver.md">Markdown</a></p></main>
 <footer>
 <p>Measured by running the software on Linux. Defaults change with versions, settings and hosting, so run the test yourself before you rely on a number.</p>

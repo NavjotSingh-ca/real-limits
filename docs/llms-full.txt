@@ -310,7 +310,7 @@ Setup: Serving a small app directly, with default settings.
 
 Setup: Serving a small app directly, with default settings.
 
-- Puma 6.4.2: longest URL: 8,192 characters. Past that: HTTP 400 Puma caught this error: HTTP element REQUEST_PATH is longer than the (8192) allowed length (was 8193) (Puma::HttpParserE.
+- Puma 6.4.2: longest URL: 8,192 characters. Past that: HTTP 400 Puma caught this error: HTTP element REQUEST_PATH is longer than the (8192) allowed length (was 8193) (Puma::HttpParserE. Note: This is for a long path. A long query after the ? has its own limit of 10,240 characters.
 - Puma 6.4.2: largest single request header: 81,920 characters (80 KB). Past that: HTTP 400 Puma caught this error: HTTP element FIELD_VALUE is longer than the 80 * 1024 allowed length (was 81921) (Puma::HttpPars.
 - Puma 6.4.2: all request headers together: 114,670 bytes (about 112 KB). Past that: The connection is dropped with no answer.
 - Puma 6.4.2: number of request headers: 9,647 headers. Past that: The connection is dropped with no answer.
@@ -349,7 +349,7 @@ Setup: ThreadingHTTPServer. Meant for development.
 
 Setup: --http-socket with a WSGI app.
 
-- uWSGI 2.0.24: longest URL: 1,952 characters. Past that: The connection is dropped with no answer. Setting: buffer-size (4096). The URL is stored twice, so it gets half.. Tested fix: `uwsgi --buffer-size 65535` Note: The connection is simply dropped, with no HTTP error. The reason is only in the uWSGI log.
+- uWSGI 2.0.24: longest URL: 1,952 characters. Past that: The connection is dropped with no answer. Setting: buffer-size (4096). The URL is stored twice, so it gets half.. Tested fix: `uwsgi --buffer-size 65535` Note: This is for a long path. With a short path and a long query it was 3,920. The connection is simply dropped, with no HTTP error. The reason is only in the uWSGI log.
 - uWSGI 2.0.24: largest single request header: 3,888 characters. Past that: The connection is dropped with no answer. Setting: buffer-size (4096). Tested fix: `uwsgi --buffer-size 65535`
 - uWSGI 2.0.24: all request headers together: 3,915 bytes. Past that: The connection is dropped with no answer. Setting: buffer-size (4096).
 - uWSGI 2.0.24: number of request headers: 119 headers. Past that: The connection is dropped with no answer. Setting: buffer-size (4096).

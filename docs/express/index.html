@@ -23,27 +23,32 @@
 <p>Bytes in the whole JSON body.</p>
 <div class="fix"><h3>Fix</h3><pre><code>app.use(express.json({ limit: &#x27;10mb&#x27; }));</code></pre><p>We ran this, and 5,242,880 bytes worked.</p></div>
 <p>Setting: <code>limit (&#x27;100kb&#x27;)</code></p>
+<p class="differ"><a href="https://github.com/NavjotSingh-ca/real-limits/issues/new?template=report.yml&amp;title=%5Breport%5D+express.json-body-size&amp;limit=express.json-body-size">Saw a different number?</a></p>
 </article><article id="urlencoded-body-size"><h2><a href="#urlencoded-body-size">Largest form body (urlencoded)</a></h2>
 <div class="plate loud"><div class="ok"><strong>102,400</strong><span>bytes, 100 KB</span></div><div class="over"><b>At 102,401</b><span>HTTP 413 PayloadTooLargeError: request entity too large.</span></div></div>
 <p>Bytes in the whole form body.</p>
 <div class="fix"><h3>Fix</h3><pre><code>app.use(express.urlencoded({ extended: false, limit: &#x27;10mb&#x27; }));</code></pre><p>We ran this, and 5,242,880 bytes worked.</p></div>
 <p>Setting: <code>limit (&#x27;100kb&#x27;)</code></p>
+<p class="differ"><a href="https://github.com/NavjotSingh-ca/real-limits/issues/new?template=report.yml&amp;title=%5Breport%5D+express.urlencoded-body-size&amp;limit=express.urlencoded-body-size">Saw a different number?</a></p>
 </article><article id="text-body-size"><h2><a href="#text-body-size">Largest text body</a></h2>
 <div class="plate loud"><div class="ok"><strong>102,400</strong><span>bytes, 100 KB</span></div><div class="over"><b>At 102,401</b><span>HTTP 413 PayloadTooLargeError: request entity too large.</span></div></div>
 <p>Bytes in the whole body.</p>
 <div class="fix"><h3>Fix</h3><pre><code>app.use(express.text({ limit: &#x27;10mb&#x27; }));</code></pre><p>We ran this, and 5,242,880 bytes worked.</p></div>
 <p>Setting: <code>limit (&#x27;100kb&#x27;)</code></p>
+<p class="differ"><a href="https://github.com/NavjotSingh-ca/real-limits/issues/new?template=report.yml&amp;title=%5Breport%5D+express.text-body-size&amp;limit=express.text-body-size">Saw a different number?</a></p>
 </article><article id="raw-body-size"><h2><a href="#raw-body-size">Largest raw body</a></h2>
 <div class="plate loud"><div class="ok"><strong>102,400</strong><span>bytes, 100 KB</span></div><div class="over"><b>At 102,401</b><span>HTTP 413 PayloadTooLargeError: request entity too large.</span></div></div>
 <p>Bytes in the whole body.</p>
 <div class="fix"><h3>Fix</h3><pre><code>app.use(express.raw({ limit: &#x27;10mb&#x27; }));</code></pre><p>We ran this, and 5,242,880 bytes worked.</p></div>
 <p>Setting: <code>limit (&#x27;100kb&#x27;)</code></p>
+<p class="differ"><a href="https://github.com/NavjotSingh-ca/real-limits/issues/new?template=report.yml&amp;title=%5Breport%5D+express.raw-body-size&amp;limit=express.raw-body-size">Saw a different number?</a></p>
 </article><article id="urlencoded-fields"><h2><a href="#urlencoded-fields">Form fields</a></h2>
 <div class="plate loud"><div class="ok"><strong>1,000</strong><span>fields</span></div><div class="over"><b>At 1,001</b><span>HTTP 413 PayloadTooLargeError: too many parameters.</span></div></div>
 <p>Fields in one urlencoded form.</p>
 <p class="note">This one also answers 413, even though the body is small.</p>
 <div class="fix"><h3>Fix</h3><pre><code>app.use(express.urlencoded({ extended: false, parameterLimit: 10000 }));</code></pre><p>We ran this, and 5,000 fields worked.</p></div>
 <p>Setting: <code>parameterLimit (1000)</code></p>
+<p class="differ"><a href="https://github.com/NavjotSingh-ca/real-limits/issues/new?template=report.yml&amp;title=%5Breport%5D+express.urlencoded-fields&amp;limit=express.urlencoded-fields">Saw a different number?</a></p>
 </article><p class="raw">Same data for programs: <a href="../api/express.json">JSON</a>, <a href="../express.md">Markdown</a></p></main>
 <footer>
 <p>Measured by running the software on Linux. Defaults change with versions, settings and hosting, so run the test yourself before you rely on a number.</p>

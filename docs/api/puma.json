@@ -36,6 +36,7 @@
    "max": 8192,
    "silent": false,
    "what_happens": "HTTP 400 Puma caught this error: HTTP element REQUEST_PATH is longer than the (8192) allowed length (was 8193) (Puma::HttpParserE.",
+   "note": "This is for a long path. A long query after the ? has its own limit of 10,240 characters.",
    "changed_between_versions": false,
    "results": [
     {

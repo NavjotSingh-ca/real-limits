@@ -22,18 +22,22 @@
 <div class="plate loud"><div class="ok"><strong>268,435,450</strong><span>bytes, 256 MB</span></div><div class="over"><b>At 268,435,451</b><span>It cannot be sent, because an MQTT packet can be 256 MB at most. The client library raises an error.</span></div></div>
 <p>Bytes in one message.</p>
 <details><summary>Versions tested</summary><div class="scroll"><table><tr><th>Version</th><th class="n">Limit</th><th>Installed from</th></tr><tr><td>2.0.20</td><td class="n">268,435,450</td><td>conda-forge</td></tr><tr><td>2.0.18</td><td class="n">268,435,450</td><td>Ubuntu 24.04 package (2.0.18-1build3)</td></tr></table></div></details>
+<p class="differ"><a href="https://github.com/NavjotSingh-ca/real-limits/issues/new?template=report.yml&amp;title=%5Breport%5D+mosquitto.message-size&amp;limit=mosquitto.message-size">Saw a different number?</a></p>
 </article><article id="topic-length"><h2><a href="#topic-length">Longest topic</a></h2>
 <div class="plate loud"><div class="ok"><strong>65,535</strong><span>bytes, 64 KB</span></div><div class="over"><b>At 65,536</b><span>It cannot be sent, because MQTT keeps the length in two bytes. The client library raises an error.</span></div></div>
 <p>Bytes. This one belongs to the MQTT protocol.</p>
 <details><summary>Versions tested</summary><div class="scroll"><table><tr><th>Version</th><th class="n">Limit</th><th>Installed from</th></tr><tr><td>2.0.20</td><td class="n">65,535</td><td>conda-forge</td></tr><tr><td>2.0.18</td><td class="n">65,535</td><td>Ubuntu 24.04 package (2.0.18-1build3)</td></tr></table></div></details>
+<p class="differ"><a href="https://github.com/NavjotSingh-ca/real-limits/issues/new?template=report.yml&amp;title=%5Breport%5D+mosquitto.topic-length&amp;limit=mosquitto.topic-length">Saw a different number?</a></p>
 </article><article id="topic-levels"><h2><a href="#topic-levels">Levels in a topic</a></h2>
 <div class="plate loud"><div class="ok"><strong>201</strong><span>levels</span></div><div class="over"><b>At 202</b><span>the broker closes the connection.</span></div></div>
 <p>Parts separated by /.</p>
 <details><summary>Versions tested</summary><div class="scroll"><table><tr><th>Version</th><th class="n">Limit</th><th>Installed from</th></tr><tr><td>2.0.20</td><td class="n">201</td><td>conda-forge</td></tr><tr><td>2.0.18</td><td class="n">201</td><td>Ubuntu 24.04 package (2.0.18-1build3)</td></tr></table></div></details>
+<p class="differ"><a href="https://github.com/NavjotSingh-ca/real-limits/issues/new?template=report.yml&amp;title=%5Breport%5D+mosquitto.topic-levels&amp;limit=mosquitto.topic-levels">Saw a different number?</a></p>
 </article><article id="client-id-length"><h2><a href="#client-id-length">Longest client ID</a></h2>
 <div class="plate loud"><div class="ok"><strong>65,535</strong><span>bytes, 64 KB</span></div><div class="over"><b>At 65,536</b><span>It cannot be sent, because MQTT keeps the length in two bytes. The client library raises an error.</span></div></div>
 <p>Bytes. This one belongs to the MQTT protocol.</p>
 <details><summary>Versions tested</summary><div class="scroll"><table><tr><th>Version</th><th class="n">Limit</th><th>Installed from</th></tr><tr><td>2.0.20</td><td class="n">65,535</td><td>conda-forge</td></tr><tr><td>2.0.18</td><td class="n">65,535</td><td>Ubuntu 24.04 package (2.0.18-1build3)</td></tr></table></div></details>
+<p class="differ"><a href="https://github.com/NavjotSingh-ca/real-limits/issues/new?template=report.yml&amp;title=%5Breport%5D+mosquitto.client-id-length&amp;limit=mosquitto.client-id-length">Saw a different number?</a></p>
 </article><p class="raw">Same data for programs: <a href="../api/mosquitto.json">JSON</a>, <a href="../mosquitto.md">Markdown</a></p></main>
 <footer>
 <p>Measured by running the software on Linux. Defaults change with versions, settings and hosting, so run the test yourself before you rely on a number.</p>

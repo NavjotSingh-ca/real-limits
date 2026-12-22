@@ -23,16 +23,19 @@
 <p>Bytes in the whole body when you read request.body.</p>
 <div class="fix"><h3>Fix</h3><pre><code>DATA_UPLOAD_MAX_MEMORY_SIZE = 10 * 1024 * 1024  # settings.py</code></pre><p>We ran this, and 5,242,880 bytes worked.</p></div>
 <p>Setting: <code>DATA_UPLOAD_MAX_MEMORY_SIZE (2621440)</code></p>
+<p class="differ"><a href="https://github.com/NavjotSingh-ca/real-limits/issues/new?template=report.yml&amp;title=%5Breport%5D+django.body-size&amp;limit=django.body-size">Saw a different number?</a></p>
 </article><article id="form-fields"><h2><a href="#form-fields">Form fields</a></h2>
 <div class="plate loud"><div class="ok"><strong>1,000</strong><span>fields</span></div><div class="over"><b>At 1,001</b><span>HTTP 400 Bad Request (400)</span></div></div>
 <p>Fields in one form.</p>
 <div class="fix"><h3>Fix</h3><pre><code>DATA_UPLOAD_MAX_NUMBER_FIELDS = 10000  # settings.py</code></pre><p>We ran this, and 5,000 fields worked.</p></div>
 <p>Setting: <code>DATA_UPLOAD_MAX_NUMBER_FIELDS (1000)</code></p>
+<p class="differ"><a href="https://github.com/NavjotSingh-ca/real-limits/issues/new?template=report.yml&amp;title=%5Breport%5D+django.form-fields&amp;limit=django.form-fields">Saw a different number?</a></p>
 </article><article id="form-files"><h2><a href="#form-files">Files per upload</a></h2>
 <div class="plate loud"><div class="ok"><strong>100</strong><span>files</span></div><div class="over"><b>At 101</b><span>HTTP 400 Bad Request (400)</span></div></div>
 <p>Files in one multipart form.</p>
 <div class="fix"><h3>Fix</h3><pre><code>DATA_UPLOAD_MAX_NUMBER_FILES = 1000  # settings.py</code></pre><p>We ran this, and 500 files worked.</p></div>
 <p>Setting: <code>DATA_UPLOAD_MAX_NUMBER_FILES (100)</code></p>
+<p class="differ"><a href="https://github.com/NavjotSingh-ca/real-limits/issues/new?template=report.yml&amp;title=%5Breport%5D+django.form-files&amp;limit=django.form-files">Saw a different number?</a></p>
 </article><p class="raw">Same data for programs: <a href="../api/django.json">JSON</a>, <a href="../django.md">Markdown</a></p></main>
 <footer>
 <p>Measured by running the software on Linux. Defaults change with versions, settings and hosting, so run the test yourself before you rely on a number.</p>

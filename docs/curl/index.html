@@ -23,25 +23,30 @@
 <p>Characters in the whole URL, read from a config file.</p>
 <p class="note">curl 8.5.0, the version in Ubuntu 24.04, sends only the first 128 KB of a longer request and then waits forever. Checked separately with a second server.</p>
 <details open><summary>Changed between versions</summary><div class="scroll"><table><tr><th>Version</th><th class="n">Limit</th><th>Installed from</th></tr><tr><td>8.24.0</td><td class="n">1,048,519</td><td>conda-forge</td></tr><tr><td>8.5.0</td><td class="n">131,017</td><td>Ubuntu 24.04 package (8.5.0-2ubuntu10.16)</td></tr></table></div></details>
+<p class="differ"><a href="https://github.com/NavjotSingh-ca/real-limits/issues/new?template=report.yml&amp;title=%5Breport%5D+curl.url-length&amp;limit=curl.url-length">Saw a different number?</a></p>
 </article><article id="response-header-size"><h2><a href="#response-header-size">Largest response header</a></h2>
 <div class="plate loud"><div class="ok"><strong>102,390</strong><span>characters, about 100 KB</span></div><div class="over"><b>At 102,391</b><span>curl: (100) A value or data field grew larger than allowed.</span></div></div>
 <p>Characters in one header of the answer.</p>
 <details><summary>Versions tested</summary><div class="scroll"><table><tr><th>Version</th><th class="n">Limit</th><th>Installed from</th></tr><tr><td>8.24.0</td><td class="n">102,390</td><td>conda-forge</td></tr><tr><td>8.5.0</td><td class="n">102,390</td><td>Ubuntu 24.04 package (8.5.0-2ubuntu10.16)</td></tr></table></div></details>
+<p class="differ"><a href="https://github.com/NavjotSingh-ca/real-limits/issues/new?template=report.yml&amp;title=%5Breport%5D+curl.response-header-size&amp;limit=curl.response-header-size">Saw a different number?</a></p>
 </article><article id="response-header-count"><h2><a href="#response-header-count">Number of response headers</a></h2>
 <div class="plate loud"><div class="ok"><strong>5,000</strong><span>headers</span></div><div class="over"><b>At 5,001</b><span>curl: (100) Too many response headers, 5000 is max.</span></div></div>
 <p>Header lines in one answer.</p>
 <p class="note">curl 8.5.0 had no limit we could find.</p>
 <details open><summary>Changed between versions</summary><div class="scroll"><table><tr><th>Version</th><th class="n">Limit</th><th>Installed from</th></tr><tr><td>8.24.0</td><td class="n">5,000</td><td>conda-forge</td></tr><tr><td>8.5.0</td><td class="n">none up to 20,000</td><td>Ubuntu 24.04 package (8.5.0-2ubuntu10.16)</td></tr></table></div></details>
+<p class="differ"><a href="https://github.com/NavjotSingh-ca/real-limits/issues/new?template=report.yml&amp;title=%5Breport%5D+curl.response-header-count&amp;limit=curl.response-header-count">Saw a different number?</a></p>
 </article><article id="redirects"><h2><a href="#redirects">Redirects followed</a></h2>
 <div class="plate loud"><div class="ok"><strong>50</strong><span>redirects</span></div><div class="over"><b>At 51</b><span>curl: (47) Maximum (50) redirects followed.</span></div></div>
 <p>Redirects in a row that still end in a normal answer.</p>
 <div class="fix"><h3>Fix</h3><pre><code>curl -L --max-redirs 100 https://example.com</code></pre><p>We ran this, and 80 redirects worked.</p></div>
 <p>Setting: <code>--max-redirs (50)</code></p>
 <details><summary>Versions tested</summary><div class="scroll"><table><tr><th>Version</th><th class="n">Limit</th><th>Installed from</th></tr><tr><td>8.24.0</td><td class="n">50</td><td>conda-forge</td></tr><tr><td>8.5.0</td><td class="n">50</td><td>Ubuntu 24.04 package (8.5.0-2ubuntu10.16)</td></tr></table></div></details>
+<p class="differ"><a href="https://github.com/NavjotSingh-ca/real-limits/issues/new?template=report.yml&amp;title=%5Breport%5D+curl.redirects&amp;limit=curl.redirects">Saw a different number?</a></p>
 </article><article id="wait-for-response"><h2><a href="#wait-for-response">Wait for a response</a></h2>
 <div class="plate open"><div class="ok"><strong>No limit found</strong><span>tested up to 400 seconds</span></div></div>
 <p>Seconds the client waits for a server that accepted the request but has not answered.</p>
 <details><summary>Versions tested</summary><div class="scroll"><table><tr><th>Version</th><th class="n">Limit</th><th>Installed from</th></tr><tr><td>8.24.0</td><td class="n">none up to 400</td><td>conda-forge</td></tr><tr><td>8.5.0</td><td class="n">none up to 400</td><td>Ubuntu 24.04 package (8.5.0-2ubuntu10.16)</td></tr></table></div></details>
+<p class="differ"><a href="https://github.com/NavjotSingh-ca/real-limits/issues/new?template=report.yml&amp;title=%5Breport%5D+curl.wait-for-response&amp;limit=curl.wait-for-response">Saw a different number?</a></p>
 </article><p class="raw">Same data for programs: <a href="../api/curl.json">JSON</a>, <a href="../curl.md">Markdown</a></p></main>
 <footer>
 <p>Measured by running the software on Linux. Defaults change with versions, settings and hosting, so run the test yourself before you rely on a number.</p>

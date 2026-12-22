@@ -23,11 +23,13 @@
 <p>Bytes in the whole JSON body.</p>
 <div class="fix"><h3>Fix</h3><pre><code>app.use(bodyParser({ jsonLimit: &#x27;10mb&#x27; }));</code></pre><p>We ran this, and 5,242,880 bytes worked.</p></div>
 <p>Setting: <code>jsonLimit (&#x27;1mb&#x27;)</code></p>
+<p class="differ"><a href="https://github.com/NavjotSingh-ca/real-limits/issues/new?template=report.yml&amp;title=%5Breport%5D+koa-bodyparser.json-body-size&amp;limit=koa-bodyparser.json-body-size">Saw a different number?</a></p>
 </article><article id="urlencoded-body-size"><h2><a href="#urlencoded-body-size">Largest form body (urlencoded)</a></h2>
 <div class="plate loud"><div class="ok"><strong>57,344</strong><span>bytes, 56 KB</span></div><div class="over"><b>At 57,345</b><span>HTTP 413 request entity too large.</span></div></div>
 <p>Bytes in the whole form body.</p>
 <div class="fix"><h3>Fix</h3><pre><code>app.use(bodyParser({ formLimit: &#x27;10mb&#x27; }));</code></pre><p>We ran this, and 5,242,880 bytes worked.</p></div>
 <p>Setting: <code>formLimit (&#x27;56kb&#x27;)</code></p>
+<p class="differ"><a href="https://github.com/NavjotSingh-ca/real-limits/issues/new?template=report.yml&amp;title=%5Breport%5D+koa-bodyparser.urlencoded-body-size&amp;limit=koa-bodyparser.urlencoded-body-size">Saw a different number?</a></p>
 </article><p class="raw">Same data for programs: <a href="../api/koa-bodyparser.json">JSON</a>, <a href="../koa-bodyparser.md">Markdown</a></p></main>
 <footer>
 <p>Measured by running the software on Linux. Defaults change with versions, settings and hosting, so run the test yourself before you rely on a number.</p>

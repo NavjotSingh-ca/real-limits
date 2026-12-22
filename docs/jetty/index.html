@@ -24,48 +24,58 @@
 <p class="note">Up to 4 characters more can work when the request arrives in small pieces.</p>
 <p>Setting: <code>jetty.httpConfig.requestHeaderSize (8192)</code></p>
 <details><summary>Versions tested</summary><div class="scroll"><table><tr><th>Version</th><th class="n">Limit</th><th>Installed from</th></tr><tr><td>9.4.53</td><td class="n">8,170</td><td>Ubuntu 24.04 package (9.4.53-1)</td></tr></table></div></details>
+<p class="differ"><a href="https://github.com/NavjotSingh-ca/real-limits/issues/new?template=report.yml&amp;title=%5Breport%5D+jetty.url-length&amp;limit=jetty.url-length">Saw a different number?</a></p>
 </article><article id="header-size"><h2><a href="#header-size">Largest single request header</a></h2>
 <div class="plate loud"><div class="ok"><strong>8,163</strong><span>characters</span></div><div class="over"><b>At 8,164</b><span>HTTP 431 Bad Message 431 reason: Request Header Fields Too Large.</span></div></div>
 <p>Characters in one header&#x27;s value (a cookie or token, for example). The whole request had only the usual few headers besides this.</p>
 <p>Setting: <code>jetty.httpConfig.requestHeaderSize (8192)</code></p>
 <details><summary>Versions tested</summary><div class="scroll"><table><tr><th>Version</th><th class="n">Limit</th><th>Installed from</th></tr><tr><td>9.4.53</td><td class="n">8,163</td><td>Ubuntu 24.04 package (9.4.53-1)</td></tr></table></div></details>
+<p class="differ"><a href="https://github.com/NavjotSingh-ca/real-limits/issues/new?template=report.yml&amp;title=%5Breport%5D+jetty.header-size&amp;limit=jetty.header-size">Saw a different number?</a></p>
 </article><article id="headers-total"><h2><a href="#headers-total">All request headers together</a></h2>
 <div class="plate loud"><div class="ok"><strong>8,190</strong><span>bytes</span></div><div class="over"><b>At 8,191</b><span>HTTP 431 Bad Message 431 reason: Request Header Fields Too Large.</span></div></div>
 <p>Bytes in all header lines, names and line endings included, sent as lines of up to 4,000 bytes.</p>
 <p>Setting: <code>jetty.httpConfig.requestHeaderSize (8192)</code></p>
 <details><summary>Versions tested</summary><div class="scroll"><table><tr><th>Version</th><th class="n">Limit</th><th>Installed from</th></tr><tr><td>9.4.53</td><td class="n">8,190</td><td>Ubuntu 24.04 package (9.4.53-1)</td></tr></table></div></details>
+<p class="differ"><a href="https://github.com/NavjotSingh-ca/real-limits/issues/new?template=report.yml&amp;title=%5Breport%5D+jetty.headers-total&amp;limit=jetty.headers-total">Saw a different number?</a></p>
 </article><article id="header-count"><h2><a href="#header-count">Number of request headers</a></h2>
 <div class="plate loud"><div class="ok"><strong>754</strong><span>headers</span></div><div class="over"><b>At 755</b><span>HTTP 431 Bad Message 431 reason: Request Header Fields Too Large.</span></div></div>
 <p>Header lines in one request, Host included.</p>
 <details><summary>Versions tested</summary><div class="scroll"><table><tr><th>Version</th><th class="n">Limit</th><th>Installed from</th></tr><tr><td>9.4.53</td><td class="n">754</td><td>Ubuntu 24.04 package (9.4.53-1)</td></tr></table></div></details>
+<p class="differ"><a href="https://github.com/NavjotSingh-ca/real-limits/issues/new?template=report.yml&amp;title=%5Breport%5D+jetty.header-count&amp;limit=jetty.header-count">Saw a different number?</a></p>
 </article><article id="body-size"><h2><a href="#body-size">Largest request body</a></h2>
 <div class="plate open"><div class="ok"><strong>No limit found</strong><span>tested up to 2,147,483,648 bytes (2 GB)</span></div></div>
 <p>Bytes in one POST body.</p>
 <details><summary>Versions tested</summary><div class="scroll"><table><tr><th>Version</th><th class="n">Limit</th><th>Installed from</th></tr><tr><td>9.4.53</td><td class="n">none up to 2,147,483,648</td><td>Ubuntu 24.04 package (9.4.53-1)</td></tr></table></div></details>
+<p class="differ"><a href="https://github.com/NavjotSingh-ca/real-limits/issues/new?template=report.yml&amp;title=%5Breport%5D+jetty.body-size&amp;limit=jetty.body-size">Saw a different number?</a></p>
 </article><article id="keepalive-idle"><h2><a href="#keepalive-idle">Idle time before a connection is closed</a></h2>
 <div class="plate loud"><div class="ok"><strong>30</strong><span>seconds</span></div><div class="over"><b>After that</b><span>The connection is closed.</span></div></div>
 <p>Seconds an open connection may sit unused after a request.</p>
 <p>Setting: <code>jetty.http.idleTimeout (30000)</code></p>
 <details><summary>Versions tested</summary><div class="scroll"><table><tr><th>Version</th><th class="n">Limit</th><th>Installed from</th></tr><tr><td>9.4.53</td><td class="n">30</td><td>Ubuntu 24.04 package (9.4.53-1)</td></tr></table></div></details>
+<p class="differ"><a href="https://github.com/NavjotSingh-ca/real-limits/issues/new?template=report.yml&amp;title=%5Breport%5D+jetty.keepalive-idle&amp;limit=jetty.keepalive-idle">Saw a different number?</a></p>
 </article><article id="slow-request-headers"><h2><a href="#slow-request-headers">Time allowed to finish sending headers</a></h2>
 <div class="plate loud"><div class="ok"><strong>30</strong><span>seconds</span></div><div class="over"><b>After that</b><span>The connection is closed.</span></div></div>
 <p>Seconds from connecting until the server gives up on headers that never finish.</p>
 <p>Setting: <code>jetty.http.idleTimeout (30000)</code></p>
 <details><summary>Versions tested</summary><div class="scroll"><table><tr><th>Version</th><th class="n">Limit</th><th>Installed from</th></tr><tr><td>9.4.53</td><td class="n">30</td><td>Ubuntu 24.04 package (9.4.53-1)</td></tr></table></div></details>
+<p class="differ"><a href="https://github.com/NavjotSingh-ca/real-limits/issues/new?template=report.yml&amp;title=%5Breport%5D+jetty.slow-request-headers&amp;limit=jetty.slow-request-headers">Saw a different number?</a></p>
 </article><article id="requests-per-connection"><h2><a href="#requests-per-connection">Requests per connection</a></h2>
 <div class="plate open"><div class="ok"><strong>No limit found</strong><span>tested up to 5,000 requests</span></div></div>
 <p>Requests one connection gets before the server closes it.</p>
 <details><summary>Versions tested</summary><div class="scroll"><table><tr><th>Version</th><th class="n">Limit</th><th>Installed from</th></tr><tr><td>9.4.53</td><td class="n">none up to 5,000</td><td>Ubuntu 24.04 package (9.4.53-1)</td></tr></table></div></details>
+<p class="differ"><a href="https://github.com/NavjotSingh-ca/real-limits/issues/new?template=report.yml&amp;title=%5Breport%5D+jetty.requests-per-connection&amp;limit=jetty.requests-per-connection">Saw a different number?</a></p>
 </article><article id="form-fields"><h2><a href="#form-fields">Form fields</a></h2>
 <div class="plate loud"><div class="ok"><strong>1,000</strong><span>fields</span></div><div class="over"><b>At 1,001</b><span>HTTP 400 Error 400 Unable to parse form content.</span></div></div>
 <p>Fields in one form.</p>
 <p>Setting: <code>maxFormKeys (1000)</code></p>
 <details><summary>Versions tested</summary><div class="scroll"><table><tr><th>Version</th><th class="n">Limit</th><th>Installed from</th></tr><tr><td>9.4.53</td><td class="n">1,000</td><td>Ubuntu 24.04 package (9.4.53-1)</td></tr></table></div></details>
+<p class="differ"><a href="https://github.com/NavjotSingh-ca/real-limits/issues/new?template=report.yml&amp;title=%5Breport%5D+jetty.form-fields&amp;limit=jetty.form-fields">Saw a different number?</a></p>
 </article><article id="form-body-size"><h2><a href="#form-body-size">Largest form body (urlencoded)</a></h2>
 <div class="plate loud"><div class="ok"><strong>200,000</strong><span>bytes, about 195.3 KB</span></div><div class="over"><b>At 200,001</b><span>HTTP 400 Error 400 Unable to parse form content.</span></div></div>
 <p>Bytes in the whole form body.</p>
 <p>Setting: <code>maxFormContentSize (200000)</code></p>
 <details><summary>Versions tested</summary><div class="scroll"><table><tr><th>Version</th><th class="n">Limit</th><th>Installed from</th></tr><tr><td>9.4.53</td><td class="n">200,000</td><td>Ubuntu 24.04 package (9.4.53-1)</td></tr></table></div></details>
+<p class="differ"><a href="https://github.com/NavjotSingh-ca/real-limits/issues/new?template=report.yml&amp;title=%5Breport%5D+jetty.form-body-size&amp;limit=jetty.form-body-size">Saw a different number?</a></p>
 </article><p class="raw">Same data for programs: <a href="../api/jetty.json">JSON</a>, <a href="../jetty.md">Markdown</a></p></main>
 <footer>
 <p>Measured by running the software on Linux. Defaults change with versions, settings and hosting, so run the test yourself before you rely on a number.</p>

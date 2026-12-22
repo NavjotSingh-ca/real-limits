@@ -22,18 +22,22 @@
 <div class="plate loud"><div class="ok"><strong>16,361</strong><span>characters, about 16 KB</span></div><div class="over"><b>At 16,362</b><span>Parse Error: Header overflow (HPE_HEADER_OVERFLOW)</span></div></div>
 <p>Characters in one header of the answer.</p>
 <div class="fix"><h3>Fix</h3><pre><code>node --max-http-header-size=65536 app.js</code></pre><p>We ran this, and 50,000 characters worked.</p></div>
+<p class="differ"><a href="https://github.com/NavjotSingh-ca/real-limits/issues/new?template=report.yml&amp;title=%5Breport%5D+axios.response-header-size&amp;limit=axios.response-header-size">Saw a different number?</a></p>
 </article><article id="response-header-count"><h2><a href="#response-header-count">Number of response headers</a></h2>
 <div class="plate silent"><div class="ok"><strong>1,000</strong><span>headers</span></div><div class="over"><b>At 1,001: no error</b><span>Headers were dropped.</span></div></div>
 <p>Header lines in one answer.</p>
+<p class="differ"><a href="https://github.com/NavjotSingh-ca/real-limits/issues/new?template=report.yml&amp;title=%5Breport%5D+axios.response-header-count&amp;limit=axios.response-header-count">Saw a different number?</a></p>
 </article><article id="redirects"><h2><a href="#redirects">Redirects followed</a></h2>
 <div class="plate loud"><div class="ok"><strong>21</strong><span>redirects</span></div><div class="over"><b>At 22</b><span>Maximum number of redirects exceeded (ERR_FR_TOO_MANY_REDIRECTS)</span></div></div>
 <p>Redirects in a row that still end in a normal answer.</p>
 <div class="fix"><h3>Fix</h3><pre><code>axios.get(url, { maxRedirects: 50 })</code></pre><p>We ran this, and 40 redirects worked.</p></div>
 <p>Setting: <code>maxRedirects</code></p>
+<p class="differ"><a href="https://github.com/NavjotSingh-ca/real-limits/issues/new?template=report.yml&amp;title=%5Breport%5D+axios.redirects&amp;limit=axios.redirects">Saw a different number?</a></p>
 </article><article id="wait-for-response"><h2><a href="#wait-for-response">Wait for a response</a></h2>
 <div class="plate open"><div class="ok"><strong>No limit found</strong><span>tested up to 400 seconds</span></div></div>
 <p>Seconds the client waits for a server that accepted the request but has not answered.</p>
 <p>Setting: <code>timeout (none)</code></p>
+<p class="differ"><a href="https://github.com/NavjotSingh-ca/real-limits/issues/new?template=report.yml&amp;title=%5Breport%5D+axios.wait-for-response&amp;limit=axios.wait-for-response">Saw a different number?</a></p>
 </article><p class="raw">Same data for programs: <a href="../api/axios.json">JSON</a>, <a href="../axios.md">Markdown</a></p></main>
 <footer>
 <p>Measured by running the software on Linux. Defaults change with versions, settings and hosting, so run the test yourself before you rely on a number.</p>

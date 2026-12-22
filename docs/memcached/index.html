@@ -24,16 +24,19 @@
 <div class="fix"><h3>Fix</h3><pre><code>memcached -I 8m</code></pre><p>We ran this, and 5,242,880 bytes worked.</p></div>
 <p>Setting: <code>-I (1m)</code></p>
 <details><summary>Versions tested</summary><div class="scroll"><table><tr><th>Version</th><th class="n">Limit</th><th>Installed from</th></tr><tr><td>1.6.24</td><td class="n">1,048,516</td><td>Ubuntu 24.04 package (1.6.24-1ubuntu0.3)</td></tr></table></div></details>
+<p class="differ"><a href="https://github.com/NavjotSingh-ca/real-limits/issues/new?template=report.yml&amp;title=%5Breport%5D+memcached.value-size&amp;limit=memcached.value-size">Saw a different number?</a></p>
 </article><article id="key-length"><h2><a href="#key-length">Longest key</a></h2>
 <div class="plate loud"><div class="ok"><strong>250</strong><span>bytes</span></div><div class="over"><b>At 251</b><span>CLIENT_ERROR bad command line format ERROR.</span></div></div>
 <p>Bytes in one key.</p>
 <details><summary>Versions tested</summary><div class="scroll"><table><tr><th>Version</th><th class="n">Limit</th><th>Installed from</th></tr><tr><td>1.6.24</td><td class="n">250</td><td>Ubuntu 24.04 package (1.6.24-1ubuntu0.3)</td></tr></table></div></details>
+<p class="differ"><a href="https://github.com/NavjotSingh-ca/real-limits/issues/new?template=report.yml&amp;title=%5Breport%5D+memcached.key-length&amp;limit=memcached.key-length">Saw a different number?</a></p>
 </article><article id="ttl-seconds"><h2><a href="#ttl-seconds">Longest expiry time in seconds</a></h2>
 <div class="plate silent"><div class="ok"><strong>2,592,000</strong><span>seconds, 30 days</span></div><div class="over"><b>At 2,592,001: no error</b><span>Answers STORED, but the item is already gone when you read it.</span></div></div>
 <p>Seconds given as the expiry. Larger numbers are read as a calendar date.</p>
 <p class="note">2,592,000 is 30 days. One second more is read as a date in January 1970, so the item expires at once. Memcached still answers STORED.</p>
 <div class="fix"><h3>Fix</h3><pre><code>expires = int(time.time()) + 60 * 86400  # past 30 days, send a date instead of a number of seconds</code></pre><p>We ran this, and 5,184,000 seconds worked.</p></div>
 <details><summary>Versions tested</summary><div class="scroll"><table><tr><th>Version</th><th class="n">Limit</th><th>Installed from</th></tr><tr><td>1.6.24</td><td class="n">2,592,000</td><td>Ubuntu 24.04 package (1.6.24-1ubuntu0.3)</td></tr></table></div></details>
+<p class="differ"><a href="https://github.com/NavjotSingh-ca/real-limits/issues/new?template=report.yml&amp;title=%5Breport%5D+memcached.ttl-seconds&amp;limit=memcached.ttl-seconds">Saw a different number?</a></p>
 </article><p class="raw">Same data for programs: <a href="../api/memcached.json">JSON</a>, <a href="../memcached.md">Markdown</a></p></main>
 <footer>
 <p>Measured by running the software on Linux. Defaults change with versions, settings and hosting, so run the test yourself before you rely on a number.</p>

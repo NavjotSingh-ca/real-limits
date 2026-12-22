@@ -10,7 +10,7 @@ Past that: The connection is dropped with no answer.
 
 - Counted: Characters after the host name: path and query together, in one GET request.
 - Setting: buffer-size (4096). The URL is stored twice, so it gets half.
-- Note: The connection is simply dropped, with no HTTP error. The reason is only in the uWSGI log.
+- Note: This is for a long path. With a short path and a long query it was 3,920. The connection is simply dropped, with no HTTP error. The reason is only in the uWSGI log.
 
 Fix, tested with 20,000:
 

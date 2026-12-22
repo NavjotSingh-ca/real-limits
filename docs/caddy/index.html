@@ -29,6 +29,7 @@
 }</code></pre><p>We ran this, and 100,000 characters worked.</p></div>
 <p>Setting: <code>max_header_size</code></p>
 <details open><summary>Changed between versions</summary><div class="scroll"><table><tr><th>Version</th><th class="n">Limit</th><th>Installed from</th></tr><tr><td>2.11.9</td><td class="n">20,460</td><td>conda-forge</td></tr><tr><td>2.6.2</td><td class="n">1,052,638</td><td>Ubuntu 24.04 package (2.6.2-6ubuntu0.24.04.3)</td></tr></table></div></details>
+<p class="differ"><a href="https://github.com/NavjotSingh-ca/real-limits/issues/new?template=report.yml&amp;title=%5Breport%5D+caddy.url-length&amp;limit=caddy.url-length">Saw a different number?</a></p>
 </article><article id="header-size"><h2><a href="#header-size">Largest single request header</a></h2>
 <div class="plate loud"><div class="ok"><strong>20,449</strong><span>characters, about 20 KB</span></div><div class="over"><b>At 20,450</b><span>HTTP 431 Request Header Fields Too Large.</span></div></div>
 <p>Characters in one header&#x27;s value (a cookie or token, for example). The whole request had only the usual few headers besides this.</p>
@@ -40,6 +41,7 @@
 }</code></pre><p>We ran this, and 100,000 characters worked.</p></div>
 <p>Setting: <code>max_header_size</code></p>
 <details open><summary>Changed between versions</summary><div class="scroll"><table><tr><th>Version</th><th class="n">Limit</th><th>Installed from</th></tr><tr><td>2.11.9</td><td class="n">20,449</td><td>conda-forge</td></tr><tr><td>2.6.2</td><td class="n">1,052,627</td><td>Ubuntu 24.04 package (2.6.2-6ubuntu0.24.04.3)</td></tr></table></div></details>
+<p class="differ"><a href="https://github.com/NavjotSingh-ca/real-limits/issues/new?template=report.yml&amp;title=%5Breport%5D+caddy.header-size&amp;limit=caddy.header-size">Saw a different number?</a></p>
 <ul class="claims"><li><a href="https://bdon.org/2025/01/13/multiple-http-ranges" rel="nofollow">bdon.org (Jan 2025)</a> says 1 MB: out of date.</li><li><a href="https://github.com/caddyserver/caddy/releases" rel="nofollow">Caddy release notes</a> says 16 KB, before it was 1 MB: matches, apart from about 4 KB of slack.</li></ul>
 </article><article id="headers-total"><h2><a href="#headers-total">All request headers together</a></h2>
 <div class="plate loud"><div class="ok"><strong>20,476</strong><span>bytes, 20 KB</span></div><div class="over"><b>At 20,477</b><span>HTTP 431 Request Header Fields Too Large.</span></div></div>
@@ -52,41 +54,50 @@
 }</code></pre><p>We ran this, and 100,000 bytes worked.</p></div>
 <p>Setting: <code>max_header_size</code></p>
 <details open><summary>Changed between versions</summary><div class="scroll"><table><tr><th>Version</th><th class="n">Limit</th><th>Installed from</th></tr><tr><td>2.11.9</td><td class="n">20,476</td><td>conda-forge</td></tr><tr><td>2.6.2</td><td class="n">1,052,654</td><td>Ubuntu 24.04 package (2.6.2-6ubuntu0.24.04.3)</td></tr></table></div></details>
+<p class="differ"><a href="https://github.com/NavjotSingh-ca/real-limits/issues/new?template=report.yml&amp;title=%5Breport%5D+caddy.headers-total&amp;limit=caddy.headers-total">Saw a different number?</a></p>
 </article><article id="header-count"><h2><a href="#header-count">Number of request headers</a></h2>
 <div class="plate loud"><div class="ok"><strong>500</strong><span>headers</span></div><div class="over"><b>At 501</b><span>HTTP 431 Request Header Fields Too Large.</span></div></div>
 <p>Header lines in one request, Host included.</p>
 <p class="note">Changed: Caddy 2.6.2 had no limit we could find.</p>
 <details open><summary>Changed between versions</summary><div class="scroll"><table><tr><th>Version</th><th class="n">Limit</th><th>Installed from</th></tr><tr><td>2.11.9</td><td class="n">500</td><td>conda-forge</td></tr><tr><td>2.6.2</td><td class="n">none up to 20,000</td><td>Ubuntu 24.04 package (2.6.2-6ubuntu0.24.04.3)</td></tr></table></div></details>
+<p class="differ"><a href="https://github.com/NavjotSingh-ca/real-limits/issues/new?template=report.yml&amp;title=%5Breport%5D+caddy.header-count&amp;limit=caddy.header-count">Saw a different number?</a></p>
 </article><article id="body-size"><h2><a href="#body-size">Largest request body</a></h2>
 <div class="plate open"><div class="ok"><strong>No limit found</strong><span>tested up to 2,147,483,648 bytes (2 GB)</span></div></div>
 <p>Bytes in one POST body.</p>
 <details><summary>Versions tested</summary><div class="scroll"><table><tr><th>Version</th><th class="n">Limit</th><th>Installed from</th></tr><tr><td>2.11.9</td><td class="n">none up to 2,147,483,648</td><td>conda-forge</td></tr><tr><td>2.6.2</td><td class="n">none up to 2,147,483,648</td><td>Ubuntu 24.04 package (2.6.2-6ubuntu0.24.04.3)</td></tr></table></div></details>
+<p class="differ"><a href="https://github.com/NavjotSingh-ca/real-limits/issues/new?template=report.yml&amp;title=%5Breport%5D+caddy.body-size&amp;limit=caddy.body-size">Saw a different number?</a></p>
 </article><article id="response-header-size"><h2><a href="#response-header-size">Largest response header</a></h2>
 <div class="plate open"><div class="ok"><strong>No limit found</strong><span>tested up to 4,194,304 characters (4 MB)</span></div></div>
 <p>Characters in one header of the answer.</p>
 <details><summary>Versions tested</summary><div class="scroll"><table><tr><th>Version</th><th class="n">Limit</th><th>Installed from</th></tr><tr><td>2.11.9</td><td class="n">none up to 4,194,304</td><td>conda-forge</td></tr><tr><td>2.6.2</td><td class="n">none up to 4,194,304</td><td>Ubuntu 24.04 package (2.6.2-6ubuntu0.24.04.3)</td></tr></table></div></details>
+<p class="differ"><a href="https://github.com/NavjotSingh-ca/real-limits/issues/new?template=report.yml&amp;title=%5Breport%5D+caddy.response-header-size&amp;limit=caddy.response-header-size">Saw a different number?</a></p>
 </article><article id="response-header-count"><h2><a href="#response-header-count">Number of response headers</a></h2>
 <div class="plate open"><div class="ok"><strong>No limit found</strong><span>tested up to 20,000 headers</span></div></div>
 <p>Header lines in one answer.</p>
 <details><summary>Versions tested</summary><div class="scroll"><table><tr><th>Version</th><th class="n">Limit</th><th>Installed from</th></tr><tr><td>2.11.9</td><td class="n">none up to 20,000</td><td>conda-forge</td></tr><tr><td>2.6.2</td><td class="n">none up to 20,000</td><td>Ubuntu 24.04 package (2.6.2-6ubuntu0.24.04.3)</td></tr></table></div></details>
+<p class="differ"><a href="https://github.com/NavjotSingh-ca/real-limits/issues/new?template=report.yml&amp;title=%5Breport%5D+caddy.response-header-count&amp;limit=caddy.response-header-count">Saw a different number?</a></p>
 </article><article id="keepalive-idle"><h2><a href="#keepalive-idle">Idle time before a connection is closed</a></h2>
 <div class="plate loud"><div class="ok"><strong>300</strong><span>seconds</span></div><div class="over"><b>After that</b><span>The connection is closed.</span></div></div>
 <p>Seconds an open connection may sit unused after a request.</p>
 <p>Setting: <code>idle timeout (5m)</code></p>
 <details><summary>Versions tested</summary><div class="scroll"><table><tr><th>Version</th><th class="n">Limit</th><th>Installed from</th></tr><tr><td>2.11.9</td><td class="n">300</td><td>conda-forge</td></tr><tr><td>2.6.2</td><td class="n">300</td><td>Ubuntu 24.04 package (2.6.2-6ubuntu0.24.04.3)</td></tr></table></div></details>
+<p class="differ"><a href="https://github.com/NavjotSingh-ca/real-limits/issues/new?template=report.yml&amp;title=%5Breport%5D+caddy.keepalive-idle&amp;limit=caddy.keepalive-idle">Saw a different number?</a></p>
 </article><article id="slow-request-headers"><h2><a href="#slow-request-headers">Time allowed to finish sending headers</a></h2>
 <div class="plate loud"><div class="ok"><strong>60</strong><span>seconds</span></div><div class="over"><b>After that</b><span>The connection is closed.</span></div></div>
 <p>Seconds from connecting until the server gives up on headers that never finish.</p>
 <p>Setting: <code>read_header timeout (1m)</code></p>
 <details open><summary>Changed between versions</summary><div class="scroll"><table><tr><th>Version</th><th class="n">Limit</th><th>Installed from</th></tr><tr><td>2.11.9</td><td class="n">60</td><td>conda-forge</td></tr><tr><td>2.6.2</td><td class="n">none up to 400</td><td>Ubuntu 24.04 package (2.6.2-6ubuntu0.24.04.3)</td></tr></table></div></details>
+<p class="differ"><a href="https://github.com/NavjotSingh-ca/real-limits/issues/new?template=report.yml&amp;title=%5Breport%5D+caddy.slow-request-headers&amp;limit=caddy.slow-request-headers">Saw a different number?</a></p>
 </article><article id="requests-per-connection"><h2><a href="#requests-per-connection">Requests per connection</a></h2>
 <div class="plate open"><div class="ok"><strong>No limit found</strong><span>tested up to 5,000 requests</span></div></div>
 <p>Requests one connection gets before the server closes it.</p>
 <details><summary>Versions tested</summary><div class="scroll"><table><tr><th>Version</th><th class="n">Limit</th><th>Installed from</th></tr><tr><td>2.11.9</td><td class="n">none up to 5,000</td><td>conda-forge</td></tr><tr><td>2.6.2</td><td class="n">none up to 5,000</td><td>Ubuntu 24.04 package (2.6.2-6ubuntu0.24.04.3)</td></tr></table></div></details>
+<p class="differ"><a href="https://github.com/NavjotSingh-ca/real-limits/issues/new?template=report.yml&amp;title=%5Breport%5D+caddy.requests-per-connection&amp;limit=caddy.requests-per-connection">Saw a different number?</a></p>
 </article><article id="app-response-wait"><h2><a href="#app-response-wait">Wait for a slow app</a></h2>
 <div class="plate open"><div class="ok"><strong>No limit found</strong><span>tested up to 400 seconds</span></div></div>
 <p>Seconds the proxy waits for the app behind it to start answering.</p>
 <details><summary>Versions tested</summary><div class="scroll"><table><tr><th>Version</th><th class="n">Limit</th><th>Installed from</th></tr><tr><td>2.11.9</td><td class="n">none up to 400</td><td>conda-forge</td></tr><tr><td>2.6.2</td><td class="n">none up to 400</td><td>Ubuntu 24.04 package (2.6.2-6ubuntu0.24.04.3)</td></tr></table></div></details>
+<p class="differ"><a href="https://github.com/NavjotSingh-ca/real-limits/issues/new?template=report.yml&amp;title=%5Breport%5D+caddy.app-response-wait&amp;limit=caddy.app-response-wait">Saw a different number?</a></p>
 </article><p class="raw">Same data for programs: <a href="../api/caddy.json">JSON</a>, <a href="../caddy.md">Markdown</a></p></main>
 <footer>
 <p>Measured by running the software on Linux. Defaults change with versions, settings and hosting, so run the test yourself before you rely on a number.</p>

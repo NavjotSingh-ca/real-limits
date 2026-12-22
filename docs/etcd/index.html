@@ -24,12 +24,14 @@
 <div class="fix"><h3>Fix</h3><pre><code>etcd --max-request-bytes 10485760</code></pre><p>We ran this, and 5,242,880 bytes worked.</p></div>
 <p>Setting: <code>--max-request-bytes (1572864)</code></p>
 <details><summary>Versions tested</summary><div class="scroll"><table><tr><th>Version</th><th class="n">Limit</th><th>Installed from</th></tr><tr><td>3.7.5</td><td class="n">1,572,840</td><td>conda-forge</td></tr><tr><td>3.4.30</td><td class="n">1,572,840</td><td>Ubuntu 24.04 package (3.4.30-1ubuntu0.24.04.3)</td></tr></table></div></details>
+<p class="differ"><a href="https://github.com/NavjotSingh-ca/real-limits/issues/new?template=report.yml&amp;title=%5Breport%5D+etcd.value-size&amp;limit=etcd.value-size">Saw a different number?</a></p>
 </article><article id="operations-per-transaction"><h2><a href="#operations-per-transaction">Operations in a transaction</a></h2>
 <div class="plate loud"><div class="ok"><strong>128</strong><span>operations</span></div><div class="over"><b>At 129</b><span>etcdserver: too many operations in txn request.</span></div></div>
 <p>Puts in one transaction.</p>
 <div class="fix"><h3>Fix</h3><pre><code>etcd --max-txn-ops 1000</code></pre><p>We ran this, and 500 operations worked.</p></div>
 <p>Setting: <code>--max-txn-ops (128)</code></p>
 <details><summary>Versions tested</summary><div class="scroll"><table><tr><th>Version</th><th class="n">Limit</th><th>Installed from</th></tr><tr><td>3.7.5</td><td class="n">128</td><td>conda-forge</td></tr><tr><td>3.4.30</td><td class="n">128</td><td>Ubuntu 24.04 package (3.4.30-1ubuntu0.24.04.3)</td></tr></table></div></details>
+<p class="differ"><a href="https://github.com/NavjotSingh-ca/real-limits/issues/new?template=report.yml&amp;title=%5Breport%5D+etcd.operations-per-transaction&amp;limit=etcd.operations-per-transaction">Saw a different number?</a></p>
 </article><p class="raw">Same data for programs: <a href="../api/etcd.json">JSON</a>, <a href="../etcd.md">Markdown</a></p></main>
 <footer>
 <p>Measured by running the software on Linux. Defaults change with versions, settings and hosting, so run the test yourself before you rely on a number.</p>

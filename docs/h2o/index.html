@@ -22,51 +22,62 @@
 <div class="plate loud"><div class="ok"><strong>417,758</strong><span>characters, about 408 KB</span></div><div class="over"><b>At 417,759</b><span>HTTP 400 Bad Request.</span></div></div>
 <p>Characters after the host name: path and query together, in one GET request.</p>
 <details><summary>Versions tested</summary><div class="scroll"><table><tr><th>Version</th><th class="n">Limit</th><th>Installed from</th></tr><tr><td>2.2.5</td><td class="n">417,758</td><td>Ubuntu 24.04 package (2.2.5+dfsg2-8.1ubuntu3)</td></tr></table></div></details>
+<p class="differ"><a href="https://github.com/NavjotSingh-ca/real-limits/issues/new?template=report.yml&amp;title=%5Breport%5D+h2o.url-length&amp;limit=h2o.url-length">Saw a different number?</a></p>
 </article><article id="header-size"><h2><a href="#header-size">Largest single request header</a></h2>
 <div class="plate loud"><div class="ok"><strong>417,747</strong><span>characters, about 408 KB</span></div><div class="over"><b>At 417,748</b><span>HTTP 400 Bad Request.</span></div></div>
 <p>Characters in one header&#x27;s value (a cookie or token, for example). The whole request had only the usual few headers besides this.</p>
 <details><summary>Versions tested</summary><div class="scroll"><table><tr><th>Version</th><th class="n">Limit</th><th>Installed from</th></tr><tr><td>2.2.5</td><td class="n">417,747</td><td>Ubuntu 24.04 package (2.2.5+dfsg2-8.1ubuntu3)</td></tr></table></div></details>
+<p class="differ"><a href="https://github.com/NavjotSingh-ca/real-limits/issues/new?template=report.yml&amp;title=%5Breport%5D+h2o.header-size&amp;limit=h2o.header-size">Saw a different number?</a></p>
 </article><article id="headers-total"><h2><a href="#headers-total">All request headers together</a></h2>
 <div class="plate loud"><div class="ok"><strong>396,017</strong><span>bytes, about 386.7 KB</span></div><div class="over"><b>At 396,018</b><span>HTTP 400 Bad Request.</span></div></div>
 <p>Bytes in all header lines, names and line endings included, sent as lines of up to 4,000 bytes.</p>
 <details><summary>Versions tested</summary><div class="scroll"><table><tr><th>Version</th><th class="n">Limit</th><th>Installed from</th></tr><tr><td>2.2.5</td><td class="n">396,017</td><td>Ubuntu 24.04 package (2.2.5+dfsg2-8.1ubuntu3)</td></tr></table></div></details>
+<p class="differ"><a href="https://github.com/NavjotSingh-ca/real-limits/issues/new?template=report.yml&amp;title=%5Breport%5D+h2o.headers-total&amp;limit=h2o.headers-total">Saw a different number?</a></p>
 </article><article id="header-count"><h2><a href="#header-count">Number of request headers</a></h2>
 <div class="plate loud"><div class="ok"><strong>100</strong><span>headers</span></div><div class="over"><b>At 101</b><span>HTTP 400 Bad Request.</span></div></div>
 <p>Header lines in one request, Host included.</p>
 <details><summary>Versions tested</summary><div class="scroll"><table><tr><th>Version</th><th class="n">Limit</th><th>Installed from</th></tr><tr><td>2.2.5</td><td class="n">100</td><td>Ubuntu 24.04 package (2.2.5+dfsg2-8.1ubuntu3)</td></tr></table></div></details>
+<p class="differ"><a href="https://github.com/NavjotSingh-ca/real-limits/issues/new?template=report.yml&amp;title=%5Breport%5D+h2o.header-count&amp;limit=h2o.header-count">Saw a different number?</a></p>
 </article><article id="body-size"><h2><a href="#body-size">Largest request body</a></h2>
 <div class="plate loud"><div class="ok"><strong>1,073,741,824</strong><span>bytes, 1 GB</span></div><div class="over"><b>At 1,073,741,825</b><span>HTTP 413 request entity is too large.</span></div></div>
 <p>Bytes in one POST body.</p>
 <div class="fix"><h3>Fix</h3><pre><code>limit-request-body: 107374182400</code></pre><p>We ran this, and 1,178,599,424 bytes worked.</p></div>
 <p>Setting: <code>limit-request-body (1 GB)</code></p>
 <details><summary>Versions tested</summary><div class="scroll"><table><tr><th>Version</th><th class="n">Limit</th><th>Installed from</th></tr><tr><td>2.2.5</td><td class="n">1,073,741,824</td><td>Ubuntu 24.04 package (2.2.5+dfsg2-8.1ubuntu3)</td></tr></table></div></details>
+<p class="differ"><a href="https://github.com/NavjotSingh-ca/real-limits/issues/new?template=report.yml&amp;title=%5Breport%5D+h2o.body-size&amp;limit=h2o.body-size">Saw a different number?</a></p>
 </article><article id="response-header-size"><h2><a href="#response-header-size">Largest response header</a></h2>
 <div class="plate open"><div class="ok"><strong>No limit found</strong><span>tested up to 4,194,304 characters (4 MB)</span></div></div>
 <p>Characters in one header of the answer.</p>
 <details><summary>Versions tested</summary><div class="scroll"><table><tr><th>Version</th><th class="n">Limit</th><th>Installed from</th></tr><tr><td>2.2.5</td><td class="n">none up to 4,194,304</td><td>Ubuntu 24.04 package (2.2.5+dfsg2-8.1ubuntu3)</td></tr></table></div></details>
+<p class="differ"><a href="https://github.com/NavjotSingh-ca/real-limits/issues/new?template=report.yml&amp;title=%5Breport%5D+h2o.response-header-size&amp;limit=h2o.response-header-size">Saw a different number?</a></p>
 </article><article id="response-header-count"><h2><a href="#response-header-count">Number of response headers</a></h2>
 <div class="plate loud"><div class="ok"><strong>100</strong><span>headers</span></div><div class="over"><b>At 101</b><span>HTTP 502 failed to parse the response.</span></div></div>
 <p>Header lines in one answer.</p>
 <details><summary>Versions tested</summary><div class="scroll"><table><tr><th>Version</th><th class="n">Limit</th><th>Installed from</th></tr><tr><td>2.2.5</td><td class="n">100</td><td>Ubuntu 24.04 package (2.2.5+dfsg2-8.1ubuntu3)</td></tr></table></div></details>
+<p class="differ"><a href="https://github.com/NavjotSingh-ca/real-limits/issues/new?template=report.yml&amp;title=%5Breport%5D+h2o.response-header-count&amp;limit=h2o.response-header-count">Saw a different number?</a></p>
 </article><article id="keepalive-idle"><h2><a href="#keepalive-idle">Idle time before a connection is closed</a></h2>
 <div class="plate loud"><div class="ok"><strong>10</strong><span>seconds</span></div><div class="over"><b>After that</b><span>The connection is closed.</span></div></div>
 <p>Seconds an open connection may sit unused after a request.</p>
 <p>Setting: <code>http1-request-timeout (10s)</code></p>
 <details><summary>Versions tested</summary><div class="scroll"><table><tr><th>Version</th><th class="n">Limit</th><th>Installed from</th></tr><tr><td>2.2.5</td><td class="n">10</td><td>Ubuntu 24.04 package (2.2.5+dfsg2-8.1ubuntu3)</td></tr></table></div></details>
+<p class="differ"><a href="https://github.com/NavjotSingh-ca/real-limits/issues/new?template=report.yml&amp;title=%5Breport%5D+h2o.keepalive-idle&amp;limit=h2o.keepalive-idle">Saw a different number?</a></p>
 </article><article id="slow-request-headers"><h2><a href="#slow-request-headers">Time allowed to finish sending headers</a></h2>
 <div class="plate loud"><div class="ok"><strong>10</strong><span>seconds</span></div><div class="over"><b>After that</b><span>The connection is closed.</span></div></div>
 <p>Seconds from connecting until the server gives up on headers that never finish.</p>
 <p>Setting: <code>http1-request-timeout (10s)</code></p>
 <details><summary>Versions tested</summary><div class="scroll"><table><tr><th>Version</th><th class="n">Limit</th><th>Installed from</th></tr><tr><td>2.2.5</td><td class="n">10</td><td>Ubuntu 24.04 package (2.2.5+dfsg2-8.1ubuntu3)</td></tr></table></div></details>
+<p class="differ"><a href="https://github.com/NavjotSingh-ca/real-limits/issues/new?template=report.yml&amp;title=%5Breport%5D+h2o.slow-request-headers&amp;limit=h2o.slow-request-headers">Saw a different number?</a></p>
 </article><article id="requests-per-connection"><h2><a href="#requests-per-connection">Requests per connection</a></h2>
 <div class="plate open"><div class="ok"><strong>No limit found</strong><span>tested up to 5,000 requests</span></div></div>
 <p>Requests one connection gets before the server closes it.</p>
 <details><summary>Versions tested</summary><div class="scroll"><table><tr><th>Version</th><th class="n">Limit</th><th>Installed from</th></tr><tr><td>2.2.5</td><td class="n">none up to 5,000</td><td>Ubuntu 24.04 package (2.2.5+dfsg2-8.1ubuntu3)</td></tr></table></div></details>
+<p class="differ"><a href="https://github.com/NavjotSingh-ca/real-limits/issues/new?template=report.yml&amp;title=%5Breport%5D+h2o.requests-per-connection&amp;limit=h2o.requests-per-connection">Saw a different number?</a></p>
 </article><article id="app-response-wait"><h2><a href="#app-response-wait">Wait for a slow app</a></h2>
 <div class="plate loud"><div class="ok"><strong>30</strong><span>seconds</span></div><div class="over"><b>After that</b><span>HTTP 502.</span></div></div>
 <p>Seconds the proxy waits for the app behind it to start answering.</p>
 <p>Setting: <code>proxy.timeout.io (30s)</code></p>
 <details><summary>Versions tested</summary><div class="scroll"><table><tr><th>Version</th><th class="n">Limit</th><th>Installed from</th></tr><tr><td>2.2.5</td><td class="n">30</td><td>Ubuntu 24.04 package (2.2.5+dfsg2-8.1ubuntu3)</td></tr></table></div></details>
+<p class="differ"><a href="https://github.com/NavjotSingh-ca/real-limits/issues/new?template=report.yml&amp;title=%5Breport%5D+h2o.app-response-wait&amp;limit=h2o.app-response-wait">Saw a different number?</a></p>
 </article><p class="raw">Same data for programs: <a href="../api/h2o.json">JSON</a>, <a href="../h2o.md">Markdown</a></p></main>
 <footer>
 <p>Measured by running the software on Linux. Defaults change with versions, settings and hosting, so run the test yourself before you rely on a number.</p>

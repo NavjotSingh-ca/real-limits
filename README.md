@@ -56,7 +56,7 @@ Or as a plugin, which adds the skill too: `/plugin install real-limits --marketp
 }
 ```
 
-It has five tools:
+It has seven tools:
 
 | Tool | What it answers |
 | --- | --- |
@@ -65,6 +65,8 @@ It has five tools:
 | `check_stack` | A 5 MB upload goes through Chrome, Caddy, Node and Express. Which one stops it? |
 | `list_program_limits` | Everything about PostgreSQL 16 |
 | `list_programs` | What was measured |
+| `measure_server` | What does the server on my own computer really accept? |
+| `report_difference` | "I ran it and got another number": writes a report, so the data gets better |
 
 **As a skill**, if your agent uses [Agent Skills](https://agentskills.io): copy [`skills/real-limits`](skills/real-limits) or run `npx skills add NavjotSingh-ca/real-limits`.
 
@@ -82,6 +84,22 @@ npx -y github:NavjotSingh-ca/real-limits postgres 16
 npx -y github:NavjotSingh-ca/real-limits stack header chromium caddy node
 npx -y github:NavjotSingh-ca/real-limits check nginx.header-size 9000   # exit code 1: does not fit
 ```
+
+### Measure your own server
+
+```bash
+npx -y github:NavjotSingh-ca/real-limits measure http://localhost:3000
+```
+
+It finds the longest URL, largest header, number of headers and largest body that your server accepts, and compares them with the published defaults. It only works on `localhost`, unless you say the server is yours.
+
+## When a number is different
+
+Defaults change, so agents are asked to speak up when they see something else. `report_difference` (or `real-limits report`) compares the number and writes the report. **It never sends anything by itself:** the agent shows it to you, and you decide. One tap opens it on GitHub, filled in.
+
+Every report gets an automatic answer within a minute: does it match, is it a different version, did others see the same? A report never changes the published data directly, because then anyone could make agents repeat a wrong number. It is measured again first.
+
+You can also [fill in the form yourself](https://github.com/NavjotSingh-ca/real-limits/issues/new?template=report.yml).
 
 ## What the data looks like
 
@@ -123,6 +141,8 @@ For web servers, the requests were sent twice: in one go, and in small pieces li
 
 Then everything was measured a second time: of <!--twice-->912<!--/--> numbers, <!--same-->898<!--/--> came out the same. The other <!--different-->14<!--/--> depend on timing or on free memory. For those the lower value is shown. Both runs are in [`data/runs`](data/runs) and [`data/first-run`](data/first-run).
 
+As a further check, separate code in another language ([`bin/measure.js`](bin/measure.js)) measured 37 web servers again. 172 of 185 numbers were identical. The other 13 are limits that depend on how the data arrives, that differ between a long path and a long query, or that fail silently and can't be seen from outside. The notes on those limits say so.
+
 ## Know before you rely on it
 
 - **These are defaults of one build on one machine** (Linux, x86-64). Ubuntu packages carry extra patches, and some limits are chosen when a program is compiled. Every number says which version and package it came from.
@@ -142,7 +162,7 @@ ONLY=nginx.header-size probes/run.sh http_proxies # or probes/run.sh for everyth
 python3 site/build.py                             # rebuilds the data files and the website
 ```
 
-Found a wrong number, or want a program added? [Open an issue](https://github.com/NavjotSingh-ca/real-limits/issues/new/choose). [CONTRIBUTING.md](CONTRIBUTING.md) shows how to add a test.
+Want a program added? [Open an issue](https://github.com/NavjotSingh-ca/real-limits/issues/new/choose). [CONTRIBUTING.md](CONTRIBUTING.md) shows how to add a test.
 
 ## Related
 

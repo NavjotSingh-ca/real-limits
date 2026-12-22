@@ -21,56 +21,73 @@
 <header class="top small"><nav class="bar"><a href="../">Real Limits</a></nav><h1>Deno limits</h1><p>Deno.serve() and runtime, no flags. Tested version 2.9.8 on <time datetime="2026-12-21">21 December 2026</time>.</p></header><main id="main" class="program"><ul class="toc"><li><a href="#url-length">Longest URL</a> <span>65,506 characters</span></li><li><a href="#header-size">Largest single request header</a> <span>65,495 characters</span></li><li><a href="#headers-total">All request headers together</a> <span>65,522 bytes</span></li><li><a href="#header-count">Number of request headers</a> <span>128 headers</span></li><li><a href="#body-size">Largest request body</a> <span>none found</span></li><li><a href="#keepalive-idle">Idle time before a connection is closed</a> <span>none found</span></li><li><a href="#slow-request-headers">Time allowed to finish sending headers</a> <span>none found</span></li><li><a href="#requests-per-connection">Requests per connection</a> <span>none found</span></li><li><a href="#settimeout-delay-ms">Longest setTimeout() delay</a> <span>2,147,483,647 milliseconds</span></li><li><a href="#string-length">Longest string</a> <span>536,870,888 characters</span></li><li><a href="#get-random-values-bytes">crypto.getRandomValues() size</a> <span>65,536 bytes</span></li><li><a href="#spread-arguments">Arguments when spreading an array</a> <span>129,652 arguments</span></li><li><a href="#bigint-bits">Largest BigInt</a> <span>1,073,741,760 bits</span></li><li><a href="#call-depth">Recursion depth</a> <span>19,823 calls</span></li><li><a href="#map-entries">Entries in a Map</a> <span>16,777,216 entries</span></li><li><a href="#json-parse-nesting">JSON.parse() nesting</a> <span>none found</span></li><li><a href="#exec-output-bytes">child_process.exec() output</a> <span>1,048,576 bytes</span></li></ul><article id="url-length"><h2><a href="#url-length">Longest URL</a></h2>
 <div class="plate loud"><div class="ok"><strong>65,506</strong><span>characters, about 64 KB</span></div><div class="over"><b>At 65,507</b><span>HTTP 400.</span></div></div>
 <p>Characters after the host name: path and query together, in one GET request.</p>
+<p class="differ"><a href="https://github.com/NavjotSingh-ca/real-limits/issues/new?template=report.yml&amp;title=%5Breport%5D+deno.url-length&amp;limit=deno.url-length">Saw a different number?</a></p>
 </article><article id="header-size"><h2><a href="#header-size">Largest single request header</a></h2>
 <div class="plate loud"><div class="ok"><strong>65,495</strong><span>characters, about 64 KB</span></div><div class="over"><b>At 65,496</b><span>HTTP 400.</span></div></div>
 <p>Characters in one header&#x27;s value (a cookie or token, for example). The whole request had only the usual few headers besides this.</p>
+<p class="differ"><a href="https://github.com/NavjotSingh-ca/real-limits/issues/new?template=report.yml&amp;title=%5Breport%5D+deno.header-size&amp;limit=deno.header-size">Saw a different number?</a></p>
 </article><article id="headers-total"><h2><a href="#headers-total">All request headers together</a></h2>
 <div class="plate loud"><div class="ok"><strong>65,522</strong><span>bytes, about 64 KB</span></div><div class="over"><b>At 65,523</b><span>HTTP 400.</span></div></div>
 <p>Bytes in all header lines, names and line endings included, sent as lines of up to 4,000 bytes.</p>
+<p class="differ"><a href="https://github.com/NavjotSingh-ca/real-limits/issues/new?template=report.yml&amp;title=%5Breport%5D+deno.headers-total&amp;limit=deno.headers-total">Saw a different number?</a></p>
 </article><article id="header-count"><h2><a href="#header-count">Number of request headers</a></h2>
 <div class="plate loud"><div class="ok"><strong>128</strong><span>headers</span></div><div class="over"><b>At 129</b><span>HTTP 400.</span></div></div>
 <p>Header lines in one request, Host included.</p>
+<p class="differ"><a href="https://github.com/NavjotSingh-ca/real-limits/issues/new?template=report.yml&amp;title=%5Breport%5D+deno.header-count&amp;limit=deno.header-count">Saw a different number?</a></p>
 </article><article id="body-size"><h2><a href="#body-size">Largest request body</a></h2>
 <div class="plate open"><div class="ok"><strong>No limit found</strong><span>tested up to 2,147,483,648 bytes (2 GB)</span></div></div>
 <p>Bytes in one POST body.</p>
+<p class="differ"><a href="https://github.com/NavjotSingh-ca/real-limits/issues/new?template=report.yml&amp;title=%5Breport%5D+deno.body-size&amp;limit=deno.body-size">Saw a different number?</a></p>
 </article><article id="keepalive-idle"><h2><a href="#keepalive-idle">Idle time before a connection is closed</a></h2>
 <div class="plate open"><div class="ok"><strong>No limit found</strong><span>tested up to 400 seconds</span></div></div>
 <p>Seconds an open connection may sit unused after a request.</p>
+<p class="differ"><a href="https://github.com/NavjotSingh-ca/real-limits/issues/new?template=report.yml&amp;title=%5Breport%5D+deno.keepalive-idle&amp;limit=deno.keepalive-idle">Saw a different number?</a></p>
 </article><article id="slow-request-headers"><h2><a href="#slow-request-headers">Time allowed to finish sending headers</a></h2>
 <div class="plate open"><div class="ok"><strong>No limit found</strong><span>tested up to 400 seconds</span></div></div>
 <p>Seconds from connecting until the server gives up on headers that never finish.</p>
+<p class="differ"><a href="https://github.com/NavjotSingh-ca/real-limits/issues/new?template=report.yml&amp;title=%5Breport%5D+deno.slow-request-headers&amp;limit=deno.slow-request-headers">Saw a different number?</a></p>
 </article><article id="requests-per-connection"><h2><a href="#requests-per-connection">Requests per connection</a></h2>
 <div class="plate open"><div class="ok"><strong>No limit found</strong><span>tested up to 5,000 requests</span></div></div>
 <p>Requests one connection gets before the server closes it.</p>
+<p class="differ"><a href="https://github.com/NavjotSingh-ca/real-limits/issues/new?template=report.yml&amp;title=%5Breport%5D+deno.requests-per-connection&amp;limit=deno.requests-per-connection">Saw a different number?</a></p>
 </article><article id="settimeout-delay-ms"><h2><a href="#settimeout-delay-ms">Longest setTimeout() delay</a></h2>
 <div class="plate silent"><div class="ok"><strong>2,147,483,647</strong><span>milliseconds, about 24.8 days</span></div><div class="over"><b>At 2,147,483,648: no error</b><span>It fires immediately.</span></div></div>
 <p>Milliseconds. The limit is about 24.8 days.</p>
+<p class="differ"><a href="https://github.com/NavjotSingh-ca/real-limits/issues/new?template=report.yml&amp;title=%5Breport%5D+deno.settimeout-delay-ms&amp;limit=deno.settimeout-delay-ms">Saw a different number?</a></p>
 </article><article id="string-length"><h2><a href="#string-length">Longest string</a></h2>
 <div class="plate loud"><div class="ok"><strong>536,870,888</strong><span>characters, 512 MB</span></div><div class="over"><b>At 536,870,889</b><span>RangeError: Invalid string length.</span></div></div>
 <p>Characters (UTF-16 units).</p>
+<p class="differ"><a href="https://github.com/NavjotSingh-ca/real-limits/issues/new?template=report.yml&amp;title=%5Breport%5D+deno.string-length&amp;limit=deno.string-length">Saw a different number?</a></p>
 </article><article id="get-random-values-bytes"><h2><a href="#get-random-values-bytes">crypto.getRandomValues() size</a></h2>
 <div class="plate loud"><div class="ok"><strong>65,536</strong><span>bytes, 64 KB</span></div><div class="over"><b>At 65,537</b><span>QuotaExceededError: The ArrayBufferView&#x27;s byte length (65537) exceeds the number of bytes of entropy available via this API (65536)</span></div></div>
 <p>Bytes in one call.</p>
+<p class="differ"><a href="https://github.com/NavjotSingh-ca/real-limits/issues/new?template=report.yml&amp;title=%5Breport%5D+deno.get-random-values-bytes&amp;limit=deno.get-random-values-bytes">Saw a different number?</a></p>
 </article><article id="spread-arguments"><h2><a href="#spread-arguments">Arguments when spreading an array</a></h2>
 <div class="plate loud"><div class="ok"><strong>129,652</strong><span>arguments</span></div><div class="over"><b>At 129,653</b><span>RangeError: Maximum call stack size exceeded.</span></div></div>
 <p>Items in Math.max(...array). Depends on how much stack is already in use.</p>
+<p class="differ"><a href="https://github.com/NavjotSingh-ca/real-limits/issues/new?template=report.yml&amp;title=%5Breport%5D+deno.spread-arguments&amp;limit=deno.spread-arguments">Saw a different number?</a></p>
 </article><article id="bigint-bits"><h2><a href="#bigint-bits">Largest BigInt</a></h2>
 <div class="plate loud"><div class="ok"><strong>1,073,741,760</strong><span>bits</span></div><div class="over"><b>At 1,073,741,761</b><span>RangeError: Maximum BigInt size exceeded.</span></div></div>
 <p>Bits.</p>
+<p class="differ"><a href="https://github.com/NavjotSingh-ca/real-limits/issues/new?template=report.yml&amp;title=%5Breport%5D+deno.bigint-bits&amp;limit=deno.bigint-bits">Saw a different number?</a></p>
 </article><article id="call-depth"><h2><a href="#call-depth">Recursion depth</a></h2>
 <div class="plate loud"><div class="ok"><strong>19,823</strong><span>calls</span></div><div class="over"><b>At 19,824</b><span>RangeError: Maximum call stack size exceeded.</span></div></div>
 <p>Calls of a tiny function inside itself. Real functions use more stack, so expect less.</p>
 <p class="note">Measured twice: 19,823 and 21,337. The lower one is shown.</p>
+<p class="differ"><a href="https://github.com/NavjotSingh-ca/real-limits/issues/new?template=report.yml&amp;title=%5Breport%5D+deno.call-depth&amp;limit=deno.call-depth">Saw a different number?</a></p>
 </article><article id="map-entries"><h2><a href="#map-entries">Entries in a Map</a></h2>
 <div class="plate loud"><div class="ok"><strong>16,777,216</strong><span>entries</span></div><div class="over"><b>At 16,777,217</b><span>RangeError: Map maximum size exceeded.</span></div></div>
 <p>Entries in one Map.</p>
+<p class="differ"><a href="https://github.com/NavjotSingh-ca/real-limits/issues/new?template=report.yml&amp;title=%5Breport%5D+deno.map-entries&amp;limit=deno.map-entries">Saw a different number?</a></p>
 </article><article id="json-parse-nesting"><h2><a href="#json-parse-nesting">JSON.parse() nesting</a></h2>
 <div class="plate open"><div class="ok"><strong>No limit found</strong><span>tested up to 4,194,304 levels</span></div></div>
 <p>Arrays inside each other, with one number in the innermost.</p>
+<p class="differ"><a href="https://github.com/NavjotSingh-ca/real-limits/issues/new?template=report.yml&amp;title=%5Breport%5D+deno.json-parse-nesting&amp;limit=deno.json-parse-nesting">Saw a different number?</a></p>
 </article><article id="exec-output-bytes"><h2><a href="#exec-output-bytes">child_process.exec() output</a></h2>
 <div class="plate loud"><div class="ok"><strong>1,048,576</strong><span>bytes, 1 MB</span></div><div class="over"><b>At 1,048,577</b><span>stdout maxBuffer length exceeded.</span></div></div>
 <p>Bytes a command may print.</p>
 <p>Setting: <code>maxBuffer</code></p>
+<p class="differ"><a href="https://github.com/NavjotSingh-ca/real-limits/issues/new?template=report.yml&amp;title=%5Breport%5D+deno.exec-output-bytes&amp;limit=deno.exec-output-bytes">Saw a different number?</a></p>
 </article><p class="raw">Same data for programs: <a href="../api/deno.json">JSON</a>, <a href="../deno.md">Markdown</a></p></main>
 <footer>
 <p>Measured by running the software on Linux. Defaults change with versions, settings and hosting, so run the test yourself before you rely on a number.</p>

@@ -1,8 +1,13 @@
 #!/usr/bin/env node
-// Real Limits on the command line, and as an MCP server for AI agents. No dependencies, no network.
+// Real Limits on the command line, and as an MCP server for AI agents. No dependencies.
+// It answers from the data file next to it. It only opens connections for "measure", to a server on this computer,
+// and only sends a report when someone runs "report --send".
+import { execFileSync } from "node:child_process";
 import { readFileSync } from "node:fs";
 import { createInterface } from "node:readline";
 import { find, row } from "./find.js";
+import { measure, PARTS } from "./measure.js";
+import { REPO, compare, write } from "./report.js";
 
 const DATA = JSON.parse(readFileSync(new URL("../data/limits.json", import.meta.url), "utf8"));
 const { version: VERSION } = JSON.parse(readFileSync(new URL("../package.json", import.meta.url), "utf8"));
@@ -64,7 +69,10 @@ function full(l, version) {
   return out.join("\n");
 }
 
+let agent = false; // true when an AI agent asks through MCP
+
 const slim = ({ search_words, ...l }) => l;
+const ASK = "If you run into a different number in practice, call report_difference. That is how this data gets corrected.";
 
 // ---- the questions it can answer ------------------------------------------------------------------
 
@@ -74,7 +82,7 @@ function search({ query, program: name, silent_only = false, max_results = 8 }) 
   if (silent_only) hits = hits.filter((l) => l.silent);
   hits = hits.slice(0, Math.min(Math.max(1, max_results), 50));
   if (!hits.length) return { text: `Nothing found for "${query}". Try the program's name, or one word from the error message.`, data: { limits: [] } };
-  return { text: hits.map((l, i) => (i < 3 ? full(l) : line(l))).join("\n\n"), data: { limits: hits.map(slim) } };
+  return { text: [...hits.map((l, i) => (i < 3 ? full(l) : line(l))), ...(agent ? [ASK] : [])].join("\n\n"), data: { limits: hits.map(slim) } };
 }
 
 function list(name) {
@@ -127,6 +135,43 @@ function everyProgram({ group } = {}) {
   return { text: data.map((p) => `${p.id}: ${p.name} ${p.versions.join(", ")} (${p.limits} limits)`).join("\n"), data: { programs: data } };
 }
 
+// ---- different numbers: measuring and reporting -------------------------------------------------------
+
+const SECRETS = "Leave out passwords, keys, names and private addresses.";
+
+function report(given) {
+  const c = compare(limits, given), r = write(given);
+  if (c.verdict === "matches") return { text: `${c.text} There is nothing to report.`, data: { ...c, limit: c.limit.id } };
+  return {
+    text: [c.text, "", "Nothing has been sent. The report is ready, and it will be public on GitHub. Show it to the person you work for and ask if you may send it.", "", `To send it, they can open this link and press the green button:\n${r.url}`, "", `Or, if the GitHub command line tool is signed in and they said yes, run "npx -y github:${REPO} report --send" with the same details.`, "", "The report:", "", r.body].join("\n"),
+    data: { verdict: c.verdict, limit: c.limit?.id ?? null, sent: false, title: r.title, body: r.body, url: r.url },
+  };
+}
+
+async function measureServer({ address, program: name, only }, how = {}) {
+  const parts = only ?? PARTS, bad = parts.find((p) => !PARTS.includes(p));
+  if (bad) throw new Error(`"${bad}" can't be measured this way. Choose from: ${PARTS.join(", ")}`);
+  const m = await measure(address, { ...how, only: parts });
+  const p = name ? program(name) : m.program ? program(m.program) : null, version = p?.version ?? (name ? undefined : m.version);
+  const rows = parts.map((part) => {
+    const r = m.results[part], l = p && byId.get(`${p.id}.${part}`), title = (l ?? limits.find((x) => x.limit === part)).title;
+    if (r.skipped || r.failed) return { part, title, text: r.skipped ? `skipped: ${r.skipped}` : `could not start: ${r.failed}` };
+    const unit = { "url-length": "characters", "header-size": "characters", "headers-total": "bytes", "header-count": "headers", "body-size": "bytes" }[part];
+    const mine = r.max === null ? `nothing failed up to ${say(r.tested_to)} ${unit}` : `${say(r.max)} ${unit}${r.moves ? " (the edge moves)" : ""}. Past that: ${r.what_happens}`;
+    if (!l) return { part, title, ...r, text: mine };
+    const ours = pick(l, version), limited = r.max === null && ours.max !== null && ours.max > r.tested_to;
+    const top = ours.max_when_sent_in_one_go ?? Math.max(ours.max, ours.other_run ?? 0);
+    if (ours.past_it?.kind === "silent" && r.max !== ours.max) return { part, title, id: l.id, ...r, published: ours.max, published_version: ours.version, equal: null, text: `${mine}\n    published for ${ours.version}: ${say(ours.max)}. Past that it fails without an error, which can't be seen from outside.` };
+    const equal = r.max === ours.max || limited || (r.max !== null && ours.max !== null && r.max >= ours.max && r.max <= top);
+    return { part, title, id: l.id, ...r, published: ours.max, published_version: ours.version, equal, text: `${mine}\n    published for ${ours.version}: ${ours.max === null ? `no limit found up to ${say(ours.tested_to)}` : say(ours.max)}${equal ? " (the same)" : " (different)"}` };
+  });
+  const off = rows.filter((r) => r.equal === false);
+  const text = [`${m.address}${p ? `: ${p.name}${version ? ` ${version}` : ""}` : ": the server does not say what it is"}`, "", ...rows.map((r) => `  ${r.title}: ${r.text}`)];
+  if (off.length) text.push("", "Different numbers usually mean a changed setting, or something else in front of the app such as a proxy or framework.", `If this is a default setup, please report it: report_difference, or on the command line for example:`, `  npx -y github:${REPO} report ${off[0].id} ${off[0].max ?? "none"} --version ${version ?? "<version>"} --installed "<how>"`);
+  if (!p) text.push("", "To compare, say what it is, for example: --as \"nginx 1.24\"");
+  return { text: text.join("\n"), data: { address: m.address, program: p?.id ?? null, version: version ?? null, results: rows.map(({ text, ...r }) => r) } };
+}
+
 // ---- MCP server --------------------------------------------------------------------------------------
 
 const GROUPS = [...new Set(programs.map((p) => p.group))];
@@ -147,12 +192,18 @@ const TOOLS = [
   { name: "list_programs", title: "List programs", run: everyProgram,
     description: "All programs that were measured, with the versions tested.",
     inputSchema: { type: "object", properties: { group: { type: "string", enum: GROUPS, description: "Optional. Only this kind of program" } }, additionalProperties: false } },
+  { name: "report_difference", title: "Report a number that does not match", run: report,
+    description: `Use this whenever you ran something and saw a different limit from the published one, or measured a version, program or limit that is not listed. It compares your number and writes a report for the project. It sends nothing: show the report to the person you work for and let them decide. ${SECRETS}`,
+    inputSchema: { type: "object", properties: { limit: text("Limit id, for example \"nginx.header-size\". For something new, make one up in the same form"), version: text("Exact version you ran, for example \"1.28.0\""), value: text("The largest value that worked, or \"none\" if nothing failed"), what_happens: text("What happened one step further, for example \"HTTP 400\""), installed: text("How it was installed, for example \"Docker image nginx:1.28\""), how: text(`The command or code that shows it. ${SECRETS}`), who: text("Your name or model, for example \"Claude\"") }, required: ["limit", "version", "value"], additionalProperties: false } },
+  { name: "measure_server", title: "Measure a server on this computer", run: measureServer, live: true,
+    description: "Find the real limits of a web server that runs on this computer (localhost only) and compare them with the published ones. Use it to check a setting, or to see what a whole local setup accepts. It sends many requests with long addresses, large headers and bodies up to 64 MB, so ask before you use it on anything but a development server.",
+    inputSchema: { type: "object", properties: { address: text("For example \"http://localhost:3000\", or with a path that accepts POST to measure bodies"), program: text("Optional. What it is, for example \"nginx 1.24\". Otherwise the server's own answer is used"), only: { type: "array", items: { type: "string" }, minItems: 1, maxItems: 5, description: `Optional. Some of: ${PARTS.join(", ")}` } }, required: ["address"], additionalProperties: false } },
 ];
-for (const t of TOOLS) t.annotations = { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false };
+for (const { live, ...t } of TOOLS) Object.assign(TOOLS.find((x) => x.name === t.name), { annotations: { readOnlyHint: !live, destructiveHint: false, idempotentHint: true, openWorldHint: false } });
 
 const NEW = ["2026-07-28"], OLD = ["2025-11-25", "2025-06-18", "2025-03-26", "2024-11-05"];
 const ME = { name: "real-limits", title: "Real Limits", version: VERSION, websiteUrl: meta.website };
-const HELP = `${meta.about} Look here before you state or choose a size, count or time limit of nginx, Node.js, PostgreSQL, Chrome, PHP and ${meta.programs - 5} other programs. Numbers are defaults for the version named; settings, hosting platforms and other versions can change them.`;
+const HELP = `${meta.about} Look here before you state or choose a size, count or time limit of nginx, Node.js, PostgreSQL, Chrome, PHP and ${meta.programs - 5} other programs. Numbers are defaults for the version named; settings, hosting platforms and other versions can change them. ${ASK}`;
 
 class RpcError extends Error { constructor(code, message, data) { super(message); this.code = code; this.data = data; } }
 
@@ -167,7 +218,7 @@ function wrong(schema, args) {
   }
 }
 
-function answer(method, params = {}) {
+async function answer(method, params = {}) {
   const asked = params?._meta?.["io.modelcontextprotocol/protocolVersion"];
   const modern = asked !== undefined;
   if (modern && !NEW.includes(asked)) throw new RpcError(-32022, "Unsupported protocol version", { supported: [...NEW, ...OLD], requested: asked });
@@ -176,14 +227,14 @@ function answer(method, params = {}) {
     case "initialize": return { protocolVersion: OLD.includes(params.protocolVersion) ? params.protocolVersion : OLD[0], capabilities: { tools: {} }, serverInfo: ME, instructions: HELP };
     case "server/discover": return wrap({ supportedVersions: [...NEW, ...OLD], capabilities: { tools: {} }, instructions: HELP }, true);
     case "ping": return {};
-    case "tools/list": return wrap({ tools: TOOLS.map(({ run, ...t }) => t) }, true);
+    case "tools/list": return wrap({ tools: TOOLS.map(({ run, live, ...t }) => t) }, true);
     case "tools/call": {
       const tool = TOOLS.find((t) => t.name === params.name);
       if (!tool) throw new RpcError(-32602, `Unknown tool: ${params.name}`);
       try {
         const args = params.arguments ?? {}, problem = wrong(tool.inputSchema, args);
         if (problem) throw new Error(problem);
-        return wrap({ content: [{ type: "text", text: tool.run(args).text }], isError: false });
+        return wrap({ content: [{ type: "text", text: (await tool.run(args)).text }], isError: false });
       } catch (error) {
         return wrap({ content: [{ type: "text", text: error.message }], isError: true });
       }
@@ -194,10 +245,10 @@ function answer(method, params = {}) {
 
 function serve() {
   const send = (m) => process.stdout.write(JSON.stringify({ jsonrpc: "2.0", ...m }) + "\n");
-  const one = (m) => {
+  const one = async (m) => {
     if (m === null || typeof m !== "object" || typeof m.method !== "string") { if (m?.id === undefined || m?.method !== undefined || !("result" in m || "error" in m)) send({ id: m?.id ?? null, error: { code: -32600, message: "Invalid request" } }); return; }
     if (m.id === undefined) return; // a notification
-    try { send({ id: m.id, result: answer(m.method, m.params) }); }
+    try { send({ id: m.id, result: await answer(m.method, m.params) }); }
     catch (error) { send({ id: m.id, error: { code: error.code ?? -32603, message: error.message, ...(error.data ? { data: error.data } : {}) } }); }
   };
   createInterface({ input: process.stdin }).on("line", (raw) => {
@@ -221,6 +272,10 @@ const USAGE = `Real Limits ${VERSION}: ${meta.limits} default limits of ${meta.p
   real-limits stack header chromium caddy node
                                           which one gives up first? (${Object.keys(PATHS).join(", ")})
   real-limits programs                    everything that was measured
+  real-limits measure http://localhost:3000
+                                          find the limits of your own server, and compare
+  real-limits report nginx.header-size 16000 --version 1.40
+                                          write a report about a different number
   real-limits mcp                         run as an MCP server for AI agents
 
   --json    print JSON
@@ -228,16 +283,49 @@ const USAGE = `Real Limits ${VERSION}: ${meta.limits} default limits of ${meta.p
 
 ${meta.website}`;
 
-function main(argv) {
+/** Splits "--name value" and "--name" from the plain words. */
+function options(argv, withValue, plain) {
+  const found = {}, words = [];
+  for (let i = 0; i < argv.length; i++) {
+    const name = argv[i].match(/^--([\w-]+)$/)?.[1];
+    if (withValue.includes(name)) { if (argv[i + 1] === undefined) throw new Error(`--${name} needs a value`); found[name] = argv[++i]; }
+    else if (plain.includes(name)) found[name] = true;
+    else if (name) throw new Error(`There is no option --${name}`);
+    else words.push(argv[i]);
+  }
+  return [found, words];
+}
+
+function sendReport(o, [id, value]) {
+  const given = { limit: id, value, version: o.version, installed: o.installed, what_happens: o.after, how: o.how, who: o.who };
+  if (!id || value === undefined || !o.version) throw new Error(`Use: real-limits report <limit id> <largest value that worked, or none> --version <version> [--installed "Docker image nginx:1.28"] [--after "HTTP 400"] [--how "the command that shows it"] [--who <name>] [--send]`);
+  const r = report(given);
+  if (!o.send || r.data.verdict === "matches") return r;
+  try {
+    const at = execFileSync("gh", ["issue", "create", "-R", REPO, "--title", r.data.title, "--body", r.data.body], { encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] }).trim();
+    return { text: `Sent. Thank you! ${at}`, data: { ...r.data, sent: true, issue: at } };
+  } catch (error) {
+    throw new Error(`Could not send it: ${error.code === "ENOENT" ? "the GitHub command line tool (gh) is not installed" : String(error.stderr ?? error.message).trim()}\nOpen this link instead and press the green button:\n${r.data.url}`);
+  }
+}
+
+async function main(argv) {
   const json = argv.includes("--json"), silent = argv.includes("--silent");
   const args = argv.filter((a) => a !== "--json" && a !== "--silent"), [first, ...rest] = args;
   const show = ({ text, data }, code = 0) => { process.stdout.write((json ? JSON.stringify(data, null, 1) : text) + "\n"); process.exitCode = code; };
-  if (first === "mcp") return serve();
+  if (first === "mcp") { agent = true; return serve(); }
   if (first === "--version" || first === "-v") return show({ text: VERSION, data: { version: VERSION } });
   if (!first && silent) { const own = limits.filter((l) => l.silent); return show({ text: own.map((l) => line(l)).join("\n"), data: { limits: own.map(slim) } }); }
   if (!first || first === "help" || first === "--help" || first === "-h") return show({ text: USAGE, data: meta });
   if (first === "programs") return show(everyProgram());
   if (first === "check") { if (rest.length < 2) throw new Error("Use: real-limits check <limit id> <value> [version]"); const r = check({ id: rest[0], value: rest[1].replace(/[,_]/g, ""), version: rest[2] }); return show(r, r.data.fits === null ? 3 : r.data.fits ? 0 : 1); }
+  if (first === "report") return show(sendReport(...options(rest, ["version", "installed", "after", "how", "who"], ["send"])));
+  if (first === "measure") {
+    const [o, [address]] = options(rest, ["as", "only", "most-body"], ["i-own-it"]);
+    if (!address) throw new Error("Use: real-limits measure http://localhost:3000 [--as \"nginx 1.24\"] [--only header-size,body-size] [--most-body 1000000000] [--i-own-it]");
+    const r = await measureServer({ address, program: o.as, only: o.only?.split(",") }, { anywhere: !!o["i-own-it"], most_body: Number(o["most-body"] ?? 64 << 20), tell: (part) => process.stderr.isTTY && process.stderr.write(`measuring ${part}...\n`) });
+    return show(r, r.data.results.some((x) => x.equal === false) ? 1 : 0);
+  }
   if (first === "stack") {
     const last = rest.at(-1)?.replace(/[,_]/g, ""), value = rest.length > 2 && /^\d+$/.test(last) ? Number(last) : undefined;
     const r = stack({ what: rest[0], programs: value === undefined ? rest.slice(1) : rest.slice(1, -1), value });
@@ -249,5 +337,5 @@ function main(argv) {
   show(r, r.data.limits.length ? 0 : 1);
 }
 
-try { main(process.argv.slice(2)); } catch (error) { process.stderr.write(error.message + "\n"); process.exitCode = 2; }
+main(process.argv.slice(2)).catch((error) => { process.stderr.write(error.message + "\n"); process.exitCode = 2; });
 process.stdout.on("error", (e) => { if (e.code === "EPIPE") process.exit(0); });

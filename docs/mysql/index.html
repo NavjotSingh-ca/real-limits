@@ -22,19 +22,23 @@
 <div class="plate loud"><div class="ok"><strong>64</strong><span>characters</span></div><div class="over"><b>At 65</b><span>Identifier name &#x27;aaa…&#x27; is too long.</span></div></div>
 <p>Characters (one byte each here).</p>
 <details><summary>Versions tested</summary><div class="scroll"><table><tr><th>Version</th><th class="n">Limit</th><th>Installed from</th></tr><tr><td>9.7.4</td><td class="n">64</td><td>conda-forge</td></tr><tr><td>8.0.46</td><td class="n">64</td><td>Ubuntu 24.04 package (8.0.46-0ubuntu0.24.04.6)</td></tr></table></div></details>
+<p class="differ"><a href="https://github.com/NavjotSingh-ca/real-limits/issues/new?template=report.yml&amp;title=%5Breport%5D+mysql.identifier-length&amp;limit=mysql.identifier-length">Saw a different number?</a></p>
 </article><article id="columns-per-table"><h2><a href="#columns-per-table">Columns in a table</a></h2>
 <div class="plate loud"><div class="ok"><strong>1,017</strong><span>columns</span></div><div class="over"><b>At 1,018</b><span>Too many columns.</span></div></div>
 <p>INT columns in one CREATE TABLE.</p>
 <p class="note">InnoDB&#x27;s own limit. The 4,096 in many guides is for other engines.</p>
 <details><summary>Versions tested</summary><div class="scroll"><table><tr><th>Version</th><th class="n">Limit</th><th>Installed from</th></tr><tr><td>9.7.4</td><td class="n">1,017</td><td>conda-forge</td></tr><tr><td>8.0.46</td><td class="n">1,017</td><td>Ubuntu 24.04 package (8.0.46-0ubuntu0.24.04.6)</td></tr></table></div></details>
+<p class="differ"><a href="https://github.com/NavjotSingh-ca/real-limits/issues/new?template=report.yml&amp;title=%5Breport%5D+mysql.columns-per-table&amp;limit=mysql.columns-per-table">Saw a different number?</a></p>
 </article><article id="index-columns"><h2><a href="#index-columns">Columns in an index</a></h2>
 <div class="plate loud"><div class="ok"><strong>16</strong><span>columns</span></div><div class="over"><b>At 17</b><span>Too many key parts specified; max 16 parts allowed.</span></div></div>
 <p>Columns in one index.</p>
 <details><summary>Versions tested</summary><div class="scroll"><table><tr><th>Version</th><th class="n">Limit</th><th>Installed from</th></tr><tr><td>9.7.4</td><td class="n">16</td><td>conda-forge</td></tr><tr><td>8.0.46</td><td class="n">16</td><td>Ubuntu 24.04 package (8.0.46-0ubuntu0.24.04.6)</td></tr></table></div></details>
+<p class="differ"><a href="https://github.com/NavjotSingh-ca/real-limits/issues/new?template=report.yml&amp;title=%5Breport%5D+mysql.index-columns&amp;limit=mysql.index-columns">Saw a different number?</a></p>
 </article><article id="json-nesting"><h2><a href="#json-nesting">JSON nesting</a></h2>
 <div class="plate loud"><div class="ok"><strong>100</strong><span>levels</span></div><div class="over"><b>At 101</b><span>The JSON document exceeds the maximum depth.</span></div></div>
 <p>Arrays inside each other, with one number in the innermost.</p>
 <details><summary>Versions tested</summary><div class="scroll"><table><tr><th>Version</th><th class="n">Limit</th><th>Installed from</th></tr><tr><td>9.7.4</td><td class="n">100</td><td>conda-forge</td></tr><tr><td>8.0.46</td><td class="n">100</td><td>Ubuntu 24.04 package (8.0.46-0ubuntu0.24.04.6)</td></tr></table></div></details>
+<p class="differ"><a href="https://github.com/NavjotSingh-ca/real-limits/issues/new?template=report.yml&amp;title=%5Breport%5D+mysql.json-nesting&amp;limit=mysql.json-nesting">Saw a different number?</a></p>
 </article><article id="connections"><h2><a href="#connections">Connections at the same time</a></h2>
 <div class="plate loud"><div class="ok"><strong>151</strong><span>connections</span></div><div class="over"><b>At 152</b><span>Too many connections.</span></div></div>
 <p>Open connections when a normal user is refused.</p>
@@ -42,37 +46,45 @@
 max_connections = 500</code></pre><p>We ran this, and 400 connections worked.</p></div>
 <p>Setting: <code>max_connections (151)</code></p>
 <details><summary>Versions tested</summary><div class="scroll"><table><tr><th>Version</th><th class="n">Limit</th><th>Installed from</th></tr><tr><td>9.7.4</td><td class="n">151</td><td>conda-forge</td></tr><tr><td>8.0.46</td><td class="n">151</td><td>Ubuntu 24.04 package (8.0.46-0ubuntu0.24.04.6)</td></tr></table></div></details>
+<p class="differ"><a href="https://github.com/NavjotSingh-ca/real-limits/issues/new?template=report.yml&amp;title=%5Breport%5D+mysql.connections&amp;limit=mysql.connections">Saw a different number?</a></p>
 </article><article id="column-alias-length"><h2><a href="#column-alias-length">Longest column alias</a></h2>
 <div class="plate silent"><div class="ok"><strong>256</strong><span>characters</span></div><div class="over"><b>At 257: no error</b><span>The name was cut to 256 characters.</span></div></div>
 <p>Characters in SELECT 1 AS alias.</p>
 <p class="note">The alias is cut without a warning.</p>
 <details><summary>Versions tested</summary><div class="scroll"><table><tr><th>Version</th><th class="n">Limit</th><th>Installed from</th></tr><tr><td>9.7.4</td><td class="n">256</td><td>conda-forge</td></tr><tr><td>8.0.46</td><td class="n">256</td><td>Ubuntu 24.04 package (8.0.46-0ubuntu0.24.04.6)</td></tr></table></div></details>
+<p class="differ"><a href="https://github.com/NavjotSingh-ca/real-limits/issues/new?template=report.yml&amp;title=%5Breport%5D+mysql.column-alias-length&amp;limit=mysql.column-alias-length">Saw a different number?</a></p>
 </article><article id="varchar-utf8mb4-declared"><h2><a href="#varchar-utf8mb4-declared">Largest VARCHAR(n) in utf8mb4</a></h2>
 <div class="plate loud"><div class="ok"><strong>16,383</strong><span>characters, 16 KB</span></div><div class="over"><b>At 16,384</b><span>Column length too big for column &#x27;x&#x27; (max = 16383); use BLOB or TEXT instead.</span></div></div>
 <p>The n, for a table with only this column.</p>
 <details><summary>Versions tested</summary><div class="scroll"><table><tr><th>Version</th><th class="n">Limit</th><th>Installed from</th></tr><tr><td>9.7.4</td><td class="n">16,383</td><td>conda-forge</td></tr><tr><td>8.0.46</td><td class="n">16,383</td><td>Ubuntu 24.04 package (8.0.46-0ubuntu0.24.04.6)</td></tr></table></div></details>
+<p class="differ"><a href="https://github.com/NavjotSingh-ca/real-limits/issues/new?template=report.yml&amp;title=%5Breport%5D+mysql.varchar-utf8mb4-declared&amp;limit=mysql.varchar-utf8mb4-declared">Saw a different number?</a></p>
 <ul class="claims"><li><a href="https://www.digibeatrix.com/db/en/mysql-en/data-types-en/mysql-varchar-type-guide/" rel="nofollow">Practical MySQL</a> says 16,383: matches.</li></ul>
 </article><article id="varchar-latin1-declared"><h2><a href="#varchar-latin1-declared">Largest VARCHAR(n) in latin1</a></h2>
 <div class="plate loud"><div class="ok"><strong>65,532</strong><span>characters, 64 KB</span></div><div class="over"><b>At 65,533</b><span>Row size too large. The maximum row size for the used table type, not counting BLOBs, is 65535. This includes storage overhead, check the manual. You have to change some columns to TEXT or BLOBs.</span></div></div>
 <p>The n, for a table with only this column that allows NULL.</p>
 <p class="note">65,535 bytes per row, minus 2 for the length and 1 for NULL.</p>
 <details><summary>Versions tested</summary><div class="scroll"><table><tr><th>Version</th><th class="n">Limit</th><th>Installed from</th></tr><tr><td>9.7.4</td><td class="n">65,532</td><td>conda-forge</td></tr><tr><td>8.0.46</td><td class="n">65,532</td><td>Ubuntu 24.04 package (8.0.46-0ubuntu0.24.04.6)</td></tr></table></div></details>
+<p class="differ"><a href="https://github.com/NavjotSingh-ca/real-limits/issues/new?template=report.yml&amp;title=%5Breport%5D+mysql.varchar-latin1-declared&amp;limit=mysql.varchar-latin1-declared">Saw a different number?</a></p>
 </article><article id="indexed-varchar-utf8mb4"><h2><a href="#indexed-varchar-utf8mb4">Largest indexed VARCHAR(n) in utf8mb4</a></h2>
 <div class="plate loud"><div class="ok"><strong>768</strong><span>characters</span></div><div class="over"><b>At 769</b><span>Specified key was too long; max key length is 3072 bytes.</span></div></div>
 <p>The n in a UNIQUE key.</p>
 <details><summary>Versions tested</summary><div class="scroll"><table><tr><th>Version</th><th class="n">Limit</th><th>Installed from</th></tr><tr><td>9.7.4</td><td class="n">768</td><td>conda-forge</td></tr><tr><td>8.0.46</td><td class="n">768</td><td>Ubuntu 24.04 package (8.0.46-0ubuntu0.24.04.6)</td></tr></table></div></details>
+<p class="differ"><a href="https://github.com/NavjotSingh-ca/real-limits/issues/new?template=report.yml&amp;title=%5Breport%5D+mysql.indexed-varchar-utf8mb4&amp;limit=mysql.indexed-varchar-utf8mb4">Saw a different number?</a></p>
 </article><article id="text-column-size"><h2><a href="#text-column-size">TEXT column size</a></h2>
 <div class="plate loud"><div class="ok"><strong>65,535</strong><span>bytes, 64 KB</span></div><div class="over"><b>At 65,536</b><span>Data too long for column &#x27;x&#x27; at row 1.</span></div></div>
 <p>Bytes in one TEXT value.</p>
 <details><summary>Versions tested</summary><div class="scroll"><table><tr><th>Version</th><th class="n">Limit</th><th>Installed from</th></tr><tr><td>9.7.4</td><td class="n">65,535</td><td>conda-forge</td></tr><tr><td>8.0.46</td><td class="n">65,535</td><td>Ubuntu 24.04 package (8.0.46-0ubuntu0.24.04.6)</td></tr></table></div></details>
+<p class="differ"><a href="https://github.com/NavjotSingh-ca/real-limits/issues/new?template=report.yml&amp;title=%5Breport%5D+mysql.text-column-size&amp;limit=mysql.text-column-size">Saw a different number?</a></p>
 </article><article id="indexes-per-table"><h2><a href="#indexes-per-table">Indexes per table</a></h2>
 <div class="plate loud"><div class="ok"><strong>64</strong><span>indexes</span></div><div class="over"><b>At 65</b><span>Too many keys specified; max 64 keys allowed.</span></div></div>
 <p>Secondary indexes on one table.</p>
 <details><summary>Versions tested</summary><div class="scroll"><table><tr><th>Version</th><th class="n">Limit</th><th>Installed from</th></tr><tr><td>9.7.4</td><td class="n">64</td><td>conda-forge</td></tr><tr><td>8.0.46</td><td class="n">64</td><td>Ubuntu 24.04 package (8.0.46-0ubuntu0.24.04.6)</td></tr></table></div></details>
+<p class="differ"><a href="https://github.com/NavjotSingh-ca/real-limits/issues/new?template=report.yml&amp;title=%5Breport%5D+mysql.indexes-per-table&amp;limit=mysql.indexes-per-table">Saw a different number?</a></p>
 </article><article id="tables-per-join"><h2><a href="#tables-per-join">Tables in a join</a></h2>
 <div class="plate loud"><div class="ok"><strong>61</strong><span>tables</span></div><div class="over"><b>At 62</b><span>Too many tables; MySQL can only use 61 tables in a join.</span></div></div>
 <p>Tables in one query.</p>
 <details><summary>Versions tested</summary><div class="scroll"><table><tr><th>Version</th><th class="n">Limit</th><th>Installed from</th></tr><tr><td>9.7.4</td><td class="n">61</td><td>conda-forge</td></tr><tr><td>8.0.46</td><td class="n">61</td><td>Ubuntu 24.04 package (8.0.46-0ubuntu0.24.04.6)</td></tr></table></div></details>
+<p class="differ"><a href="https://github.com/NavjotSingh-ca/real-limits/issues/new?template=report.yml&amp;title=%5Breport%5D+mysql.tables-per-join&amp;limit=mysql.tables-per-join">Saw a different number?</a></p>
 </article><article id="group-concat-length"><h2><a href="#group-concat-length">GROUP_CONCAT() result</a></h2>
 <div class="plate silent"><div class="ok"><strong>1,024</strong><span>bytes</span></div><div class="over"><b>At 1,025: no error</b><span>The result was cut (Row 1 was cut by GROUP_CONCAT())</span></div></div>
 <p>Bytes in the result.</p>
@@ -80,6 +92,7 @@ max_connections = 500</code></pre><p>We ran this, and 400 connections worked.</p
 <div class="fix"><h3>Fix</h3><pre><code>SET SESSION group_concat_max_len = 1000000;</code></pre><p>We ran this, and 500,000 bytes worked.</p></div>
 <p>Setting: <code>group_concat_max_len (1024)</code></p>
 <details><summary>Versions tested</summary><div class="scroll"><table><tr><th>Version</th><th class="n">Limit</th><th>Installed from</th></tr><tr><td>9.7.4</td><td class="n">1,024</td><td>conda-forge</td></tr><tr><td>8.0.46</td><td class="n">1,024</td><td>Ubuntu 24.04 package (8.0.46-0ubuntu0.24.04.6)</td></tr></table></div></details>
+<p class="differ"><a href="https://github.com/NavjotSingh-ca/real-limits/issues/new?template=report.yml&amp;title=%5Breport%5D+mysql.group-concat-length&amp;limit=mysql.group-concat-length">Saw a different number?</a></p>
 </article><article id="query-size"><h2><a href="#query-size">Largest SQL statement</a></h2>
 <div class="plate loud"><div class="ok"><strong>67,108,862</strong><span>bytes, 64 MB</span></div><div class="over"><b>At 67,108,863</b><span>Got a packet bigger than &#x27;max_allowed_packet&#x27; bytes.</span></div></div>
 <p>Bytes in one statement.</p>
@@ -87,30 +100,37 @@ max_connections = 500</code></pre><p>We ran this, and 400 connections worked.</p
 max_allowed_packet = 256M</code></pre><p>We ran this, and 104,857,600 bytes worked.</p></div>
 <p>Setting: <code>max_allowed_packet (64M)</code></p>
 <details><summary>Versions tested</summary><div class="scroll"><table><tr><th>Version</th><th class="n">Limit</th><th>Installed from</th></tr><tr><td>9.7.4</td><td class="n">67,108,862</td><td>conda-forge</td></tr><tr><td>8.0.46</td><td class="n">67,108,862</td><td>Ubuntu 24.04 package (8.0.46-0ubuntu0.24.04.6)</td></tr></table></div></details>
+<p class="differ"><a href="https://github.com/NavjotSingh-ca/real-limits/issues/new?template=report.yml&amp;title=%5Breport%5D+mysql.query-size&amp;limit=mysql.query-size">Saw a different number?</a></p>
 </article><article id="column-comment-length"><h2><a href="#column-comment-length">Column comment</a></h2>
 <div class="plate loud"><div class="ok"><strong>1,024</strong><span>characters</span></div><div class="over"><b>At 1,025</b><span>The maximum supported character limit for the field, &#x27;x&#x27;, has been exceeded (max = 1024)</span></div></div>
 <p>Characters.</p>
 <details><summary>Versions tested</summary><div class="scroll"><table><tr><th>Version</th><th class="n">Limit</th><th>Installed from</th></tr><tr><td>9.7.4</td><td class="n">1,024</td><td>conda-forge</td></tr><tr><td>8.0.46</td><td class="n">1,024</td><td>Ubuntu 24.04 package (8.0.46-0ubuntu0.24.04.6)</td></tr></table></div></details>
+<p class="differ"><a href="https://github.com/NavjotSingh-ca/real-limits/issues/new?template=report.yml&amp;title=%5Breport%5D+mysql.column-comment-length&amp;limit=mysql.column-comment-length">Saw a different number?</a></p>
 </article><article id="table-comment-length"><h2><a href="#table-comment-length">Table comment</a></h2>
 <div class="plate loud"><div class="ok"><strong>2,048</strong><span>characters</span></div><div class="over"><b>At 2,049</b><span>Comment for table &#x27;t&#x27; is too long (max = 2048)</span></div></div>
 <p>Characters.</p>
 <details><summary>Versions tested</summary><div class="scroll"><table><tr><th>Version</th><th class="n">Limit</th><th>Installed from</th></tr><tr><td>9.7.4</td><td class="n">2,048</td><td>conda-forge</td></tr><tr><td>8.0.46</td><td class="n">2,048</td><td>Ubuntu 24.04 package (8.0.46-0ubuntu0.24.04.6)</td></tr></table></div></details>
+<p class="differ"><a href="https://github.com/NavjotSingh-ca/real-limits/issues/new?template=report.yml&amp;title=%5Breport%5D+mysql.table-comment-length&amp;limit=mysql.table-comment-length">Saw a different number?</a></p>
 </article><article id="user-name-length"><h2><a href="#user-name-length">User name</a></h2>
 <div class="plate loud"><div class="ok"><strong>32</strong><span>characters</span></div><div class="over"><b>At 33</b><span>String &#x27;aaa…&#x27; is too long for user name (should be no longer than 32)</span></div></div>
 <p>Characters.</p>
 <details><summary>Versions tested</summary><div class="scroll"><table><tr><th>Version</th><th class="n">Limit</th><th>Installed from</th></tr><tr><td>9.7.4</td><td class="n">32</td><td>conda-forge</td></tr><tr><td>8.0.46</td><td class="n">32</td><td>Ubuntu 24.04 package (8.0.46-0ubuntu0.24.04.6)</td></tr></table></div></details>
+<p class="differ"><a href="https://github.com/NavjotSingh-ca/real-limits/issues/new?template=report.yml&amp;title=%5Breport%5D+mysql.user-name-length&amp;limit=mysql.user-name-length">Saw a different number?</a></p>
 </article><article id="enum-members"><h2><a href="#enum-members">ENUM values</a></h2>
 <div class="plate loud"><div class="ok"><strong>65,535</strong><span>values</span></div><div class="over"><b>At 65,536</b><span>Too many enumeration values for column x.</span></div></div>
 <p>Different values in one ENUM.</p>
 <details><summary>Versions tested</summary><div class="scroll"><table><tr><th>Version</th><th class="n">Limit</th><th>Installed from</th></tr><tr><td>9.7.4</td><td class="n">65,535</td><td>conda-forge</td></tr><tr><td>8.0.46</td><td class="n">65,535</td><td>Ubuntu 24.04 package (8.0.46-0ubuntu0.24.04.6)</td></tr></table></div></details>
+<p class="differ"><a href="https://github.com/NavjotSingh-ca/real-limits/issues/new?template=report.yml&amp;title=%5Breport%5D+mysql.enum-members&amp;limit=mysql.enum-members">Saw a different number?</a></p>
 </article><article id="prepared-placeholders"><h2><a href="#prepared-placeholders">Placeholders in a prepared statement</a></h2>
 <div class="plate loud"><div class="ok"><strong>65,535</strong><span>parameters</span></div><div class="over"><b>At 65,536</b><span>Prepared statement contains too many placeholders.</span></div></div>
 <p>? marks in one statement.</p>
 <details><summary>Versions tested</summary><div class="scroll"><table><tr><th>Version</th><th class="n">Limit</th><th>Installed from</th></tr><tr><td>9.7.4</td><td class="n">65,535</td><td>conda-forge</td></tr><tr><td>8.0.46</td><td class="n">65,535</td><td>Ubuntu 24.04 package (8.0.46-0ubuntu0.24.04.6)</td></tr></table></div></details>
+<p class="differ"><a href="https://github.com/NavjotSingh-ca/real-limits/issues/new?template=report.yml&amp;title=%5Breport%5D+mysql.prepared-placeholders&amp;limit=mysql.prepared-placeholders">Saw a different number?</a></p>
 </article><article id="decimal-digits"><h2><a href="#decimal-digits">DECIMAL digits</a></h2>
 <div class="plate loud"><div class="ok"><strong>65</strong><span>digits</span></div><div class="over"><b>At 66</b><span>Too-big precision 66 specified for &#x27;x&#x27;. Maximum is 65.</span></div></div>
 <p>Digits in DECIMAL(n,0).</p>
 <details><summary>Versions tested</summary><div class="scroll"><table><tr><th>Version</th><th class="n">Limit</th><th>Installed from</th></tr><tr><td>9.7.4</td><td class="n">65</td><td>conda-forge</td></tr><tr><td>8.0.46</td><td class="n">65</td><td>Ubuntu 24.04 package (8.0.46-0ubuntu0.24.04.6)</td></tr></table></div></details>
+<p class="differ"><a href="https://github.com/NavjotSingh-ca/real-limits/issues/new?template=report.yml&amp;title=%5Breport%5D+mysql.decimal-digits&amp;limit=mysql.decimal-digits">Saw a different number?</a></p>
 </article><p class="raw">Same data for programs: <a href="../api/mysql.json">JSON</a>, <a href="../mysql.md">Markdown</a></p></main>
 <footer>
 <p>Measured by running the software on Linux. Defaults change with versions, settings and hosting, so run the test yourself before you rely on a number.</p>

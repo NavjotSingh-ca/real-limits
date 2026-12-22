@@ -22,17 +22,20 @@
 <div class="plate open"><div class="ok"><strong>No limit found</strong><span>tested up to 500,000 characters (about 488.3 KB)</span></div></div>
 <p>Characters.</p>
 <details><summary>Versions tested</summary><div class="scroll"><table><tr><th>Version</th><th class="n">Limit</th><th>Installed from</th></tr><tr><td>3.55.0</td><td class="n">none up to 500,000</td><td>conda-forge</td></tr><tr><td>3.45.1</td><td class="n">none up to 500,000</td><td>Ubuntu 24.04 package (3.45.1-1ubuntu2.12)</td></tr></table></div></details>
+<p class="differ"><a href="https://github.com/NavjotSingh-ca/real-limits/issues/new?template=report.yml&amp;title=%5Breport%5D+sqlite.identifier-length&amp;limit=sqlite.identifier-length">Saw a different number?</a></p>
 </article><article id="columns-per-table"><h2><a href="#columns-per-table">Columns in a table</a></h2>
 <div class="plate loud"><div class="ok"><strong>2,000</strong><span>columns</span></div><div class="over"><b>At 2,001</b><span>Parse error near line 1: too many columns on t.</span></div></div>
 <p>INT columns in one CREATE TABLE.</p>
 <p>Setting: <code>SQLITE_MAX_COLUMN, set when compiled</code></p>
 <details><summary>Versions tested</summary><div class="scroll"><table><tr><th>Version</th><th class="n">Limit</th><th>Installed from</th></tr><tr><td>3.55.0</td><td class="n">2,000</td><td>conda-forge</td></tr><tr><td>3.45.1</td><td class="n">2,000</td><td>Ubuntu 24.04 package (3.45.1-1ubuntu2.12)</td></tr></table></div></details>
+<p class="differ"><a href="https://github.com/NavjotSingh-ca/real-limits/issues/new?template=report.yml&amp;title=%5Breport%5D+sqlite.columns-per-table&amp;limit=sqlite.columns-per-table">Saw a different number?</a></p>
 </article><article id="query-parameters"><h2><a href="#query-parameters">Parameters in a query</a></h2>
 <div class="plate loud"><div class="ok"><strong>250,000</strong><span>parameters</span></div><div class="over"><b>At 250,001</b><span>Parse error near line 1: variable number must be between ?1 and ?250000.</span></div></div>
 <p>Bound parameters (?) in one statement.</p>
 <p class="note">This is Ubuntu&#x27;s and conda-forge&#x27;s build. SQLite&#x27;s own default is 32,766 since version 3.32 and was 999 before. Phones and bundled copies often use those.</p>
 <p>Setting: <code>SQLITE_MAX_VARIABLE_NUMBER, set when SQLite is compiled</code></p>
 <details><summary>Versions tested</summary><div class="scroll"><table><tr><th>Version</th><th class="n">Limit</th><th>Installed from</th></tr><tr><td>3.55.0</td><td class="n">250,000</td><td>conda-forge</td></tr><tr><td>3.45.1</td><td class="n">250,000</td><td>Ubuntu 24.04 package (3.45.1-1ubuntu2.12)</td></tr></table></div></details>
+<p class="differ"><a href="https://github.com/NavjotSingh-ca/real-limits/issues/new?template=report.yml&amp;title=%5Breport%5D+sqlite.query-parameters&amp;limit=sqlite.query-parameters">Saw a different number?</a></p>
 <ul class="claims"><li><a href="https://www.slingacademy.com/article/sqlite-error-too-many-sql-variables/" rel="nofollow">Sling Academy</a> says 999: out of date.</li><li><a href="https://www.dbpro.app/learn/sqlite/errors/too-many-variables" rel="nofollow">DB Pro</a> says 32,766 since 3.32: right for SQLite&#x27;s own default, lower than this build.</li></ul>
 </article><article id="function-arguments"><h2><a href="#function-arguments">Function arguments</a></h2>
 <div class="plate loud"><div class="ok"><strong>1,000</strong><span>arguments</span></div><div class="over"><b>At 1,001</b><span>Parse error near line 1: too many arguments on function max.</span></div></div>
@@ -40,49 +43,59 @@
 <p class="note">Changed: 127 in version 3.45.1.</p>
 <p>Setting: <code>SQLITE_MAX_FUNCTION_ARG, set when compiled</code></p>
 <details open><summary>Changed between versions</summary><div class="scroll"><table><tr><th>Version</th><th class="n">Limit</th><th>Installed from</th></tr><tr><td>3.55.0</td><td class="n">1,000</td><td>conda-forge</td></tr><tr><td>3.45.1</td><td class="n">127</td><td>Ubuntu 24.04 package (3.45.1-1ubuntu2.12)</td></tr></table></div></details>
+<p class="differ"><a href="https://github.com/NavjotSingh-ca/real-limits/issues/new?template=report.yml&amp;title=%5Breport%5D+sqlite.function-arguments&amp;limit=sqlite.function-arguments">Saw a different number?</a></p>
 </article><article id="json-nesting"><h2><a href="#json-nesting">JSON nesting</a></h2>
 <div class="plate loud"><div class="ok"><strong>1,000</strong><span>levels</span></div><div class="over"><b>At 1,001</b><span>json_valid() says the document is not valid.</span></div></div>
 <p>Arrays inside each other, with one number in the innermost.</p>
 <details><summary>Versions tested</summary><div class="scroll"><table><tr><th>Version</th><th class="n">Limit</th><th>Installed from</th></tr><tr><td>3.55.0</td><td class="n">1,000</td><td>conda-forge</td></tr><tr><td>3.45.1</td><td class="n">1,000</td><td>Ubuntu 24.04 package (3.45.1-1ubuntu2.12)</td></tr></table></div></details>
+<p class="differ"><a href="https://github.com/NavjotSingh-ca/real-limits/issues/new?template=report.yml&amp;title=%5Breport%5D+sqlite.json-nesting&amp;limit=sqlite.json-nesting">Saw a different number?</a></p>
 </article><article id="tables-per-join"><h2><a href="#tables-per-join">Tables in a join</a></h2>
 <div class="plate loud"><div class="ok"><strong>64</strong><span>tables</span></div><div class="over"><b>At 65</b><span>Parse error near line 1: at most 64 tables in a join.</span></div></div>
 <p>Tables in one query.</p>
 <details><summary>Versions tested</summary><div class="scroll"><table><tr><th>Version</th><th class="n">Limit</th><th>Installed from</th></tr><tr><td>3.55.0</td><td class="n">64</td><td>conda-forge</td></tr><tr><td>3.45.1</td><td class="n">64</td><td>Ubuntu 24.04 package (3.45.1-1ubuntu2.12)</td></tr></table></div></details>
+<p class="differ"><a href="https://github.com/NavjotSingh-ca/real-limits/issues/new?template=report.yml&amp;title=%5Breport%5D+sqlite.tables-per-join&amp;limit=sqlite.tables-per-join">Saw a different number?</a></p>
 </article><article id="query-size"><h2><a href="#query-size">Largest SQL statement</a></h2>
 <div class="plate open"><div class="ok"><strong>No limit found</strong><span>tested up to 67,108,864 bytes (64 MB)</span></div></div>
 <p>Bytes in one statement.</p>
 <details><summary>Versions tested</summary><div class="scroll"><table><tr><th>Version</th><th class="n">Limit</th><th>Installed from</th></tr><tr><td>3.55.0</td><td class="n">none up to 67,108,864</td><td>conda-forge</td></tr><tr><td>3.45.1</td><td class="n">none up to 67,108,864</td><td>Ubuntu 24.04 package (3.45.1-1ubuntu2.12)</td></tr></table></div></details>
+<p class="differ"><a href="https://github.com/NavjotSingh-ca/real-limits/issues/new?template=report.yml&amp;title=%5Breport%5D+sqlite.query-size&amp;limit=sqlite.query-size">Saw a different number?</a></p>
 </article><article id="expression-depth"><h2><a href="#expression-depth">Expression depth</a></h2>
 <div class="plate loud"><div class="ok"><strong>10,000</strong><span>terms</span></div><div class="over"><b>At 10,001</b><span>Parse error near line 1: Expression tree is too large (maximum depth 10000)</span></div></div>
 <p>Terms in 1+1+1+….</p>
 <p class="note">Changed: 1,000 in version 3.45.1.</p>
 <p>Setting: <code>SQLITE_MAX_EXPR_DEPTH, set when compiled</code></p>
 <details open><summary>Changed between versions</summary><div class="scroll"><table><tr><th>Version</th><th class="n">Limit</th><th>Installed from</th></tr><tr><td>3.55.0</td><td class="n">10,000</td><td>conda-forge</td></tr><tr><td>3.45.1</td><td class="n">1,000</td><td>Ubuntu 24.04 package (3.45.1-1ubuntu2.12)</td></tr></table></div></details>
+<p class="differ"><a href="https://github.com/NavjotSingh-ca/real-limits/issues/new?template=report.yml&amp;title=%5Breport%5D+sqlite.expression-depth&amp;limit=sqlite.expression-depth">Saw a different number?</a></p>
 </article><article id="union-all-terms"><h2><a href="#union-all-terms">SELECTs in a UNION ALL</a></h2>
 <div class="plate loud"><div class="ok"><strong>500</strong><span>queries</span></div><div class="over"><b>At 501</b><span>Parse error near line 1: too many terms in compound SELECT.</span></div></div>
 <p>SELECTs joined together.</p>
 <p>Setting: <code>SQLITE_MAX_COMPOUND_SELECT, set when compiled</code></p>
 <details><summary>Versions tested</summary><div class="scroll"><table><tr><th>Version</th><th class="n">Limit</th><th>Installed from</th></tr><tr><td>3.55.0</td><td class="n">500</td><td>conda-forge</td></tr><tr><td>3.45.1</td><td class="n">500</td><td>Ubuntu 24.04 package (3.45.1-1ubuntu2.12)</td></tr></table></div></details>
+<p class="differ"><a href="https://github.com/NavjotSingh-ca/real-limits/issues/new?template=report.yml&amp;title=%5Breport%5D+sqlite.union-all-terms&amp;limit=sqlite.union-all-terms">Saw a different number?</a></p>
 </article><article id="like-pattern-length"><h2><a href="#like-pattern-length">LIKE pattern</a></h2>
 <div class="plate loud"><div class="ok"><strong>50,000</strong><span>bytes, about 48.8 KB</span></div><div class="over"><b>At 50,001</b><span>Error near line 1: LIKE or GLOB pattern too complex.</span></div></div>
 <p>Bytes in the pattern.</p>
 <p>Setting: <code>SQLITE_MAX_LIKE_PATTERN_LENGTH, set when compiled</code></p>
 <details><summary>Versions tested</summary><div class="scroll"><table><tr><th>Version</th><th class="n">Limit</th><th>Installed from</th></tr><tr><td>3.55.0</td><td class="n">50,000</td><td>conda-forge</td></tr><tr><td>3.45.1</td><td class="n">50,000</td><td>Ubuntu 24.04 package (3.45.1-1ubuntu2.12)</td></tr></table></div></details>
+<p class="differ"><a href="https://github.com/NavjotSingh-ca/real-limits/issues/new?template=report.yml&amp;title=%5Breport%5D+sqlite.like-pattern-length&amp;limit=sqlite.like-pattern-length">Saw a different number?</a></p>
 </article><article id="attached-databases"><h2><a href="#attached-databases">Attached databases</a></h2>
 <div class="plate loud"><div class="ok"><strong>10</strong><span>databases</span></div><div class="over"><b>At 11</b><span>Error near line 1: too many attached databases - max 10.</span></div></div>
 <p>Databases attached at once.</p>
 <p>Setting: <code>SQLITE_MAX_ATTACHED, set when compiled</code></p>
 <details><summary>Versions tested</summary><div class="scroll"><table><tr><th>Version</th><th class="n">Limit</th><th>Installed from</th></tr><tr><td>3.55.0</td><td class="n">10</td><td>conda-forge</td></tr><tr><td>3.45.1</td><td class="n">10</td><td>Ubuntu 24.04 package (3.45.1-1ubuntu2.12)</td></tr></table></div></details>
+<p class="differ"><a href="https://github.com/NavjotSingh-ca/real-limits/issues/new?template=report.yml&amp;title=%5Breport%5D+sqlite.attached-databases&amp;limit=sqlite.attached-databases">Saw a different number?</a></p>
 </article><article id="value-size"><h2><a href="#value-size">Largest value</a></h2>
 <div class="plate loud"><div class="ok"><strong>1,000,000,000</strong><span>bytes, about 953.7 MB</span></div><div class="over"><b>At 1,000,000,001</b><span>Error near line 1: string or blob too big.</span></div></div>
 <p>Bytes in one value.</p>
 <p>Setting: <code>SQLITE_MAX_LENGTH, set when compiled</code></p>
 <details><summary>Versions tested</summary><div class="scroll"><table><tr><th>Version</th><th class="n">Limit</th><th>Installed from</th></tr><tr><td>3.55.0</td><td class="n">1,000,000,000</td><td>conda-forge</td></tr><tr><td>3.45.1</td><td class="n">1,000,000,000</td><td>Ubuntu 24.04 package (3.45.1-1ubuntu2.12)</td></tr></table></div></details>
+<p class="differ"><a href="https://github.com/NavjotSingh-ca/real-limits/issues/new?template=report.yml&amp;title=%5Breport%5D+sqlite.value-size&amp;limit=sqlite.value-size">Saw a different number?</a></p>
 </article><article id="trigger-recursion"><h2><a href="#trigger-recursion">Trigger recursion</a></h2>
 <div class="plate loud"><div class="ok"><strong>1,000</strong><span>levels</span></div><div class="over"><b>At 1,001</b><span>Error near line 1: triggers nested too deep.</span></div></div>
 <p>Triggers inside each other.</p>
 <p>Setting: <code>SQLITE_MAX_TRIGGER_DEPTH, set when compiled</code></p>
 <details><summary>Versions tested</summary><div class="scroll"><table><tr><th>Version</th><th class="n">Limit</th><th>Installed from</th></tr><tr><td>3.55.0</td><td class="n">1,000</td><td>conda-forge</td></tr><tr><td>3.45.1</td><td class="n">1,000</td><td>Ubuntu 24.04 package (3.45.1-1ubuntu2.12)</td></tr></table></div></details>
+<p class="differ"><a href="https://github.com/NavjotSingh-ca/real-limits/issues/new?template=report.yml&amp;title=%5Breport%5D+sqlite.trigger-recursion&amp;limit=sqlite.trigger-recursion">Saw a different number?</a></p>
 </article><p class="raw">Same data for programs: <a href="../api/sqlite.json">JSON</a>, <a href="../sqlite.md">Markdown</a></p></main>
 <footer>
 <p>Measured by running the software on Linux. Defaults change with versions, settings and hosting, so run the test yourself before you rely on a number.</p>

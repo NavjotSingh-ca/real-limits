@@ -23,30 +23,36 @@
 <p>Bytes in one value sent with SET.</p>
 <p>Setting: <code>proto-max-bulk-len (512mb)</code></p>
 <details><summary>Versions tested</summary><div class="scroll"><table><tr><th>Version</th><th class="n">Limit</th><th>Installed from</th></tr><tr><td>8.12.2</td><td class="n">536,870,912</td><td>conda-forge</td></tr><tr><td>7.0.15</td><td class="n">536,870,912</td><td>Ubuntu 24.04 package (5:7.0.15-1ubuntu0.24.04.6)</td></tr></table></div></details>
+<p class="differ"><a href="https://github.com/NavjotSingh-ca/real-limits/issues/new?template=report.yml&amp;title=%5Breport%5D+redis.value-size&amp;limit=redis.value-size">Saw a different number?</a></p>
 </article><article id="append-total-size"><h2><a href="#append-total-size">Largest string built with SETRANGE or APPEND</a></h2>
 <div class="plate loud"><div class="ok"><strong>536,870,912</strong><span>bytes, 512 MB</span></div><div class="over"><b>At 536,870,913</b><span>ERR string exceeds maximum allowed size (proto-max-bulk-len)</span></div></div>
 <p>Bytes in the final value.</p>
 <p>Setting: <code>proto-max-bulk-len (512mb)</code></p>
 <details><summary>Versions tested</summary><div class="scroll"><table><tr><th>Version</th><th class="n">Limit</th><th>Installed from</th></tr><tr><td>8.12.2</td><td class="n">536,870,912</td><td>conda-forge</td></tr><tr><td>7.0.15</td><td class="n">536,870,912</td><td>Ubuntu 24.04 package (5:7.0.15-1ubuntu0.24.04.6)</td></tr></table></div></details>
+<p class="differ"><a href="https://github.com/NavjotSingh-ca/real-limits/issues/new?template=report.yml&amp;title=%5Breport%5D+redis.append-total-size&amp;limit=redis.append-total-size">Saw a different number?</a></p>
 </article><article id="key-size"><h2><a href="#key-size">Largest key</a></h2>
 <div class="plate loud"><div class="ok"><strong>536,870,912</strong><span>bytes, 512 MB</span></div><div class="over"><b>At 536,870,913</b><span>ERR Protocol error: invalid bulk length.</span></div></div>
 <p>Bytes in one key.</p>
 <p>Setting: <code>proto-max-bulk-len (512mb)</code></p>
 <details><summary>Versions tested</summary><div class="scroll"><table><tr><th>Version</th><th class="n">Limit</th><th>Installed from</th></tr><tr><td>8.12.2</td><td class="n">536,870,912</td><td>conda-forge</td></tr><tr><td>7.0.15</td><td class="n">536,870,912</td><td>Ubuntu 24.04 package (5:7.0.15-1ubuntu0.24.04.6)</td></tr></table></div></details>
+<p class="differ"><a href="https://github.com/NavjotSingh-ca/real-limits/issues/new?template=report.yml&amp;title=%5Breport%5D+redis.key-size&amp;limit=redis.key-size">Saw a different number?</a></p>
 </article><article id="inline-command-size"><h2><a href="#inline-command-size">Inline command</a></h2>
 <div class="plate loud"><div class="ok"><strong>81,910</strong><span>bytes, about 80 KB</span></div><div class="over"><b>At 81,911</b><span>ERR Protocol error: too big inline request.</span></div></div>
 <p>Bytes in one plain text line (telnet style, not a normal client).</p>
 <p class="note">The check runs after each 16 KB is read, so more than the 64 KB in the source code gets through.</p>
 <details><summary>Versions tested</summary><div class="scroll"><table><tr><th>Version</th><th class="n">Limit</th><th>Installed from</th></tr><tr><td>8.12.2</td><td class="n">81,910</td><td>conda-forge</td></tr><tr><td>7.0.15</td><td class="n">81,910</td><td>Ubuntu 24.04 package (5:7.0.15-1ubuntu0.24.04.6)</td></tr></table></div></details>
+<p class="differ"><a href="https://github.com/NavjotSingh-ca/real-limits/issues/new?template=report.yml&amp;title=%5Breport%5D+redis.inline-command-size&amp;limit=redis.inline-command-size">Saw a different number?</a></p>
 </article><article id="arguments-per-command"><h2><a href="#arguments-per-command">Arguments per command</a></h2>
 <div class="plate open"><div class="ok"><strong>No limit found</strong><span>tested up to 4,194,304 arguments</span></div></div>
 <p>Arguments in one command.</p>
 <details><summary>Versions tested</summary><div class="scroll"><table><tr><th>Version</th><th class="n">Limit</th><th>Installed from</th></tr><tr><td>8.12.2</td><td class="n">none up to 4,194,304</td><td>conda-forge</td></tr><tr><td>7.0.15</td><td class="n">none up to 4,194,304</td><td>Ubuntu 24.04 package (5:7.0.15-1ubuntu0.24.04.6)</td></tr></table></div></details>
+<p class="differ"><a href="https://github.com/NavjotSingh-ca/real-limits/issues/new?template=report.yml&amp;title=%5Breport%5D+redis.arguments-per-command&amp;limit=redis.arguments-per-command">Saw a different number?</a></p>
 </article><article id="databases"><h2><a href="#databases">Databases</a></h2>
 <div class="plate loud"><div class="ok"><strong>16</strong><span>databases</span></div><div class="over"><b>At 17</b><span>ERR DB index is out of range.</span></div></div>
 <p>Numbered databases for SELECT.</p>
 <p>Setting: <code>databases (16)</code></p>
 <details><summary>Versions tested</summary><div class="scroll"><table><tr><th>Version</th><th class="n">Limit</th><th>Installed from</th></tr><tr><td>8.12.2</td><td class="n">16</td><td>conda-forge</td></tr><tr><td>7.0.15</td><td class="n">16</td><td>Ubuntu 24.04 package (5:7.0.15-1ubuntu0.24.04.6)</td></tr></table></div></details>
+<p class="differ"><a href="https://github.com/NavjotSingh-ca/real-limits/issues/new?template=report.yml&amp;title=%5Breport%5D+redis.databases&amp;limit=redis.databases">Saw a different number?</a></p>
 </article><p class="raw">Same data for programs: <a href="../api/redis.json">JSON</a>, <a href="../redis.md">Markdown</a></p></main>
 <footer>
 <p>Measured by running the software on Linux. Defaults change with versions, settings and hosting, so run the test yourself before you rely on a number.</p>

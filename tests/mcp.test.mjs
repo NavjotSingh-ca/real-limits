@@ -5,14 +5,14 @@ import { spawnSync } from "node:child_process";
 
 const cli = new URL("../bin/real-limits.mjs", import.meta.url).pathname;
 const run = (...args) => spawnSync("node", [cli, ...args], { encoding: "utf8", maxBuffer: 1e8 });
-const talk = (...messages) => spawnSync("node", [cli, "mcp"], { input: messages.map((m) => (typeof m === "string" ? m : JSON.stringify({ jsonrpc: "2.0", ...m })) + "\n").join(""), encoding: "utf8", maxBuffer: 1e8 }).stdout.trim().split("\n").filter(Boolean).map(JSON.parse);
+const talk = (...messages) => spawnSync("node", [cli, "mcp"], { input: messages.map((m) => (typeof m === "string" ? m : JSON.stringify({ jsonrpc: "2.0", ...m })) + "\n").join(""), encoding: "utf8", maxBuffer: 1e8 }).stdout.trim().split("\n").filter(Boolean).map(JSON.parse).sort((a, b) => (a.id ?? 99) - (b.id ?? 99)); // answers can come in any order
 const now = { _meta: { "io.modelcontextprotocol/protocolVersion": "2026-07-28", "io.modelcontextprotocol/clientCapabilities": {} } };
 const call = (id, name, args, meta = {}) => ({ id, method: "tools/call", params: { name, arguments: args, ...meta } });
 
 test("older clients: initialize, then use tools", () => {
   const [hello, tools, result] = talk({ id: 1, method: "initialize", params: { protocolVersion: "2025-06-18", capabilities: {}, clientInfo: { name: "t", version: "1" } } }, { method: "notifications/initialized" }, { id: 2, method: "tools/list" }, call(3, "search_limits", { query: "nginx cookie too large" }));
   assert.equal(hello.result.protocolVersion, "2025-06-18");
-  assert.equal(tools.result.tools.length, 5);
+  assert.equal(tools.result.tools.length, 7);
   assert.equal(tools.result.resultType, undefined);
   assert.match(result.result.content[0].text, /nginx\.header-size.*8,182/);
 });

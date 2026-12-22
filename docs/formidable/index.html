@@ -23,16 +23,19 @@
 <p>Bytes in one uploaded file.</p>
 <div class="fix"><h3>Fix</h3><pre><code>formidable({ maxFileSize: 500 * 1024 * 1024, maxTotalFileSize: 500 * 1024 * 1024 })</code></pre><p>We ran this, and 262,144,000 bytes worked.</p></div>
 <p>Setting: <code>maxFileSize and maxTotalFileSize (200 MB)</code></p>
+<p class="differ"><a href="https://github.com/NavjotSingh-ca/real-limits/issues/new?template=report.yml&amp;title=%5Breport%5D+formidable.file-size&amp;limit=formidable.file-size">Saw a different number?</a></p>
 </article><article id="field-total-size"><h2><a href="#field-total-size">All text fields together</a></h2>
 <div class="plate loud"><div class="ok"><strong>20,971,520</strong><span>bytes, 20 MB</span></div><div class="over"><b>At 20,971,521</b><span>HTTP 413 {&quot;error&quot;:&quot;options.maxFieldsSize (20971520 bytes) exceeded, received 20971521 bytes of field data&quot;}.</span></div></div>
 <p>Bytes in all non-file fields.</p>
 <div class="fix"><h3>Fix</h3><pre><code>formidable({ maxFieldsSize: 50 * 1024 * 1024 })</code></pre><p>We ran this, and 31,457,280 bytes worked.</p></div>
 <p>Setting: <code>maxFieldsSize (20 MB)</code></p>
+<p class="differ"><a href="https://github.com/NavjotSingh-ca/real-limits/issues/new?template=report.yml&amp;title=%5Breport%5D+formidable.field-total-size&amp;limit=formidable.field-total-size">Saw a different number?</a></p>
 </article><article id="fields"><h2><a href="#fields">Form fields</a></h2>
 <div class="plate loud"><div class="ok"><strong>1,000</strong><span>fields</span></div><div class="over"><b>At 1,001</b><span>HTTP 413 {&quot;error&quot;:&quot;options.maxFields (1000) exceeded&quot;}.</span></div></div>
 <p>Fields in one form.</p>
 <div class="fix"><h3>Fix</h3><pre><code>formidable({ maxFields: 10000 })</code></pre><p>We ran this, and 5,000 fields worked.</p></div>
 <p>Setting: <code>maxFields (1000)</code></p>
+<p class="differ"><a href="https://github.com/NavjotSingh-ca/real-limits/issues/new?template=report.yml&amp;title=%5Breport%5D+formidable.fields&amp;limit=formidable.fields">Saw a different number?</a></p>
 </article><p class="raw">Same data for programs: <a href="../api/formidable.json">JSON</a>, <a href="../formidable.md">Markdown</a></p></main>
 <footer>
 <p>Measured by running the software on Linux. Defaults change with versions, settings and hosting, so run the test yourself before you rely on a number.</p>

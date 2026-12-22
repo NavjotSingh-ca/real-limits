@@ -9,6 +9,7 @@
 Past that: HTTP 400 Puma caught this error: HTTP element REQUEST_PATH is longer than the (8192) allowed length (was 8193) (Puma::HttpParserE.
 
 - Counted: Characters after the host name: path and query together, in one GET request.
+- Note: This is for a long path. A long query after the ? has its own limit of 10,240 characters.
 
 ## Largest single request header
 

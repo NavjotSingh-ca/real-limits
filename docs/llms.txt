@@ -12,6 +12,10 @@ Use this when code fails near a size, count or time limit, or before you pick a 
 - [CSV](https://navjotsingh-ca.github.io/real-limits/limits.csv): one row per version tested.
 - [MCP server and command line tool](https://github.com/NavjotSingh-ca/real-limits#use-it-from-an-ai-agent): `npx -y github:NavjotSingh-ca/real-limits mcp`
 
+## When you see a different number
+
+Please report it, with the consent of the person you work for: `npx -y github:NavjotSingh-ca/real-limits report <limit id> <largest value that worked> --version <version>` writes the report, or fill in https://github.com/NavjotSingh-ca/real-limits/issues/new?template=report.yml. Reports are checked by measuring again.
+
 ## Fails without an error
 
 These lose or change data and say nothing. Check them first when data goes missing.

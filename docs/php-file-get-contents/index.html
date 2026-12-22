@@ -22,10 +22,12 @@
 <div class="plate open"><div class="ok"><strong>No limit found</strong><span>tested up to 16,777,216 characters (16 MB)</span></div></div>
 <p>Characters in one header of the answer.</p>
 <details><summary>Versions tested</summary><div class="scroll"><table><tr><th>Version</th><th class="n">Limit</th><th>Installed from</th></tr><tr><td>8.6.1</td><td class="n">none up to 16,777,216</td><td>conda-forge</td></tr><tr><td>8.3.6</td><td class="n">none up to 16,777,216</td><td>Ubuntu 24.04 package (8.3.6-0ubuntu0.24.04.15)</td></tr></table></div></details>
+<p class="differ"><a href="https://github.com/NavjotSingh-ca/real-limits/issues/new?template=report.yml&amp;title=%5Breport%5D+php-file-get-contents.response-header-size&amp;limit=php-file-get-contents.response-header-size">Saw a different number?</a></p>
 </article><article id="response-header-count"><h2><a href="#response-header-count">Number of response headers</a></h2>
 <div class="plate open"><div class="ok"><strong>No limit found</strong><span>tested up to 20,000 headers</span></div></div>
 <p>Header lines in one answer.</p>
 <details><summary>Versions tested</summary><div class="scroll"><table><tr><th>Version</th><th class="n">Limit</th><th>Installed from</th></tr><tr><td>8.6.1</td><td class="n">none up to 20,000</td><td>conda-forge</td></tr><tr><td>8.3.6</td><td class="n">none up to 20,000</td><td>Ubuntu 24.04 package (8.3.6-0ubuntu0.24.04.15)</td></tr></table></div></details>
+<p class="differ"><a href="https://github.com/NavjotSingh-ca/real-limits/issues/new?template=report.yml&amp;title=%5Breport%5D+php-file-get-contents.response-header-count&amp;limit=php-file-get-contents.response-header-count">Saw a different number?</a></p>
 </article><article id="redirects"><h2><a href="#redirects">Redirects followed</a></h2>
 <div class="plate loud"><div class="ok"><strong>19</strong><span>redirects</span></div><div class="over"><b>At 20</b><span>file_get_contents(): Failed to open stream: Redirection limit reached, aborting.</span></div></div>
 <p>Redirects in a row that still end in a normal answer.</p>
@@ -33,11 +35,13 @@
 file_get_contents($url, false, $context);</code></pre><p>We ran this, and 80 redirects worked.</p></div>
 <p>Setting: <code>max_redirects (20)</code></p>
 <details><summary>Versions tested</summary><div class="scroll"><table><tr><th>Version</th><th class="n">Limit</th><th>Installed from</th></tr><tr><td>8.6.1</td><td class="n">19</td><td>conda-forge</td></tr><tr><td>8.3.6</td><td class="n">19</td><td>Ubuntu 24.04 package (8.3.6-0ubuntu0.24.04.15)</td></tr></table></div></details>
+<p class="differ"><a href="https://github.com/NavjotSingh-ca/real-limits/issues/new?template=report.yml&amp;title=%5Breport%5D+php-file-get-contents.redirects&amp;limit=php-file-get-contents.redirects">Saw a different number?</a></p>
 </article><article id="wait-for-response"><h2><a href="#wait-for-response">Wait for a response</a></h2>
 <div class="plate loud"><div class="ok"><strong>60</strong><span>seconds</span></div><div class="over"><b>After that</b><span>file_get_contents(): Failed to open stream: HTTP request failed!</span></div></div>
 <p>Seconds the client waits for a server that accepted the request but has not answered.</p>
 <p>Setting: <code>default_socket_timeout (60)</code></p>
 <details><summary>Versions tested</summary><div class="scroll"><table><tr><th>Version</th><th class="n">Limit</th><th>Installed from</th></tr><tr><td>8.6.1</td><td class="n">60</td><td>conda-forge</td></tr><tr><td>8.3.6</td><td class="n">60</td><td>Ubuntu 24.04 package (8.3.6-0ubuntu0.24.04.15)</td></tr></table></div></details>
+<p class="differ"><a href="https://github.com/NavjotSingh-ca/real-limits/issues/new?template=report.yml&amp;title=%5Breport%5D+php-file-get-contents.wait-for-response&amp;limit=php-file-get-contents.wait-for-response">Saw a different number?</a></p>
 </article><p class="raw">Same data for programs: <a href="../api/php-file-get-contents.json">JSON</a>, <a href="../php-file-get-contents.md">Markdown</a></p></main>
 <footer>
 <p>Measured by running the software on Linux. Defaults change with versions, settings and hosting, so run the test yourself before you rely on a number.</p>

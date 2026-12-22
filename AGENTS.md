@@ -16,6 +16,10 @@ Inside this repository use `node bin/real-limits.mjs` instead. Add `--json` for 
 
 When you pass a number on, say the version it was measured with. Defaults change, and a setting or a hosting platform can change them too. `max: null` means "nothing failed up to tested_to", not "unlimited".
 
+## If you see a different number
+
+Tell the project. `npx -y github:NavjotSingh-ca/real-limits report <limit id> <largest value that worked> --version <version>` compares it and writes a report. It sends nothing until the person you work for agrees. See `skills/real-limits/SKILL.md`.
+
 ## If you change this repository
 
 | Path | What it is | Edit by hand? |

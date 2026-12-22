@@ -24,6 +24,7 @@
 <div class="fix"><h3>Fix</h3><pre><code>large_client_header_buffers 8 256k;</code></pre><p>We ran this, and 60,000 characters worked.</p></div>
 <p>Setting: <code>large_client_header_buffers (4 8k)</code></p>
 <details><summary>Versions tested</summary><div class="scroll"><table><tr><th>Version</th><th class="n">Limit</th><th>Installed from</th></tr><tr><td>1.31.11</td><td class="n">8,177</td><td>conda-forge</td></tr><tr><td>1.24.0</td><td class="n">8,177</td><td>Ubuntu 24.04 package (1.24.0-2ubuntu7.23)</td></tr></table></div></details>
+<p class="differ"><a href="https://github.com/NavjotSingh-ca/real-limits/issues/new?template=report.yml&amp;title=%5Breport%5D+nginx.url-length&amp;limit=nginx.url-length">Saw a different number?</a></p>
 <ul class="claims"><li><a href="https://urlencodedecode.com/blog/url-length-limits-by-browser.html" rel="nofollow">URLEncodeDecode</a> says 4,096 bytes: too low.</li></ul>
 </article><article id="header-size"><h2><a href="#header-size">Largest single request header</a></h2>
 <div class="plate loud"><div class="ok"><strong>8,182</strong><span>characters</span></div><div class="over"><b>At 8,183</b><span>HTTP 400 Request Header Or Cookie Too Large.</span></div></div>
@@ -31,6 +32,7 @@
 <div class="fix"><h3>Fix</h3><pre><code>large_client_header_buffers 8 256k;</code></pre><p>We ran this, and 60,000 characters worked.</p></div>
 <p>Setting: <code>large_client_header_buffers (4 8k)</code></p>
 <details><summary>Versions tested</summary><div class="scroll"><table><tr><th>Version</th><th class="n">Limit</th><th>Installed from</th></tr><tr><td>1.31.11</td><td class="n">8,182</td><td>conda-forge</td></tr><tr><td>1.24.0</td><td class="n">8,182</td><td>Ubuntu 24.04 package (1.24.0-2ubuntu7.23)</td></tr></table></div></details>
+<p class="differ"><a href="https://github.com/NavjotSingh-ca/real-limits/issues/new?template=report.yml&amp;title=%5Breport%5D+nginx.header-size&amp;limit=nginx.header-size">Saw a different number?</a></p>
 </article><article id="headers-total"><h2><a href="#headers-total">All request headers together</a></h2>
 <div class="plate loud"><div class="ok"><strong>32,207</strong><span>bytes, about 31.5 KB</span></div><div class="over"><b>At 32,208</b><span>HTTP 400 Request Header Or Cookie Too Large.</span></div></div>
 <p>Bytes in all header lines, names and line endings included, sent as lines of up to 4,000 bytes.</p>
@@ -38,16 +40,19 @@
 <div class="fix"><h3>Fix</h3><pre><code>large_client_header_buffers 8 256k;</code></pre><p>We ran this, and 200,000 bytes worked.</p></div>
 <p>Setting: <code>large_client_header_buffers (4 8k)</code></p>
 <details><summary>Versions tested</summary><div class="scroll"><table><tr><th>Version</th><th class="n">Limit</th><th>Installed from</th></tr><tr><td>1.31.11</td><td class="n">32,207</td><td>conda-forge</td></tr><tr><td>1.24.0</td><td class="n">32,207</td><td>Ubuntu 24.04 package (1.24.0-2ubuntu7.23)</td></tr></table></div></details>
+<p class="differ"><a href="https://github.com/NavjotSingh-ca/real-limits/issues/new?template=report.yml&amp;title=%5Breport%5D+nginx.headers-total&amp;limit=nginx.headers-total">Saw a different number?</a></p>
 </article><article id="header-count"><h2><a href="#header-count">Number of request headers</a></h2>
 <div class="plate loud"><div class="ok"><strong>1,000</strong><span>headers</span></div><div class="over"><b>At 1,001</b><span>HTTP 400 Request Header Or Cookie Too Large.</span></div></div>
 <p>Header lines in one request, Host included.</p>
 <details><summary>Versions tested</summary><div class="scroll"><table><tr><th>Version</th><th class="n">Limit</th><th>Installed from</th></tr><tr><td>1.31.11</td><td class="n">1,000</td><td>conda-forge</td></tr><tr><td>1.24.0</td><td class="n">1,000</td><td>Ubuntu 24.04 package (1.24.0-2ubuntu7.23)</td></tr></table></div></details>
+<p class="differ"><a href="https://github.com/NavjotSingh-ca/real-limits/issues/new?template=report.yml&amp;title=%5Breport%5D+nginx.header-count&amp;limit=nginx.header-count">Saw a different number?</a></p>
 </article><article id="body-size"><h2><a href="#body-size">Largest request body</a></h2>
 <div class="plate loud"><div class="ok"><strong>1,048,576</strong><span>bytes, 1 MB</span></div><div class="over"><b>At 1,048,577</b><span>HTTP 413 Request Entity Too Large.</span></div></div>
 <p>Bytes in one POST body.</p>
 <div class="fix"><h3>Fix</h3><pre><code>client_max_body_size 100m;  # 0 means no limit</code></pre><p>We ran this, and 52,428,800 bytes worked.</p></div>
 <p>Setting: <code>client_max_body_size (1m)</code></p>
 <details><summary>Versions tested</summary><div class="scroll"><table><tr><th>Version</th><th class="n">Limit</th><th>Installed from</th></tr><tr><td>1.31.11</td><td class="n">1,048,576</td><td>conda-forge</td></tr><tr><td>1.24.0</td><td class="n">1,048,576</td><td>Ubuntu 24.04 package (1.24.0-2ubuntu7.23)</td></tr></table></div></details>
+<p class="differ"><a href="https://github.com/NavjotSingh-ca/real-limits/issues/new?template=report.yml&amp;title=%5Breport%5D+nginx.body-size&amp;limit=nginx.body-size">Saw a different number?</a></p>
 </article><article id="response-header-size"><h2><a href="#response-header-size">Largest response header</a></h2>
 <div class="plate silent"><div class="ok"><strong>4,015</strong><span>characters</span></div><div class="over"><b>At 4,016: no error</b><span>HTTP 200, but the page arrived empty or damaged (0 bytes)</span></div></div>
 <p>Characters in one header of the answer.</p>
@@ -57,32 +62,38 @@ proxy_buffers 8 256k;
 proxy_busy_buffers_size 512k;</code></pre><p>We ran this, and 60,000 characters worked.</p></div>
 <p>Setting: <code>proxy_buffer_size (4k or 8k, one memory page)</code></p>
 <details><summary>Versions tested</summary><div class="scroll"><table><tr><th>Version</th><th class="n">Limit</th><th>Installed from</th></tr><tr><td>1.31.11</td><td class="n">4,015</td><td>conda-forge</td></tr><tr><td>1.24.0</td><td class="n">4,015</td><td>Ubuntu 24.04 package (1.24.0-2ubuntu7.23)</td></tr></table></div></details>
+<p class="differ"><a href="https://github.com/NavjotSingh-ca/real-limits/issues/new?template=report.yml&amp;title=%5Breport%5D+nginx.response-header-size&amp;limit=nginx.response-header-size">Saw a different number?</a></p>
 </article><article id="response-header-count"><h2><a href="#response-header-count">Number of response headers</a></h2>
 <div class="plate loud"><div class="ok"><strong>377</strong><span>headers</span></div><div class="over"><b>At 378</b><span>HTTP 502 Bad Gateway.</span></div></div>
 <p>Header lines in one answer.</p>
 <p>Setting: <code>proxy_buffer_size (4k or 8k)</code></p>
 <details><summary>Versions tested</summary><div class="scroll"><table><tr><th>Version</th><th class="n">Limit</th><th>Installed from</th></tr><tr><td>1.31.11</td><td class="n">377</td><td>conda-forge</td></tr><tr><td>1.24.0</td><td class="n">377</td><td>Ubuntu 24.04 package (1.24.0-2ubuntu7.23)</td></tr></table></div></details>
+<p class="differ"><a href="https://github.com/NavjotSingh-ca/real-limits/issues/new?template=report.yml&amp;title=%5Breport%5D+nginx.response-header-count&amp;limit=nginx.response-header-count">Saw a different number?</a></p>
 </article><article id="keepalive-idle"><h2><a href="#keepalive-idle">Idle time before a connection is closed</a></h2>
 <div class="plate loud"><div class="ok"><strong>75</strong><span>seconds</span></div><div class="over"><b>After that</b><span>The connection is closed.</span></div></div>
 <p>Seconds an open connection may sit unused after a request.</p>
 <p>Setting: <code>keepalive_timeout (75s)</code></p>
 <details><summary>Versions tested</summary><div class="scroll"><table><tr><th>Version</th><th class="n">Limit</th><th>Installed from</th></tr><tr><td>1.31.11</td><td class="n">75</td><td>conda-forge</td></tr><tr><td>1.24.0</td><td class="n">75</td><td>Ubuntu 24.04 package (1.24.0-2ubuntu7.23)</td></tr></table></div></details>
+<p class="differ"><a href="https://github.com/NavjotSingh-ca/real-limits/issues/new?template=report.yml&amp;title=%5Breport%5D+nginx.keepalive-idle&amp;limit=nginx.keepalive-idle">Saw a different number?</a></p>
 </article><article id="slow-request-headers"><h2><a href="#slow-request-headers">Time allowed to finish sending headers</a></h2>
 <div class="plate loud"><div class="ok"><strong>60</strong><span>seconds</span></div><div class="over"><b>After that</b><span>The connection is closed.</span></div></div>
 <p>Seconds from connecting until the server gives up on headers that never finish.</p>
 <p>Setting: <code>client_header_timeout (60s)</code></p>
 <details><summary>Versions tested</summary><div class="scroll"><table><tr><th>Version</th><th class="n">Limit</th><th>Installed from</th></tr><tr><td>1.31.11</td><td class="n">60</td><td>conda-forge</td></tr><tr><td>1.24.0</td><td class="n">60</td><td>Ubuntu 24.04 package (1.24.0-2ubuntu7.23)</td></tr></table></div></details>
+<p class="differ"><a href="https://github.com/NavjotSingh-ca/real-limits/issues/new?template=report.yml&amp;title=%5Breport%5D+nginx.slow-request-headers&amp;limit=nginx.slow-request-headers">Saw a different number?</a></p>
 </article><article id="requests-per-connection"><h2><a href="#requests-per-connection">Requests per connection</a></h2>
 <div class="plate loud"><div class="ok"><strong>1,000</strong><span>requests</span></div><div class="over"><b>At 1,001</b><span>The connection is closed after the answer.</span></div></div>
 <p>Requests one connection gets before the server closes it.</p>
 <div class="fix"><h3>Fix</h3><pre><code>keepalive_requests 100000;</code></pre><p>We ran this, and 3,000 requests worked.</p></div>
 <p>Setting: <code>keepalive_requests (1000)</code></p>
 <details><summary>Versions tested</summary><div class="scroll"><table><tr><th>Version</th><th class="n">Limit</th><th>Installed from</th></tr><tr><td>1.31.11</td><td class="n">1,000</td><td>conda-forge</td></tr><tr><td>1.24.0</td><td class="n">1,000</td><td>Ubuntu 24.04 package (1.24.0-2ubuntu7.23)</td></tr></table></div></details>
+<p class="differ"><a href="https://github.com/NavjotSingh-ca/real-limits/issues/new?template=report.yml&amp;title=%5Breport%5D+nginx.requests-per-connection&amp;limit=nginx.requests-per-connection">Saw a different number?</a></p>
 </article><article id="app-response-wait"><h2><a href="#app-response-wait">Wait for a slow app</a></h2>
 <div class="plate loud"><div class="ok"><strong>60</strong><span>seconds</span></div><div class="over"><b>After that</b><span>HTTP 504.</span></div></div>
 <p>Seconds the proxy waits for the app behind it to start answering.</p>
 <p>Setting: <code>proxy_read_timeout (60s)</code></p>
 <details><summary>Versions tested</summary><div class="scroll"><table><tr><th>Version</th><th class="n">Limit</th><th>Installed from</th></tr><tr><td>1.31.11</td><td class="n">60</td><td>conda-forge</td></tr><tr><td>1.24.0</td><td class="n">60</td><td>Ubuntu 24.04 package (1.24.0-2ubuntu7.23)</td></tr></table></div></details>
+<p class="differ"><a href="https://github.com/NavjotSingh-ca/real-limits/issues/new?template=report.yml&amp;title=%5Breport%5D+nginx.app-response-wait&amp;limit=nginx.app-response-wait">Saw a different number?</a></p>
 </article><p class="raw">Same data for programs: <a href="../api/nginx.json">JSON</a>, <a href="../nginx.md">Markdown</a></p></main>
 <footer>
 <p>Measured by running the software on Linux. Defaults change with versions, settings and hosting, so run the test yourself before you rely on a number.</p>

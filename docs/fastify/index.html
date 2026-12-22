@@ -23,11 +23,13 @@
 <p>Bytes in the whole JSON body.</p>
 <div class="fix"><h3>Fix</h3><pre><code>const app = fastify({ bodyLimit: 10 * 1024 * 1024 });</code></pre><p>We ran this, and 5,242,880 bytes worked.</p></div>
 <p>Setting: <code>bodyLimit (1048576)</code></p>
+<p class="differ"><a href="https://github.com/NavjotSingh-ca/real-limits/issues/new?template=report.yml&amp;title=%5Breport%5D+fastify.json-body-size&amp;limit=fastify.json-body-size">Saw a different number?</a></p>
 </article><article id="route-parameter-length"><h2><a href="#route-parameter-length">Longest route parameter</a></h2>
 <div class="plate loud"><div class="ok"><strong>100</strong><span>characters</span></div><div class="over"><b>At 101</b><span>HTTP 414 {&quot;error&quot;:&quot;Bad Request&quot;,&quot;code&quot;:&quot;FST_ERR_MAX_PARAM_LENGTH&quot;,&quot;message&quot;:&quot;&#x27;/item/aaa…</span></div></div>
 <p>Characters in one :parameter of a route.</p>
 <div class="fix"><h3>Fix</h3><pre><code>const app = fastify({ routerOptions: { maxParamLength: 500 } });</code></pre><p>We ran this, and 400 characters worked.</p></div>
 <p>Setting: <code>routerOptions.maxParamLength (100)</code></p>
+<p class="differ"><a href="https://github.com/NavjotSingh-ca/real-limits/issues/new?template=report.yml&amp;title=%5Breport%5D+fastify.route-parameter-length&amp;limit=fastify.route-parameter-length">Saw a different number?</a></p>
 </article><p class="raw">Same data for programs: <a href="../api/fastify.json">JSON</a>, <a href="../fastify.md">Markdown</a></p></main>
 <footer>
 <p>Measured by running the software on Linux. Defaults change with versions, settings and hosting, so run the test yourself before you rely on a number.</p>

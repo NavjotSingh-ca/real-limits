@@ -24,55 +24,66 @@
 <div class="fix"><h3>Fix</h3><pre><code>server.max-request-field-size = 65535</code></pre><p>We ran this, and 40,000 characters worked.</p></div>
 <p>Setting: <code>server.max-request-field-size (8192)</code></p>
 <details><summary>Versions tested</summary><div class="scroll"><table><tr><th>Version</th><th class="n">Limit</th><th>Installed from</th></tr><tr><td>1.4.84</td><td class="n">8,158</td><td>conda-forge</td></tr><tr><td>1.4.74</td><td class="n">8,158</td><td>Ubuntu 24.04 package (1.4.74-1ubuntu3)</td></tr></table></div></details>
+<p class="differ"><a href="https://github.com/NavjotSingh-ca/real-limits/issues/new?template=report.yml&amp;title=%5Breport%5D+lighttpd.url-length&amp;limit=lighttpd.url-length">Saw a different number?</a></p>
 </article><article id="header-size"><h2><a href="#header-size">Largest single request header</a></h2>
 <div class="plate loud"><div class="ok"><strong>8,147</strong><span>characters</span></div><div class="over"><b>At 8,148</b><span>HTTP 431 Request Header Fields Too Large.</span></div></div>
 <p>Characters in one header&#x27;s value (a cookie or token, for example). The whole request had only the usual few headers besides this.</p>
 <div class="fix"><h3>Fix</h3><pre><code>server.max-request-field-size = 65535</code></pre><p>We ran this, and 40,000 characters worked.</p></div>
 <p>Setting: <code>server.max-request-field-size (8192)</code></p>
 <details><summary>Versions tested</summary><div class="scroll"><table><tr><th>Version</th><th class="n">Limit</th><th>Installed from</th></tr><tr><td>1.4.84</td><td class="n">8,147</td><td>conda-forge</td></tr><tr><td>1.4.74</td><td class="n">8,147</td><td>Ubuntu 24.04 package (1.4.74-1ubuntu3)</td></tr></table></div></details>
+<p class="differ"><a href="https://github.com/NavjotSingh-ca/real-limits/issues/new?template=report.yml&amp;title=%5Breport%5D+lighttpd.header-size&amp;limit=lighttpd.header-size">Saw a different number?</a></p>
 </article><article id="headers-total"><h2><a href="#headers-total">All request headers together</a></h2>
 <div class="plate loud"><div class="ok"><strong>8,174</strong><span>bytes</span></div><div class="over"><b>At 8,175</b><span>HTTP 431 Request Header Fields Too Large.</span></div></div>
 <p>Bytes in all header lines, names and line endings included, sent as lines of up to 4,000 bytes.</p>
 <div class="fix"><h3>Fix</h3><pre><code>server.max-request-field-size = 65535</code></pre><p>We ran this, and 40,000 bytes worked.</p></div>
 <p>Setting: <code>server.max-request-field-size (8192)</code></p>
 <details><summary>Versions tested</summary><div class="scroll"><table><tr><th>Version</th><th class="n">Limit</th><th>Installed from</th></tr><tr><td>1.4.84</td><td class="n">8,174</td><td>conda-forge</td></tr><tr><td>1.4.74</td><td class="n">8,174</td><td>Ubuntu 24.04 package (1.4.74-1ubuntu3)</td></tr></table></div></details>
+<p class="differ"><a href="https://github.com/NavjotSingh-ca/real-limits/issues/new?template=report.yml&amp;title=%5Breport%5D+lighttpd.headers-total&amp;limit=lighttpd.headers-total">Saw a different number?</a></p>
 </article><article id="header-count"><h2><a href="#header-count">Number of request headers</a></h2>
 <div class="plate loud"><div class="ok"><strong>752</strong><span>headers</span></div><div class="over"><b>At 753</b><span>HTTP 431 Request Header Fields Too Large.</span></div></div>
 <p>Header lines in one request, Host included.</p>
 <p>Setting: <code>server.max-request-field-size (8192)</code></p>
 <details><summary>Versions tested</summary><div class="scroll"><table><tr><th>Version</th><th class="n">Limit</th><th>Installed from</th></tr><tr><td>1.4.84</td><td class="n">752</td><td>conda-forge</td></tr><tr><td>1.4.74</td><td class="n">752</td><td>Ubuntu 24.04 package (1.4.74-1ubuntu3)</td></tr></table></div></details>
+<p class="differ"><a href="https://github.com/NavjotSingh-ca/real-limits/issues/new?template=report.yml&amp;title=%5Breport%5D+lighttpd.header-count&amp;limit=lighttpd.header-count">Saw a different number?</a></p>
 </article><article id="body-size"><h2><a href="#body-size">Largest request body</a></h2>
 <div class="plate open"><div class="ok"><strong>No limit found</strong><span>tested up to 2,147,483,648 bytes (2 GB)</span></div></div>
 <p>Bytes in one POST body.</p>
 <details><summary>Versions tested</summary><div class="scroll"><table><tr><th>Version</th><th class="n">Limit</th><th>Installed from</th></tr><tr><td>1.4.84</td><td class="n">none up to 2,147,483,648</td><td>conda-forge</td></tr><tr><td>1.4.74</td><td class="n">none up to 2,147,483,648</td><td>Ubuntu 24.04 package (1.4.74-1ubuntu3)</td></tr></table></div></details>
+<p class="differ"><a href="https://github.com/NavjotSingh-ca/real-limits/issues/new?template=report.yml&amp;title=%5Breport%5D+lighttpd.body-size&amp;limit=lighttpd.body-size">Saw a different number?</a></p>
 </article><article id="response-header-size"><h2><a href="#response-header-size">Largest response header</a></h2>
 <div class="plate loud"><div class="ok"><strong>65,455</strong><span>characters, about 63.9 KB</span></div><div class="over"><b>At 65,456</b><span>HTTP 502 Bad Gateway.</span></div></div>
 <p>Characters in one header of the answer.</p>
 <details><summary>Versions tested</summary><div class="scroll"><table><tr><th>Version</th><th class="n">Limit</th><th>Installed from</th></tr><tr><td>1.4.84</td><td class="n">65,455</td><td>conda-forge</td></tr><tr><td>1.4.74</td><td class="n">65,455</td><td>Ubuntu 24.04 package (1.4.74-1ubuntu3)</td></tr></table></div></details>
+<p class="differ"><a href="https://github.com/NavjotSingh-ca/real-limits/issues/new?template=report.yml&amp;title=%5Breport%5D+lighttpd.response-header-size&amp;limit=lighttpd.response-header-size">Saw a different number?</a></p>
 </article><article id="response-header-count"><h2><a href="#response-header-count">Number of response headers</a></h2>
 <div class="plate loud"><div class="ok"><strong>5,549</strong><span>headers</span></div><div class="over"><b>At 5,550</b><span>HTTP 502 Bad Gateway.</span></div></div>
 <p>Header lines in one answer.</p>
 <details><summary>Versions tested</summary><div class="scroll"><table><tr><th>Version</th><th class="n">Limit</th><th>Installed from</th></tr><tr><td>1.4.84</td><td class="n">5,549</td><td>conda-forge</td></tr><tr><td>1.4.74</td><td class="n">5,549</td><td>Ubuntu 24.04 package (1.4.74-1ubuntu3)</td></tr></table></div></details>
+<p class="differ"><a href="https://github.com/NavjotSingh-ca/real-limits/issues/new?template=report.yml&amp;title=%5Breport%5D+lighttpd.response-header-count&amp;limit=lighttpd.response-header-count">Saw a different number?</a></p>
 </article><article id="keepalive-idle"><h2><a href="#keepalive-idle">Idle time before a connection is closed</a></h2>
 <div class="plate loud"><div class="ok"><strong>6</strong><span>seconds</span></div><div class="over"><b>After that</b><span>The connection is closed.</span></div></div>
 <p>Seconds an open connection may sit unused after a request.</p>
 <p>Setting: <code>server.max-keep-alive-idle (5)</code></p>
 <details><summary>Versions tested</summary><div class="scroll"><table><tr><th>Version</th><th class="n">Limit</th><th>Installed from</th></tr><tr><td>1.4.84</td><td class="n">6</td><td>conda-forge</td></tr><tr><td>1.4.74</td><td class="n">6</td><td>Ubuntu 24.04 package (1.4.74-1ubuntu3)</td></tr></table></div></details>
+<p class="differ"><a href="https://github.com/NavjotSingh-ca/real-limits/issues/new?template=report.yml&amp;title=%5Breport%5D+lighttpd.keepalive-idle&amp;limit=lighttpd.keepalive-idle">Saw a different number?</a></p>
 </article><article id="slow-request-headers"><h2><a href="#slow-request-headers">Time allowed to finish sending headers</a></h2>
 <div class="plate loud"><div class="ok"><strong>62</strong><span>seconds</span></div><div class="over"><b>After that</b><span>The connection is closed.</span></div></div>
 <p>Seconds from connecting until the server gives up on headers that never finish.</p>
 <p>Setting: <code>server.max-read-idle (60)</code></p>
 <details><summary>Versions tested</summary><div class="scroll"><table><tr><th>Version</th><th class="n">Limit</th><th>Installed from</th></tr><tr><td>1.4.84</td><td class="n">62</td><td>conda-forge</td></tr><tr><td>1.4.74</td><td class="n">62</td><td>Ubuntu 24.04 package (1.4.74-1ubuntu3)</td></tr></table></div></details>
+<p class="differ"><a href="https://github.com/NavjotSingh-ca/real-limits/issues/new?template=report.yml&amp;title=%5Breport%5D+lighttpd.slow-request-headers&amp;limit=lighttpd.slow-request-headers">Saw a different number?</a></p>
 </article><article id="requests-per-connection"><h2><a href="#requests-per-connection">Requests per connection</a></h2>
 <div class="plate loud"><div class="ok"><strong>1,001</strong><span>requests</span></div><div class="over"><b>At 1,002</b><span>The connection is closed after the answer.</span></div></div>
 <p>Requests one connection gets before the server closes it.</p>
 <p class="note">The setting counts the requests after the first one, so 1000 means 1,001.</p>
 <p>Setting: <code>server.max-keep-alive-requests (1000)</code></p>
 <details><summary>Versions tested</summary><div class="scroll"><table><tr><th>Version</th><th class="n">Limit</th><th>Installed from</th></tr><tr><td>1.4.84</td><td class="n">1,001</td><td>conda-forge</td></tr><tr><td>1.4.74</td><td class="n">1,001</td><td>Ubuntu 24.04 package (1.4.74-1ubuntu3)</td></tr></table></div></details>
+<p class="differ"><a href="https://github.com/NavjotSingh-ca/real-limits/issues/new?template=report.yml&amp;title=%5Breport%5D+lighttpd.requests-per-connection&amp;limit=lighttpd.requests-per-connection">Saw a different number?</a></p>
 </article><article id="app-response-wait"><h2><a href="#app-response-wait">Wait for a slow app</a></h2>
 <div class="plate open"><div class="ok"><strong>No limit found</strong><span>tested up to 400 seconds</span></div></div>
 <p>Seconds the proxy waits for the app behind it to start answering.</p>
 <details><summary>Versions tested</summary><div class="scroll"><table><tr><th>Version</th><th class="n">Limit</th><th>Installed from</th></tr><tr><td>1.4.84</td><td class="n">none up to 400</td><td>conda-forge</td></tr><tr><td>1.4.74</td><td class="n">none up to 400</td><td>Ubuntu 24.04 package (1.4.74-1ubuntu3)</td></tr></table></div></details>
+<p class="differ"><a href="https://github.com/NavjotSingh-ca/real-limits/issues/new?template=report.yml&amp;title=%5Breport%5D+lighttpd.app-response-wait&amp;limit=lighttpd.app-response-wait">Saw a different number?</a></p>
 </article><p class="raw">Same data for programs: <a href="../api/lighttpd.json">JSON</a>, <a href="../lighttpd.md">Markdown</a></p></main>
 <footer>
 <p>Measured by running the software on Linux. Defaults change with versions, settings and hosting, so run the test yourself before you rely on a number.</p>

@@ -22,21 +22,25 @@
 <div class="plate open"><div class="ok"><strong>No limit found</strong><span>tested up to 134,217,728 bytes (128 MB)</span></div></div>
 <p>Bytes in the whole JSON body.</p>
 <p class="note">There is no limit, so anyone can send a huge body. Set one in the proxy in front.</p>
+<p class="differ"><a href="https://github.com/NavjotSingh-ca/real-limits/issues/new?template=report.yml&amp;title=%5Breport%5D+fastapi.json-body-size&amp;limit=fastapi.json-body-size">Saw a different number?</a></p>
 </article><article id="form-fields"><h2><a href="#form-fields">Form fields</a></h2>
 <div class="plate loud"><div class="ok"><strong>1,000</strong><span>fields</span></div><div class="over"><b>At 1,001</b><span>HTTP 400 {&quot;detail&quot;:&quot;Too many fields. Maximum number of fields is 1000.&quot;}.</span></div></div>
 <p>Fields in one form.</p>
 <div class="fix"><h3>Fix</h3><pre><code>form = await request.form(max_fields=10000)</code></pre><p>We ran this, and 5,000 fields worked.</p></div>
 <p>Setting: <code>max_fields (1000)</code></p>
+<p class="differ"><a href="https://github.com/NavjotSingh-ca/real-limits/issues/new?template=report.yml&amp;title=%5Breport%5D+fastapi.form-fields&amp;limit=fastapi.form-fields">Saw a different number?</a></p>
 </article><article id="form-files"><h2><a href="#form-files">Files per upload</a></h2>
 <div class="plate loud"><div class="ok"><strong>1,000</strong><span>files</span></div><div class="over"><b>At 1,001</b><span>HTTP 400 {&quot;detail&quot;:&quot;Too many files. Maximum number of files is 1000.&quot;}.</span></div></div>
 <p>Files in one multipart form.</p>
 <div class="fix"><h3>Fix</h3><pre><code>form = await request.form(max_files=10000)</code></pre><p>We ran this, and 3,000 files worked.</p></div>
 <p>Setting: <code>max_files (1000)</code></p>
+<p class="differ"><a href="https://github.com/NavjotSingh-ca/real-limits/issues/new?template=report.yml&amp;title=%5Breport%5D+fastapi.form-files&amp;limit=fastapi.form-files">Saw a different number?</a></p>
 </article><article id="form-text-field-size"><h2><a href="#form-text-field-size">Largest text field in a multipart form</a></h2>
 <div class="plate loud"><div class="ok"><strong>1,048,576</strong><span>bytes, 1 MB</span></div><div class="over"><b>At 1,048,577</b><span>HTTP 400 {&quot;detail&quot;:&quot;Part exceeded maximum size of 1024KB.&quot;}.</span></div></div>
 <p>Bytes in one non-file field.</p>
 <div class="fix"><h3>Fix</h3><pre><code>form = await request.form(max_part_size=10 * 1024 * 1024)</code></pre><p>We ran this, and 5,242,880 bytes worked.</p></div>
 <p>Setting: <code>max_part_size (1 MB)</code></p>
+<p class="differ"><a href="https://github.com/NavjotSingh-ca/real-limits/issues/new?template=report.yml&amp;title=%5Breport%5D+fastapi.form-text-field-size&amp;limit=fastapi.form-text-field-size">Saw a different number?</a></p>
 </article><p class="raw">Same data for programs: <a href="../api/fastapi.json">JSON</a>, <a href="../fastapi.md">Markdown</a></p></main>
 <footer>
 <p>Measured by running the software on Linux. Defaults change with versions, settings and hosting, so run the test yourself before you rely on a number.</p>

@@ -25,15 +25,18 @@
 <div class="fix"><h3>Fix</h3><pre><code>max_message_size = 134217728  # rabbitmq.conf</code></pre><p>We ran this, and 52,428,800 bytes worked.</p></div>
 <p>Setting: <code>max_message_size</code></p>
 <details open><summary>Changed between versions</summary><div class="scroll"><table><tr><th>Version</th><th class="n">Limit</th><th>Installed from</th></tr><tr><td>4.4.2</td><td class="n">16,777,216</td><td>conda-forge</td></tr><tr><td>3.12.1</td><td class="n">134,217,728</td><td>Ubuntu 24.04 package (3.12.1-1ubuntu1.7)</td></tr></table></div></details>
+<p class="differ"><a href="https://github.com/NavjotSingh-ca/real-limits/issues/new?template=report.yml&amp;title=%5Breport%5D+rabbitmq.message-size&amp;limit=rabbitmq.message-size">Saw a different number?</a></p>
 <ul class="claims"><li><a href="https://devopsaitoolkit.com/blog/rabbitmq-error-message-size-exceeds-limit/" rel="nofollow">DevOps AI Toolkit</a> says 128 MB &quot;in modern versions&quot;: out of date.</li><li><a href="https://www.cloudamqp.com/blog/what-is-the-message-size-limit-in-rabbitmq/" rel="nofollow">CloudAMQP</a> says 16 MB since 4.0, 128 MB before: matches.</li></ul>
 </article><article id="queue-name-length"><h2><a href="#queue-name-length">Longest queue name</a></h2>
 <div class="plate loud"><div class="ok"><strong>255</strong><span>bytes</span></div><div class="over"><b>At 256</b><span>It cannot be sent, because AMQP keeps the length in one byte. The client library raises an error.</span></div></div>
 <p>Bytes.</p>
 <details><summary>Versions tested</summary><div class="scroll"><table><tr><th>Version</th><th class="n">Limit</th><th>Installed from</th></tr><tr><td>4.4.2</td><td class="n">255</td><td>conda-forge</td></tr><tr><td>3.12.1</td><td class="n">255</td><td>Ubuntu 24.04 package (3.12.1-1ubuntu1.7)</td></tr></table></div></details>
+<p class="differ"><a href="https://github.com/NavjotSingh-ca/real-limits/issues/new?template=report.yml&amp;title=%5Breport%5D+rabbitmq.queue-name-length&amp;limit=rabbitmq.queue-name-length">Saw a different number?</a></p>
 </article><article id="max-priority"><h2><a href="#max-priority">Highest x-max-priority</a></h2>
 <div class="plate loud"><div class="ok"><strong>255</strong><span></span></div><div class="over"><b>At 256</b><span>PRECONDITION_FAILED - invalid arg &#x27;x-max-priority&#x27; for queue: {max_value_exceeded,256}</span></div></div>
 <p>The value of x-max-priority.</p>
 <details><summary>Versions tested</summary><div class="scroll"><table><tr><th>Version</th><th class="n">Limit</th><th>Installed from</th></tr><tr><td>4.4.2</td><td class="n">255</td><td>conda-forge</td></tr><tr><td>3.12.1</td><td class="n">255</td><td>Ubuntu 24.04 package (3.12.1-1ubuntu1.7)</td></tr></table></div></details>
+<p class="differ"><a href="https://github.com/NavjotSingh-ca/real-limits/issues/new?template=report.yml&amp;title=%5Breport%5D+rabbitmq.max-priority&amp;limit=rabbitmq.max-priority">Saw a different number?</a></p>
 </article><article id="channels-per-connection"><h2><a href="#channels-per-connection">Channels per connection</a></h2>
 <div class="plate loud"><div class="ok"><strong>256</strong><span>channels</span></div><div class="over"><b>At 257</b><span>NoFreeChannels: The connection has run out of free channels (host=&#x27;localhost&#x27;)</span></div></div>
 <p>Channels open at once on one connection.</p>
@@ -41,6 +44,7 @@
 <div class="fix"><h3>Fix</h3><pre><code>channel_max = 2047  # rabbitmq.conf</code></pre><p>We ran this, and 1,000 channels worked.</p></div>
 <p>Setting: <code>channel_max</code></p>
 <details open><summary>Changed between versions</summary><div class="scroll"><table><tr><th>Version</th><th class="n">Limit</th><th>Installed from</th></tr><tr><td>4.4.2</td><td class="n">256</td><td>conda-forge</td></tr><tr><td>3.12.1</td><td class="n">2,047</td><td>Ubuntu 24.04 package (3.12.1-1ubuntu1.7)</td></tr></table></div></details>
+<p class="differ"><a href="https://github.com/NavjotSingh-ca/real-limits/issues/new?template=report.yml&amp;title=%5Breport%5D+rabbitmq.channels-per-connection&amp;limit=rabbitmq.channels-per-connection">Saw a different number?</a></p>
 </article><p class="raw">Same data for programs: <a href="../api/rabbitmq.json">JSON</a>, <a href="../rabbitmq.md">Markdown</a></p></main>
 <footer>
 <p>Measured by running the software on Linux. Defaults change with versions, settings and hosting, so run the test yourself before you rely on a number.</p>

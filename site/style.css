@@ -93,6 +93,8 @@ article:target h2 a { background: var(--sign); box-shadow: 0 0 0 .3rem var(--sig
 .fix p { font-size: 1rem; }
 summary { cursor: pointer; font-weight: 600; padding: .35rem 0; }
 .claims { padding-left: 1.1rem; }
+.differ { font-size: 1rem; }
+.differ a { color: var(--soft); }
 .raw { margin-top: 2rem; }
 
 footer { max-width: 64rem; margin: 2rem auto 0; padding: 1.2rem 1.25rem 2.5rem; border-top: 3px solid var(--ink); font-size: 1rem; }

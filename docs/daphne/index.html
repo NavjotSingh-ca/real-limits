@@ -21,27 +21,35 @@
 <header class="top small"><nav class="bar"><a href="../">Real Limits</a></nav><h1>Daphne limits</h1><p>Serving a small app directly, with default settings. Tested version 4.2.3 on <time datetime="2026-12-21">21 December 2026</time>.</p></header><main id="main" class="program"><ul class="toc"><li><a href="#url-length">Longest URL</a> <span>16,356 characters</span></li><li><a href="#header-size">Largest single request header</a> <span>16,347 characters</span></li><li><a href="#headers-total">All request headers together</a> <span>16,382 bytes</span></li><li><a href="#header-count">Number of request headers</a> <span>500 headers</span></li><li><a href="#body-size">Largest request body</a> <span>none found</span></li><li><a href="#keepalive-idle">Idle time before a connection is closed</a> <span>60 seconds</span></li><li><a href="#slow-request-headers">Time allowed to finish sending headers</a> <span>60 seconds</span></li><li><a href="#requests-per-connection">Requests per connection</a> <span>none found</span></li></ul><article id="url-length"><h2><a href="#url-length">Longest URL</a></h2>
 <div class="plate loud"><div class="ok"><strong>16,356</strong><span>characters, about 16 KB</span></div><div class="over"><b>At 16,357</b><span>HTTP 400.</span></div></div>
 <p>Characters after the host name: path and query together, in one GET request.</p>
+<p class="differ"><a href="https://github.com/NavjotSingh-ca/real-limits/issues/new?template=report.yml&amp;title=%5Breport%5D+daphne.url-length&amp;limit=daphne.url-length">Saw a different number?</a></p>
 </article><article id="header-size"><h2><a href="#header-size">Largest single request header</a></h2>
 <div class="plate loud"><div class="ok"><strong>16,347</strong><span>characters, about 16 KB</span></div><div class="over"><b>At 16,348</b><span>HTTP 400.</span></div></div>
 <p>Characters in one header&#x27;s value (a cookie or token, for example). The whole request had only the usual few headers besides this.</p>
+<p class="differ"><a href="https://github.com/NavjotSingh-ca/real-limits/issues/new?template=report.yml&amp;title=%5Breport%5D+daphne.header-size&amp;limit=daphne.header-size">Saw a different number?</a></p>
 </article><article id="headers-total"><h2><a href="#headers-total">All request headers together</a></h2>
 <div class="plate loud"><div class="ok"><strong>16,382</strong><span>bytes, 16 KB</span></div><div class="over"><b>At 16,383</b><span>HTTP 400.</span></div></div>
 <p>Bytes in all header lines, names and line endings included, sent as lines of up to 4,000 bytes.</p>
+<p class="differ"><a href="https://github.com/NavjotSingh-ca/real-limits/issues/new?template=report.yml&amp;title=%5Breport%5D+daphne.headers-total&amp;limit=daphne.headers-total">Saw a different number?</a></p>
 </article><article id="header-count"><h2><a href="#header-count">Number of request headers</a></h2>
 <div class="plate loud"><div class="ok"><strong>500</strong><span>headers</span></div><div class="over"><b>At 501</b><span>HTTP 400.</span></div></div>
 <p>Header lines in one request, Host included.</p>
+<p class="differ"><a href="https://github.com/NavjotSingh-ca/real-limits/issues/new?template=report.yml&amp;title=%5Breport%5D+daphne.header-count&amp;limit=daphne.header-count">Saw a different number?</a></p>
 </article><article id="body-size"><h2><a href="#body-size">Largest request body</a></h2>
 <div class="plate open"><div class="ok"><strong>No limit found</strong><span>tested up to 2,147,483,648 bytes (2 GB)</span></div></div>
 <p>Bytes in one POST body.</p>
+<p class="differ"><a href="https://github.com/NavjotSingh-ca/real-limits/issues/new?template=report.yml&amp;title=%5Breport%5D+daphne.body-size&amp;limit=daphne.body-size">Saw a different number?</a></p>
 </article><article id="keepalive-idle"><h2><a href="#keepalive-idle">Idle time before a connection is closed</a></h2>
 <div class="plate loud"><div class="ok"><strong>60</strong><span>seconds</span></div><div class="over"><b>After that</b><span>The connection is closed.</span></div></div>
 <p>Seconds an open connection may sit unused after a request.</p>
+<p class="differ"><a href="https://github.com/NavjotSingh-ca/real-limits/issues/new?template=report.yml&amp;title=%5Breport%5D+daphne.keepalive-idle&amp;limit=daphne.keepalive-idle">Saw a different number?</a></p>
 </article><article id="slow-request-headers"><h2><a href="#slow-request-headers">Time allowed to finish sending headers</a></h2>
 <div class="plate loud"><div class="ok"><strong>60</strong><span>seconds</span></div><div class="over"><b>After that</b><span>The connection is closed.</span></div></div>
 <p>Seconds from connecting until the server gives up on headers that never finish.</p>
+<p class="differ"><a href="https://github.com/NavjotSingh-ca/real-limits/issues/new?template=report.yml&amp;title=%5Breport%5D+daphne.slow-request-headers&amp;limit=daphne.slow-request-headers">Saw a different number?</a></p>
 </article><article id="requests-per-connection"><h2><a href="#requests-per-connection">Requests per connection</a></h2>
 <div class="plate open"><div class="ok"><strong>No limit found</strong><span>tested up to 5,000 requests</span></div></div>
 <p>Requests one connection gets before the server closes it.</p>
+<p class="differ"><a href="https://github.com/NavjotSingh-ca/real-limits/issues/new?template=report.yml&amp;title=%5Breport%5D+daphne.requests-per-connection&amp;limit=daphne.requests-per-connection">Saw a different number?</a></p>
 </article><p class="raw">Same data for programs: <a href="../api/daphne.json">JSON</a>, <a href="../daphne.md">Markdown</a></p></main>
 <footer>
 <p>Measured by running the software on Linux. Defaults change with versions, settings and hosting, so run the test yourself before you rely on a number.</p>
