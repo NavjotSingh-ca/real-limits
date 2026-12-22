@@ -125,7 +125,7 @@ These lose or change data and say nothing. Check them first when data goes missi
 - [RabbitMQ](https://navjotsingh-ca.github.io/real-limits/rabbitmq.md): largest message: 16 MB; longest queue name: 255 bytes; highest x-max-priority: 255; channels per connection: 256 channels
 - [NATS](https://navjotsingh-ca.github.io/real-limits/nats.md): largest message: 1 MB; longest subject: 4,094 characters
 - [Mosquitto (MQTT)](https://navjotsingh-ca.github.io/real-limits/mosquitto.md): largest message: 256 MB; longest topic: 64 KB; levels in a topic: 201 levels; longest client ID: 64 KB
-- [etcd](https://navjotsingh-ca.github.io/real-limits/etcd.md): largest value: 1,572,840 bytes; operations in a transaction: 128 operations
+- [etcd](https://navjotsingh-ca.github.io/real-limits/etcd.md): largest value: 1,572,839 bytes; operations in a transaction: 128 operations
 - [MinIO (S3 API)](https://navjotsingh-ca.github.io/real-limits/minio.md): longest object key: 1,024 bytes; longest bucket name: 63 characters; user metadata on an object: 2,037 characters; tags on an object: 10 tags; longest tag name: 128 characters; 5 more
 
 ## Kubernetes, search, gRPC and mail

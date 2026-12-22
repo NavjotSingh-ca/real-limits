@@ -669,26 +669,27 @@
    "counts": "Height in CSS pixels.",
    "unit": "pixels",
    "version": "162.0",
-   "max": 17895692,
+   "max": 17844342,
    "silent": true,
-   "what_happens": "No error. It is drawn 17895690px tall.",
-   "note": "On GitHub's computers the same test gave 17,844,342. To be safe, stay under 17,800,000.",
+   "what_happens": "No error. It is drawn 17844340px tall.",
+   "note": "It is not the same each time Firefox starts. To be safe, stay under 17,800,000. Measured twice: 17,844,342 and 17,895,692. The lower one is shown.",
    "changed_between_versions": false,
    "results": [
     {
      "version": "162.0",
      "source": "conda-forge",
-     "max": 17895692,
+     "max": 17844342,
      "past_it": {
       "kind": "silent",
-      "what_happens": "No error. It is drawn 17895690px tall."
+      "what_happens": "No error. It is drawn 17844340px tall."
      },
-     "measured_on": "2026-12-21"
+     "other_run": 17895692,
+     "measured_on": "2026-12-22"
     }
    ],
    "search_words": "max element height virtual scroll list too tall 33554428",
    "url": "https://navjotsingh-ca.github.io/real-limits/firefox/#element-height-px",
-   "summary": "Firefox 162.0: tallest element: 17,895,692 pixels. Past that: No error. It is drawn 17895690px tall."
+   "summary": "Firefox 162.0: tallest element: 17,844,342 pixels. Past that: No error. It is drawn 17844340px tall."
   },
   {
    "id": "firefox.z-index",

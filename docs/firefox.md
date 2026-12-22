@@ -154,11 +154,11 @@ Past that: No error. Only 512 levels were nested, the rest became siblings. **Th
 
 ## Tallest element
 
-**17,895,692 pixels** in version 162.0.
-Past that: No error. It is drawn 17895690px tall. **This one is silent.**
+**17,844,342 pixels** in version 162.0.
+Past that: No error. It is drawn 17844340px tall. **This one is silent.**
 
 - Counted: Height in CSS pixels.
-- Note: On GitHub's computers the same test gave 17,844,342. To be safe, stay under 17,800,000.
+- Note: It is not the same each time Firefox starts. To be safe, stay under 17,800,000. Measured twice: 17,844,342 and 17,895,692. The lower one is shown.
 
 ## Highest z-index
 

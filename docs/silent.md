@@ -46,7 +46,7 @@
 - Firefox 162.0: resource timing entries: 250 entries. Past that: No error. Later requests are not recorded. ([details](https://navjotsingh-ca.github.io/real-limits/firefox/#resource-timing-entries))
 - Firefox 162.0: pages in the history: 50 entries. Past that: No error. The oldest entry is forgotten. ([details](https://navjotsingh-ca.github.io/real-limits/firefox/#history-entries))
 - Firefox 162.0: nesting of HTML elements: 512 levels. Past that: No error. Only 512 levels were nested, the rest became siblings. ([details](https://navjotsingh-ca.github.io/real-limits/firefox/#html-nesting-depth))
-- Firefox 162.0: tallest element: 17,895,692 pixels. Past that: No error. It is drawn 17895690px tall. ([details](https://navjotsingh-ca.github.io/real-limits/firefox/#element-height-px))
+- Firefox 162.0: tallest element: 17,844,342 pixels. Past that: No error. It is drawn 17844340px tall. ([details](https://navjotsingh-ca.github.io/real-limits/firefox/#element-height-px))
 - Firefox 162.0: highest z-index: 2,147,483,647. Past that: No error. It becomes 2147483647. ([details](https://navjotsingh-ca.github.io/real-limits/firefox/#z-index))
 - Firefox 162.0: longest setTimeout() delay: 2,147,483,647 milliseconds (about 24.8 days). Past that: No error. It fires immediately. ([details](https://navjotsingh-ca.github.io/real-limits/firefox/#settimeout-delay-ms))
 - PostgreSQL 19.0: longest table or column name: 63 characters. Past that: No error. The name was cut to 63 bytes. ([details](https://navjotsingh-ca.github.io/real-limits/postgresql/#identifier-length))

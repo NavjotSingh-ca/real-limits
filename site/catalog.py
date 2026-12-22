@@ -298,10 +298,11 @@ NOTES = {
     "linux.terminal-line-characters": "Long tokens pasted into a prompt lose their end. Use a file or a pipe instead.", "linux.pipe-buffer-bytes": "This is why a program can hang when you start it, wait for it to finish, and only then read its output.",
     "bash.exit-code": "exit 256 becomes 0, which means success.", "dash.exit-code": "exit 256 becomes 0, which means success.", "zsh.exit-code": "exit 256 becomes 0, which means success.",
     "openssl.common-name-characters": "Put long names in the subject alternative name (SAN) instead.", "bcrypt-pypi.password-bytes": "Version 5 raises an error. Older versions ignored the rest silently.",
+    "etcd.value-size": "It moves by one byte between starts of the server.",
     "minio.multipart-part-number": "The same number Amazon documents for S3.",
 }
 NOTES.update({
-    "firefox.element-height-px": "On GitHub's computers the same test gave 17,844,342. To be safe, stay under 17,800,000.",
+    "firefox.element-height-px": "It is not the same each time Firefox starts. To be safe, stay under 17,800,000.",
     "kubernetes.configmap-size": "kubectl apply gives up much earlier, at about 262,000 bytes. See the limit for kubectl apply.", "kubernetes.kubectl-apply-size": "kubectl apply keeps a copy of the whole object in an annotation, and all annotations together may hold 262,144 bytes. Server-side apply does not need the copy. Large custom resource definitions fail for the same reason.",
     "kubernetes.cronjob-name-length": "Shorter than other names, because Kubernetes adds 11 characters for each job it starts.", "kubernetes.service-name-length": "Service names become part of a domain name, and one part of a domain name can have 63 characters.",
     "opensearch.result-window": "To read further, use search_after or a scroll instead of a higher limit: every page keeps all results before it in memory.", "opensearch.keyword-size": "The whole document is refused. Set ignore_above on the field to keep the document and skip the long value.", "opensearch.shards-per-node": "Replicas count too, and so do the shards of all other indexes.",

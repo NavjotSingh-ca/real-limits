@@ -5,12 +5,13 @@
 
 ## Largest value
 
-**1,572,840 bytes** in version 3.7.5. (about 1.5 MB)
+**1,572,839 bytes** in version 3.7.5. (about 1.5 MB)
 Past that: etcdserver: request is too large.
 
 - Counted: Bytes in one value, with a 1 letter key.
 - Setting: --max-request-bytes (1572864)
-- Versions: 3.7.5 (conda-forge): 1,572,840; 3.4.30 (Ubuntu 24.04 package): 1,572,840
+- Versions: 3.7.5 (conda-forge): 1,572,839; 3.4.30 (Ubuntu 24.04 package): 1,572,839
+- Note: It moves by one byte between starts of the server. Measured twice: 1,572,839 and 1,572,840. The lower one is shown.
 
 Fix, tested with 5,242,880:
 

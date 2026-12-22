@@ -153,11 +153,11 @@ You can also [fill in the form yourself](https://github.com/NavjotSingh-ca/real-
 
 For web servers, the requests were sent twice: in one go, and in small pieces like on a slow connection. Where that changed the number, the lower one is published.
 
-Then everything was measured a second time: of <!--twice-->997<!--/--> numbers, <!--same-->981<!--/--> came out the same. The other <!--different-->16<!--/--> depend on timing or on free memory. For those the lower value is shown. Both runs are in [`data/runs`](data/runs) and [`data/first-run`](data/first-run).
+Then everything was measured a second time: of <!--twice-->997<!--/--> numbers, <!--same-->978<!--/--> came out the same. The other <!--different-->19<!--/--> move a little from run to run, because of timing, free memory or how the program started. For those the lower value is shown. Both runs are in [`data/runs`](data/runs) and [`data/first-run`](data/first-run).
 
 Two more checks, so that you don't have to take our word for it:
 
-- **On another computer, in public.** GitHub's own computers install every program from scratch and run every test. Of <!--public-->931<!--/--> numbers for the same versions, <!--publicsame-->921<!--/--> came out the same. The others differ by a few bytes, or depend on timing or free memory. [The runs and their full logs](https://github.com/NavjotSingh-ca/real-limits/actions/workflows/measure.yml) are open, and so are [the results](data/github-run).
+- **On another computer, in public.** GitHub's own computers install every program from scratch and run every test. Of <!--public-->931<!--/--> numbers for the same versions, <!--publicsame-->922<!--/--> came out the same. The others differ by a few bytes, or depend on timing or free memory. [The runs and their full logs](https://github.com/NavjotSingh-ca/real-limits/actions/workflows/measure.yml) are open, and so are [the results](data/github-run).
 - **With other code.** [`bin/measure.js`](bin/measure.js), written separately in another language, measured 40 web servers again. 185 of 200 numbers were identical. The other 15 are limits that depend on how the data arrives, that differ between a long path and a long query, or that fail silently and can't be seen from outside. The notes on those limits say so.
 
 **It keeps itself up to date.** Every month GitHub does all of this again with the newest version of every program, and opens an issue that lists what changed.
