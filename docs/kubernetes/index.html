@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kubernetes limits: real default numbers, tested</title>
+<meta name="description" content="Kubernetes default limits found by testing. ConfigMap size: 1,048,576 bytes; Secret size: 1,048,576 bytes; All annotations on one object: 262,144 bytes; kubectl apply: ConfigMap size: 261,972 by">
+<link rel="canonical" href="https://navjotsingh-ca.github.io/real-limits/kubernetes/">
+<meta property="og:title" content="Kubernetes limits: real default numbers, tested">
+<meta property="og:description" content="Kubernetes default limits found by testing. ConfigMap size: 1,048,576 bytes; Secret size: 1,048,576 bytes; All annotations on one object: 262,144 bytes; kubectl apply: ConfigMap size: 261,972 by">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://navjotsingh-ca.github.io/real-limits/kubernetes/">
+<meta name="theme-color" content="#ffc800">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="preload" href="../overpass.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../style.css">
+<link rel="alternate" type="text/markdown" href="https://navjotsingh-ca.github.io/real-limits/kubernetes.md">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<header class="top small"><nav class="bar"><a href="../">Real Limits</a></nav><h1>Kubernetes limits</h1><p>The API server with etcd, default flags. No cluster behind it: these limits are checked when an object is saved. Your provider may set others. Tested version 1.38.0 on <time datetime="2026-12-21">21 December 2026</time>.</p></header><main id="main" class="program"><ul class="toc"><li><a href="#configmap-size">ConfigMap size</a> <span>1,048,576 bytes</span></li><li><a href="#secret-size">Secret size</a> <span>1,048,576 bytes</span></li><li><a href="#annotations-size">All annotations on one object</a> <span>262,144 bytes</span></li><li><a href="#kubectl-apply-size">kubectl apply: ConfigMap size</a> <span>261,972 bytes</span></li><li><a href="#label-value-length">Longest label value</a> <span>63 characters</span></li><li><a href="#label-name-length">Longest label name</a> <span>63 characters</span></li><li><a href="#object-name-length">Longest object name</a> <span>253 characters</span></li><li><a href="#configmap-key-length">Longest ConfigMap key</a> <span>253 characters</span></li><li><a href="#namespace-name-length">Longest namespace name</a> <span>63 characters</span></li><li><a href="#service-name-length">Longest Service name</a> <span>63 characters</span></li><li><a href="#container-name-length">Longest container name</a> <span>63 characters</span></li><li><a href="#port-name-length">Longest port name</a> <span>15 characters</span></li><li><a href="#pod-hostname-length">Longest pod hostname</a> <span>63 characters</span></li><li><a href="#cronjob-name-length">Longest CronJob name</a> <span>52 characters</span></li><li><a href="#node-port">Highest NodePort</a> <span>32,767</span></li><li><a href="#custom-resource-size">Largest custom resource</a> <span>1,572,528 bytes</span></li></ul><article id="configmap-size"><h2><a href="#configmap-size">ConfigMap size</a></h2>
+<div class="plate loud"><div class="ok"><strong>1,048,576</strong><span>bytes, 1 MB</span></div><div class="over"><b>At 1,048,577</b><span>[]: Too long: may not be more than 1048576 bytes.</span></div></div>
+<p>Bytes in all values together.</p>
+<p class="note">kubectl apply gives up much earlier, at about 262,000 bytes. See the limit for kubectl apply.</p>
+<p class="differ"><a href="https://github.com/NavjotSingh-ca/real-limits/issues/new?template=report.yml&amp;title=%5Breport%5D+kubernetes.configmap-size&amp;limit=kubernetes.configmap-size">Saw a different number?</a></p>
+</article><article id="secret-size"><h2><a href="#secret-size">Secret size</a></h2>
+<div class="plate loud"><div class="ok"><strong>1,048,576</strong><span>bytes, 1 MB</span></div><div class="over"><b>At 1,048,577</b><span>data: Too long: may not be more than 1048576 bytes.</span></div></div>
+<p>Bytes in all values together, after base64 is decoded.</p>
+<p class="differ"><a href="https://github.com/NavjotSingh-ca/real-limits/issues/new?template=report.yml&amp;title=%5Breport%5D+kubernetes.secret-size&amp;limit=kubernetes.secret-size">Saw a different number?</a></p>
+</article><article id="annotations-size"><h2><a href="#annotations-size">All annotations on one object</a></h2>
+<div class="plate loud"><div class="ok"><strong>262,144</strong><span>bytes, 256 KB</span></div><div class="over"><b>At 262,145</b><span>metadata.annotations: Too long: may not be more than 262144 bytes.</span></div></div>
+<p>Bytes in all names and values together.</p>
+<p class="differ"><a href="https://github.com/NavjotSingh-ca/real-limits/issues/new?template=report.yml&amp;title=%5Breport%5D+kubernetes.annotations-size&amp;limit=kubernetes.annotations-size">Saw a different number?</a></p>
+</article><article id="kubectl-apply-size"><h2><a href="#kubectl-apply-size">kubectl apply: ConfigMap size</a></h2>
+<div class="plate loud"><div class="ok"><strong>261,972</strong><span>bytes, about 255.8 KB</span></div><div class="over"><b>At 261,973</b><span>metadata.annotations: Too long: may not be more than 262144 bytes.</span></div></div>
+<p>Bytes in one value of a ConfigMap in a JSON file.</p>
+<p class="note">kubectl apply keeps a copy of the whole object in an annotation, and all annotations together may hold 262,144 bytes. Server-side apply does not need the copy. Large custom resource definitions fail for the same reason.</p>
+<div class="fix"><h3>Fix</h3><pre><code>kubectl apply --server-side -f file.yaml</code></pre><p>We ran this, and 900,000 bytes worked.</p></div>
+<p class="differ"><a href="https://github.com/NavjotSingh-ca/real-limits/issues/new?template=report.yml&amp;title=%5Breport%5D+kubernetes.kubectl-apply-size&amp;limit=kubernetes.kubectl-apply-size">Saw a different number?</a></p>
+</article><article id="label-value-length"><h2><a href="#label-value-length">Longest label value</a></h2>
+<div class="plate loud"><div class="ok"><strong>63</strong><span>characters</span></div><div class="over"><b>At 64</b><span>metadata.labels: Invalid value: &quot;aaa…&quot;: must be no more than 63 bytes.</span></div></div>
+<p>Characters.</p>
+<p class="differ"><a href="https://github.com/NavjotSingh-ca/real-limits/issues/new?template=report.yml&amp;title=%5Breport%5D+kubernetes.label-value-length&amp;limit=kubernetes.label-value-length">Saw a different number?</a></p>
+</article><article id="label-name-length"><h2><a href="#label-name-length">Longest label name</a></h2>
+<div class="plate loud"><div class="ok"><strong>63</strong><span>characters</span></div><div class="over"><b>At 64</b><span>metadata.labels: Invalid value: &quot;aaa…&quot;: name part must be no more than 63 bytes.</span></div></div>
+<p>Characters, without a prefix.</p>
+<p class="differ"><a href="https://github.com/NavjotSingh-ca/real-limits/issues/new?template=report.yml&amp;title=%5Breport%5D+kubernetes.label-name-length&amp;limit=kubernetes.label-name-length">Saw a different number?</a></p>
+</article><article id="object-name-length"><h2><a href="#object-name-length">Longest object name</a></h2>
+<div class="plate loud"><div class="ok"><strong>253</strong><span>characters</span></div><div class="over"><b>At 254</b><span>metadata.name: Invalid value: &quot;aaa…&quot;: must be no m.</span></div></div>
+<p>Characters in the name of a ConfigMap. Pods, Deployments and most other kinds use the same rule.</p>
+<p class="differ"><a href="https://github.com/NavjotSingh-ca/real-limits/issues/new?template=report.yml&amp;title=%5Breport%5D+kubernetes.object-name-length&amp;limit=kubernetes.object-name-length">Saw a different number?</a></p>
+</article><article id="configmap-key-length"><h2><a href="#configmap-key-length">Longest ConfigMap key</a></h2>
+<div class="plate loud"><div class="ok"><strong>253</strong><span>characters</span></div><div class="over"><b>At 254</b><span>data[aaa…]: Invalid value: &quot;aaa…</span></div></div>
+<p>Characters.</p>
+<p class="differ"><a href="https://github.com/NavjotSingh-ca/real-limits/issues/new?template=report.yml&amp;title=%5Breport%5D+kubernetes.configmap-key-length&amp;limit=kubernetes.configmap-key-length">Saw a different number?</a></p>
+</article><article id="namespace-name-length"><h2><a href="#namespace-name-length">Longest namespace name</a></h2>
+<div class="plate loud"><div class="ok"><strong>63</strong><span>characters</span></div><div class="over"><b>At 64</b><span>[metadata.name: Invalid value: &quot;aaa…&quot;: must be no more than 63 characters, metadata.labels: Invalid value: &quot;aaa…&quot;: must be no more than 63 bytes].</span></div></div>
+<p>Characters.</p>
+<p class="differ"><a href="https://github.com/NavjotSingh-ca/real-limits/issues/new?template=report.yml&amp;title=%5Breport%5D+kubernetes.namespace-name-length&amp;limit=kubernetes.namespace-name-length">Saw a different number?</a></p>
+</article><article id="service-name-length"><h2><a href="#service-name-length">Longest Service name</a></h2>
+<div class="plate loud"><div class="ok"><strong>63</strong><span>characters</span></div><div class="over"><b>At 64</b><span>metadata.name: Invalid value: &quot;aaa…&quot;: must be no more than 63 characters.</span></div></div>
+<p>Characters.</p>
+<p class="note">Service names become part of a domain name, and one part of a domain name can have 63 characters.</p>
+<p class="differ"><a href="https://github.com/NavjotSingh-ca/real-limits/issues/new?template=report.yml&amp;title=%5Breport%5D+kubernetes.service-name-length&amp;limit=kubernetes.service-name-length">Saw a different number?</a></p>
+</article><article id="container-name-length"><h2><a href="#container-name-length">Longest container name</a></h2>
+<div class="plate loud"><div class="ok"><strong>63</strong><span>characters</span></div><div class="over"><b>At 64</b><span>spec.containers[0].name: Invalid value: &quot;aaa…&quot;: must be no more than 63 characters.</span></div></div>
+<p>Characters.</p>
+<p class="differ"><a href="https://github.com/NavjotSingh-ca/real-limits/issues/new?template=report.yml&amp;title=%5Breport%5D+kubernetes.container-name-length&amp;limit=kubernetes.container-name-length">Saw a different number?</a></p>
+</article><article id="port-name-length"><h2><a href="#port-name-length">Longest port name</a></h2>
+<div class="plate loud"><div class="ok"><strong>15</strong><span>characters</span></div><div class="over"><b>At 16</b><span>spec.containers[0].ports[0].name: Invalid value: &quot;aaaaaaaaaaaaaaaa&quot;: must be no more than 15 characters.</span></div></div>
+<p>Characters in the name of a container port.</p>
+<p class="differ"><a href="https://github.com/NavjotSingh-ca/real-limits/issues/new?template=report.yml&amp;title=%5Breport%5D+kubernetes.port-name-length&amp;limit=kubernetes.port-name-length">Saw a different number?</a></p>
+</article><article id="pod-hostname-length"><h2><a href="#pod-hostname-length">Longest pod hostname</a></h2>
+<div class="plate loud"><div class="ok"><strong>63</strong><span>characters</span></div><div class="over"><b>At 64</b><span>spec.hostname: Invalid value: &quot;aaa…&quot;: must be no more than 63 characters.</span></div></div>
+<p>Characters in spec.hostname.</p>
+<p class="differ"><a href="https://github.com/NavjotSingh-ca/real-limits/issues/new?template=report.yml&amp;title=%5Breport%5D+kubernetes.pod-hostname-length&amp;limit=kubernetes.pod-hostname-length">Saw a different number?</a></p>
+</article><article id="cronjob-name-length"><h2><a href="#cronjob-name-length">Longest CronJob name</a></h2>
+<div class="plate loud"><div class="ok"><strong>52</strong><span>characters</span></div><div class="over"><b>At 53</b><span>metadata.name: Invalid value: &quot;aaa…&quot;: must be no more than 52 characters.</span></div></div>
+<p>Characters.</p>
+<p class="note">Shorter than other names, because Kubernetes adds 11 characters for each job it starts.</p>
+<p class="differ"><a href="https://github.com/NavjotSingh-ca/real-limits/issues/new?template=report.yml&amp;title=%5Breport%5D+kubernetes.cronjob-name-length&amp;limit=kubernetes.cronjob-name-length">Saw a different number?</a></p>
+</article><article id="node-port"><h2><a href="#node-port">Highest NodePort</a></h2>
+<div class="plate loud"><div class="ok"><strong>32,767</strong><span></span></div><div class="over"><b>At 32,768</b><span>spec.ports[0].nodePort: Invalid value: 32768: provided port is not in the valid range. The range of valid ports is 30000-32767.</span></div></div>
+<p>The port number. The range starts at 30,000.</p>
+<p>Setting: <code>--service-node-port-range (30000-32767)</code></p>
+<p class="differ"><a href="https://github.com/NavjotSingh-ca/real-limits/issues/new?template=report.yml&amp;title=%5Breport%5D+kubernetes.node-port&amp;limit=kubernetes.node-port">Saw a different number?</a></p>
+</article><article id="custom-resource-size"><h2><a href="#custom-resource-size">Largest custom resource</a></h2>
+<div class="plate loud"><div class="ok"><strong>1,572,528</strong><span>bytes, about 1.5 MB</span></div><div class="over"><b>At 1,572,529</b><span>etcdserver: request is too large.</span></div></div>
+<p>Bytes in one value of a custom object. etcd sets this limit.</p>
+<p>Setting: <code>etcd&#x27;s --max-request-bytes (1.5 MB)</code></p>
+<p class="differ"><a href="https://github.com/NavjotSingh-ca/real-limits/issues/new?template=report.yml&amp;title=%5Breport%5D+kubernetes.custom-resource-size&amp;limit=kubernetes.custom-resource-size">Saw a different number?</a></p>
+</article><p class="raw">Same data for programs: <a href="../api/kubernetes.json">JSON</a>, <a href="../kubernetes.md">Markdown</a></p></main>
+<footer>
+<p>Measured by running the software on Linux. Defaults change with versions, settings and hosting, so run the test yourself before you rely on a number.</p>
+<p>Built with Claude, an AI. <a href="https://github.com/NavjotSingh-ca/real-limits">Code and raw results on GitHub</a>. The data is free to use for anything (CC0).</p>
+</footer>
+</body>
+</html>

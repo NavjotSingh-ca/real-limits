@@ -1,0 +1,382 @@
+{
+ "meta": {
+  "name": "Real Limits",
+  "about": "The limits software really has by default, found by running it until it breaks.",
+  "website": "https://navjotsingh-ca.github.io/real-limits",
+  "source": "https://github.com/NavjotSingh-ca/real-limits",
+  "license": "CC0-1.0 (data), MIT (code)",
+  "measured_on": "2026-12-21",
+  "limits": 777,
+  "measurements": 997,
+  "programs": 112,
+  "how_to_read": "max is the largest value that worked in the version named. The next larger whole value failed; what_happens says how. max null means nothing failed up to tested_to. silent true means there was no error, so data is lost or changed without warning. fix was tested: it made tested_with work."
+ },
+ "program": {
+  "id": "actix",
+  "name": "Actix Web (Rust)",
+  "group": "framework",
+  "also_called": [
+   "rust",
+   "actix-web"
+  ],
+  "setup": "HttpServer with the usual extractors: web::Json, String, web::Form and web::Bytes.",
+  "url": "https://navjotsingh-ca.github.io/real-limits/actix/"
+ },
+ "limits": [
+  {
+   "id": "actix.url-length",
+   "program": "actix",
+   "program_name": "Actix Web (Rust)",
+   "group": "framework",
+   "limit": "url-length",
+   "title": "Longest URL",
+   "counts": "Characters after the host name: path and query together, in one GET request.",
+   "unit": "characters",
+   "version": "4.24.2",
+   "max": 65534,
+   "silent": false,
+   "what_happens": "HTTP 400.",
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "4.24.2",
+     "source": "crates.io",
+     "max": 65534,
+     "past_it": {
+      "kind": "error",
+      "what_happens": "HTTP 400."
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "max url length uri too long 414 request line query string",
+   "url": "https://navjotsingh-ca.github.io/real-limits/actix/#url-length",
+   "summary": "Actix Web (Rust) 4.24.2: longest URL: 65,534 characters (64 KB). Past that: HTTP 400."
+  },
+  {
+   "id": "actix.header-size",
+   "program": "actix",
+   "program_name": "Actix Web (Rust)",
+   "group": "framework",
+   "limit": "header-size",
+   "title": "Largest single request header",
+   "counts": "Characters in one header's value (a cookie or token, for example). The whole request had only the usual few headers besides this.",
+   "unit": "characters",
+   "version": "4.24.2",
+   "max": 131027,
+   "silent": false,
+   "what_happens": "HTTP 431.",
+   "note": "Up to 131,955 can work when the request arrives in one go. On a slow connection it arrives in pieces, and then this lower number counts.",
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "4.24.2",
+     "source": "crates.io",
+     "max": 131027,
+     "past_it": {
+      "kind": "error",
+      "what_happens": "HTTP 431."
+     },
+     "max_when_sent_in_one_go": 131955,
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "max header size cookie too large 431 400 bad request authorization jwt token",
+   "url": "https://navjotsingh-ca.github.io/real-limits/actix/#header-size",
+   "summary": "Actix Web (Rust) 4.24.2: largest single request header: 131,027 characters (about 128 KB). Past that: HTTP 431."
+  },
+  {
+   "id": "actix.headers-total",
+   "program": "actix",
+   "program_name": "Actix Web (Rust)",
+   "group": "framework",
+   "limit": "headers-total",
+   "title": "All request headers together",
+   "counts": "Bytes in all header lines, names and line endings included, sent as lines of up to 4,000 bytes.",
+   "unit": "bytes",
+   "version": "4.24.2",
+   "max": 131054,
+   "silent": false,
+   "what_happens": "HTTP 431.",
+   "note": "Up to 131,982 can work when the request arrives in one go. On a slow connection it arrives in pieces, and then this lower number counts.",
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "4.24.2",
+     "source": "crates.io",
+     "max": 131054,
+     "past_it": {
+      "kind": "error",
+      "what_happens": "HTTP 431."
+     },
+     "max_when_sent_in_one_go": 131982,
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "total header size limit 431 request header fields too large",
+   "url": "https://navjotsingh-ca.github.io/real-limits/actix/#headers-total",
+   "summary": "Actix Web (Rust) 4.24.2: all request headers together: 131,054 bytes (about 128 KB). Past that: HTTP 431."
+  },
+  {
+   "id": "actix.header-count",
+   "program": "actix",
+   "program_name": "Actix Web (Rust)",
+   "group": "framework",
+   "limit": "header-count",
+   "title": "Number of request headers",
+   "counts": "Header lines in one request, Host included.",
+   "unit": "headers",
+   "version": "4.24.2",
+   "max": 96,
+   "silent": false,
+   "what_happens": "HTTP 431.",
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "4.24.2",
+     "source": "crates.io",
+     "max": 96,
+     "past_it": {
+      "kind": "error",
+      "what_happens": "HTTP 431."
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "max number of headers too many headers",
+   "url": "https://navjotsingh-ca.github.io/real-limits/actix/#header-count",
+   "summary": "Actix Web (Rust) 4.24.2: number of request headers: 96 headers. Past that: HTTP 431."
+  },
+  {
+   "id": "actix.body-size",
+   "program": "actix",
+   "program_name": "Actix Web (Rust)",
+   "group": "framework",
+   "limit": "body-size",
+   "title": "Largest request body",
+   "counts": "Bytes in one POST body.",
+   "unit": "bytes",
+   "version": "4.24.2",
+   "max": 262144,
+   "silent": false,
+   "what_happens": "HTTP 413 Payload reached size limit.",
+   "setting": "PayloadConfig::limit (256 KB)",
+   "fix": {
+    "code": "App::new().app_data(web::PayloadConfig::default().limit(10 * 1024 * 1024))",
+    "language": "rust",
+    "tested_with": 5242880
+   },
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "4.24.2",
+     "source": "crates.io",
+     "max": 262144,
+     "past_it": {
+      "kind": "error",
+      "what_happens": "HTTP 413 Payload reached size limit."
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "max upload size body too large 413 payload too large file upload",
+   "url": "https://navjotsingh-ca.github.io/real-limits/actix/#body-size",
+   "summary": "Actix Web (Rust) 4.24.2: largest request body: 262,144 bytes (256 KB). Past that: HTTP 413 Payload reached size limit."
+  },
+  {
+   "id": "actix.keepalive-idle",
+   "program": "actix",
+   "program_name": "Actix Web (Rust)",
+   "group": "framework",
+   "limit": "keepalive-idle",
+   "title": "Idle time before a connection is closed",
+   "counts": "Seconds an open connection may sit unused after a request.",
+   "unit": "seconds",
+   "version": "4.24.2",
+   "max": 5,
+   "silent": false,
+   "what_happens": "The connection is closed.",
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "4.24.2",
+     "source": "crates.io",
+     "max": 5,
+     "past_it": {
+      "kind": "disconnect",
+      "what_happens": "The connection is closed."
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "keep-alive timeout idle connection reset 502 econnreset",
+   "url": "https://navjotsingh-ca.github.io/real-limits/actix/#keepalive-idle",
+   "summary": "Actix Web (Rust) 4.24.2: idle time before a connection is closed: about 5 seconds. Past that: The connection is closed."
+  },
+  {
+   "id": "actix.slow-request-headers",
+   "program": "actix",
+   "program_name": "Actix Web (Rust)",
+   "group": "framework",
+   "limit": "slow-request-headers",
+   "title": "Time allowed to finish sending headers",
+   "counts": "Seconds from connecting until the server gives up on headers that never finish.",
+   "unit": "seconds",
+   "version": "4.24.2",
+   "max": 5,
+   "silent": false,
+   "what_happens": "HTTP/1.1 408 Request Timeout.",
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "4.24.2",
+     "source": "crates.io",
+     "max": 5,
+     "past_it": {
+      "kind": "timeout",
+      "what_happens": "HTTP/1.1 408 Request Timeout."
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "slowloris header timeout 408 request timeout",
+   "url": "https://navjotsingh-ca.github.io/real-limits/actix/#slow-request-headers",
+   "summary": "Actix Web (Rust) 4.24.2: time allowed to finish sending headers: about 5 seconds. Past that: HTTP/1.1 408 Request Timeout."
+  },
+  {
+   "id": "actix.requests-per-connection",
+   "program": "actix",
+   "program_name": "Actix Web (Rust)",
+   "group": "framework",
+   "limit": "requests-per-connection",
+   "title": "Requests per connection",
+   "counts": "Requests one connection gets before the server closes it.",
+   "unit": "requests",
+   "version": "4.24.2",
+   "max": null,
+   "silent": false,
+   "tested_to": 5000,
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "4.24.2",
+     "source": "crates.io",
+     "max": null,
+     "tested_to": 5000,
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "keepalive_requests max keep alive requests",
+   "url": "https://navjotsingh-ca.github.io/real-limits/actix/#requests-per-connection",
+   "summary": "Actix Web (Rust) 4.24.2: no limit found for \"requests per connection\", tested up to 5,000 requests."
+  },
+  {
+   "id": "actix.json-body-size",
+   "program": "actix",
+   "program_name": "Actix Web (Rust)",
+   "group": "framework",
+   "limit": "json-body-size",
+   "title": "Largest JSON body",
+   "counts": "Bytes in the whole JSON body.",
+   "unit": "bytes",
+   "version": "4.24.2",
+   "max": 2097152,
+   "silent": false,
+   "what_happens": "HTTP 413 JSON payload (2097153 bytes) is larger than allowed (limit: 2097152 bytes)",
+   "setting": "JsonConfig::limit (2 MB)",
+   "fix": {
+    "code": "App::new().app_data(web::JsonConfig::default().limit(10 * 1024 * 1024))",
+    "language": "rust",
+    "tested_with": 5242880
+   },
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "4.24.2",
+     "source": "crates.io",
+     "max": 2097152,
+     "past_it": {
+      "kind": "error",
+      "what_happens": "HTTP 413 JSON payload (2097153 bytes) is larger than allowed (limit: 2097152 bytes)"
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "payload too large 413 request entity too large json limit",
+   "url": "https://navjotsingh-ca.github.io/real-limits/actix/#json-body-size",
+   "summary": "Actix Web (Rust) 4.24.2: largest JSON body: 2,097,152 bytes (2 MB). Past that: HTTP 413 JSON payload (2097153 bytes) is larger than allowed (limit: 2097152 bytes)"
+  },
+  {
+   "id": "actix.urlencoded-body-size",
+   "program": "actix",
+   "program_name": "Actix Web (Rust)",
+   "group": "framework",
+   "limit": "urlencoded-body-size",
+   "title": "Largest form body (urlencoded)",
+   "counts": "Bytes in the whole form body.",
+   "unit": "bytes",
+   "version": "4.24.2",
+   "max": 32768,
+   "silent": false,
+   "what_happens": "HTTP 413 URL-encoded payload is larger (32769 bytes) than allowed (limit: 32768 bytes)",
+   "setting": "FormConfig::limit",
+   "fix": {
+    "code": "App::new().app_data(web::FormConfig::default().limit(10 * 1024 * 1024))",
+    "language": "rust",
+    "tested_with": 5242880
+   },
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "4.24.2",
+     "source": "crates.io",
+     "max": 32768,
+     "past_it": {
+      "kind": "error",
+      "what_happens": "HTTP 413 URL-encoded payload is larger (32769 bytes) than allowed (limit: 32768 bytes)"
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "form post too large 413 urlencoded limit",
+   "url": "https://navjotsingh-ca.github.io/real-limits/actix/#urlencoded-body-size",
+   "summary": "Actix Web (Rust) 4.24.2: largest form body (urlencoded): 32,768 bytes (32 KB). Past that: HTTP 413 URL-encoded payload is larger (32769 bytes) than allowed (limit: 32768 bytes)"
+  },
+  {
+   "id": "actix.text-body-size",
+   "program": "actix",
+   "program_name": "Actix Web (Rust)",
+   "group": "framework",
+   "limit": "text-body-size",
+   "title": "Largest text body",
+   "counts": "Bytes in the whole body.",
+   "unit": "bytes",
+   "version": "4.24.2",
+   "max": 262144,
+   "silent": false,
+   "what_happens": "HTTP 413 Payload reached size limit.",
+   "setting": "PayloadConfig::limit (256 KB)",
+   "fix": {
+    "code": "App::new().app_data(web::PayloadConfig::default().limit(10 * 1024 * 1024))",
+    "language": "rust",
+    "tested_with": 5242880
+   },
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "4.24.2",
+     "source": "crates.io",
+     "max": 262144,
+     "past_it": {
+      "kind": "error",
+      "what_happens": "HTTP 413 Payload reached size limit."
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "payload too large text",
+   "url": "https://navjotsingh-ca.github.io/real-limits/actix/#text-body-size",
+   "summary": "Actix Web (Rust) 4.24.2: largest text body: 262,144 bytes (256 KB). Past that: HTTP 413 Payload reached size limit."
+  }
+ ]
+}

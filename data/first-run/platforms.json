@@ -1,0 +1,421 @@
+{
+ "machine": "Linux 6.18.44-fc-v3140 x86_64",
+ "results": [
+  {
+   "id": "kubernetes.annotations-size",
+   "version": "1.38.0",
+   "source": "conda-forge",
+   "max": 262144,
+   "over": {
+    "kind": "error",
+    "detail": "metadata.annotations: Too long: may not be more than 262144 bytes"
+   },
+   "calls": 41,
+   "seconds": 0.2,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "kubernetes.configmap-key-length",
+   "version": "1.38.0",
+   "source": "conda-forge",
+   "max": 253,
+   "over": {
+    "kind": "error",
+    "detail": "data[aaa…]: Invalid value: \"aaa…"
+   },
+   "calls": 22,
+   "seconds": 0.1,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "kubernetes.configmap-size",
+   "version": "1.38.0",
+   "source": "conda-forge",
+   "max": 1048576,
+   "over": {
+    "kind": "error",
+    "detail": "[]: Too long: may not be more than 1048576 bytes"
+   },
+   "calls": 46,
+   "seconds": 0.5,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "kubernetes.container-name-length",
+   "version": "1.38.0",
+   "source": "conda-forge",
+   "max": 63,
+   "over": {
+    "kind": "error",
+    "detail": "spec.containers[0].name: Invalid value: \"aaa…\": must be no more than 63 characters"
+   },
+   "calls": 18,
+   "seconds": 0.1,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "kubernetes.cronjob-name-length",
+   "version": "1.38.0",
+   "source": "conda-forge",
+   "max": 52,
+   "over": {
+    "kind": "error",
+    "detail": "metadata.name: Invalid value: \"aaa…\": must be no more than 52 characters"
+   },
+   "calls": 18,
+   "seconds": 0.1,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "kubernetes.custom-resource-size",
+   "version": "1.38.0",
+   "source": "conda-forge",
+   "max": 1572528,
+   "over": {
+    "kind": "error",
+    "detail": "etcdserver: request is too large"
+   },
+   "calls": 46,
+   "seconds": 1.3,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "kubernetes.kubectl-apply-size",
+   "version": "1.38.0",
+   "source": "conda-forge",
+   "max": 261972,
+   "over": {
+    "kind": "error",
+    "detail": "metadata.annotations: Too long: may not be more than 262144 bytes"
+   },
+   "calls": 40,
+   "seconds": 3.5,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "kubernetes.label-name-length",
+   "version": "1.38.0",
+   "source": "conda-forge",
+   "max": 63,
+   "over": {
+    "kind": "error",
+    "detail": "metadata.labels: Invalid value: \"aaa…\": name part must be no more than 63 bytes"
+   },
+   "calls": 18,
+   "seconds": 0.1,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "kubernetes.label-value-length",
+   "version": "1.38.0",
+   "source": "conda-forge",
+   "max": 63,
+   "over": {
+    "kind": "error",
+    "detail": "metadata.labels: Invalid value: \"aaa…\": must be no more than 63 bytes"
+   },
+   "calls": 18,
+   "seconds": 0.1,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "kubernetes.namespace-name-length",
+   "version": "1.38.0",
+   "source": "conda-forge",
+   "max": 63,
+   "over": {
+    "kind": "error",
+    "detail": "[metadata.name: Invalid value: \"aaa…\": must be no more than 63 characters, metadata.labels: Invalid value: \"aaa…\": must be no more than 63 bytes]"
+   },
+   "calls": 18,
+   "seconds": 0.0,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "kubernetes.node-port",
+   "version": "1.38.0",
+   "source": "conda-forge",
+   "max": 32767,
+   "over": {
+    "kind": "error",
+    "detail": "spec.ports[0].nodePort: Invalid value: 32768: provided port is not in the valid range. The range of valid ports is 30000-32767"
+   },
+   "calls": 20,
+   "seconds": 0.9,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "kubernetes.object-name-length",
+   "version": "1.38.0",
+   "source": "conda-forge",
+   "max": 253,
+   "over": {
+    "kind": "error",
+    "detail": "metadata.name: Invalid value: \"aaa…\": must be no m"
+   },
+   "calls": 22,
+   "seconds": 0.1,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "kubernetes.pod-hostname-length",
+   "version": "1.38.0",
+   "source": "conda-forge",
+   "max": 63,
+   "over": {
+    "kind": "error",
+    "detail": "spec.hostname: Invalid value: \"aaa…\": must be no more than 63 characters"
+   },
+   "calls": 18,
+   "seconds": 0.1,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "kubernetes.port-name-length",
+   "version": "1.38.0",
+   "source": "conda-forge",
+   "max": 15,
+   "over": {
+    "kind": "error",
+    "detail": "spec.containers[0].ports[0].name: Invalid value: \"aaaaaaaaaaaaaaaa\": must be no more than 15 characters"
+   },
+   "calls": 14,
+   "seconds": 0.1,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "kubernetes.secret-size",
+   "version": "1.38.0",
+   "source": "conda-forge",
+   "max": 1048576,
+   "over": {
+    "kind": "error",
+    "detail": "data: Too long: may not be more than 1048576 bytes"
+   },
+   "calls": 46,
+   "seconds": 0.6,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "kubernetes.service-name-length",
+   "version": "1.38.0",
+   "source": "conda-forge",
+   "max": 63,
+   "over": {
+    "kind": "error",
+    "detail": "metadata.name: Invalid value: \"aaa…\": must be no more than 63 characters"
+   },
+   "calls": 18,
+   "seconds": 1.2,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "opensearch.aggregation-buckets",
+   "version": "3.10.1",
+   "source": "conda-forge",
+   "max": 65535,
+   "over": {
+    "kind": "error",
+    "detail": "too_many_buckets_exception: Trying to create too many buckets. Must be less than or equal to: [65535] but was [65536]. This limit can be set by changing the [search.max_buckets] cluster level setting."
+   },
+   "calls": 36,
+   "seconds": 1.1,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "opensearch.bool-clauses",
+   "version": "3.10.1",
+   "source": "conda-forge",
+   "max": 1024,
+   "over": {
+    "kind": "error",
+    "detail": "too_many_clauses: maxClauseCount is set to 1024"
+   },
+   "calls": 26,
+   "seconds": 0.2,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "opensearch.document-id-length",
+   "version": "3.10.1",
+   "source": "conda-forge",
+   "max": 512,
+   "over": {
+    "kind": "error",
+    "detail": "action_request_validation_exception: Validation Failed: 1: id [aaa…"
+   },
+   "calls": 26,
+   "seconds": 0.1,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "opensearch.field-nesting",
+   "version": "3.10.1",
+   "source": "conda-forge",
+   "max": 20,
+   "over": {
+    "kind": "error",
+    "detail": "illegal_argument_exception: Limit of mapping depth [20] has been exceeded due to object field [a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a]"
+   },
+   "calls": 16,
+   "seconds": 0.7,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "opensearch.fields-per-index",
+   "version": "3.10.1",
+   "source": "conda-forge",
+   "max": 1000,
+   "over": {
+    "kind": "error",
+    "detail": "illegal_argument_exception: Limit of total fields [1000] has been exceeded"
+   },
+   "calls": 24,
+   "seconds": 1.6,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "opensearch.index-name-length",
+   "version": "3.10.1",
+   "source": "conda-forge",
+   "max": 255,
+   "over": {
+    "kind": "error",
+    "detail": "invalid_index_name_exception: Invalid index name [aaa…], index name is too long, (256 > 255)"
+   },
+   "calls": 22,
+   "seconds": 1.9,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "opensearch.inner-hits-window",
+   "version": "3.10.1",
+   "source": "conda-forge",
+   "max": 100,
+   "over": {
+    "kind": "error",
+    "detail": "illegal_argument_exception: Inner result window is too large, the inner hit definition's [null]'s from + size must be less than or equal to: [100] but was [101]. This limit can be set by changing the [index.max_inner_result_window] index l…"
+   },
+   "calls": 20,
+   "seconds": 0.3,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "opensearch.keyword-size",
+   "version": "3.10.1",
+   "source": "conda-forge",
+   "max": 32766,
+   "over": {
+    "kind": "error",
+    "detail": "max_bytes_length_exceeded_exception: bytes can be at most 32766 in length; got 32767"
+   },
+   "calls": 36,
+   "seconds": 0.6,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "opensearch.nested-fields-per-index",
+   "version": "3.10.1",
+   "source": "conda-forge",
+   "max": 50,
+   "over": {
+    "kind": "error",
+    "detail": "illegal_argument_exception: Limit of nested fields [50] has been exceeded"
+   },
+   "calls": 18,
+   "seconds": 0.8,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "opensearch.nested-objects-per-document",
+   "version": "3.10.1",
+   "source": "conda-forge",
+   "max": 10000,
+   "over": {
+    "kind": "error",
+    "detail": "mapper_parsing_exception: The number of nested documents has exceeded the allowed limit of [10000]. This limit can be set by changing the [index.mapping.nested_objects.limit] index level setting."
+   },
+   "calls": 32,
+   "seconds": 0.7,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "opensearch.regex-length",
+   "version": "3.10.1",
+   "source": "conda-forge",
+   "max": 1000,
+   "over": {
+    "kind": "error",
+    "detail": "illegal_argument_exception: The length of regex [1001] used in the Regexp Query request has exceeded the allowed maximum of [1000]. This maximum can be set by changing the [index.max_regex_length] index level setting."
+   },
+   "calls": 26,
+   "seconds": 0.2,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "opensearch.request-body-size",
+   "version": "3.10.1",
+   "source": "conda-forge",
+   "max": 104857600,
+   "over": {
+    "kind": "error",
+    "detail": "HTTP 413"
+   },
+   "calls": 53,
+   "seconds": 5.8,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "opensearch.result-window",
+   "version": "3.10.1",
+   "source": "conda-forge",
+   "max": 10000,
+   "over": {
+    "kind": "error",
+    "detail": "illegal_argument_exception: Result window is too large, from + size must be less than or equal to: [10000] but was [10001]. See the scroll api for a more efficient way to request large data sets. This limit can be set by changing the [inde…"
+   },
+   "calls": 34,
+   "seconds": 0.6,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "opensearch.shards-per-index",
+   "version": "3.10.1",
+   "source": "conda-forge",
+   "max": 1000,
+   "over": {
+    "kind": "error",
+    "detail": "validation_exception: Validation Failed: 1: this action would add [1024] total LOCAL_ONLY shards, but this cluster currently has [0]/[1000] maximum LOCAL_ONLY shards open;"
+   },
+   "calls": 20,
+   "seconds": 94.2,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "opensearch.terms-per-query",
+   "version": "3.10.1",
+   "source": "conda-forge",
+   "max": 65536,
+   "over": {
+    "kind": "error",
+    "detail": "illegal_argument_exception: The number of terms [65537] used in the Terms Query request has exceeded the allowed maximum of [65536]. This maximum can be set by changing the [index.max_terms_count] index level setting."
+   },
+   "calls": 38,
+   "seconds": 0.4,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "opensearch.url-length",
+   "version": "3.10.1",
+   "source": "conda-forge",
+   "max": 4083,
+   "over": {
+    "kind": "error",
+    "detail": "too_long_http_line_exception: An HTTP line is larger than 4096 bytes."
+   },
+   "calls": 26,
+   "seconds": 0.3,
+   "measured_on": "2026-12-21"
+  }
+ ]
+}

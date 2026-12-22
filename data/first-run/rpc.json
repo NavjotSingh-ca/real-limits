@@ -1,0 +1,84 @@
+{
+ "machine": "Linux 6.18.44-fc-v3140 x86_64",
+ "results": [
+  {
+   "id": "grpc-node.answer-message-size",
+   "version": "1.14.7",
+   "source": "npm",
+   "max": 4194304,
+   "over": {
+    "kind": "error",
+    "detail": "RESOURCE_EXHAUSTED: Received message larger than max (4194305 vs 4194304)"
+   },
+   "calls": 50,
+   "seconds": 7.0,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "grpc-node.metadata-size",
+   "version": "1.14.7",
+   "source": "npm",
+   "max": 104857,
+   "over": {
+    "kind": "error",
+    "detail": "INTERNAL: Received RST_STREAM with code 9"
+   },
+   "calls": 40,
+   "seconds": 5.9,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "grpc-node.request-message-size",
+   "version": "1.14.7",
+   "source": "npm",
+   "max": 4194304,
+   "over": {
+    "kind": "error",
+    "detail": "RESOURCE_EXHAUSTED: Received message larger than max (4194305 vs 4194304)"
+   },
+   "calls": 50,
+   "seconds": 7.6,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "grpc-python.answer-message-size",
+   "version": "1.86.1",
+   "source": "pypi",
+   "max": 4194304,
+   "over": {
+    "kind": "error",
+    "detail": "RESOURCE_EXHAUSTED: Stream removed (CLIENT: Received message larger than max (4194305 vs. 4194304))"
+   },
+   "calls": 50,
+   "seconds": 4.4,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "grpc-python.metadata-size",
+   "version": "1.86.1",
+   "source": "pypi",
+   "max": 8094,
+   "over": {
+    "kind": "error",
+    "detail": "RESOURCE_EXHAUSTED: received metadata size exceeds soft limit (8722 vs. 8192); :path:41B :authority:57B :method:43B :scheme:43B content-type:60B te:42B grpc-accept-encoding:75B grpc-timeout:46B user-agent:90B x:8225B"
+   },
+   "calls": 26,
+   "fuzzy": true,
+   "seconds": 22.7,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "grpc-python.request-message-size",
+   "version": "1.86.1",
+   "source": "pypi",
+   "max": 4194304,
+   "over": {
+    "kind": "error",
+    "detail": "RESOURCE_EXHAUSTED: SERVER: Received message larger than max (4194305 vs. 4194304)"
+   },
+   "calls": 50,
+   "seconds": 10.6,
+   "measured_on": "2026-12-21"
+  }
+ ]
+}

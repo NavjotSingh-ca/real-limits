@@ -1,0 +1,158 @@
+{
+ "meta": {
+  "name": "Real Limits",
+  "about": "The limits software really has by default, found by running it until it breaks.",
+  "website": "https://navjotsingh-ca.github.io/real-limits",
+  "source": "https://github.com/NavjotSingh-ca/real-limits",
+  "license": "CC0-1.0 (data), MIT (code)",
+  "measured_on": "2026-12-21",
+  "limits": 777,
+  "measurements": 997,
+  "programs": 112,
+  "how_to_read": "max is the largest value that worked in the version named. The next larger whole value failed; what_happens says how. max null means nothing failed up to tested_to. silent true means there was no error, so data is lost or changed without warning. fix was tested: it made tested_with work."
+ },
+ "program": {
+  "id": "postfix",
+  "name": "Postfix",
+  "group": "platform",
+  "also_called": [
+   "smtp",
+   "email",
+   "mail"
+  ],
+  "setup": "Postfix's own defaults, not those of a distribution's main.cf. Every message was thrown away after it was accepted.",
+  "url": "https://navjotsingh-ca.github.io/real-limits/postfix/"
+ },
+ "limits": [
+  {
+   "id": "postfix.message-size",
+   "program": "postfix",
+   "program_name": "Postfix",
+   "group": "platform",
+   "limit": "message-size",
+   "title": "Largest email",
+   "counts": "Bytes of the message as sent, headers and encoded attachments included.",
+   "unit": "bytes",
+   "version": "3.8.6",
+   "max": 10239033,
+   "silent": false,
+   "what_happens": "552 5.3.4 Error: message file too big.",
+   "setting": "message_size_limit (10240000)",
+   "fix": {
+    "code": "message_size_limit = 52428800  # main.cf",
+    "language": "ini",
+    "tested_with": 31457280
+   },
+   "note": "Attachments grow by about a third when they are encoded for mail, so a file of about 7 MB is the most that fits. The exact number depends a little on the line lengths.",
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "3.8.6",
+     "source": "Ubuntu 24.04 package",
+     "max": 10239033,
+     "past_it": {
+      "kind": "error",
+      "what_happens": "552 5.3.4 Error: message file too big."
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "552 5.3.4 message size exceeds fixed limit message file too big 10240000 attachment",
+   "url": "https://navjotsingh-ca.github.io/real-limits/postfix/#message-size",
+   "summary": "Postfix 3.8.6: largest email: 10,239,033 bytes (about 9.8 MB). Past that: 552 5.3.4 Error: message file too big."
+  },
+  {
+   "id": "postfix.connections",
+   "program": "postfix",
+   "program_name": "Postfix",
+   "group": "platform",
+   "limit": "connections",
+   "title": "Connections at the same time",
+   "counts": "Open connections when a new one has to wait.",
+   "unit": "connections",
+   "version": "3.8.6",
+   "max": 100,
+   "silent": false,
+   "what_happens": "no greeting comes until another connection is closed.",
+   "setting": "default_process_limit (100)",
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "3.8.6",
+     "source": "Ubuntu 24.04 package",
+     "max": 100,
+     "past_it": {
+      "kind": "timeout",
+      "what_happens": "no greeting comes until another connection is closed."
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "default_process_limit 100 warning smtp max processes",
+   "url": "https://navjotsingh-ca.github.io/real-limits/postfix/#connections",
+   "summary": "Postfix 3.8.6: connections at the same time: 100 connections. Past that: no greeting comes until another connection is closed."
+  },
+  {
+   "id": "postfix.recipients-per-message",
+   "program": "postfix",
+   "program_name": "Postfix",
+   "group": "platform",
+   "limit": "recipients-per-message",
+   "title": "Recipients per message",
+   "counts": "RCPT TO commands in one message.",
+   "unit": "recipients",
+   "version": "3.8.6",
+   "max": 1000,
+   "silent": false,
+   "what_happens": "452 4.5.3 Error: too many recipients.",
+   "setting": "smtpd_recipient_limit (1000)",
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "3.8.6",
+     "source": "Ubuntu 24.04 package",
+     "max": 1000,
+     "past_it": {
+      "kind": "error",
+      "what_happens": "452 4.5.3 Error: too many recipients."
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "452 4.5.3 too many recipients",
+   "url": "https://navjotsingh-ca.github.io/real-limits/postfix/#recipients-per-message",
+   "summary": "Postfix 3.8.6: recipients per message: 1,000 recipients. Past that: 452 4.5.3 Error: too many recipients."
+  },
+  {
+   "id": "postfix.idle-seconds",
+   "program": "postfix",
+   "program_name": "Postfix",
+   "group": "platform",
+   "limit": "idle-seconds",
+   "title": "Idle time before a connection is closed",
+   "counts": "Seconds a connection may sit unused after the greeting.",
+   "unit": "seconds",
+   "version": "3.8.6",
+   "max": 300,
+   "silent": false,
+   "what_happens": "421 4.4.2 localhost.example Error: timeout exceeded.",
+   "setting": "smtpd_timeout (300s)",
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "3.8.6",
+     "source": "Ubuntu 24.04 package",
+     "max": 300,
+     "past_it": {
+      "kind": "timeout",
+      "what_happens": "421 4.4.2 localhost.example Error: timeout exceeded."
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "421 4.4.2 timeout exceeded",
+   "url": "https://navjotsingh-ca.github.io/real-limits/postfix/#idle-seconds",
+   "summary": "Postfix 3.8.6: idle time before a connection is closed: about 300 seconds. Past that: 421 4.4.2 localhost.example Error: timeout exceeded."
+  }
+ ]
+}

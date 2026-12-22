@@ -1,0 +1,84 @@
+{
+ "machine": "Linux 6.18.44-fc-v3140 x86_64",
+ "results": [
+  {
+   "id": "grpc-node.answer-message-size",
+   "version": "1.14.7",
+   "source": "npm",
+   "max": 4194304,
+   "over": {
+    "kind": "error",
+    "detail": "RESOURCE_EXHAUSTED: Received message larger than max (4194305 vs 4194304)"
+   },
+   "calls": 50,
+   "seconds": 7.2,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "grpc-node.metadata-size",
+   "version": "1.14.7",
+   "source": "npm",
+   "max": 104857,
+   "over": {
+    "kind": "error",
+    "detail": "INTERNAL: Received RST_STREAM with code 9"
+   },
+   "calls": 40,
+   "seconds": 5.6,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "grpc-node.request-message-size",
+   "version": "1.14.7",
+   "source": "npm",
+   "max": 4194304,
+   "over": {
+    "kind": "error",
+    "detail": "RESOURCE_EXHAUSTED: Received message larger than max (4194305 vs 4194304)"
+   },
+   "calls": 50,
+   "seconds": 7.3,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "grpc-python.answer-message-size",
+   "version": "1.86.1",
+   "source": "pypi",
+   "max": 4194304,
+   "over": {
+    "kind": "error",
+    "detail": "RESOURCE_EXHAUSTED: Stream removed (CLIENT: Received message larger than max (4194305 vs. 4194304))"
+   },
+   "calls": 50,
+   "seconds": 4.4,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "grpc-python.metadata-size",
+   "version": "1.86.1",
+   "source": "pypi",
+   "max": 8314,
+   "over": {
+    "kind": "error",
+    "detail": "RESOURCE_EXHAUSTED: received metadata size exceeds hard limit (value length 16384 vs. 16384)"
+   },
+   "calls": 28,
+   "fuzzy": true,
+   "seconds": 23.8,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "grpc-python.request-message-size",
+   "version": "1.86.1",
+   "source": "pypi",
+   "max": 4194304,
+   "over": {
+    "kind": "error",
+    "detail": "RESOURCE_EXHAUSTED: SERVER: Received message larger than max (4194305 vs. 4194304)"
+   },
+   "calls": 50,
+   "seconds": 11.6,
+   "measured_on": "2026-12-21"
+  }
+ ]
+}

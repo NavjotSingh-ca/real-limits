@@ -1,0 +1,80 @@
+{
+ "meta": {
+  "name": "Real Limits",
+  "about": "The limits software really has by default, found by running it until it breaks.",
+  "website": "https://navjotsingh-ca.github.io/real-limits",
+  "source": "https://github.com/NavjotSingh-ca/real-limits",
+  "license": "CC0-1.0 (data), MIT (code)",
+  "measured_on": "2026-12-21",
+  "limits": 777,
+  "measurements": 997,
+  "programs": 112,
+  "how_to_read": "max is the largest value that worked in the version named. The next larger whole value failed; what_happens says how. max null means nothing failed up to tested_to. silent true means there was no error, so data is lost or changed without warning. fix was tested: it made tested_with work."
+ },
+ "program": {
+  "id": "hono",
+  "name": "Hono",
+  "group": "framework",
+  "also_called": [],
+  "setup": "Served by @hono/node-server. No body limit middleware.",
+  "url": "https://navjotsingh-ca.github.io/real-limits/hono/"
+ },
+ "limits": [
+  {
+   "id": "hono.json-body-size",
+   "program": "hono",
+   "program_name": "Hono",
+   "group": "framework",
+   "limit": "json-body-size",
+   "title": "Largest JSON body",
+   "counts": "Bytes in the whole JSON body.",
+   "unit": "bytes",
+   "version": "5.0.4",
+   "max": null,
+   "silent": false,
+   "tested_to": 134217728,
+   "note": "There is no limit until you add the bodyLimit middleware, so anyone can send a huge body.",
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "5.0.4",
+     "source": "npm",
+     "max": null,
+     "tested_to": 134217728,
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "payload too large 413 request entity too large json limit",
+   "url": "https://navjotsingh-ca.github.io/real-limits/hono/#json-body-size",
+   "summary": "Hono 5.0.4: no limit found for \"largest JSON body\", tested up to 134,217,728 bytes."
+  },
+  {
+   "id": "hono.form-text-field-size",
+   "program": "hono",
+   "program_name": "Hono",
+   "group": "framework",
+   "limit": "form-text-field-size",
+   "title": "Largest text field in a multipart form",
+   "counts": "Bytes in one non-file field.",
+   "unit": "bytes",
+   "version": "5.0.4",
+   "max": null,
+   "silent": false,
+   "tested_to": 134217728,
+   "note": "There is no limit until you add the bodyLimit middleware.",
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "5.0.4",
+     "source": "npm",
+     "max": null,
+     "tested_to": 134217728,
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "form field too large textarea base64 413",
+   "url": "https://navjotsingh-ca.github.io/real-limits/hono/#form-text-field-size",
+   "summary": "Hono 5.0.4: no limit found for \"largest text field in a multipart form\", tested up to 134,217,728 bytes."
+  }
+ ]
+}

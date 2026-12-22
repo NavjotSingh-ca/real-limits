@@ -41,6 +41,28 @@ const apps = {
     app.post('/upload', multer({ storage: multer.memoryStorage(), ...(R && { limits: { fieldSize: 10485760 } }) }).any(), (q, r) => r.json({ size: q.body.a?.length ?? 0, keys: Object.keys(q.body).length, name: Math.max(0, ...Object.keys(q.body).map((k) => k.length)), file: q.files?.[0]?.size ?? 0 }));
     app.listen(port, host);
   },
+  async nestjs() {
+    need('reflect-metadata');
+    const { Body, Controller, Get, HttpCode, Module, Post } = need('@nestjs/common'), { NestFactory } = need('@nestjs/core');
+    // The same as a controller class with @Get('x'), @Post('json') and @Post('form').
+    class C { x() { return {}; } json(b) { return seen(b); } form(b) { return seen(b); } }
+    const on = (name, route) => { for (const d of [route, HttpCode(200)]) d(C.prototype, name, Object.getOwnPropertyDescriptor(C.prototype, name)); };
+    on('x', Get('x')); on('json', Post('json')); on('form', Post('form'));
+    Body()(C.prototype, 'json', 0); Body()(C.prototype, 'form', 0);
+    Controller()(C);
+    class App {}
+    Module({ controllers: [C] })(App);
+    const app = await NestFactory.create(App, { logger: false });
+    if (R) { app.useBodyParser('json', { limit: '10mb' }); app.useBodyParser('urlencoded', { limit: '10mb', extended: true, parameterLimit: 10000 }); }
+    await app.listen(port, host);
+  },
+  hono() {
+    const { Hono } = need('hono'), { serve } = need('@hono/node-server'), app = new Hono();
+    app.get('/x', (c) => c.json({}));
+    app.post('/json', async (c) => c.json(seen(await c.req.json())));
+    app.post('/form', async (c) => c.json(seen(await c.req.parseBody())));
+    serve({ fetch: app.fetch, port, hostname: host });
+  },
   busboy() {
     const http = need('node:http'), busboy = need('busboy');
     http.createServer((q, r) => {

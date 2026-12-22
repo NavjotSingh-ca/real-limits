@@ -9,7 +9,7 @@ import time
 from concurrent.futures import ThreadPoolExecutor
 
 from core import WORK, Fail, Recorder, conda, run, write
-from http_apps import APPS, CF, PY, UB, pip_version
+from http_apps import APPS, CF, PY, RUST, UB, pip_version, rust_version
 from wire import HOST, Origin
 
 
@@ -124,6 +124,7 @@ def catalogue():
     gobin = f"{WORK}/goclient"
     r = run([conda("go", "go"), "build", "-o", gobin, f"{APPS}/clients.go"], env={**os.environ, "HOME": WORK, "GO111MODULE": "off", "CGO_ENABLED": "0"}, timeout=300)
     assert not r.returncode, r.stderr
+    out.append(("reqwest", rust_version("reqwest"), "crates.io", lambda url: [RUST, "get", url], parse_got))
     out.append(("go-http-get", "1.27.5", CF, lambda url: [gobin, url], parse_got))
     r = run([conda("jdk", "javac"), "-nowarn", "-d", WORK, f"{APPS}/Get.java"])
     out.append(("java-httpclient", "27.0.1.1", CF, lambda url: [conda("jdk", "java"), "-cp", WORK, "Get", "client", url], parse_got))

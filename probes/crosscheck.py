@@ -44,4 +44,7 @@ for key, version, source, command in hp.catalogue() + http_apps.catalogue():
         print("DIFFERENT", key, version, name, "one go:", r["max"], "in pieces:", got, flush=True)
         out[f"{key}.{name}|{version}"] = {"one_go": r["max"], "in_pieces": got}
     s.stop()
-json.dump(out, open(os.path.join(RUNS, "crosscheck.json"), "w"), indent=1)
+path = os.path.join(RUNS, "crosscheck.json")
+if sys.argv[1:] and os.path.exists(path):  # only some servers were asked for: keep the others
+    out = {**{k: v for k, v in json.load(open(path)).items() if k.split(".")[0] not in sys.argv[1:]}, **out}
+json.dump(out, open(path, "w"), indent=1)

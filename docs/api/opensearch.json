@@ -1,0 +1,574 @@
+{
+ "meta": {
+  "name": "Real Limits",
+  "about": "The limits software really has by default, found by running it until it breaks.",
+  "website": "https://navjotsingh-ca.github.io/real-limits",
+  "source": "https://github.com/NavjotSingh-ca/real-limits",
+  "license": "CC0-1.0 (data), MIT (code)",
+  "measured_on": "2026-12-21",
+  "limits": 777,
+  "measurements": 997,
+  "programs": 112,
+  "how_to_read": "max is the largest value that worked in the version named. The next larger whole value failed; what_happens says how. max null means nothing failed up to tested_to. silent true means there was no error, so data is lost or changed without warning. fix was tested: it made tested_with work."
+ },
+ "program": {
+  "id": "opensearch",
+  "name": "OpenSearch",
+  "group": "platform",
+  "also_called": [
+   "elasticsearch",
+   "elastic",
+   "es"
+  ],
+  "setup": "One node, no limits set. OpenSearch began as a copy of Elasticsearch and kept many of its defaults, but this is not a test of Elasticsearch.",
+  "url": "https://navjotsingh-ca.github.io/real-limits/opensearch/"
+ },
+ "limits": [
+  {
+   "id": "opensearch.url-length",
+   "program": "opensearch",
+   "program_name": "OpenSearch",
+   "group": "platform",
+   "limit": "url-length",
+   "title": "Longest URL",
+   "counts": "Characters after the host name: path and query together, in one GET request.",
+   "unit": "characters",
+   "version": "3.10.1",
+   "max": 4083,
+   "silent": false,
+   "what_happens": "too_long_http_line_exception: An HTTP line is larger than 4096 bytes.",
+   "setting": "http.max_initial_line_length (4kb)",
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "3.10.1",
+     "source": "conda-forge",
+     "max": 4083,
+     "past_it": {
+      "kind": "error",
+      "what_happens": "too_long_http_line_exception: An HTTP line is larger than 4096 bytes."
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "max url length uri too long 414 request line query string",
+   "url": "https://navjotsingh-ca.github.io/real-limits/opensearch/#url-length",
+   "summary": "OpenSearch 3.10.1: longest URL: 4,083 characters. Past that: too_long_http_line_exception: An HTTP line is larger than 4096 bytes."
+  },
+  {
+   "id": "opensearch.regex-length",
+   "program": "opensearch",
+   "program_name": "OpenSearch",
+   "group": "platform",
+   "limit": "regex-length",
+   "title": "Longest regular expression in a query",
+   "counts": "Characters in one regexp query.",
+   "unit": "characters",
+   "version": "3.10.1",
+   "max": 1000,
+   "silent": false,
+   "what_happens": "illegal_argument_exception: The length of regex [1001] used in the Regexp Query request has exceeded the allowed maximum of [1000]. This maximum can be set by changing the [index.max_regex_length] index level setting.",
+   "setting": "index.max_regex_length (1000)",
+   "fix": {
+    "code": "PUT /my-index/_settings\n{ \"index.max_regex_length\": 5000 }",
+    "language": "json",
+    "tested_with": 4000
+   },
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "3.10.1",
+     "source": "conda-forge",
+     "max": 1000,
+     "past_it": {
+      "kind": "error",
+      "what_happens": "illegal_argument_exception: The length of regex [1001] used in the Regexp Query request has exceeded the allowed maximum of [1000]. This maximum can be set by changing the [index.max_regex_length] index level setting."
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "length of regex used in the regexp query request has exceeded the allowed maximum of 1000",
+   "url": "https://navjotsingh-ca.github.io/real-limits/opensearch/#regex-length",
+   "summary": "OpenSearch 3.10.1: longest regular expression in a query: 1,000 characters. Past that: illegal_argument_exception: The length of regex [1001] used in the Regexp Query request has exceeded the allowed maximum of [1000]. This maximum can be set by changing the [index.max_regex_length] index level setting."
+  },
+  {
+   "id": "opensearch.index-name-length",
+   "program": "opensearch",
+   "program_name": "OpenSearch",
+   "group": "platform",
+   "limit": "index-name-length",
+   "title": "Longest index name",
+   "counts": "Bytes.",
+   "unit": "bytes",
+   "version": "3.10.1",
+   "max": 255,
+   "silent": false,
+   "what_happens": "invalid_index_name_exception: Invalid index name [aaa…], index name is too long, (256 > 255)",
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "3.10.1",
+     "source": "conda-forge",
+     "max": 255,
+     "past_it": {
+      "kind": "error",
+      "what_happens": "invalid_index_name_exception: Invalid index name [aaa…], index name is too long, (256 > 255)"
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "index name is too long 255 invalid_index_name_exception",
+   "url": "https://navjotsingh-ca.github.io/real-limits/opensearch/#index-name-length",
+   "summary": "OpenSearch 3.10.1: longest index name: 255 bytes. Past that: invalid_index_name_exception: Invalid index name [aaa…], index name is too long, (256 > 255)"
+  },
+  {
+   "id": "opensearch.fields-per-index",
+   "program": "opensearch",
+   "program_name": "OpenSearch",
+   "group": "platform",
+   "limit": "fields-per-index",
+   "title": "Fields in an index",
+   "counts": "Fields in the mapping of one index.",
+   "unit": "fields",
+   "version": "3.10.1",
+   "max": 1000,
+   "silent": false,
+   "what_happens": "illegal_argument_exception: Limit of total fields [1000] has been exceeded.",
+   "setting": "index.mapping.total_fields.limit (1000)",
+   "fix": {
+    "code": "PUT /my-index/_settings\n{ \"index.mapping.total_fields.limit\": 5000 }",
+    "language": "json",
+    "tested_with": 4000
+   },
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "3.10.1",
+     "source": "conda-forge",
+     "max": 1000,
+     "past_it": {
+      "kind": "error",
+      "what_happens": "illegal_argument_exception: Limit of total fields [1000] has been exceeded."
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "limit of total fields 1000 has been exceeded mapping explosion",
+   "url": "https://navjotsingh-ca.github.io/real-limits/opensearch/#fields-per-index",
+   "summary": "OpenSearch 3.10.1: fields in an index: 1,000 fields. Past that: illegal_argument_exception: Limit of total fields [1000] has been exceeded."
+  },
+  {
+   "id": "opensearch.field-nesting",
+   "program": "opensearch",
+   "program_name": "OpenSearch",
+   "group": "platform",
+   "limit": "field-nesting",
+   "title": "Nesting of fields",
+   "counts": "Objects inside each other, the field itself included.",
+   "unit": "levels",
+   "version": "3.10.1",
+   "max": 20,
+   "silent": false,
+   "what_happens": "illegal_argument_exception: Limit of mapping depth [20] has been exceeded due to object field [a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a].",
+   "setting": "index.mapping.depth.limit (20)",
+   "fix": {
+    "code": "PUT /my-index/_settings\n{ \"index.mapping.depth.limit\": 50 }",
+    "language": "json",
+    "tested_with": 40
+   },
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "3.10.1",
+     "source": "conda-forge",
+     "max": 20,
+     "past_it": {
+      "kind": "error",
+      "what_happens": "illegal_argument_exception: Limit of mapping depth [20] has been exceeded due to object field [a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a]."
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "limit of mapping depth 20 has been exceeded",
+   "url": "https://navjotsingh-ca.github.io/real-limits/opensearch/#field-nesting",
+   "summary": "OpenSearch 3.10.1: nesting of fields: 20 levels. Past that: illegal_argument_exception: Limit of mapping depth [20] has been exceeded due to object field [a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a]."
+  },
+  {
+   "id": "opensearch.nested-fields-per-index",
+   "program": "opensearch",
+   "program_name": "OpenSearch",
+   "group": "platform",
+   "limit": "nested-fields-per-index",
+   "title": "Nested fields in an index",
+   "counts": "Fields of the type nested.",
+   "unit": "fields",
+   "version": "3.10.1",
+   "max": 50,
+   "silent": false,
+   "what_happens": "illegal_argument_exception: Limit of nested fields [50] has been exceeded.",
+   "setting": "index.mapping.nested_fields.limit (50)",
+   "fix": {
+    "code": "PUT /my-index/_settings\n{ \"index.mapping.nested_fields.limit\": 200 }",
+    "language": "json",
+    "tested_with": 150
+   },
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "3.10.1",
+     "source": "conda-forge",
+     "max": 50,
+     "past_it": {
+      "kind": "error",
+      "what_happens": "illegal_argument_exception: Limit of nested fields [50] has been exceeded."
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "limit of nested fields 50 has been exceeded",
+   "url": "https://navjotsingh-ca.github.io/real-limits/opensearch/#nested-fields-per-index",
+   "summary": "OpenSearch 3.10.1: nested fields in an index: 50 fields. Past that: illegal_argument_exception: Limit of nested fields [50] has been exceeded."
+  },
+  {
+   "id": "opensearch.nested-objects-per-document",
+   "program": "opensearch",
+   "program_name": "OpenSearch",
+   "group": "platform",
+   "limit": "nested-objects-per-document",
+   "title": "Nested objects in a document",
+   "counts": "Objects in all nested fields together.",
+   "unit": "objects",
+   "version": "3.10.1",
+   "max": 10000,
+   "silent": false,
+   "what_happens": "mapper_parsing_exception: The number of nested documents has exceeded the allowed limit of [10000]. This limit can be set by changing the [index.mapping.nested_objects.limit] index level setting.",
+   "setting": "index.mapping.nested_objects.limit (10000)",
+   "fix": {
+    "code": "PUT /my-index/_settings\n{ \"index.mapping.nested_objects.limit\": 50000 }",
+    "language": "json",
+    "tested_with": 30000
+   },
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "3.10.1",
+     "source": "conda-forge",
+     "max": 10000,
+     "past_it": {
+      "kind": "error",
+      "what_happens": "mapper_parsing_exception: The number of nested documents has exceeded the allowed limit of [10000]. This limit can be set by changing the [index.mapping.nested_objects.limit] index level setting."
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "number of nested documents has exceeded the allowed limit of 10000",
+   "url": "https://navjotsingh-ca.github.io/real-limits/opensearch/#nested-objects-per-document",
+   "summary": "OpenSearch 3.10.1: nested objects in a document: 10,000 objects. Past that: mapper_parsing_exception: The number of nested documents has exceeded the allowed limit of [10000]. This limit can be set by changing the [index.mapping.nested_objects.limit] index level setting."
+  },
+  {
+   "id": "opensearch.shards-per-node",
+   "program": "opensearch",
+   "program_name": "OpenSearch",
+   "group": "platform",
+   "limit": "shards-per-node",
+   "title": "Shards on one node",
+   "counts": "Primary shards of one new index, on an empty cluster with one node.",
+   "unit": "shards",
+   "version": "3.10.1",
+   "max": 1000,
+   "silent": false,
+   "what_happens": "validation_exception: Validation Failed: 1: this action would add [1024] total LOCAL_ONLY shards, but this cluster currently has [0]/[1000] maximum LOCAL_ONLY shards open;.",
+   "setting": "cluster.max_shards_per_node (1000)",
+   "note": "Replicas count too, and so do the shards of all other indexes.",
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "3.10.1",
+     "source": "conda-forge",
+     "max": 1000,
+     "past_it": {
+      "kind": "error",
+      "what_happens": "validation_exception: Validation Failed: 1: this action would add [1024] total LOCAL_ONLY shards, but this cluster currently has [0]/[1000] maximum LOCAL_ONLY shards open;."
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "this action would add shards but this cluster currently has maximum shards open 1000",
+   "url": "https://navjotsingh-ca.github.io/real-limits/opensearch/#shards-per-node",
+   "summary": "OpenSearch 3.10.1: shards on one node: 1,000 shards. Past that: validation_exception: Validation Failed: 1: this action would add [1024] total LOCAL_ONLY shards, but this cluster currently has [0]/[1000] maximum LOCAL_ONLY shards open;."
+  },
+  {
+   "id": "opensearch.keyword-size",
+   "program": "opensearch",
+   "program_name": "OpenSearch",
+   "group": "platform",
+   "limit": "keyword-size",
+   "title": "Longest keyword value",
+   "counts": "Bytes in one value of a keyword field.",
+   "unit": "bytes",
+   "version": "3.10.1",
+   "max": 32766,
+   "silent": false,
+   "what_happens": "max_bytes_length_exceeded_exception: bytes can be at most 32766 in length; got 32767.",
+   "note": "The whole document is refused. Set ignore_above on the field to keep the document and skip the long value.",
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "3.10.1",
+     "source": "conda-forge",
+     "max": 32766,
+     "past_it": {
+      "kind": "error",
+      "what_happens": "max_bytes_length_exceeded_exception: bytes can be at most 32766 in length; got 32767."
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "immense term bytes can be at most 32766 in length max_bytes_length_exceeded_exception",
+   "url": "https://navjotsingh-ca.github.io/real-limits/opensearch/#keyword-size",
+   "summary": "OpenSearch 3.10.1: longest keyword value: 32,766 bytes (32 KB). Past that: max_bytes_length_exceeded_exception: bytes can be at most 32766 in length; got 32767."
+  },
+  {
+   "id": "opensearch.document-id-length",
+   "program": "opensearch",
+   "program_name": "OpenSearch",
+   "group": "platform",
+   "limit": "document-id-length",
+   "title": "Longest document id",
+   "counts": "Bytes.",
+   "unit": "bytes",
+   "version": "3.10.1",
+   "max": 512,
+   "silent": false,
+   "what_happens": "action_request_validation_exception: Validation Failed: 1: id [aaa…",
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "3.10.1",
+     "source": "conda-forge",
+     "max": 512,
+     "past_it": {
+      "kind": "error",
+      "what_happens": "action_request_validation_exception: Validation Failed: 1: id [aaa…"
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "id is too long must be no longer than 512 bytes",
+   "url": "https://navjotsingh-ca.github.io/real-limits/opensearch/#document-id-length",
+   "summary": "OpenSearch 3.10.1: longest document id: 512 bytes. Past that: action_request_validation_exception: Validation Failed: 1: id [aaa…"
+  },
+  {
+   "id": "opensearch.result-window",
+   "program": "opensearch",
+   "program_name": "OpenSearch",
+   "group": "platform",
+   "limit": "result-window",
+   "title": "Search results you can page through",
+   "counts": "from and size together.",
+   "unit": "results",
+   "version": "3.10.1",
+   "max": 10000,
+   "silent": false,
+   "what_happens": "illegal_argument_exception: Result window is too large, from + size must be less than or equal to: [10000] but was [10001]. See the scroll api for a more efficient way to request large data sets. This limit can be set by changing the [inde…",
+   "setting": "index.max_result_window (10000)",
+   "fix": {
+    "code": "PUT /my-index/_settings\n{ \"index.max_result_window\": 50000 }",
+    "language": "json",
+    "tested_with": 40000
+   },
+   "note": "To read further, use search_after or a scroll instead of a higher limit: every page keeps all results before it in memory.",
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "3.10.1",
+     "source": "conda-forge",
+     "max": 10000,
+     "past_it": {
+      "kind": "error",
+      "what_happens": "illegal_argument_exception: Result window is too large, from + size must be less than or equal to: [10000] but was [10001]. See the scroll api for a more efficient way to request large data sets. This limit can be set by changing the [inde…"
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "result window is too large from + size must be less than or equal to 10000 pagination search_after scroll",
+   "url": "https://navjotsingh-ca.github.io/real-limits/opensearch/#result-window",
+   "summary": "OpenSearch 3.10.1: search results you can page through: 10,000 results. Past that: illegal_argument_exception: Result window is too large, from + size must be less than or equal to: [10000] but was [10001]. See the scroll api for a more efficient way to request large data sets. This limit can be set by changing the [inde…"
+  },
+  {
+   "id": "opensearch.terms-per-query",
+   "program": "opensearch",
+   "program_name": "OpenSearch",
+   "group": "platform",
+   "limit": "terms-per-query",
+   "title": "Terms in a terms query",
+   "counts": "Values in one terms query.",
+   "unit": "terms",
+   "version": "3.10.1",
+   "max": 65536,
+   "silent": false,
+   "what_happens": "illegal_argument_exception: The number of terms [65537] used in the Terms Query request has exceeded the allowed maximum of [65536]. This maximum can be set by changing the [index.max_terms_count] index level setting.",
+   "setting": "index.max_terms_count (65536)",
+   "fix": {
+    "code": "PUT /my-index/_settings\n{ \"index.max_terms_count\": 200000 }",
+    "language": "json",
+    "tested_with": 150000
+   },
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "3.10.1",
+     "source": "conda-forge",
+     "max": 65536,
+     "past_it": {
+      "kind": "error",
+      "what_happens": "illegal_argument_exception: The number of terms [65537] used in the Terms Query request has exceeded the allowed maximum of [65536]. This maximum can be set by changing the [index.max_terms_count] index level setting."
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "number of terms used in the terms query request has exceeded the allowed maximum of 65536",
+   "url": "https://navjotsingh-ca.github.io/real-limits/opensearch/#terms-per-query",
+   "summary": "OpenSearch 3.10.1: terms in a terms query: 65,536 terms. Past that: illegal_argument_exception: The number of terms [65537] used in the Terms Query request has exceeded the allowed maximum of [65536]. This maximum can be set by changing the [index.max_terms_count] index level setting."
+  },
+  {
+   "id": "opensearch.bool-clauses",
+   "program": "opensearch",
+   "program_name": "OpenSearch",
+   "group": "platform",
+   "limit": "bool-clauses",
+   "title": "Clauses in a bool query",
+   "counts": "Clauses in one should list.",
+   "unit": "clauses",
+   "version": "3.10.1",
+   "max": 1024,
+   "silent": false,
+   "what_happens": "too_many_clauses: maxClauseCount is set to 1024.",
+   "setting": "indices.query.bool.max_clause_count (1024)",
+   "fix": {
+    "code": "PUT /_cluster/settings\n{ \"persistent\": { \"indices.query.bool.max_clause_count\": 5000 } }",
+    "language": "json",
+    "tested_with": 4000
+   },
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "3.10.1",
+     "source": "conda-forge",
+     "max": 1024,
+     "past_it": {
+      "kind": "error",
+      "what_happens": "too_many_clauses: maxClauseCount is set to 1024."
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "too_many_clauses maxclausecount is set to 1024",
+   "url": "https://navjotsingh-ca.github.io/real-limits/opensearch/#bool-clauses",
+   "summary": "OpenSearch 3.10.1: clauses in a bool query: 1,024 clauses. Past that: too_many_clauses: maxClauseCount is set to 1024."
+  },
+  {
+   "id": "opensearch.inner-hits-window",
+   "program": "opensearch",
+   "program_name": "OpenSearch",
+   "group": "platform",
+   "limit": "inner-hits-window",
+   "title": "Inner hits",
+   "counts": "size in inner_hits.",
+   "unit": "results",
+   "version": "3.10.1",
+   "max": 100,
+   "silent": false,
+   "what_happens": "illegal_argument_exception: Inner result window is too large, the inner hit definition's [null]'s from + size must be less than or equal to: [100] but was [101]. This limit can be set by changing the [index.max_inner_result_window] index l…",
+   "setting": "index.max_inner_result_window (100)",
+   "fix": {
+    "code": "PUT /my-index/_settings\n{ \"index.max_inner_result_window\": 1000 }",
+    "language": "json",
+    "tested_with": 800
+   },
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "3.10.1",
+     "source": "conda-forge",
+     "max": 100,
+     "past_it": {
+      "kind": "error",
+      "what_happens": "illegal_argument_exception: Inner result window is too large, the inner hit definition's [null]'s from + size must be less than or equal to: [100] but was [101]. This limit can be set by changing the [index.max_inner_result_window] index l…"
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "inner result window is too large 100",
+   "url": "https://navjotsingh-ca.github.io/real-limits/opensearch/#inner-hits-window",
+   "summary": "OpenSearch 3.10.1: inner hits: 100 results. Past that: illegal_argument_exception: Inner result window is too large, the inner hit definition's [null]'s from + size must be less than or equal to: [100] but was [101]. This limit can be set by changing the [index.max_inner_result_window] index l…"
+  },
+  {
+   "id": "opensearch.aggregation-buckets",
+   "program": "opensearch",
+   "program_name": "OpenSearch",
+   "group": "platform",
+   "limit": "aggregation-buckets",
+   "title": "Buckets in an aggregation",
+   "counts": "Buckets of one histogram.",
+   "unit": "buckets",
+   "version": "3.10.1",
+   "max": 65535,
+   "silent": false,
+   "what_happens": "too_many_buckets_exception: Trying to create too many buckets. Must be less than or equal to: [65535] but was [65536]. This limit can be set by changing the [search.max_buckets] cluster level setting.",
+   "setting": "search.max_buckets (65535)",
+   "fix": {
+    "code": "PUT /_cluster/settings\n{ \"persistent\": { \"search.max_buckets\": 200000 } }",
+    "language": "json",
+    "tested_with": 150000
+   },
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "3.10.1",
+     "source": "conda-forge",
+     "max": 65535,
+     "past_it": {
+      "kind": "error",
+      "what_happens": "too_many_buckets_exception: Trying to create too many buckets. Must be less than or equal to: [65535] but was [65536]. This limit can be set by changing the [search.max_buckets] cluster level setting."
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "too_many_buckets_exception trying to create too many buckets 65535",
+   "url": "https://navjotsingh-ca.github.io/real-limits/opensearch/#aggregation-buckets",
+   "summary": "OpenSearch 3.10.1: buckets in an aggregation: 65,535 buckets. Past that: too_many_buckets_exception: Trying to create too many buckets. Must be less than or equal to: [65535] but was [65536]. This limit can be set by changing the [search.max_buckets] cluster level setting."
+  },
+  {
+   "id": "opensearch.request-body-size",
+   "program": "opensearch",
+   "program_name": "OpenSearch",
+   "group": "platform",
+   "limit": "request-body-size",
+   "title": "Largest request",
+   "counts": "Bytes in one request body. Bulk requests count too.",
+   "unit": "bytes",
+   "version": "3.10.1",
+   "max": 104857600,
+   "silent": false,
+   "what_happens": "HTTP 413.",
+   "setting": "http.max_content_length (100mb)",
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "3.10.1",
+     "source": "conda-forge",
+     "max": 104857600,
+     "past_it": {
+      "kind": "error",
+      "what_happens": "HTTP 413."
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "413 request entity too large bulk http.max_content_length 100mb",
+   "url": "https://navjotsingh-ca.github.io/real-limits/opensearch/#request-body-size",
+   "summary": "OpenSearch 3.10.1: largest request: 104,857,600 bytes (100 MB). Past that: HTTP 413."
+  }
+ ]
+}

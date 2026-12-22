@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rocket (Rust) limits: real default numbers, tested</title>
+<meta name="description" content="Rocket (Rust) default limits found by testing. Longest URL: 65,534 characters; Largest single request header: 417,955 characters; All request headers together: 396,017 bytes; Number of request head">
+<link rel="canonical" href="https://navjotsingh-ca.github.io/real-limits/rocket/">
+<meta property="og:title" content="Rocket (Rust) limits: real default numbers, tested">
+<meta property="og:description" content="Rocket (Rust) default limits found by testing. Longest URL: 65,534 characters; Largest single request header: 417,955 characters; All request headers together: 396,017 bytes; Number of request head">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://navjotsingh-ca.github.io/real-limits/rocket/">
+<meta name="theme-color" content="#ffc800">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="preload" href="../overpass.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../style.css">
+<link rel="alternate" type="text/markdown" href="https://navjotsingh-ca.github.io/real-limits/rocket.md">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<header class="top small"><nav class="bar"><a href="../">Real Limits</a></nav><h1>Rocket (Rust) limits</h1><p>The usual data guards: Json, String, Form and Vec&lt;u8&gt;. No Rocket.toml. Tested version 0.5.4 on <time datetime="2026-12-21">21 December 2026</time>.</p></header><main id="main" class="program"><ul class="toc"><li><a href="#url-length">Longest URL</a> <span>65,534 characters</span></li><li><a href="#header-size">Largest single request header</a> <span>417,955 characters</span></li><li><a href="#headers-total">All request headers together</a> <span>396,017 bytes</span></li><li><a href="#header-count">Number of request headers</a> <span>100 headers</span></li><li><a href="#body-size">Largest request body</a> <span>8,192 bytes</span></li><li><a href="#keepalive-idle">Idle time before a connection is closed</a> <span>none found</span></li><li><a href="#slow-request-headers">Time allowed to finish sending headers</a> <span>none found</span></li><li><a href="#requests-per-connection">Requests per connection</a> <span>none found</span></li><li><a href="#json-body-size">Largest JSON body</a> <span>1,048,576 bytes</span></li><li><a href="#urlencoded-body-size">Largest form body (urlencoded)</a> <span>32,768 bytes</span></li><li><a href="#text-body-size">Largest text body</a> <span>8,192 bytes</span></li></ul><article id="url-length"><h2><a href="#url-length">Longest URL</a></h2>
+<div class="plate loud"><div class="ok"><strong>65,534</strong><span>characters, 64 KB</span></div><div class="over"><b>At 65,535</b><span>HTTP 414.</span></div></div>
+<p>Characters after the host name: path and query together, in one GET request.</p>
+<p class="differ"><a href="https://github.com/NavjotSingh-ca/real-limits/issues/new?template=report.yml&amp;title=%5Breport%5D+rocket.url-length&amp;limit=rocket.url-length">Saw a different number?</a></p>
+</article><article id="header-size"><h2><a href="#header-size">Largest single request header</a></h2>
+<div class="plate loud"><div class="ok"><strong>417,955</strong><span>characters, about 408.2 KB</span></div><div class="over"><b>At 417,956</b><span>HTTP 431.</span></div></div>
+<p>Characters in one header&#x27;s value (a cookie or token, for example). The whole request had only the usual few headers besides this.</p>
+<p class="note">Up to 491,475 can work when the request arrives in one go. On a slow connection it arrives in pieces, and then this lower number counts.</p>
+<p class="differ"><a href="https://github.com/NavjotSingh-ca/real-limits/issues/new?template=report.yml&amp;title=%5Breport%5D+rocket.header-size&amp;limit=rocket.header-size">Saw a different number?</a></p>
+</article><article id="headers-total"><h2><a href="#headers-total">All request headers together</a></h2>
+<div class="plate loud"><div class="ok"><strong>396,017</strong><span>bytes, about 386.7 KB</span></div><div class="over"><b>At 396,018</b><span>HTTP 431.</span></div></div>
+<p>Bytes in all header lines, names and line endings included, sent as lines of up to 4,000 bytes.</p>
+<p class="differ"><a href="https://github.com/NavjotSingh-ca/real-limits/issues/new?template=report.yml&amp;title=%5Breport%5D+rocket.headers-total&amp;limit=rocket.headers-total">Saw a different number?</a></p>
+</article><article id="header-count"><h2><a href="#header-count">Number of request headers</a></h2>
+<div class="plate loud"><div class="ok"><strong>100</strong><span>headers</span></div><div class="over"><b>At 101</b><span>HTTP 431.</span></div></div>
+<p>Header lines in one request, Host included.</p>
+<p class="differ"><a href="https://github.com/NavjotSingh-ca/real-limits/issues/new?template=report.yml&amp;title=%5Breport%5D+rocket.header-count&amp;limit=rocket.header-count">Saw a different number?</a></p>
+</article><article id="body-size"><h2><a href="#body-size">Largest request body</a></h2>
+<div class="plate loud"><div class="ok"><strong>8,192</strong><span>bytes</span></div><div class="over"><b>At 8,193</b><span>HTTP 400 Bad Request.</span></div></div>
+<p>Bytes in one POST body.</p>
+<p class="note">Only 8 KB, and the answer is 400 Bad Request, which does not say that the body was too long.</p>
+<div class="fix"><h3>Fix</h3><pre><code># Rocket.toml
+[default.limits]
+bytes = &quot;10 MiB&quot;</code></pre><p>We ran this, and 5,242,880 bytes worked.</p></div>
+<p>Setting: <code>limits.bytes (8 KiB)</code></p>
+<p class="differ"><a href="https://github.com/NavjotSingh-ca/real-limits/issues/new?template=report.yml&amp;title=%5Breport%5D+rocket.body-size&amp;limit=rocket.body-size">Saw a different number?</a></p>
+</article><article id="keepalive-idle"><h2><a href="#keepalive-idle">Idle time before a connection is closed</a></h2>
+<div class="plate open"><div class="ok"><strong>No limit found</strong><span>tested up to 400 seconds</span></div></div>
+<p>Seconds an open connection may sit unused after a request.</p>
+<p class="differ"><a href="https://github.com/NavjotSingh-ca/real-limits/issues/new?template=report.yml&amp;title=%5Breport%5D+rocket.keepalive-idle&amp;limit=rocket.keepalive-idle">Saw a different number?</a></p>
+</article><article id="slow-request-headers"><h2><a href="#slow-request-headers">Time allowed to finish sending headers</a></h2>
+<div class="plate open"><div class="ok"><strong>No limit found</strong><span>tested up to 400 seconds</span></div></div>
+<p>Seconds from connecting until the server gives up on headers that never finish.</p>
+<p class="differ"><a href="https://github.com/NavjotSingh-ca/real-limits/issues/new?template=report.yml&amp;title=%5Breport%5D+rocket.slow-request-headers&amp;limit=rocket.slow-request-headers">Saw a different number?</a></p>
+</article><article id="requests-per-connection"><h2><a href="#requests-per-connection">Requests per connection</a></h2>
+<div class="plate open"><div class="ok"><strong>No limit found</strong><span>tested up to 5,000 requests</span></div></div>
+<p>Requests one connection gets before the server closes it.</p>
+<p class="differ"><a href="https://github.com/NavjotSingh-ca/real-limits/issues/new?template=report.yml&amp;title=%5Breport%5D+rocket.requests-per-connection&amp;limit=rocket.requests-per-connection">Saw a different number?</a></p>
+</article><article id="json-body-size"><h2><a href="#json-body-size">Largest JSON body</a></h2>
+<div class="plate loud"><div class="ok"><strong>1,048,576</strong><span>bytes, 1 MB</span></div><div class="over"><b>At 1,048,577</b><span>HTTP 413 Payload Too Large.</span></div></div>
+<p>Bytes in the whole JSON body.</p>
+<div class="fix"><h3>Fix</h3><pre><code># Rocket.toml
+[default.limits]
+json = &quot;10 MiB&quot;</code></pre><p>We ran this, and 5,242,880 bytes worked.</p></div>
+<p>Setting: <code>limits.json (1 MiB)</code></p>
+<p class="differ"><a href="https://github.com/NavjotSingh-ca/real-limits/issues/new?template=report.yml&amp;title=%5Breport%5D+rocket.json-body-size&amp;limit=rocket.json-body-size">Saw a different number?</a></p>
+</article><article id="urlencoded-body-size"><h2><a href="#urlencoded-body-size">Largest form body (urlencoded)</a></h2>
+<div class="plate loud"><div class="ok"><strong>32,768</strong><span>bytes, 32 KB</span></div><div class="over"><b>At 32,769</b><span>HTTP 413 Payload Too Large.</span></div></div>
+<p>Bytes in the whole form body.</p>
+<div class="fix"><h3>Fix</h3><pre><code># Rocket.toml
+[default.limits]
+form = &quot;10 MiB&quot;</code></pre><p>We ran this, and 5,242,880 bytes worked.</p></div>
+<p>Setting: <code>limits.form (32 KiB)</code></p>
+<p class="differ"><a href="https://github.com/NavjotSingh-ca/real-limits/issues/new?template=report.yml&amp;title=%5Breport%5D+rocket.urlencoded-body-size&amp;limit=rocket.urlencoded-body-size">Saw a different number?</a></p>
+</article><article id="text-body-size"><h2><a href="#text-body-size">Largest text body</a></h2>
+<div class="plate loud"><div class="ok"><strong>8,192</strong><span>bytes</span></div><div class="over"><b>At 8,193</b><span>HTTP 400 Bad Request.</span></div></div>
+<p>Bytes in the whole body.</p>
+<p class="note">Only 8 KB, and the answer is 400 Bad Request, which does not say that the text was too long.</p>
+<div class="fix"><h3>Fix</h3><pre><code># Rocket.toml
+[default.limits]
+string = &quot;10 MiB&quot;</code></pre><p>We ran this, and 5,242,880 bytes worked.</p></div>
+<p>Setting: <code>limits.string (8 KiB)</code></p>
+<p class="differ"><a href="https://github.com/NavjotSingh-ca/real-limits/issues/new?template=report.yml&amp;title=%5Breport%5D+rocket.text-body-size&amp;limit=rocket.text-body-size">Saw a different number?</a></p>
+</article><p class="raw">Same data for programs: <a href="../api/rocket.json">JSON</a>, <a href="../rocket.md">Markdown</a></p></main>
+<footer>
+<p>Measured by running the software on Linux. Defaults change with versions, settings and hosting, so run the test yourself before you rely on a number.</p>
+<p>Built with Claude, an AI. <a href="https://github.com/NavjotSingh-ca/real-limits">Code and raw results on GitHub</a>. The data is free to use for anything (CC0).</p>
+</footer>
+</body>
+</html>

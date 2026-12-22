@@ -5,12 +5,12 @@ const WHAT = {
   "One header, such as a cookie or token": ["header-size", "fetch-request-header-size"], "The URL": ["url-length", "page-url-length"],
   "The body, such as JSON or an upload": ["body-size", "json-body-size", "route-handler-body-size", "post-body-size"], "The wait for a slow answer": ["app-response-wait", "wait-for-response"],
 };
-const PARTS = ["chromium", "firefox", "axios", "requests", "nginx", "apache", "caddy", "haproxy", "traefik", "varnish", "node", "bun", "deno", "go", "gunicorn", "uvicorn", "uwsgi", "puma", "tomcat", "kestrel", "express", "fastify", "nextjs", "django", "flask", "fastapi", "php"];
+const PARTS = ["chromium", "firefox", "axios", "requests", "nginx", "apache", "caddy", "haproxy", "traefik", "varnish", "node", "bun", "deno", "go", "gunicorn", "uvicorn", "uwsgi", "puma", "tomcat", "kestrel", "express", "nestjs", "fastify", "nextjs", "axum", "actix", "django", "flask", "fastapi", "php"];
 const section = document.getElementById("stack"), out = document.getElementById("weakest");
 
 const rows = await all();
 const at = new Map(rows.map((r) => [r[2], r]));
-const name = (id) => rows.find((r) => r[2].startsWith(id + "/"))?.[0].replace(/ \/ Starlette| \(Kestrel\)| httpd/, "");
+const name = (id) => rows.find((r) => r[2].startsWith(id + "/"))?.[0].replace(/ \/ Starlette| \(Kestrel\)| httpd| \(Rust\)/, "");
 
 function chip(box, type, group, value, label, on) {
   const l = el("label", "chip"), i = el("input");

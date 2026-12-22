@@ -25,7 +25,7 @@ SITE = "https://navjotsingh-ca.github.io/real-limits"
 REPO = "https://github.com/NavjotSingh-ca/real-limits"
 RUNS = os.path.join(ROOT, "data", "runs")
 DOCS = os.path.join(ROOT, "docs")
-SOURCES = {"ubuntu-24.04": "Ubuntu 24.04 package", "conda-forge": "conda-forge", "npm": "npm", "pypi": "PyPI", "playwright": "Playwright build", "this machine": "test machine"}
+SOURCES = {"ubuntu-24.04": "Ubuntu 24.04 package", "conda-forge": "conda-forge", "npm": "npm", "pypi": "PyPI", "crates.io": "crates.io", "playwright": "Playwright build", "this machine": "test machine"}
 read = lambda *p: json.load(open(os.path.join(ROOT, *p), encoding="utf-8"))
 
 

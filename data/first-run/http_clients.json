@@ -933,6 +933,53 @@
    "measured_on": "2026-12-21"
   },
   {
+   "id": "reqwest.redirects",
+   "version": "0.13.5",
+   "source": "crates.io",
+   "max": 10,
+   "over": {
+    "kind": "error",
+    "detail": "too many redirects"
+   },
+   "calls": 14,
+   "seconds": 0.1,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "reqwest.response-header-count",
+   "version": "0.13.5",
+   "source": "crates.io",
+   "max": 100,
+   "over": {
+    "kind": "error",
+    "detail": "message head is too large"
+   },
+   "calls": 18,
+   "seconds": 0.1,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "reqwest.response-header-size",
+   "version": "0.13.5",
+   "source": "crates.io",
+   "max": 507857,
+   "over": {
+    "kind": "error",
+    "detail": "message head is too large"
+   },
+   "calls": 42,
+   "seconds": 0.3,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "reqwest.wait-for-response",
+   "version": "0.13.5",
+   "source": "crates.io",
+   "max": null,
+   "tested_to": 400,
+   "measured_on": "2026-12-21"
+  },
+  {
    "id": "superagent.redirects",
    "version": "10.4.2",
    "source": "npm",

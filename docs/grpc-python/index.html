@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>gRPC in Python (grpcio) limits: real default numbers, tested</title>
+<meta name="description" content="gRPC in Python (grpcio) default limits found by testing. Largest metadata: 8,094 characters; Largest message a server accepts: 4,194,304 bytes; Largest message a client accepts: 4,194,304 bytes">
+<link rel="canonical" href="https://navjotsingh-ca.github.io/real-limits/grpc-python/">
+<meta property="og:title" content="gRPC in Python (grpcio) limits: real default numbers, tested">
+<meta property="og:description" content="gRPC in Python (grpcio) default limits found by testing. Largest metadata: 8,094 characters; Largest message a server accepts: 4,194,304 bytes; Largest message a client accepts: 4,194,304 bytes">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://navjotsingh-ca.github.io/real-limits/grpc-python/">
+<meta name="theme-color" content="#ffc800">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="preload" href="../overpass.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../style.css">
+<link rel="alternate" type="text/markdown" href="https://navjotsingh-ca.github.io/real-limits/grpc-python.md">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<header class="top small"><nav class="bar"><a href="../">Real Limits</a></nav><h1>gRPC in Python (grpcio) limits</h1><p>grpc.server() and an insecure channel. The other side had its own limit switched off. Tested version 1.86.1 on <time datetime="2026-12-21">21 December 2026</time>.</p></header><main id="main" class="program"><ul class="toc"><li><a href="#metadata-size">Largest metadata</a> <span>8,094 characters</span></li><li><a href="#request-message-size">Largest message a server accepts</a> <span>4,194,304 bytes</span></li><li><a href="#answer-message-size">Largest message a client accepts</a> <span>4,194,304 bytes</span></li></ul><article id="metadata-size"><h2><a href="#metadata-size">Largest metadata</a></h2>
+<div class="plate loud"><div class="ok"><strong>8,094</strong><span>characters</span></div><div class="over"><b>At 8,095</b><span>RESOURCE_EXHAUSTED: received metadata size exceeds hard limit (value length 16384 vs. 16384)</span></div></div>
+<p>Characters in one metadata value sent to a server.</p>
+<p class="note">Above 8,192 bytes in total, requests are refused at random, more and more often, and always from 16,384. About 630 bytes of other metadata count too. To be safe, stay under 7,500. Measured twice: 8,094 and 8,314. The lower one is shown.</p>
+<div class="fix"><h3>Fix</h3><pre><code>grpc.server(pool, options=[(&#x27;grpc.max_metadata_size&#x27;, 1024 * 1024), (&#x27;grpc.absolute_max_metadata_size&#x27;, 1024 * 1024)])</code></pre><p>We ran this, and 100,000 characters worked.</p></div>
+<p>Setting: <code>grpc.max_metadata_size (8192) and grpc.absolute_max_metadata_size (16384)</code></p>
+<p class="differ"><a href="https://github.com/NavjotSingh-ca/real-limits/issues/new?template=report.yml&amp;title=%5Breport%5D+grpc-python.metadata-size&amp;limit=grpc-python.metadata-size">Saw a different number?</a></p>
+</article><article id="request-message-size"><h2><a href="#request-message-size">Largest message a server accepts</a></h2>
+<div class="plate loud"><div class="ok"><strong>4,194,304</strong><span>bytes, 4 MB</span></div><div class="over"><b>At 4,194,305</b><span>RESOURCE_EXHAUSTED: SERVER: Received message larger than max (4194305 vs. 4194304)</span></div></div>
+<p>Bytes in one message.</p>
+<div class="fix"><h3>Fix</h3><pre><code>grpc.server(pool, options=[(&#x27;grpc.max_receive_message_length&#x27;, 50 * 1024 * 1024)])</code></pre><p>We ran this, and 20,971,520 bytes worked.</p></div>
+<p>Setting: <code>grpc.max_receive_message_length (4 MB)</code></p>
+<p class="differ"><a href="https://github.com/NavjotSingh-ca/real-limits/issues/new?template=report.yml&amp;title=%5Breport%5D+grpc-python.request-message-size&amp;limit=grpc-python.request-message-size">Saw a different number?</a></p>
+</article><article id="answer-message-size"><h2><a href="#answer-message-size">Largest message a client accepts</a></h2>
+<div class="plate loud"><div class="ok"><strong>4,194,304</strong><span>bytes, 4 MB</span></div><div class="over"><b>At 4,194,305</b><span>RESOURCE_EXHAUSTED: Stream removed (CLIENT: Received message larger than max (4194305 vs. 4194304))</span></div></div>
+<p>Bytes in one message.</p>
+<div class="fix"><h3>Fix</h3><pre><code>grpc.insecure_channel(target, options=[(&#x27;grpc.max_receive_message_length&#x27;, 50 * 1024 * 1024)])</code></pre><p>We ran this, and 20,971,520 bytes worked.</p></div>
+<p>Setting: <code>grpc.max_receive_message_length (4 MB)</code></p>
+<p class="differ"><a href="https://github.com/NavjotSingh-ca/real-limits/issues/new?template=report.yml&amp;title=%5Breport%5D+grpc-python.answer-message-size&amp;limit=grpc-python.answer-message-size">Saw a different number?</a></p>
+</article><p class="raw">Same data for programs: <a href="../api/grpc-python.json">JSON</a>, <a href="../grpc-python.md">Markdown</a></p></main>
+<footer>
+<p>Measured by running the software on Linux. Defaults change with versions, settings and hosting, so run the test yourself before you rely on a number.</p>
+<p>Built with Claude, an AI. <a href="https://github.com/NavjotSingh-ca/real-limits">Code and raw results on GitHub</a>. The data is free to use for anything (CC0).</p>
+</footer>
+</body>
+</html>

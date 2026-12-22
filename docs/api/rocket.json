@@ -1,0 +1,376 @@
+{
+ "meta": {
+  "name": "Real Limits",
+  "about": "The limits software really has by default, found by running it until it breaks.",
+  "website": "https://navjotsingh-ca.github.io/real-limits",
+  "source": "https://github.com/NavjotSingh-ca/real-limits",
+  "license": "CC0-1.0 (data), MIT (code)",
+  "measured_on": "2026-12-21",
+  "limits": 777,
+  "measurements": 997,
+  "programs": 112,
+  "how_to_read": "max is the largest value that worked in the version named. The next larger whole value failed; what_happens says how. max null means nothing failed up to tested_to. silent true means there was no error, so data is lost or changed without warning. fix was tested: it made tested_with work."
+ },
+ "program": {
+  "id": "rocket",
+  "name": "Rocket (Rust)",
+  "group": "framework",
+  "also_called": [
+   "rust"
+  ],
+  "setup": "The usual data guards: Json, String, Form and Vec<u8>. No Rocket.toml.",
+  "url": "https://navjotsingh-ca.github.io/real-limits/rocket/"
+ },
+ "limits": [
+  {
+   "id": "rocket.url-length",
+   "program": "rocket",
+   "program_name": "Rocket (Rust)",
+   "group": "framework",
+   "limit": "url-length",
+   "title": "Longest URL",
+   "counts": "Characters after the host name: path and query together, in one GET request.",
+   "unit": "characters",
+   "version": "0.5.4",
+   "max": 65534,
+   "silent": false,
+   "what_happens": "HTTP 414.",
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "0.5.4",
+     "source": "crates.io",
+     "max": 65534,
+     "past_it": {
+      "kind": "error",
+      "what_happens": "HTTP 414."
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "max url length uri too long 414 request line query string",
+   "url": "https://navjotsingh-ca.github.io/real-limits/rocket/#url-length",
+   "summary": "Rocket (Rust) 0.5.4: longest URL: 65,534 characters (64 KB). Past that: HTTP 414."
+  },
+  {
+   "id": "rocket.header-size",
+   "program": "rocket",
+   "program_name": "Rocket (Rust)",
+   "group": "framework",
+   "limit": "header-size",
+   "title": "Largest single request header",
+   "counts": "Characters in one header's value (a cookie or token, for example). The whole request had only the usual few headers besides this.",
+   "unit": "characters",
+   "version": "0.5.4",
+   "max": 417955,
+   "silent": false,
+   "what_happens": "HTTP 431.",
+   "note": "Up to 491,475 can work when the request arrives in one go. On a slow connection it arrives in pieces, and then this lower number counts.",
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "0.5.4",
+     "source": "crates.io",
+     "max": 417955,
+     "past_it": {
+      "kind": "error",
+      "what_happens": "HTTP 431."
+     },
+     "max_when_sent_in_one_go": 491475,
+     "edge_moves": true,
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "max header size cookie too large 431 400 bad request authorization jwt token",
+   "url": "https://navjotsingh-ca.github.io/real-limits/rocket/#header-size",
+   "summary": "Rocket (Rust) 0.5.4: largest single request header: 417,955 characters (about 408.2 KB). Past that: HTTP 431."
+  },
+  {
+   "id": "rocket.headers-total",
+   "program": "rocket",
+   "program_name": "Rocket (Rust)",
+   "group": "framework",
+   "limit": "headers-total",
+   "title": "All request headers together",
+   "counts": "Bytes in all header lines, names and line endings included, sent as lines of up to 4,000 bytes.",
+   "unit": "bytes",
+   "version": "0.5.4",
+   "max": 396017,
+   "silent": false,
+   "what_happens": "HTTP 431.",
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "0.5.4",
+     "source": "crates.io",
+     "max": 396017,
+     "past_it": {
+      "kind": "error",
+      "what_happens": "HTTP 431."
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "total header size limit 431 request header fields too large",
+   "url": "https://navjotsingh-ca.github.io/real-limits/rocket/#headers-total",
+   "summary": "Rocket (Rust) 0.5.4: all request headers together: 396,017 bytes (about 386.7 KB). Past that: HTTP 431."
+  },
+  {
+   "id": "rocket.header-count",
+   "program": "rocket",
+   "program_name": "Rocket (Rust)",
+   "group": "framework",
+   "limit": "header-count",
+   "title": "Number of request headers",
+   "counts": "Header lines in one request, Host included.",
+   "unit": "headers",
+   "version": "0.5.4",
+   "max": 100,
+   "silent": false,
+   "what_happens": "HTTP 431.",
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "0.5.4",
+     "source": "crates.io",
+     "max": 100,
+     "past_it": {
+      "kind": "error",
+      "what_happens": "HTTP 431."
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "max number of headers too many headers",
+   "url": "https://navjotsingh-ca.github.io/real-limits/rocket/#header-count",
+   "summary": "Rocket (Rust) 0.5.4: number of request headers: 100 headers. Past that: HTTP 431."
+  },
+  {
+   "id": "rocket.body-size",
+   "program": "rocket",
+   "program_name": "Rocket (Rust)",
+   "group": "framework",
+   "limit": "body-size",
+   "title": "Largest request body",
+   "counts": "Bytes in one POST body.",
+   "unit": "bytes",
+   "version": "0.5.4",
+   "max": 8192,
+   "silent": false,
+   "what_happens": "HTTP 400 Bad Request.",
+   "setting": "limits.bytes (8 KiB)",
+   "fix": {
+    "code": "# Rocket.toml\n[default.limits]\nbytes = \"10 MiB\"",
+    "language": "toml",
+    "tested_with": 5242880
+   },
+   "note": "Only 8 KB, and the answer is 400 Bad Request, which does not say that the body was too long.",
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "0.5.4",
+     "source": "crates.io",
+     "max": 8192,
+     "past_it": {
+      "kind": "error",
+      "what_happens": "HTTP 400 Bad Request."
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "max upload size body too large 413 payload too large file upload",
+   "url": "https://navjotsingh-ca.github.io/real-limits/rocket/#body-size",
+   "summary": "Rocket (Rust) 0.5.4: largest request body: 8,192 bytes. Past that: HTTP 400 Bad Request."
+  },
+  {
+   "id": "rocket.keepalive-idle",
+   "program": "rocket",
+   "program_name": "Rocket (Rust)",
+   "group": "framework",
+   "limit": "keepalive-idle",
+   "title": "Idle time before a connection is closed",
+   "counts": "Seconds an open connection may sit unused after a request.",
+   "unit": "seconds",
+   "version": "0.5.4",
+   "max": null,
+   "silent": false,
+   "tested_to": 400,
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "0.5.4",
+     "source": "crates.io",
+     "max": null,
+     "tested_to": 400,
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "keep-alive timeout idle connection reset 502 econnreset",
+   "url": "https://navjotsingh-ca.github.io/real-limits/rocket/#keepalive-idle",
+   "summary": "Rocket (Rust) 0.5.4: no limit found for \"idle time before a connection is closed\", tested up to 400 seconds."
+  },
+  {
+   "id": "rocket.slow-request-headers",
+   "program": "rocket",
+   "program_name": "Rocket (Rust)",
+   "group": "framework",
+   "limit": "slow-request-headers",
+   "title": "Time allowed to finish sending headers",
+   "counts": "Seconds from connecting until the server gives up on headers that never finish.",
+   "unit": "seconds",
+   "version": "0.5.4",
+   "max": null,
+   "silent": false,
+   "tested_to": 400,
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "0.5.4",
+     "source": "crates.io",
+     "max": null,
+     "tested_to": 400,
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "slowloris header timeout 408 request timeout",
+   "url": "https://navjotsingh-ca.github.io/real-limits/rocket/#slow-request-headers",
+   "summary": "Rocket (Rust) 0.5.4: no limit found for \"time allowed to finish sending headers\", tested up to 400 seconds."
+  },
+  {
+   "id": "rocket.requests-per-connection",
+   "program": "rocket",
+   "program_name": "Rocket (Rust)",
+   "group": "framework",
+   "limit": "requests-per-connection",
+   "title": "Requests per connection",
+   "counts": "Requests one connection gets before the server closes it.",
+   "unit": "requests",
+   "version": "0.5.4",
+   "max": null,
+   "silent": false,
+   "tested_to": 5000,
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "0.5.4",
+     "source": "crates.io",
+     "max": null,
+     "tested_to": 5000,
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "keepalive_requests max keep alive requests",
+   "url": "https://navjotsingh-ca.github.io/real-limits/rocket/#requests-per-connection",
+   "summary": "Rocket (Rust) 0.5.4: no limit found for \"requests per connection\", tested up to 5,000 requests."
+  },
+  {
+   "id": "rocket.json-body-size",
+   "program": "rocket",
+   "program_name": "Rocket (Rust)",
+   "group": "framework",
+   "limit": "json-body-size",
+   "title": "Largest JSON body",
+   "counts": "Bytes in the whole JSON body.",
+   "unit": "bytes",
+   "version": "0.5.4",
+   "max": 1048576,
+   "silent": false,
+   "what_happens": "HTTP 413 Payload Too Large.",
+   "setting": "limits.json (1 MiB)",
+   "fix": {
+    "code": "# Rocket.toml\n[default.limits]\njson = \"10 MiB\"",
+    "language": "toml",
+    "tested_with": 5242880
+   },
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "0.5.4",
+     "source": "crates.io",
+     "max": 1048576,
+     "past_it": {
+      "kind": "error",
+      "what_happens": "HTTP 413 Payload Too Large."
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "payload too large 413 request entity too large json limit",
+   "url": "https://navjotsingh-ca.github.io/real-limits/rocket/#json-body-size",
+   "summary": "Rocket (Rust) 0.5.4: largest JSON body: 1,048,576 bytes (1 MB). Past that: HTTP 413 Payload Too Large."
+  },
+  {
+   "id": "rocket.urlencoded-body-size",
+   "program": "rocket",
+   "program_name": "Rocket (Rust)",
+   "group": "framework",
+   "limit": "urlencoded-body-size",
+   "title": "Largest form body (urlencoded)",
+   "counts": "Bytes in the whole form body.",
+   "unit": "bytes",
+   "version": "0.5.4",
+   "max": 32768,
+   "silent": false,
+   "what_happens": "HTTP 413 Payload Too Large.",
+   "setting": "limits.form (32 KiB)",
+   "fix": {
+    "code": "# Rocket.toml\n[default.limits]\nform = \"10 MiB\"",
+    "language": "toml",
+    "tested_with": 5242880
+   },
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "0.5.4",
+     "source": "crates.io",
+     "max": 32768,
+     "past_it": {
+      "kind": "error",
+      "what_happens": "HTTP 413 Payload Too Large."
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "form post too large 413 urlencoded limit",
+   "url": "https://navjotsingh-ca.github.io/real-limits/rocket/#urlencoded-body-size",
+   "summary": "Rocket (Rust) 0.5.4: largest form body (urlencoded): 32,768 bytes (32 KB). Past that: HTTP 413 Payload Too Large."
+  },
+  {
+   "id": "rocket.text-body-size",
+   "program": "rocket",
+   "program_name": "Rocket (Rust)",
+   "group": "framework",
+   "limit": "text-body-size",
+   "title": "Largest text body",
+   "counts": "Bytes in the whole body.",
+   "unit": "bytes",
+   "version": "0.5.4",
+   "max": 8192,
+   "silent": false,
+   "what_happens": "HTTP 400 Bad Request.",
+   "setting": "limits.string (8 KiB)",
+   "fix": {
+    "code": "# Rocket.toml\n[default.limits]\nstring = \"10 MiB\"",
+    "language": "toml",
+    "tested_with": 5242880
+   },
+   "note": "Only 8 KB, and the answer is 400 Bad Request, which does not say that the text was too long.",
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "0.5.4",
+     "source": "crates.io",
+     "max": 8192,
+     "past_it": {
+      "kind": "error",
+      "what_happens": "HTTP 400 Bad Request."
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "payload too large text",
+   "url": "https://navjotsingh-ca.github.io/real-limits/rocket/#text-body-size",
+   "summary": "Rocket (Rust) 0.5.4: largest text body: 8,192 bytes. Past that: HTTP 400 Bad Request."
+  }
+ ]
+}

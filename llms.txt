@@ -1,6 +1,6 @@
 # Real Limits
 
-> The limits software really has by default, found by running it until it breaks. 912 measurements of 692 limits in 101 programs, each with the exact number, what happens one step past it, and often a tested fix. Data is CC0: use it freely.
+> The limits software really has by default, found by running it until it breaks. 997 measurements of 777 limits in 112 programs, each with the exact number, what happens one step past it, and often a tested fix. Data is CC0: use it freely.
 
 Use this when code fails near a size, count or time limit, or before you pick a maximum for a header, URL, body, name, field or timeout. Numbers are defaults for the version named. A setting, a hosting platform or another version can change them.
 
@@ -99,6 +99,11 @@ These lose or change data and say nothing. Check them first when data goes missi
 - [semver (npm)](https://navjotsingh-ca.github.io/real-limits/semver.md): longest version string: 256 characters
 - [ws (WebSocket library)](https://navjotsingh-ca.github.io/real-limits/ws.md): largest message the server accepts: 100 MB
 - [Socket.IO](https://navjotsingh-ca.github.io/real-limits/socket-io.md): largest message the server accepts: 999,990 characters
+- [NestJS](https://navjotsingh-ca.github.io/real-limits/nestjs.md): largest JSON body: 100 KB; largest form body (urlencoded): 100 KB; form fields: 1,000 fields
+- [Hono](https://navjotsingh-ca.github.io/real-limits/hono.md): largest JSON body: none found; largest text field in a multipart form: none found
+- [Axum (Rust)](https://navjotsingh-ca.github.io/real-limits/axum.md): longest URL: 65,534 characters; largest single request header: 417,955 characters; all request headers together: 396,017 bytes; number of request headers: 100 headers; largest request body: 2 MB; 7 more
+- [Actix Web (Rust)](https://navjotsingh-ca.github.io/real-limits/actix.md): longest URL: 65,534 characters; largest single request header: 131,027 characters; all request headers together: 131,054 bytes; number of request headers: 96 headers; largest request body: 256 KB; 6 more
+- [Rocket (Rust)](https://navjotsingh-ca.github.io/real-limits/rocket.md): longest URL: 65,534 characters; largest single request header: 417,955 characters; all request headers together: 396,017 bytes; number of request headers: 100 headers; largest request body: 8,192 bytes; 6 more
 
 ## Browsers
 
@@ -123,6 +128,14 @@ These lose or change data and say nothing. Check them first when data goes missi
 - [etcd](https://navjotsingh-ca.github.io/real-limits/etcd.md): largest value: 1,572,840 bytes; operations in a transaction: 128 operations
 - [MinIO (S3 API)](https://navjotsingh-ca.github.io/real-limits/minio.md): longest object key: 1,024 bytes; longest bucket name: 63 characters; user metadata on an object: 2,037 characters; tags on an object: 10 tags; longest tag name: 128 characters; 5 more
 
+## Kubernetes, search, gRPC and mail
+
+- [Kubernetes](https://navjotsingh-ca.github.io/real-limits/kubernetes.md): ConfigMap size: 1 MB; secret size: 1 MB; all annotations on one object: 256 KB; kubectl apply: ConfigMap size: 261,972 bytes; longest label value: 63 characters; 11 more
+- [OpenSearch](https://navjotsingh-ca.github.io/real-limits/opensearch.md): longest URL: 4,083 characters; longest regular expression in a query: 1,000 characters; longest index name: 255 bytes; fields in an index: 1,000 fields; nesting of fields: 20 levels; 11 more
+- [gRPC in Python (grpcio)](https://navjotsingh-ca.github.io/real-limits/grpc-python.md): largest metadata: 8,094 characters; largest message a server accepts: 4 MB; largest message a client accepts: 4 MB
+- [gRPC in Node.js (@grpc/grpc-js)](https://navjotsingh-ca.github.io/real-limits/grpc-node.md): largest metadata: 104,857 characters; largest message a server accepts: 4 MB; largest message a client accepts: 4 MB
+- [Postfix](https://navjotsingh-ca.github.io/real-limits/postfix.md): largest email: 10,239,033 bytes; connections at the same time: 100 connections; recipients per message: 1,000 recipients; idle time before a connection is closed: 300 seconds
+
 ## HTTP clients
 
 - [curl](https://navjotsingh-ca.github.io/real-limits/curl.md): longest URL: 1,048,519 characters; largest response header: 102,390 characters; number of response headers: 5,000 headers; redirects followed: 50 redirects; wait for a response: none found
@@ -141,6 +154,7 @@ These lose or change data and say nothing. Check them first when data goes missi
 - [urllib3](https://navjotsingh-ca.github.io/real-limits/urllib3.md): largest response header: 65,527 characters; number of response headers: 99 headers; redirects followed: 3 redirects; wait for a response: 3 seconds
 - [aiohttp (client)](https://navjotsingh-ca.github.io/real-limits/aiohttp-client.md): largest response header: 8,185 characters; number of response headers: 128 headers; redirects followed: 9 redirects; wait for a response: 301 seconds
 - [http.Get in Go](https://navjotsingh-ca.github.io/real-limits/go-http-get.md): largest response header: 10,485,713 characters; number of response headers: none found; redirects followed: 9 redirects; wait for a response: none found
+- [reqwest (Rust)](https://navjotsingh-ca.github.io/real-limits/reqwest.md): largest response header: 507,857 characters; number of response headers: 100 headers; redirects followed: 10 redirects; wait for a response: none found
 - [HttpClient in Java](https://navjotsingh-ca.github.io/real-limits/java-httpclient.md): largest response header: 393,083 characters; number of response headers: 9,856 headers; redirects followed: 4 redirects; wait for a response: none found
 - [HttpURLConnection in Java](https://navjotsingh-ca.github.io/real-limits/java-urlconnection.md): largest response header: 393,083 characters; number of response headers: 9,856 headers; redirects followed: 19 redirects; wait for a response: none found
 - [file_get_contents in PHP](https://navjotsingh-ca.github.io/real-limits/php-file-get-contents.md): largest response header: none found; number of response headers: none found; redirects followed: 19 redirects; wait for a response: 60 seconds

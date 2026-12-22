@@ -1,0 +1,55 @@
+{
+ "machine": "Linux 6.18.44-fc-v3140 x86_64",
+ "results": [
+  {
+   "id": "postfix.connections",
+   "version": "3.8.6",
+   "source": "ubuntu-24.04",
+   "max": 100,
+   "over": {
+    "kind": "timeout",
+    "detail": "no greeting comes until another connection is closed"
+   },
+   "calls": 20,
+   "seconds": 75.7,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "postfix.idle-seconds",
+   "version": "3.8.6",
+   "source": "ubuntu-24.04",
+   "max": 300.1,
+   "over": {
+    "kind": "timeout",
+    "detail": "421 4.4.2 localhost.example Error: timeout exceeded"
+   },
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "postfix.message-size",
+   "version": "3.8.6",
+   "source": "ubuntu-24.04",
+   "max": 10239033,
+   "over": {
+    "kind": "error",
+    "detail": "552 5.3.4 Error: message file too big"
+   },
+   "calls": 44,
+   "seconds": 1.4,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "postfix.recipients-per-message",
+   "version": "3.8.6",
+   "source": "ubuntu-24.04",
+   "max": 1000,
+   "over": {
+    "kind": "error",
+    "detail": "452 4.5.3 Error: too many recipients"
+   },
+   "calls": 26,
+   "seconds": 2.4,
+   "measured_on": "2026-12-21"
+  }
+ ]
+}

@@ -5,7 +5,7 @@ import os
 import sys
 
 from core import MM, WORK, Fail, Recorder, conda, run, write
-from http_apps import APPS, CF, PY, UB, go_binary, java_echo, jetty, pip_version, simple, tomcat
+from http_apps import APPS, CF, PY, RUST, UB, go_binary, java_echo, jetty, pip_version, rust_version, simple, tomcat
 from http_proxies import Server, judge
 from runtimes import program
 from wire import exchange, head
@@ -107,6 +107,19 @@ def main():
         ("fields", ("/upload", MULTI, multi_fields, keys), dict(ceiling=20000)),
         ("file-size", ("/upload", MULTI, multi_file, {"key": "file"}), dict(start=3, ceiling=1 << 28, repeat=1, wrap_check=False)),
     ])
+
+    app("nestjs", npm_version("@nestjs/core"), "npm", node_app("nestjs"), [
+        ("json-body-size", ("/json", JSON, json_body, minus8), json_size),
+        ("urlencoded-body-size", ("/form", FORM, form_body, minus2), size),
+        ("urlencoded-fields", ("/form", FORM, fields, keys), dict(ceiling=20000)),
+    ])
+    app("hono", npm_version("hono"), "npm", node_app("hono"), [("json-body-size", ("/json", JSON, json_body, minus8), json_size), ("form-text-field-size", ("/form", MULTI, multi_value), size)])
+
+    # Rust
+    forms = [("json-body-size", ("/json", JSON, json_body, minus8), json_size), ("text-body-size", ("/text", "text/plain", lambda n: b"a" * n), size), ("urlencoded-body-size", ("/form", FORM, form_body, minus2), size)]
+    app("axum", rust_version("axum"), "crates.io", simple(RUST, "axum"), [*forms, ("file-size", ("/upload", MULTI, multi_file, {"key": "file"}), size)])
+    app("actix", rust_version("actix-web"), "crates.io", simple(RUST, "actix"), forms)
+    app("rocket", rust_version("rocket"), "crates.io", simple(RUST, "rocket"), forms)
 
     # Next.js, production build
     def nextjs(port, raised):

@@ -27,6 +27,9 @@ P = {
     "bottle": ("Bottle", "framework", "Served by Waitress."), "quart": ("Quart", "framework", "Served by Uvicorn."), "php": ("PHP", "framework", "php -n, so PHP's own defaults with no php.ini. A php.ini from your system may differ."),
     "qs": ("qs (query string parser)", "framework", "qs.parse() with no options. Express uses it for extended forms."), "semver": ("semver (npm)", "framework", "semver.valid()."),
     "ws": ("ws (WebSocket library)", "framework", "WebSocketServer with no limits set."), "socket.io": ("Socket.IO", "framework", "Default server, WebSocket transport."),
+    "nestjs": ("NestJS", "framework", "A controller on the default Express platform. No body options."), "hono": ("Hono", "framework", "Served by @hono/node-server. No body limit middleware."),
+    "axum": ("Axum (Rust)", "framework", "axum::serve() with the usual extractors: Json, String, Form, Bytes and Multipart."), "actix": ("Actix Web (Rust)", "framework", "HttpServer with the usual extractors: web::Json, String, web::Form and web::Bytes."),
+    "rocket": ("Rocket (Rust)", "framework", "The usual data guards: Json, String, Form and Vec<u8>. No Rocket.toml."),
     # Browsers
     "chromium": ("Chromium", "browser", "Headless, fresh profile. Chrome, Edge, Brave and Opera are built on it."), "firefox": ("Firefox", "browser", "Headless, fresh profile."),
     # Databases
@@ -36,6 +39,11 @@ P = {
     # Brokers and storage
     "rabbitmq": ("RabbitMQ", "broker", "No config file, one node, classic queues."), "nats": ("NATS", "broker", "No config file."), "mosquitto": ("Mosquitto (MQTT)", "broker", "Only a listener and anonymous access set."),
     "etcd": ("etcd", "broker", "One node, default flags."), "minio": ("MinIO (S3 API)", "broker", "One node, default settings. MinIO follows Amazon S3's documented limits, but this is not a test of Amazon S3."),
+    # Platforms
+    "kubernetes": ("Kubernetes", "platform", "The API server with etcd, default flags. No cluster behind it: these limits are checked when an object is saved. Your provider may set others."),
+    "opensearch": ("OpenSearch", "platform", "One node, no limits set. OpenSearch began as a copy of Elasticsearch and kept many of its defaults, but this is not a test of Elasticsearch."),
+    "grpc-python": ("gRPC in Python (grpcio)", "platform", "grpc.server() and an insecure channel. The other side had its own limit switched off."), "grpc-node": ("gRPC in Node.js (@grpc/grpc-js)", "platform", "new Server() and new Client(). The other side had its own limit switched off."),
+    "postfix": ("Postfix", "platform", "Postfix's own defaults, not those of a distribution's main.cf. Every message was thrown away after it was accepted."),
     # Languages
     "python": ("Python", "language", "CPython, no flags."), "java": ("Java (javac)", "language", "Small generated classes compiled with javac."), "ruby": ("Ruby", "language", "No flags."),
     "bcrypt-npm": ("bcrypt (npm)", "password", "compareSync() against a hash of a longer password."), "bcryptjs-npm": ("bcryptjs (npm)", "password", "compareSync() against a hash of a longer password."), "bcrypt-pypi": ("bcrypt (Python)", "password", "hashpw() and checkpw()."),
@@ -44,7 +52,7 @@ P = {
     "bun-fetch": ("fetch() in Bun", "client", "No options."), "deno-fetch": ("fetch() in Deno", "client", "No options."), "python-urllib": ("urllib (Python)", "client", "urllib.request.urlopen(url)."),
     "axios": ("axios", "client", "axios.get(url) in Node.js."), "got": ("got", "client", "Retries off, otherwise defaults."), "node-fetch": ("node-fetch (npm)", "client", "No options."), "superagent": ("superagent", "client", "No options."),
     "requests": ("requests", "client", "requests.get(url)."), "httpx": ("httpx", "client", "httpx.get(url, follow_redirects=True)."), "urllib3": ("urllib3", "client", "urllib3.request('GET', url)."), "aiohttp-client": ("aiohttp (client)", "client", "A plain ClientSession."),
-    "go-http-get": ("http.Get in Go", "client", "The default client."), "java-httpclient": ("HttpClient in Java", "client", "followRedirects(NORMAL), otherwise defaults."), "java-urlconnection": ("HttpURLConnection in Java", "client", "Defaults."),
+    "go-http-get": ("http.Get in Go", "client", "The default client."), "reqwest": ("reqwest (Rust)", "client", "reqwest::get(url)."), "java-httpclient": ("HttpClient in Java", "client", "followRedirects(NORMAL), otherwise defaults."), "java-urlconnection": ("HttpURLConnection in Java", "client", "Defaults."),
     "php-file-get-contents": ("file_get_contents in PHP", "client", "php -n, so no php.ini."),
     # System
     "linux": ("Linux", "system", "Plain system calls on an ext4 disk."), "bash": ("Bash", "system", "bash -c 'exit N'."), "dash": ("dash (sh on Debian and Ubuntu)", "system", "sh -c 'exit N'."), "zsh": ("Zsh", "system", "zsh -c 'exit N'."),
@@ -54,7 +62,7 @@ P = {
 
 GROUPS = {
     "web": "Web servers and proxies", "app": "App servers and runtimes", "framework": "Web frameworks and form parsers", "browser": "Browsers", "database": "Databases",
-    "broker": "Message brokers and storage", "client": "HTTP clients", "language": "Programming languages", "password": "Password hashing", "system": "Linux and the command line",
+    "broker": "Message brokers and storage", "platform": "Kubernetes, search, gRPC and mail", "client": "HTTP clients", "language": "Programming languages", "password": "Password hashing", "system": "Linux and the command line",
 }
 
 # ---- limits: title, what is counted, unit, words people search for -----------------------------------
@@ -149,10 +157,35 @@ L = {
     "exit-code": ("Exit code", "The N in exit N.", "value", "exit code wraps 256 becomes 0"), "sprintf-characters": ("sprintf() result", "Characters.", "characters", "sprintf buffer size=8192 program limit exceeded"), "branch-name-characters": ("Longest branch name", "Characters without a slash. The file system's 255 minus Git's .lock.", "characters", "cannot lock ref file name too long branch"), "common-name-characters": ("Certificate common name (CN)", "Characters.", "characters", "string too long cn 64 let's encrypt long domain"),
     "label-characters": ("One part of a domain name", "Characters between two dots.", "characters", "label too long 63 subdomain"), "name-characters": ("Whole domain name", "Characters, dots included, without a final dot.", "characters", "domain name max length 253 255"), "package-name-characters": ("Package name", "Characters, scope included.", "characters", "npm name too long 214"), "login-seconds": ("Time allowed to log in", "Seconds from connecting to being cut off.", "seconds", "logingracetime 120 connection closed"),
 }
+L.update({
+    # Kubernetes
+    "configmap-size": ("ConfigMap size", "Bytes in all values together.", "bytes", "configmap too long may not be more than 1048576 bytes 1mb limit helm"), "secret-size": ("Secret size", "Bytes in all values together, after base64 is decoded.", "bytes", "secret too long may not be more than 1048576 bytes 1mb"),
+    "annotations-size": ("All annotations on one object", "Bytes in all names and values together.", "bytes", "metadata.annotations too long must have at most 262144 bytes"), "kubectl-apply-size": ("kubectl apply: ConfigMap size", "Bytes in one value of a ConfigMap in a JSON file.", "bytes", "metadata.annotations too long must have at most 262144 bytes last-applied-configuration kubectl apply crd"),
+    "label-value-length": ("Longest label value", "Characters.", "characters", "must be no more than 63 characters label value invalid"), "label-name-length": ("Longest label name", "Characters, without a prefix.", "characters", "name part must be no more than 63 characters label key"),
+    "object-name-length": ("Longest object name", "Characters in the name of a ConfigMap. Pods, Deployments and most other kinds use the same rule.", "characters", "must be no more than 253 characters metadata.name resource name"), "configmap-key-length": ("Longest ConfigMap key", "Characters.", "characters", "configmap key must be no more than 253 characters"),
+    "namespace-name-length": ("Longest namespace name", "Characters.", "characters", "namespace must be no more than 63 characters"), "service-name-length": ("Longest Service name", "Characters.", "characters", "service name must be no more than 63 characters"), "container-name-length": ("Longest container name", "Characters.", "characters", "container name must be no more than 63 characters"),
+    "port-name-length": ("Longest port name", "Characters in the name of a container port.", "characters", "must be no more than 15 characters port name"), "pod-hostname-length": ("Longest pod hostname", "Characters in spec.hostname.", "characters", "hostname must be no more than 63 characters"), "cronjob-name-length": ("Longest CronJob name", "Characters.", "characters", "must be no more than 52 characters cronjob name"),
+    "node-port": ("Highest NodePort", "The port number. The range starts at 30,000.", "value", "provided port is not in the valid range the range of valid ports is 30000-32767 nodeport"), "custom-resource-size": ("Largest custom resource", "Bytes in one value of a custom object. etcd sets this limit.", "bytes", "etcdserver request is too large custom resource crd 1.5mb"),
+    # OpenSearch
+    "index-name-length": ("Longest index name", "Bytes.", "bytes", "index name is too long 255 invalid_index_name_exception"), "fields-per-index": ("Fields in an index", "Fields in the mapping of one index.", "fields", "limit of total fields 1000 has been exceeded mapping explosion"), "field-nesting": ("Nesting of fields", "Objects inside each other, the field itself included.", "levels", "limit of mapping depth 20 has been exceeded"),
+    "nested-fields-per-index": ("Nested fields in an index", "Fields of the type nested.", "fields", "limit of nested fields 50 has been exceeded"), "nested-objects-per-document": ("Nested objects in a document", "Objects in all nested fields together.", "objects", "number of nested documents has exceeded the allowed limit of 10000"),
+    "shards-per-node": ("Shards on one node", "Primary shards of one new index, on an empty cluster with one node.", "shards", "this action would add shards but this cluster currently has maximum shards open 1000"), "keyword-size": ("Longest keyword value", "Bytes in one value of a keyword field.", "bytes", "immense term bytes can be at most 32766 in length max_bytes_length_exceeded_exception"),
+    "document-id-length": ("Longest document id", "Bytes.", "bytes", "id is too long must be no longer than 512 bytes"), "result-window": ("Search results you can page through", "from and size together.", "results", "result window is too large from + size must be less than or equal to 10000 pagination search_after scroll"), "terms-per-query": ("Terms in a terms query", "Values in one terms query.", "terms", "number of terms used in the terms query request has exceeded the allowed maximum of 65536"),
+    "bool-clauses": ("Clauses in a bool query", "Clauses in one should list.", "clauses", "too_many_clauses maxclausecount is set to 1024"), "inner-hits-window": ("Inner hits", "size in inner_hits.", "results", "inner result window is too large 100"), "aggregation-buckets": ("Buckets in an aggregation", "Buckets of one histogram.", "buckets", "too_many_buckets_exception trying to create too many buckets 65535"),
+    "request-body-size": ("Largest request", "Bytes in one request body. Bulk requests count too.", "bytes", "413 request entity too large bulk http.max_content_length 100mb"),
+    # gRPC and mail
+    "request-message-size": ("Largest message a server accepts", "Bytes in one message.", "bytes", "resource_exhausted received message larger than max 4194304 grpc 4mb"), "answer-message-size": ("Largest message a client accepts", "Bytes in one message.", "bytes", "resource_exhausted received message larger than max 4194304 grpc 4mb"),
+    "recipients-per-message": ("Recipients per message", "RCPT TO commands in one message.", "recipients", "452 4.5.3 too many recipients"), "idle-seconds": ("Idle time before a connection is closed", "Seconds a connection may sit unused after the greeting.", "seconds", "421 4.4.2 timeout exceeded"),
+})
 OVERRIDE = {  # the same word means something else for these programs
     "sqlite.query-parameters": ("Parameters in a query", "Bound parameters (?) in one statement.", "parameters", "too many sql variables variable number must be between bulk insert in list"),
     "postgresql.query-parameters": ("Parameters in a query", "Bound parameters ($1, $2…) in one statement.", "parameters", "number of parameters must be between 0 and 65535 bulk insert too many bind variables in list"),
     "linux.user-name-characters": ("User name", "Characters, as accepted by useradd.", "characters", "useradd invalid user name 32"),
+    "opensearch.regex-length": ("Longest regular expression in a query", "Characters in one regexp query.", "characters", "length of regex used in the regexp query request has exceeded the allowed maximum of 1000"),
+    "grpc-python.metadata-size": ("Largest metadata", "Characters in one metadata value sent to a server.", "characters", "received metadata size exceeds soft limit 8192 hard limit 16384 resource_exhausted"),
+    "grpc-node.metadata-size": ("Largest metadata", "Characters in one metadata value sent to a server.", "characters", "rst_stream with code 9 metadata too large"),
+    "postfix.message-size": ("Largest email", "Bytes of the message as sent, headers and encoded attachments included.", "bytes", "552 5.3.4 message size exceeds fixed limit message file too big 10240000 attachment"),
+    "postfix.connections": ("Connections at the same time", "Open connections when a new one has to wait.", "connections", "default_process_limit 100 warning smtp max processes"),
     "ws.message-size": ("Largest message the server accepts", "Bytes in one message.", "bytes", "ws maxpayload 1009 max payload size exceeded"),
     "socket.io.message-size": ("Largest message the server accepts", "Characters of text in one event with a 1 letter name.", "characters", "socket.io disconnects transport close maxhttpbuffersize 1mb"),
     "python.function-arguments": ("Function arguments", "Arguments in one call.", "arguments", "more than 255 arguments"),
@@ -201,6 +234,15 @@ S = {
     "python": {"int-text-digits": "sys.set_int_max_str_digits() (4300)", "csv-field-size": "csv.field_size_limit() (131072)", "recursion-depth": "sys.setrecursionlimit() (1000)"}, "ruby": {"json-nesting": "max_nesting (100)", "json-generate-nesting": "max_nesting (100)"},
     "curl": {"redirects": "--max-redirs (50)"}, "wget": {"redirects": "--max-redirect (20)", "wait-for-response": "--timeout (900)"}, "axios": {"redirects": "maxRedirects", "wait-for-response": "timeout (none)"}, "got": {"redirects": "maxRedirects (10)", "wait-for-response": "timeout (none)"}, "node-fetch": {"redirects": "follow (20)"}, "superagent": {"redirects": ".redirects() (5)"}, "requests": {"redirects": "Session.max_redirects (30)", "wait-for-response": "timeout (none)"}, "httpx": {"redirects": "max_redirects (20)", "wait-for-response": "timeout (5 seconds)"},
     "urllib3": {"redirects": "retries (3)", "wait-for-response": "timeout"}, "aiohttp-client": {"redirects": "max_redirects (10)", "wait-for-response": "ClientTimeout(total=300)"}, "go-http-get": {"wait-for-response": "Client.Timeout (none)"}, "php-file-get-contents": {"redirects": "max_redirects (20)", "wait-for-response": "default_socket_timeout (60)"}, "node-fetch-builtin": {"wait-for-response": "undici's headersTimeout (300 s)", "response-header-size": "--max-http-header-size (16384)"}, "node-http-get": {"response-header-size": "maxHeaderSize (16384)"},
+    "nestjs": {"json-body-size": "limit ('100kb'), from Express", "urlencoded-body-size": "limit ('100kb'), from Express", "urlencoded-fields": "parameterLimit (1000), from Express"},
+    "axum": {k: "DefaultBodyLimit (2 MB)" for k in ("body-size", "json-body-size", "text-body-size", "urlencoded-body-size", "file-size")},
+    "actix": {"json-body-size": "JsonConfig::limit (2 MB)", "text-body-size": "PayloadConfig::limit (256 KB)", "body-size": "PayloadConfig::limit (256 KB)", "urlencoded-body-size": "FormConfig::limit"},
+    "rocket": {"json-body-size": "limits.json (1 MiB)", "text-body-size": "limits.string (8 KiB)", "body-size": "limits.bytes (8 KiB)", "urlencoded-body-size": "limits.form (32 KiB)"},
+    "kubernetes": {"node-port": "--service-node-port-range (30000-32767)", "custom-resource-size": "etcd's --max-request-bytes (1.5 MB)"},
+    "opensearch": {"result-window": "index.max_result_window (10000)", "fields-per-index": "index.mapping.total_fields.limit (1000)", "field-nesting": "index.mapping.depth.limit (20)", "nested-fields-per-index": "index.mapping.nested_fields.limit (50)", "nested-objects-per-document": "index.mapping.nested_objects.limit (10000)", "terms-per-query": "index.max_terms_count (65536)",
+                   "regex-length": "index.max_regex_length (1000)", "inner-hits-window": "index.max_inner_result_window (100)", "bool-clauses": "indices.query.bool.max_clause_count (1024)", "aggregation-buckets": "search.max_buckets (65535)", "shards-per-node": "cluster.max_shards_per_node (1000)", "request-body-size": "http.max_content_length (100mb)", "url-length": "http.max_initial_line_length (4kb)"},
+    "grpc-python": {"request-message-size": "grpc.max_receive_message_length (4 MB)", "answer-message-size": "grpc.max_receive_message_length (4 MB)", "metadata-size": "grpc.max_metadata_size (8192) and grpc.absolute_max_metadata_size (16384)"}, "grpc-node": {"request-message-size": "grpc.max_receive_message_length (4 MB)", "answer-message-size": "grpc.max_receive_message_length (4 MB)"},
+    "postfix": {"message-size": "message_size_limit (10240000)", "recipients-per-message": "smtpd_recipient_limit (1000)", "connections": "default_process_limit (100)", "idle-seconds": "smtpd_timeout (300s)"},
     "sshd": {"login-seconds": "LoginGraceTime (120)"},
 }
 
@@ -257,6 +299,15 @@ NOTES = {
     "openssl.common-name-characters": "Put long names in the subject alternative name (SAN) instead.", "bcrypt-pypi.password-bytes": "Version 5 raises an error. Older versions ignored the rest silently.",
     "minio.multipart-part-number": "The same number Amazon documents for S3.",
 }
+NOTES.update({
+    "kubernetes.configmap-size": "kubectl apply gives up much earlier, at about 262,000 bytes. See the limit for kubectl apply.", "kubernetes.kubectl-apply-size": "kubectl apply keeps a copy of the whole object in an annotation, and all annotations together may hold 262,144 bytes. Server-side apply does not need the copy. Large custom resource definitions fail for the same reason.",
+    "kubernetes.cronjob-name-length": "Shorter than other names, because Kubernetes adds 11 characters for each job it starts.", "kubernetes.service-name-length": "Service names become part of a domain name, and one part of a domain name can have 63 characters.",
+    "opensearch.result-window": "To read further, use search_after or a scroll instead of a higher limit: every page keeps all results before it in memory.", "opensearch.keyword-size": "The whole document is refused. Set ignore_above on the field to keep the document and skip the long value.", "opensearch.shards-per-node": "Replicas count too, and so do the shards of all other indexes.",
+    "axum.file-size": "The whole form may have 2 MB, so the file has a little less.", "rocket.text-body-size": "Only 8 KB, and the answer is 400 Bad Request, which does not say that the text was too long.", "rocket.body-size": "Only 8 KB, and the answer is 400 Bad Request, which does not say that the body was too long.",
+    "hono.json-body-size": "There is no limit until you add the bodyLimit middleware, so anyone can send a huge body.", "hono.form-text-field-size": "There is no limit until you add the bodyLimit middleware.",
+    "grpc-python.metadata-size": "Above 8,192 bytes in total, requests are refused at random, more and more often, and always from 16,384. About 630 bytes of other metadata count too. To be safe, stay under 7,500.",
+    "postfix.message-size": "Attachments grow by about a third when they are encoded for mail, so a file of about 7 MB is the most that fits. The exact number depends a little on the line lengths.",
+})
 for lib in ("bcrypt-npm.password-bytes", "bcryptjs-npm.password-bytes", "php.password-hash-bytes"):
     NOTES[lib] = "Two passwords that share their first 72 bytes both log in. This matters if you add a long pepper in front, or use long passphrases. Emoji and accented letters take 2 to 4 bytes each."
 
@@ -279,6 +330,7 @@ CLAIMS = {
 # ---- other names people use ---------------------------------------------------------------------------------
 
 ALIASES = {
+    "kubernetes": ["k8s", "kubectl", "kube", "helm"], "opensearch": ["elasticsearch", "elastic", "es"], "grpc-python": ["grpc", "grpcio", "python"], "grpc-node": ["grpc", "node", "nodejs"], "postfix": ["smtp", "email", "mail"], "nestjs": ["nest"], "axum": ["rust", "hyper"], "actix": ["rust", "actix-web"], "rocket": ["rust"], "reqwest": ["rust"],
     "apache": ["httpd", "apache2"], "nodejs": [], "node": ["nodejs", "node.js", "javascript", "js"], "postgresql": ["postgres", "pg", "psql"], "mongodb": ["mongo"], "chromium": ["chrome", "edge", "brave", "opera", "browser"], "firefox": ["mozilla", "browser"],
     "kestrel": ["asp.net", "aspnet", "dotnet", ".net", "c#"], "fastapi": ["starlette"], "nextjs": ["next", "next.js"], "minio": ["s3", "amazon s3", "aws", "object storage"], "rabbitmq": ["amqp"], "mosquitto": ["mqtt"], "socket.io": ["socketio", "websocket"], "ws": ["websocket"],
     "go": ["golang"], "go-http-get": ["golang", "go"], "python-http.server": ["python"], "python-urllib": ["python", "urllib"], "requests": ["python"], "httpx": ["python"], "urllib3": ["python"], "aiohttp-client": ["python", "aiohttp"], "aiohttp": ["python"], "flask": ["python", "werkzeug"], "django": ["python"],

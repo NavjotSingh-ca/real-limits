@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NestJS limits: real default numbers, tested</title>
+<meta name="description" content="NestJS default limits found by testing. Largest JSON body: 102,400 bytes; Largest form body (urlencoded): 102,400 bytes; Form fields: 1,000 fields">
+<link rel="canonical" href="https://navjotsingh-ca.github.io/real-limits/nestjs/">
+<meta property="og:title" content="NestJS limits: real default numbers, tested">
+<meta property="og:description" content="NestJS default limits found by testing. Largest JSON body: 102,400 bytes; Largest form body (urlencoded): 102,400 bytes; Form fields: 1,000 fields">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://navjotsingh-ca.github.io/real-limits/nestjs/">
+<meta name="theme-color" content="#ffc800">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="preload" href="../overpass.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../style.css">
+<link rel="alternate" type="text/markdown" href="https://navjotsingh-ca.github.io/real-limits/nestjs.md">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<header class="top small"><nav class="bar"><a href="../">Real Limits</a></nav><h1>NestJS limits</h1><p>A controller on the default Express platform. No body options. Tested version 12.7.4 on <time datetime="2026-12-21">21 December 2026</time>.</p></header><main id="main" class="program"><ul class="toc"><li><a href="#json-body-size">Largest JSON body</a> <span>102,400 bytes</span></li><li><a href="#urlencoded-body-size">Largest form body (urlencoded)</a> <span>102,400 bytes</span></li><li><a href="#urlencoded-fields">Form fields</a> <span>1,000 fields</span></li></ul><article id="json-body-size"><h2><a href="#json-body-size">Largest JSON body</a></h2>
+<div class="plate loud"><div class="ok"><strong>102,400</strong><span>bytes, 100 KB</span></div><div class="over"><b>At 102,401</b><span>HTTP 413 {&quot;statusCode&quot;:413,&quot;message&quot;:&quot;request entity too large&quot;}.</span></div></div>
+<p>Bytes in the whole JSON body.</p>
+<div class="fix"><h3>Fix</h3><pre><code>const app = await NestFactory.create&lt;NestExpressApplication&gt;(AppModule);
+app.useBodyParser(&#x27;json&#x27;, { limit: &#x27;10mb&#x27; });</code></pre><p>We ran this, and 5,242,880 bytes worked.</p></div>
+<p>Setting: <code>limit (&#x27;100kb&#x27;), from Express</code></p>
+<p class="differ"><a href="https://github.com/NavjotSingh-ca/real-limits/issues/new?template=report.yml&amp;title=%5Breport%5D+nestjs.json-body-size&amp;limit=nestjs.json-body-size">Saw a different number?</a></p>
+</article><article id="urlencoded-body-size"><h2><a href="#urlencoded-body-size">Largest form body (urlencoded)</a></h2>
+<div class="plate loud"><div class="ok"><strong>102,400</strong><span>bytes, 100 KB</span></div><div class="over"><b>At 102,401</b><span>HTTP 413 {&quot;statusCode&quot;:413,&quot;message&quot;:&quot;request entity too large&quot;}.</span></div></div>
+<p>Bytes in the whole form body.</p>
+<div class="fix"><h3>Fix</h3><pre><code>const app = await NestFactory.create&lt;NestExpressApplication&gt;(AppModule);
+app.useBodyParser(&#x27;urlencoded&#x27;, { limit: &#x27;10mb&#x27;, extended: true });</code></pre><p>We ran this, and 5,242,880 bytes worked.</p></div>
+<p>Setting: <code>limit (&#x27;100kb&#x27;), from Express</code></p>
+<p class="differ"><a href="https://github.com/NavjotSingh-ca/real-limits/issues/new?template=report.yml&amp;title=%5Breport%5D+nestjs.urlencoded-body-size&amp;limit=nestjs.urlencoded-body-size">Saw a different number?</a></p>
+</article><article id="urlencoded-fields"><h2><a href="#urlencoded-fields">Form fields</a></h2>
+<div class="plate loud"><div class="ok"><strong>1,000</strong><span>fields</span></div><div class="over"><b>At 1,001</b><span>HTTP 413 {&quot;statusCode&quot;:413,&quot;message&quot;:&quot;too many parameters&quot;}.</span></div></div>
+<p>Fields in one urlencoded form.</p>
+<div class="fix"><h3>Fix</h3><pre><code>const app = await NestFactory.create&lt;NestExpressApplication&gt;(AppModule);
+app.useBodyParser(&#x27;urlencoded&#x27;, { extended: true, parameterLimit: 10000 });</code></pre><p>We ran this, and 5,000 fields worked.</p></div>
+<p>Setting: <code>parameterLimit (1000), from Express</code></p>
+<p class="differ"><a href="https://github.com/NavjotSingh-ca/real-limits/issues/new?template=report.yml&amp;title=%5Breport%5D+nestjs.urlencoded-fields&amp;limit=nestjs.urlencoded-fields">Saw a different number?</a></p>
+</article><p class="raw">Same data for programs: <a href="../api/nestjs.json">JSON</a>, <a href="../nestjs.md">Markdown</a></p></main>
+<footer>
+<p>Measured by running the software on Linux. Defaults change with versions, settings and hosting, so run the test yourself before you rely on a number.</p>
+<p>Built with Claude, an AI. <a href="https://github.com/NavjotSingh-ca/real-limits">Code and raw results on GitHub</a>. The data is free to use for anything (CC0).</p>
+</footer>
+</body>
+</html>

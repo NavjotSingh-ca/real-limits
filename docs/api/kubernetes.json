@@ -1,0 +1,520 @@
+{
+ "meta": {
+  "name": "Real Limits",
+  "about": "The limits software really has by default, found by running it until it breaks.",
+  "website": "https://navjotsingh-ca.github.io/real-limits",
+  "source": "https://github.com/NavjotSingh-ca/real-limits",
+  "license": "CC0-1.0 (data), MIT (code)",
+  "measured_on": "2026-12-21",
+  "limits": 777,
+  "measurements": 997,
+  "programs": 112,
+  "how_to_read": "max is the largest value that worked in the version named. The next larger whole value failed; what_happens says how. max null means nothing failed up to tested_to. silent true means there was no error, so data is lost or changed without warning. fix was tested: it made tested_with work."
+ },
+ "program": {
+  "id": "kubernetes",
+  "name": "Kubernetes",
+  "group": "platform",
+  "also_called": [
+   "k8s",
+   "kubectl",
+   "kube",
+   "helm"
+  ],
+  "setup": "The API server with etcd, default flags. No cluster behind it: these limits are checked when an object is saved. Your provider may set others.",
+  "url": "https://navjotsingh-ca.github.io/real-limits/kubernetes/"
+ },
+ "limits": [
+  {
+   "id": "kubernetes.configmap-size",
+   "program": "kubernetes",
+   "program_name": "Kubernetes",
+   "group": "platform",
+   "limit": "configmap-size",
+   "title": "ConfigMap size",
+   "counts": "Bytes in all values together.",
+   "unit": "bytes",
+   "version": "1.38.0",
+   "max": 1048576,
+   "silent": false,
+   "what_happens": "[]: Too long: may not be more than 1048576 bytes.",
+   "note": "kubectl apply gives up much earlier, at about 262,000 bytes. See the limit for kubectl apply.",
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "1.38.0",
+     "source": "conda-forge",
+     "max": 1048576,
+     "past_it": {
+      "kind": "error",
+      "what_happens": "[]: Too long: may not be more than 1048576 bytes."
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "configmap too long may not be more than 1048576 bytes 1mb limit helm",
+   "url": "https://navjotsingh-ca.github.io/real-limits/kubernetes/#configmap-size",
+   "summary": "Kubernetes 1.38.0: ConfigMap size: 1,048,576 bytes (1 MB). Past that: []: Too long: may not be more than 1048576 bytes."
+  },
+  {
+   "id": "kubernetes.secret-size",
+   "program": "kubernetes",
+   "program_name": "Kubernetes",
+   "group": "platform",
+   "limit": "secret-size",
+   "title": "Secret size",
+   "counts": "Bytes in all values together, after base64 is decoded.",
+   "unit": "bytes",
+   "version": "1.38.0",
+   "max": 1048576,
+   "silent": false,
+   "what_happens": "data: Too long: may not be more than 1048576 bytes.",
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "1.38.0",
+     "source": "conda-forge",
+     "max": 1048576,
+     "past_it": {
+      "kind": "error",
+      "what_happens": "data: Too long: may not be more than 1048576 bytes."
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "secret too long may not be more than 1048576 bytes 1mb",
+   "url": "https://navjotsingh-ca.github.io/real-limits/kubernetes/#secret-size",
+   "summary": "Kubernetes 1.38.0: secret size: 1,048,576 bytes (1 MB). Past that: data: Too long: may not be more than 1048576 bytes."
+  },
+  {
+   "id": "kubernetes.annotations-size",
+   "program": "kubernetes",
+   "program_name": "Kubernetes",
+   "group": "platform",
+   "limit": "annotations-size",
+   "title": "All annotations on one object",
+   "counts": "Bytes in all names and values together.",
+   "unit": "bytes",
+   "version": "1.38.0",
+   "max": 262144,
+   "silent": false,
+   "what_happens": "metadata.annotations: Too long: may not be more than 262144 bytes.",
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "1.38.0",
+     "source": "conda-forge",
+     "max": 262144,
+     "past_it": {
+      "kind": "error",
+      "what_happens": "metadata.annotations: Too long: may not be more than 262144 bytes."
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "metadata.annotations too long must have at most 262144 bytes",
+   "url": "https://navjotsingh-ca.github.io/real-limits/kubernetes/#annotations-size",
+   "summary": "Kubernetes 1.38.0: all annotations on one object: 262,144 bytes (256 KB). Past that: metadata.annotations: Too long: may not be more than 262144 bytes."
+  },
+  {
+   "id": "kubernetes.kubectl-apply-size",
+   "program": "kubernetes",
+   "program_name": "Kubernetes",
+   "group": "platform",
+   "limit": "kubectl-apply-size",
+   "title": "kubectl apply: ConfigMap size",
+   "counts": "Bytes in one value of a ConfigMap in a JSON file.",
+   "unit": "bytes",
+   "version": "1.38.0",
+   "max": 261972,
+   "silent": false,
+   "what_happens": "metadata.annotations: Too long: may not be more than 262144 bytes.",
+   "fix": {
+    "code": "kubectl apply --server-side -f file.yaml",
+    "language": "shell",
+    "tested_with": 900000
+   },
+   "note": "kubectl apply keeps a copy of the whole object in an annotation, and all annotations together may hold 262,144 bytes. Server-side apply does not need the copy. Large custom resource definitions fail for the same reason.",
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "1.38.0",
+     "source": "conda-forge",
+     "max": 261972,
+     "past_it": {
+      "kind": "error",
+      "what_happens": "metadata.annotations: Too long: may not be more than 262144 bytes."
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "metadata.annotations too long must have at most 262144 bytes last-applied-configuration kubectl apply crd",
+   "url": "https://navjotsingh-ca.github.io/real-limits/kubernetes/#kubectl-apply-size",
+   "summary": "Kubernetes 1.38.0: kubectl apply: ConfigMap size: 261,972 bytes (about 255.8 KB). Past that: metadata.annotations: Too long: may not be more than 262144 bytes."
+  },
+  {
+   "id": "kubernetes.label-value-length",
+   "program": "kubernetes",
+   "program_name": "Kubernetes",
+   "group": "platform",
+   "limit": "label-value-length",
+   "title": "Longest label value",
+   "counts": "Characters.",
+   "unit": "characters",
+   "version": "1.38.0",
+   "max": 63,
+   "silent": false,
+   "what_happens": "metadata.labels: Invalid value: \"aaa…\": must be no more than 63 bytes.",
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "1.38.0",
+     "source": "conda-forge",
+     "max": 63,
+     "past_it": {
+      "kind": "error",
+      "what_happens": "metadata.labels: Invalid value: \"aaa…\": must be no more than 63 bytes."
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "must be no more than 63 characters label value invalid",
+   "url": "https://navjotsingh-ca.github.io/real-limits/kubernetes/#label-value-length",
+   "summary": "Kubernetes 1.38.0: longest label value: 63 characters. Past that: metadata.labels: Invalid value: \"aaa…\": must be no more than 63 bytes."
+  },
+  {
+   "id": "kubernetes.label-name-length",
+   "program": "kubernetes",
+   "program_name": "Kubernetes",
+   "group": "platform",
+   "limit": "label-name-length",
+   "title": "Longest label name",
+   "counts": "Characters, without a prefix.",
+   "unit": "characters",
+   "version": "1.38.0",
+   "max": 63,
+   "silent": false,
+   "what_happens": "metadata.labels: Invalid value: \"aaa…\": name part must be no more than 63 bytes.",
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "1.38.0",
+     "source": "conda-forge",
+     "max": 63,
+     "past_it": {
+      "kind": "error",
+      "what_happens": "metadata.labels: Invalid value: \"aaa…\": name part must be no more than 63 bytes."
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "name part must be no more than 63 characters label key",
+   "url": "https://navjotsingh-ca.github.io/real-limits/kubernetes/#label-name-length",
+   "summary": "Kubernetes 1.38.0: longest label name: 63 characters. Past that: metadata.labels: Invalid value: \"aaa…\": name part must be no more than 63 bytes."
+  },
+  {
+   "id": "kubernetes.object-name-length",
+   "program": "kubernetes",
+   "program_name": "Kubernetes",
+   "group": "platform",
+   "limit": "object-name-length",
+   "title": "Longest object name",
+   "counts": "Characters in the name of a ConfigMap. Pods, Deployments and most other kinds use the same rule.",
+   "unit": "characters",
+   "version": "1.38.0",
+   "max": 253,
+   "silent": false,
+   "what_happens": "metadata.name: Invalid value: \"aaa…\": must be no m.",
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "1.38.0",
+     "source": "conda-forge",
+     "max": 253,
+     "past_it": {
+      "kind": "error",
+      "what_happens": "metadata.name: Invalid value: \"aaa…\": must be no m."
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "must be no more than 253 characters metadata.name resource name",
+   "url": "https://navjotsingh-ca.github.io/real-limits/kubernetes/#object-name-length",
+   "summary": "Kubernetes 1.38.0: longest object name: 253 characters. Past that: metadata.name: Invalid value: \"aaa…\": must be no m."
+  },
+  {
+   "id": "kubernetes.configmap-key-length",
+   "program": "kubernetes",
+   "program_name": "Kubernetes",
+   "group": "platform",
+   "limit": "configmap-key-length",
+   "title": "Longest ConfigMap key",
+   "counts": "Characters.",
+   "unit": "characters",
+   "version": "1.38.0",
+   "max": 253,
+   "silent": false,
+   "what_happens": "data[aaa…]: Invalid value: \"aaa…",
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "1.38.0",
+     "source": "conda-forge",
+     "max": 253,
+     "past_it": {
+      "kind": "error",
+      "what_happens": "data[aaa…]: Invalid value: \"aaa…"
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "configmap key must be no more than 253 characters",
+   "url": "https://navjotsingh-ca.github.io/real-limits/kubernetes/#configmap-key-length",
+   "summary": "Kubernetes 1.38.0: longest ConfigMap key: 253 characters. Past that: data[aaa…]: Invalid value: \"aaa…"
+  },
+  {
+   "id": "kubernetes.namespace-name-length",
+   "program": "kubernetes",
+   "program_name": "Kubernetes",
+   "group": "platform",
+   "limit": "namespace-name-length",
+   "title": "Longest namespace name",
+   "counts": "Characters.",
+   "unit": "characters",
+   "version": "1.38.0",
+   "max": 63,
+   "silent": false,
+   "what_happens": "[metadata.name: Invalid value: \"aaa…\": must be no more than 63 characters, metadata.labels: Invalid value: \"aaa…\": must be no more than 63 bytes].",
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "1.38.0",
+     "source": "conda-forge",
+     "max": 63,
+     "past_it": {
+      "kind": "error",
+      "what_happens": "[metadata.name: Invalid value: \"aaa…\": must be no more than 63 characters, metadata.labels: Invalid value: \"aaa…\": must be no more than 63 bytes]."
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "namespace must be no more than 63 characters",
+   "url": "https://navjotsingh-ca.github.io/real-limits/kubernetes/#namespace-name-length",
+   "summary": "Kubernetes 1.38.0: longest namespace name: 63 characters. Past that: [metadata.name: Invalid value: \"aaa…\": must be no more than 63 characters, metadata.labels: Invalid value: \"aaa…\": must be no more than 63 bytes]."
+  },
+  {
+   "id": "kubernetes.service-name-length",
+   "program": "kubernetes",
+   "program_name": "Kubernetes",
+   "group": "platform",
+   "limit": "service-name-length",
+   "title": "Longest Service name",
+   "counts": "Characters.",
+   "unit": "characters",
+   "version": "1.38.0",
+   "max": 63,
+   "silent": false,
+   "what_happens": "metadata.name: Invalid value: \"aaa…\": must be no more than 63 characters.",
+   "note": "Service names become part of a domain name, and one part of a domain name can have 63 characters.",
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "1.38.0",
+     "source": "conda-forge",
+     "max": 63,
+     "past_it": {
+      "kind": "error",
+      "what_happens": "metadata.name: Invalid value: \"aaa…\": must be no more than 63 characters."
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "service name must be no more than 63 characters",
+   "url": "https://navjotsingh-ca.github.io/real-limits/kubernetes/#service-name-length",
+   "summary": "Kubernetes 1.38.0: longest Service name: 63 characters. Past that: metadata.name: Invalid value: \"aaa…\": must be no more than 63 characters."
+  },
+  {
+   "id": "kubernetes.container-name-length",
+   "program": "kubernetes",
+   "program_name": "Kubernetes",
+   "group": "platform",
+   "limit": "container-name-length",
+   "title": "Longest container name",
+   "counts": "Characters.",
+   "unit": "characters",
+   "version": "1.38.0",
+   "max": 63,
+   "silent": false,
+   "what_happens": "spec.containers[0].name: Invalid value: \"aaa…\": must be no more than 63 characters.",
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "1.38.0",
+     "source": "conda-forge",
+     "max": 63,
+     "past_it": {
+      "kind": "error",
+      "what_happens": "spec.containers[0].name: Invalid value: \"aaa…\": must be no more than 63 characters."
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "container name must be no more than 63 characters",
+   "url": "https://navjotsingh-ca.github.io/real-limits/kubernetes/#container-name-length",
+   "summary": "Kubernetes 1.38.0: longest container name: 63 characters. Past that: spec.containers[0].name: Invalid value: \"aaa…\": must be no more than 63 characters."
+  },
+  {
+   "id": "kubernetes.port-name-length",
+   "program": "kubernetes",
+   "program_name": "Kubernetes",
+   "group": "platform",
+   "limit": "port-name-length",
+   "title": "Longest port name",
+   "counts": "Characters in the name of a container port.",
+   "unit": "characters",
+   "version": "1.38.0",
+   "max": 15,
+   "silent": false,
+   "what_happens": "spec.containers[0].ports[0].name: Invalid value: \"aaaaaaaaaaaaaaaa\": must be no more than 15 characters.",
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "1.38.0",
+     "source": "conda-forge",
+     "max": 15,
+     "past_it": {
+      "kind": "error",
+      "what_happens": "spec.containers[0].ports[0].name: Invalid value: \"aaaaaaaaaaaaaaaa\": must be no more than 15 characters."
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "must be no more than 15 characters port name",
+   "url": "https://navjotsingh-ca.github.io/real-limits/kubernetes/#port-name-length",
+   "summary": "Kubernetes 1.38.0: longest port name: 15 characters. Past that: spec.containers[0].ports[0].name: Invalid value: \"aaaaaaaaaaaaaaaa\": must be no more than 15 characters."
+  },
+  {
+   "id": "kubernetes.pod-hostname-length",
+   "program": "kubernetes",
+   "program_name": "Kubernetes",
+   "group": "platform",
+   "limit": "pod-hostname-length",
+   "title": "Longest pod hostname",
+   "counts": "Characters in spec.hostname.",
+   "unit": "characters",
+   "version": "1.38.0",
+   "max": 63,
+   "silent": false,
+   "what_happens": "spec.hostname: Invalid value: \"aaa…\": must be no more than 63 characters.",
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "1.38.0",
+     "source": "conda-forge",
+     "max": 63,
+     "past_it": {
+      "kind": "error",
+      "what_happens": "spec.hostname: Invalid value: \"aaa…\": must be no more than 63 characters."
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "hostname must be no more than 63 characters",
+   "url": "https://navjotsingh-ca.github.io/real-limits/kubernetes/#pod-hostname-length",
+   "summary": "Kubernetes 1.38.0: longest pod hostname: 63 characters. Past that: spec.hostname: Invalid value: \"aaa…\": must be no more than 63 characters."
+  },
+  {
+   "id": "kubernetes.cronjob-name-length",
+   "program": "kubernetes",
+   "program_name": "Kubernetes",
+   "group": "platform",
+   "limit": "cronjob-name-length",
+   "title": "Longest CronJob name",
+   "counts": "Characters.",
+   "unit": "characters",
+   "version": "1.38.0",
+   "max": 52,
+   "silent": false,
+   "what_happens": "metadata.name: Invalid value: \"aaa…\": must be no more than 52 characters.",
+   "note": "Shorter than other names, because Kubernetes adds 11 characters for each job it starts.",
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "1.38.0",
+     "source": "conda-forge",
+     "max": 52,
+     "past_it": {
+      "kind": "error",
+      "what_happens": "metadata.name: Invalid value: \"aaa…\": must be no more than 52 characters."
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "must be no more than 52 characters cronjob name",
+   "url": "https://navjotsingh-ca.github.io/real-limits/kubernetes/#cronjob-name-length",
+   "summary": "Kubernetes 1.38.0: longest CronJob name: 52 characters. Past that: metadata.name: Invalid value: \"aaa…\": must be no more than 52 characters."
+  },
+  {
+   "id": "kubernetes.node-port",
+   "program": "kubernetes",
+   "program_name": "Kubernetes",
+   "group": "platform",
+   "limit": "node-port",
+   "title": "Highest NodePort",
+   "counts": "The port number. The range starts at 30,000.",
+   "unit": "value",
+   "version": "1.38.0",
+   "max": 32767,
+   "silent": false,
+   "what_happens": "spec.ports[0].nodePort: Invalid value: 32768: provided port is not in the valid range. The range of valid ports is 30000-32767.",
+   "setting": "--service-node-port-range (30000-32767)",
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "1.38.0",
+     "source": "conda-forge",
+     "max": 32767,
+     "past_it": {
+      "kind": "error",
+      "what_happens": "spec.ports[0].nodePort: Invalid value: 32768: provided port is not in the valid range. The range of valid ports is 30000-32767."
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "provided port is not in the valid range the range of valid ports is 30000-32767 nodeport",
+   "url": "https://navjotsingh-ca.github.io/real-limits/kubernetes/#node-port",
+   "summary": "Kubernetes 1.38.0: highest NodePort: 32,767. Past that: spec.ports[0].nodePort: Invalid value: 32768: provided port is not in the valid range. The range of valid ports is 30000-32767."
+  },
+  {
+   "id": "kubernetes.custom-resource-size",
+   "program": "kubernetes",
+   "program_name": "Kubernetes",
+   "group": "platform",
+   "limit": "custom-resource-size",
+   "title": "Largest custom resource",
+   "counts": "Bytes in one value of a custom object. etcd sets this limit.",
+   "unit": "bytes",
+   "version": "1.38.0",
+   "max": 1572528,
+   "silent": false,
+   "what_happens": "etcdserver: request is too large.",
+   "setting": "etcd's --max-request-bytes (1.5 MB)",
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "1.38.0",
+     "source": "conda-forge",
+     "max": 1572528,
+     "past_it": {
+      "kind": "error",
+      "what_happens": "etcdserver: request is too large."
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "etcdserver request is too large custom resource crd 1.5mb",
+   "url": "https://navjotsingh-ca.github.io/real-limits/kubernetes/#custom-resource-size",
+   "summary": "Kubernetes 1.38.0: largest custom resource: 1,572,528 bytes (about 1.5 MB). Past that: etcdserver: request is too large."
+  }
+ ]
+}

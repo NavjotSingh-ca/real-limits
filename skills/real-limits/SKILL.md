@@ -1,6 +1,6 @@
 ---
 name: real-limits
-description: Look up the real default limits of nginx, Apache, Caddy, HAProxy, Node.js, Express, Next.js, Python, PHP, Go, Java, PostgreSQL, MySQL, SQLite, Redis, MongoDB, RabbitMQ, S3 storage, Chrome, Firefox, HTTP clients, Linux and about 80 other programs. Use when something fails near a size, count or time limit (HTTP 400, 413, 414, 431, 502, 504, "too large", "too long", "too many", timeouts), when data arrives cut off or goes missing without an error, or before choosing or stating a maximum for a header, cookie, URL, request body, upload, name, field, message or timeout.
+description: Look up the real default limits of nginx, Apache, Caddy, HAProxy, Node.js, Express, Next.js, Python, PHP, Go, Java, PostgreSQL, MySQL, SQLite, Redis, MongoDB, RabbitMQ, Kubernetes, OpenSearch, gRPC, S3 storage, Rust web frameworks, Chrome, Firefox, HTTP clients, Linux and about 85 other programs. Use when something fails near a size, count or time limit (HTTP 400, 413, 414, 431, 502, 504, "too large", "too long", "too many", timeouts), when data arrives cut off or goes missing without an error, or before choosing or stating a maximum for a header, cookie, URL, request body, upload, name, field, message or timeout.
 license: MIT
 ---
 

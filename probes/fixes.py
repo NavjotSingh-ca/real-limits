@@ -10,7 +10,7 @@ import sys
 
 import http_clients as hc
 import http_proxies as hp
-from core import MM, RUNS, WORK, Fail, _call, conda, run
+from core import MM, RUNS, WORK, Fail, _call, conda, run, write
 from frameworks import (FORM, JSON, MULTI, fields, form_body, json_body, multi_fields, multi_file, multi_files, multi_value, post)
 from http_apps import APPS, PY, go_binary, jetty, simple, tomcat
 from http_proxies import Server, body_probe, count_probe, header_probe, response_header_probe, total_probe, url_probe
@@ -371,9 +371,69 @@ def data_stores():
         check("mawk.sprintf-characters", "sudo apt install gawk  # gawk has no such limit", 1000000, lambda n: run(["gawk", "-v", f"n={n}", 'BEGIN { s = "a"; while (length(s) < n) s = s s; print length(sprintf("%s", substr(s, 1, n))) }']).stdout.strip() == str(n), "sh")
 
 
+def newer():
+    """Rust, NestJS, gRPC, Kubernetes, OpenSearch and Postfix."""
+    from http_apps import RUST
+    from runtimes import program
+    m = lambda path, ctype, make, key="size", less=0: lambda s: lambda n: hp.judge(post(s, path, ctype, make(n)), lambda g: (g.get(key) == n - less, f"got {g}"))
+    five = 5 << 20
+    text = lambda n: b"a" * n
+    bodies = lambda js, tx, fo, lang: [("json-body-size", js, lang, five, m("/json", JSON, json_body, less=8)), ("text-body-size", tx, lang, five, m("/text", "text/plain", text)), ("urlencoded-body-size", fo, lang, five, m("/form", FORM, form_body, less=2))]
+    one = "let app = app.layer(axum::extract::DefaultBodyLimit::max(10 * 1024 * 1024));"
+    server("axum", simple(RUST, "axum"), [*bodies(one, one, one, "rust"), ("body-size", one, "rust", five, body_probe), ("file-size", one, "rust", five, m("/upload", MULTI, multi_file, "file"))])
+    actix = lambda kind: f"App::new().app_data(web::{kind}::default().limit(10 * 1024 * 1024))"
+    server("actix", simple(RUST, "actix"), [*bodies(actix("JsonConfig"), actix("PayloadConfig"), actix("FormConfig"), "rust"), ("body-size", actix("PayloadConfig"), "rust", five, body_probe)])
+    rocket = lambda kind: f'# Rocket.toml\n[default.limits]\n{kind} = "10 MiB"'
+    if wanted("rocket"):  # the settings in Rocket.toml and in code are the same; this tests the file
+        write("Rocket.toml", '[default]\naddress = "127.0.0.1"\n[default.limits]\njson = "10 MiB"\nstring = "10 MiB"\nform = "10 MiB"\nbytes = "10 MiB"\n')
+        server("rocket", simple(RUST, "rocket"), [*bodies(rocket("json"), rocket("string"), rocket("form"), "toml"), ("body-size", rocket("bytes"), "toml", five, body_probe)], env={"ROCKET_CONFIG": f"{hp.WORK}/Rocket.toml"})
+    nest = "const app = await NestFactory.create<NestExpressApplication>(AppModule);\napp.useBodyParser("
+    server("nestjs", simple(conda("node24", "node"), f"{APPS}/frameworks.mjs", "nestjs"), [
+        ("json-body-size", nest + "'json', { limit: '10mb' });", "ts", five, m("/json", JSON, json_body, less=8)),
+        ("urlencoded-body-size", nest + "'urlencoded', { limit: '10mb', extended: true });", "ts", five, m("/form", FORM, form_body, less=2)),
+        ("urlencoded-fields", nest + "'urlencoded', { extended: true, parameterLimit: 10000 });", "ts", 5000, m("/form", FORM, fields, "keys")),
+    ])
+    import rpc
+    if wanted("grpc-python"):
+        for name, what, how in (("request-message-size", "request", "grpc.server(pool, options=[('grpc.max_receive_message_length', 50 * 1024 * 1024)])"), ("answer-message-size", "answer", "grpc.insecure_channel(target, options=[('grpc.max_receive_message_length', 50 * 1024 * 1024)])"),
+                                ("metadata-size", "metadata", "grpc.server(pool, options=[('grpc.max_metadata_size', 1024 * 1024), ('grpc.absolute_max_metadata_size', 1024 * 1024)])")):
+            new = "[('grpc.max_receive_message_length', 50 << 20), ('grpc.max_metadata_size', 1 << 20), ('grpc.absolute_max_metadata_size', 1 << 20)]"
+            src = rpc.PYTHON.replace("%r", repr(what), 1).replace("options=[]", f"options={new}")
+            check(f"grpc-python.{name}", how, 100000 if what == "metadata" else 20 << 20, program([PY], src, ".py", f"fix-grpc-{what}"), "python")
+    if wanted("grpc-node"):
+        for name, what, how in (("request-message-size", "request", "new grpc.Server({ 'grpc.max_receive_message_length': 50 * 1024 * 1024 })"), ("answer-message-size", "answer", "new Client(address, credentials, { 'grpc.max_receive_message_length': 50 * 1024 * 1024 })")):
+            src = rpc.NODE.replace("%r", repr(what), 1).replace(": {})", ": { 'grpc.max_receive_message_length': 50 << 20 })").replace("? {} : BIG", "? { 'grpc.max_receive_message_length': 50 << 20 } : BIG")
+            check(f"grpc-node.{name}", how, 20 << 20, program([conda("node24", "node")], src, ".mjs", f"fix-grpc-node-{what}"), "js")
+    import databases
+    import platforms
+    if wanted("kubernetes"):
+        check("kubernetes.kubectl-apply-size", "kubectl apply --server-side -f file.yaml", 900000, platforms.kubectl_apply(*platforms.start_kubernetes(), "--server-side"), "shell")
+        databases.stop_all()
+    if wanted("opensearch"):
+        _, call, index = platforms.start_opensearch()
+        up = {"index.max_result_window": 50000, "index.mapping.total_fields.limit": 5000, "index.mapping.depth.limit": 50, "index.mapping.nested_fields.limit": 200, "index.mapping.nested_objects.limit": 50000, "index.max_terms_count": 200000, "index.max_regex_length": 5000, "index.max_inner_result_window": 1000}
+        for key, value in (("search.max_buckets", 200000), ("indices.query.bool.max_clause_count", 5000)):
+            call("PUT", "/_cluster/settings", {"persistent": {key: value}})
+        t = platforms.tests(call, index, up)
+        put = lambda key: f'PUT /my-index/_settings\n{{ "{key}": {up[key]} }}'
+        cluster = lambda key, value: f'PUT /_cluster/settings\n{{ "persistent": {{ "{key}": {value} }} }}'
+        for name, key, n in (("fields-per-index", "index.mapping.total_fields.limit", 4000), ("field-nesting", "index.mapping.depth.limit", 40), ("nested-fields-per-index", "index.mapping.nested_fields.limit", 150)):
+            check(f"opensearch.{name}", put(key), n, t[name], "json")
+        index(up, platforms.KINDS)
+        for name, key, n in (("nested-objects-per-document", "index.mapping.nested_objects.limit", 30000), ("result-window", "index.max_result_window", 40000), ("terms-per-query", "index.max_terms_count", 150000), ("inner-hits-window", "index.max_inner_result_window", 800), ("regex-length", "index.max_regex_length", 4000)):
+            check(f"opensearch.{name}", put(key), n, t[name], "json")
+        check("opensearch.aggregation-buckets", cluster("search.max_buckets", 200000), 150000, t["aggregation-buckets"], "json")
+        check("opensearch.bool-clauses", cluster("indices.query.bool.max_clause_count", 5000), 4000, t["bool-clauses"], "json")
+        databases.stop_all()
+    if wanted("postfix"):
+        import mail
+        check("postfix.message-size", "message_size_limit = 52428800  # main.cf", 30 << 20, mail.message(mail.start("message_size_limit = 52428800")), "ini")
+        databases.stop_all()
+
+
 if __name__ == "__main__":
     path = os.path.join(RUNS, "fixes.json")
-    for part in (web_servers, app_servers, frameworks, languages, clients, data_stores):
+    for part in (web_servers, app_servers, frameworks, languages, clients, data_stores, newer):
         try:
             part()
         except Exception as e:

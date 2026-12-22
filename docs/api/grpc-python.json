@@ -1,0 +1,139 @@
+{
+ "meta": {
+  "name": "Real Limits",
+  "about": "The limits software really has by default, found by running it until it breaks.",
+  "website": "https://navjotsingh-ca.github.io/real-limits",
+  "source": "https://github.com/NavjotSingh-ca/real-limits",
+  "license": "CC0-1.0 (data), MIT (code)",
+  "measured_on": "2026-12-21",
+  "limits": 777,
+  "measurements": 997,
+  "programs": 112,
+  "how_to_read": "max is the largest value that worked in the version named. The next larger whole value failed; what_happens says how. max null means nothing failed up to tested_to. silent true means there was no error, so data is lost or changed without warning. fix was tested: it made tested_with work."
+ },
+ "program": {
+  "id": "grpc-python",
+  "name": "gRPC in Python (grpcio)",
+  "group": "platform",
+  "also_called": [
+   "grpc",
+   "grpcio",
+   "python"
+  ],
+  "setup": "grpc.server() and an insecure channel. The other side had its own limit switched off.",
+  "url": "https://navjotsingh-ca.github.io/real-limits/grpc-python/"
+ },
+ "limits": [
+  {
+   "id": "grpc-python.metadata-size",
+   "program": "grpc-python",
+   "program_name": "gRPC in Python (grpcio)",
+   "group": "platform",
+   "limit": "metadata-size",
+   "title": "Largest metadata",
+   "counts": "Characters in one metadata value sent to a server.",
+   "unit": "characters",
+   "version": "1.86.1",
+   "max": 8094,
+   "silent": false,
+   "what_happens": "RESOURCE_EXHAUSTED: received metadata size exceeds hard limit (value length 16384 vs. 16384)",
+   "setting": "grpc.max_metadata_size (8192) and grpc.absolute_max_metadata_size (16384)",
+   "fix": {
+    "code": "grpc.server(pool, options=[('grpc.max_metadata_size', 1024 * 1024), ('grpc.absolute_max_metadata_size', 1024 * 1024)])",
+    "language": "python",
+    "tested_with": 100000
+   },
+   "note": "Above 8,192 bytes in total, requests are refused at random, more and more often, and always from 16,384. About 630 bytes of other metadata count too. To be safe, stay under 7,500. Measured twice: 8,094 and 8,314. The lower one is shown.",
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "1.86.1",
+     "source": "PyPI",
+     "max": 8094,
+     "past_it": {
+      "kind": "error",
+      "what_happens": "RESOURCE_EXHAUSTED: received metadata size exceeds hard limit (value length 16384 vs. 16384)"
+     },
+     "other_run": 8314,
+     "edge_moves": true,
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "received metadata size exceeds soft limit 8192 hard limit 16384 resource_exhausted",
+   "url": "https://navjotsingh-ca.github.io/real-limits/grpc-python/#metadata-size",
+   "summary": "gRPC in Python (grpcio) 1.86.1: largest metadata: 8,094 characters. Past that: RESOURCE_EXHAUSTED: received metadata size exceeds hard limit (value length 16384 vs. 16384)"
+  },
+  {
+   "id": "grpc-python.request-message-size",
+   "program": "grpc-python",
+   "program_name": "gRPC in Python (grpcio)",
+   "group": "platform",
+   "limit": "request-message-size",
+   "title": "Largest message a server accepts",
+   "counts": "Bytes in one message.",
+   "unit": "bytes",
+   "version": "1.86.1",
+   "max": 4194304,
+   "silent": false,
+   "what_happens": "RESOURCE_EXHAUSTED: SERVER: Received message larger than max (4194305 vs. 4194304)",
+   "setting": "grpc.max_receive_message_length (4 MB)",
+   "fix": {
+    "code": "grpc.server(pool, options=[('grpc.max_receive_message_length', 50 * 1024 * 1024)])",
+    "language": "python",
+    "tested_with": 20971520
+   },
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "1.86.1",
+     "source": "PyPI",
+     "max": 4194304,
+     "past_it": {
+      "kind": "error",
+      "what_happens": "RESOURCE_EXHAUSTED: SERVER: Received message larger than max (4194305 vs. 4194304)"
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "resource_exhausted received message larger than max 4194304 grpc 4mb",
+   "url": "https://navjotsingh-ca.github.io/real-limits/grpc-python/#request-message-size",
+   "summary": "gRPC in Python (grpcio) 1.86.1: largest message a server accepts: 4,194,304 bytes (4 MB). Past that: RESOURCE_EXHAUSTED: SERVER: Received message larger than max (4194305 vs. 4194304)"
+  },
+  {
+   "id": "grpc-python.answer-message-size",
+   "program": "grpc-python",
+   "program_name": "gRPC in Python (grpcio)",
+   "group": "platform",
+   "limit": "answer-message-size",
+   "title": "Largest message a client accepts",
+   "counts": "Bytes in one message.",
+   "unit": "bytes",
+   "version": "1.86.1",
+   "max": 4194304,
+   "silent": false,
+   "what_happens": "RESOURCE_EXHAUSTED: Stream removed (CLIENT: Received message larger than max (4194305 vs. 4194304))",
+   "setting": "grpc.max_receive_message_length (4 MB)",
+   "fix": {
+    "code": "grpc.insecure_channel(target, options=[('grpc.max_receive_message_length', 50 * 1024 * 1024)])",
+    "language": "python",
+    "tested_with": 20971520
+   },
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "1.86.1",
+     "source": "PyPI",
+     "max": 4194304,
+     "past_it": {
+      "kind": "error",
+      "what_happens": "RESOURCE_EXHAUSTED: Stream removed (CLIENT: Received message larger than max (4194305 vs. 4194304))"
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "resource_exhausted received message larger than max 4194304 grpc 4mb",
+   "url": "https://navjotsingh-ca.github.io/real-limits/grpc-python/#answer-message-size",
+   "summary": "gRPC in Python (grpcio) 1.86.1: largest message a client accepts: 4,194,304 bytes (4 MB). Past that: RESOURCE_EXHAUSTED: Stream removed (CLIENT: Received message larger than max (4194305 vs. 4194304))"
+  }
+ ]
+}

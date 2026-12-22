@@ -30,6 +30,14 @@ def go_binary():
     return out
 
 
+def rust_version(crate):
+    lock = open("/opt/rust-app/Cargo.lock").read()
+    return lock.split(f'name = "{crate}"\nversion = "')[1].split('"')[0]
+
+
+RUST = "/opt/rust-app/target/release/limits"  # built from apps/rust
+
+
 def java_echo():
     r = run([conda("jdk", "javac"), "-d", WORK, f"{APPS}/Echo.java"])
     if r.returncode:
@@ -94,6 +102,7 @@ def catalogue():
         ("daphne", pip_version("daphne"), "pypi", simple("env", f"PYTHONPATH={APPS}", "/opt/py/bin/daphne", "-v", "0", "-p", "{port}", "pyapp:asgi")),
         ("granian", pip_version("granian"), "pypi", simple("env", f"PYTHONPATH={APPS}", "/opt/py/bin/granian", "--interface", "asgi", "--port", "{port}", "pyapp:asgi")),
     ]
+    out += [(kind, rust_version(crate), "crates.io", simple(RUST, kind)) for kind, crate in (("axum", "axum"), ("actix", "actix-web"), ("rocket", "rocket"))]
     for kind in ("waitress", "cheroot", "werkzeug", "aiohttp", "tornado"):
         out.append((kind, pip_version(kind), "pypi", simple(PY, f"{APPS}/pyapp.py", kind)))
     return out

@@ -2,6 +2,45 @@
  "machine": "Linux 6.18.44-fc-v3140 x86_64",
  "results": [
   {
+   "id": "actix.json-body-size",
+   "version": "4.24.2",
+   "source": "crates.io",
+   "max": 2097152,
+   "over": {
+    "kind": "error",
+    "detail": "HTTP 413 JSON payload (2097153 bytes) is larger than allowed (limit: 2097152 bytes)"
+   },
+   "calls": 44,
+   "seconds": 0.1,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "actix.text-body-size",
+   "version": "4.24.2",
+   "source": "crates.io",
+   "max": 262144,
+   "over": {
+    "kind": "error",
+    "detail": "HTTP 413 Payload reached size limit"
+   },
+   "calls": 40,
+   "seconds": 0.0,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "actix.urlencoded-body-size",
+   "version": "4.24.2",
+   "source": "crates.io",
+   "max": 32768,
+   "over": {
+    "kind": "error",
+    "detail": "HTTP 413 URL-encoded payload is larger (32769 bytes) than allowed (limit: 32768 bytes)"
+   },
+   "calls": 34,
+   "seconds": 0.0,
+   "measured_on": "2026-12-21"
+  },
+  {
    "id": "aiohttp.form-text-field-size",
    "version": "3.14.5",
    "source": "pypi",
@@ -24,6 +63,58 @@
     "detail": "HTTP 413 Maximum request body size 1048576 exceeded."
    },
    "calls": 41,
+   "seconds": 0.1,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "axum.file-size",
+   "version": "0.8.9",
+   "source": "crates.io",
+   "max": 2097026,
+   "over": {
+    "kind": "error",
+    "detail": "HTTP 413 Request payload is too large"
+   },
+   "calls": 46,
+   "seconds": 0.1,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "axum.json-body-size",
+   "version": "0.8.9",
+   "source": "crates.io",
+   "max": 2097152,
+   "over": {
+    "kind": "error",
+    "detail": "HTTP 413 Failed to buffer the request body: length limit exceeded"
+   },
+   "calls": 44,
+   "seconds": 0.1,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "axum.text-body-size",
+   "version": "0.8.9",
+   "source": "crates.io",
+   "max": 2097152,
+   "over": {
+    "kind": "error",
+    "detail": "HTTP 413 Failed to buffer the request body: length limit exceeded"
+   },
+   "calls": 46,
+   "seconds": 0.0,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "axum.urlencoded-body-size",
+   "version": "0.8.9",
+   "source": "crates.io",
+   "max": 2097152,
+   "over": {
+    "kind": "error",
+    "detail": "HTTP 413 Failed to buffer the request body: length limit exceeded"
+   },
+   "calls": 46,
    "seconds": 0.1,
    "measured_on": "2026-12-21"
   },
@@ -370,6 +461,26 @@
    "measured_on": "2026-12-21"
   },
   {
+   "id": "hono.form-text-field-size",
+   "version": "5.0.4",
+   "source": "npm",
+   "max": null,
+   "tested_to": 134217728,
+   "calls": 27,
+   "seconds": 1.6,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "hono.json-body-size",
+   "version": "5.0.4",
+   "source": "npm",
+   "max": null,
+   "tested_to": 134217728,
+   "calls": 25,
+   "seconds": 1.1,
+   "measured_on": "2026-12-21"
+  },
+  {
    "id": "jetty.form-body-size",
    "version": "9.4.53",
    "source": "ubuntu-24.04",
@@ -507,6 +618,45 @@
    "tested_to": 134217728,
    "calls": 27,
    "seconds": 3.7,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "nestjs.json-body-size",
+   "version": "12.7.4",
+   "source": "npm",
+   "max": 102400,
+   "over": {
+    "kind": "error",
+    "detail": "HTTP 413 {\"statusCode\":413,\"message\":\"request entity too large\"}"
+   },
+   "calls": 36,
+   "seconds": 0.0,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "nestjs.urlencoded-body-size",
+   "version": "12.7.4",
+   "source": "npm",
+   "max": 102400,
+   "over": {
+    "kind": "error",
+    "detail": "HTTP 413 {\"statusCode\":413,\"message\":\"request entity too large\"}"
+   },
+   "calls": 38,
+   "seconds": 0.0,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "nestjs.urlencoded-fields",
+   "version": "12.7.4",
+   "source": "npm",
+   "max": 1000,
+   "over": {
+    "kind": "error",
+    "detail": "HTTP 413 {\"statusCode\":413,\"message\":\"too many parameters\"}"
+   },
+   "calls": 26,
+   "seconds": 0.0,
    "measured_on": "2026-12-21"
   },
   {
@@ -738,6 +888,45 @@
    },
    "calls": 49,
    "seconds": 1.2,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "rocket.json-body-size",
+   "version": "0.5.4",
+   "source": "crates.io",
+   "max": 1048576,
+   "over": {
+    "kind": "error",
+    "detail": "HTTP 413 413 Payload Too Large"
+   },
+   "calls": 41,
+   "seconds": 0.0,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "rocket.text-body-size",
+   "version": "0.5.4",
+   "source": "crates.io",
+   "max": 8192,
+   "over": {
+    "kind": "error",
+    "detail": "HTTP 400 400 Bad Request"
+   },
+   "calls": 30,
+   "seconds": 0.0,
+   "measured_on": "2026-12-21"
+  },
+  {
+   "id": "rocket.urlencoded-body-size",
+   "version": "0.5.4",
+   "source": "crates.io",
+   "max": 32768,
+   "over": {
+    "kind": "error",
+    "detail": "HTTP 413 413 Payload Too Large"
+   },
+   "calls": 34,
+   "seconds": 0.0,
    "measured_on": "2026-12-21"
   },
   {

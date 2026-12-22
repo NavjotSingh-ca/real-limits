@@ -7,9 +7,9 @@
   "source": "https://github.com/NavjotSingh-ca/real-limits",
   "license": "CC0-1.0 (data), MIT (code)",
   "measured_on": "2026-12-21",
-  "limits": 692,
-  "measurements": 912,
-  "programs": 101,
+  "limits": 777,
+  "measurements": 997,
+  "programs": 112,
   "how_to_read": "max is the largest value that worked in the version named. The next larger whole value failed; what_happens says how. max null means nothing failed up to tested_to. silent true means there was no error, so data is lost or changed without warning. fix was tested: it made tested_with work."
  },
  "programs": [
@@ -493,6 +493,56 @@
    "url": "https://navjotsingh-ca.github.io/real-limits/socket-io/"
   },
   {
+   "id": "nestjs",
+   "name": "NestJS",
+   "group": "framework",
+   "also_called": [
+    "nest"
+   ],
+   "setup": "A controller on the default Express platform. No body options.",
+   "url": "https://navjotsingh-ca.github.io/real-limits/nestjs/"
+  },
+  {
+   "id": "hono",
+   "name": "Hono",
+   "group": "framework",
+   "also_called": [],
+   "setup": "Served by @hono/node-server. No body limit middleware.",
+   "url": "https://navjotsingh-ca.github.io/real-limits/hono/"
+  },
+  {
+   "id": "axum",
+   "name": "Axum (Rust)",
+   "group": "framework",
+   "also_called": [
+    "rust",
+    "hyper"
+   ],
+   "setup": "axum::serve() with the usual extractors: Json, String, Form, Bytes and Multipart.",
+   "url": "https://navjotsingh-ca.github.io/real-limits/axum/"
+  },
+  {
+   "id": "actix",
+   "name": "Actix Web (Rust)",
+   "group": "framework",
+   "also_called": [
+    "rust",
+    "actix-web"
+   ],
+   "setup": "HttpServer with the usual extractors: web::Json, String, web::Form and web::Bytes.",
+   "url": "https://navjotsingh-ca.github.io/real-limits/actix/"
+  },
+  {
+   "id": "rocket",
+   "name": "Rocket (Rust)",
+   "group": "framework",
+   "also_called": [
+    "rust"
+   ],
+   "setup": "The usual data guards: Json, String, Form and Vec<u8>. No Rocket.toml.",
+   "url": "https://navjotsingh-ca.github.io/real-limits/rocket/"
+  },
+  {
    "id": "chromium",
    "name": "Chromium",
    "group": "browser",
@@ -631,6 +681,67 @@
    ],
    "setup": "One node, default settings. MinIO follows Amazon S3's documented limits, but this is not a test of Amazon S3.",
    "url": "https://navjotsingh-ca.github.io/real-limits/minio/"
+  },
+  {
+   "id": "kubernetes",
+   "name": "Kubernetes",
+   "group": "platform",
+   "also_called": [
+    "k8s",
+    "kubectl",
+    "kube",
+    "helm"
+   ],
+   "setup": "The API server with etcd, default flags. No cluster behind it: these limits are checked when an object is saved. Your provider may set others.",
+   "url": "https://navjotsingh-ca.github.io/real-limits/kubernetes/"
+  },
+  {
+   "id": "opensearch",
+   "name": "OpenSearch",
+   "group": "platform",
+   "also_called": [
+    "elasticsearch",
+    "elastic",
+    "es"
+   ],
+   "setup": "One node, no limits set. OpenSearch began as a copy of Elasticsearch and kept many of its defaults, but this is not a test of Elasticsearch.",
+   "url": "https://navjotsingh-ca.github.io/real-limits/opensearch/"
+  },
+  {
+   "id": "grpc-python",
+   "name": "gRPC in Python (grpcio)",
+   "group": "platform",
+   "also_called": [
+    "grpc",
+    "grpcio",
+    "python"
+   ],
+   "setup": "grpc.server() and an insecure channel. The other side had its own limit switched off.",
+   "url": "https://navjotsingh-ca.github.io/real-limits/grpc-python/"
+  },
+  {
+   "id": "grpc-node",
+   "name": "gRPC in Node.js (@grpc/grpc-js)",
+   "group": "platform",
+   "also_called": [
+    "grpc",
+    "node",
+    "nodejs"
+   ],
+   "setup": "new Server() and new Client(). The other side had its own limit switched off.",
+   "url": "https://navjotsingh-ca.github.io/real-limits/grpc-node/"
+  },
+  {
+   "id": "postfix",
+   "name": "Postfix",
+   "group": "platform",
+   "also_called": [
+    "smtp",
+    "email",
+    "mail"
+   ],
+   "setup": "Postfix's own defaults, not those of a distribution's main.cf. Every message was thrown away after it was accepted.",
+   "url": "https://navjotsingh-ca.github.io/real-limits/postfix/"
   },
   {
    "id": "python",
@@ -857,6 +968,16 @@
    ],
    "setup": "The default client.",
    "url": "https://navjotsingh-ca.github.io/real-limits/go-http-get/"
+  },
+  {
+   "id": "reqwest",
+   "name": "reqwest (Rust)",
+   "group": "client",
+   "also_called": [
+    "rust"
+   ],
+   "setup": "reqwest::get(url).",
+   "url": "https://navjotsingh-ca.github.io/real-limits/reqwest/"
   },
   {
    "id": "java-httpclient",
@@ -14405,6 +14526,1261 @@
    "summary": "Socket.IO 4.8.4: largest message the server accepts: 999,990 characters (about 976.6 KB). Past that: disconnected: transport close."
   },
   {
+   "id": "nestjs.json-body-size",
+   "program": "nestjs",
+   "program_name": "NestJS",
+   "group": "framework",
+   "limit": "json-body-size",
+   "title": "Largest JSON body",
+   "counts": "Bytes in the whole JSON body.",
+   "unit": "bytes",
+   "version": "12.7.4",
+   "max": 102400,
+   "silent": false,
+   "what_happens": "HTTP 413 {\"statusCode\":413,\"message\":\"request entity too large\"}.",
+   "setting": "limit ('100kb'), from Express",
+   "fix": {
+    "code": "const app = await NestFactory.create<NestExpressApplication>(AppModule);\napp.useBodyParser('json', { limit: '10mb' });",
+    "language": "ts",
+    "tested_with": 5242880
+   },
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "12.7.4",
+     "source": "npm",
+     "max": 102400,
+     "past_it": {
+      "kind": "error",
+      "what_happens": "HTTP 413 {\"statusCode\":413,\"message\":\"request entity too large\"}."
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "payload too large 413 request entity too large json limit",
+   "url": "https://navjotsingh-ca.github.io/real-limits/nestjs/#json-body-size",
+   "summary": "NestJS 12.7.4: largest JSON body: 102,400 bytes (100 KB). Past that: HTTP 413 {\"statusCode\":413,\"message\":\"request entity too large\"}."
+  },
+  {
+   "id": "nestjs.urlencoded-body-size",
+   "program": "nestjs",
+   "program_name": "NestJS",
+   "group": "framework",
+   "limit": "urlencoded-body-size",
+   "title": "Largest form body (urlencoded)",
+   "counts": "Bytes in the whole form body.",
+   "unit": "bytes",
+   "version": "12.7.4",
+   "max": 102400,
+   "silent": false,
+   "what_happens": "HTTP 413 {\"statusCode\":413,\"message\":\"request entity too large\"}.",
+   "setting": "limit ('100kb'), from Express",
+   "fix": {
+    "code": "const app = await NestFactory.create<NestExpressApplication>(AppModule);\napp.useBodyParser('urlencoded', { limit: '10mb', extended: true });",
+    "language": "ts",
+    "tested_with": 5242880
+   },
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "12.7.4",
+     "source": "npm",
+     "max": 102400,
+     "past_it": {
+      "kind": "error",
+      "what_happens": "HTTP 413 {\"statusCode\":413,\"message\":\"request entity too large\"}."
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "form post too large 413 urlencoded limit",
+   "url": "https://navjotsingh-ca.github.io/real-limits/nestjs/#urlencoded-body-size",
+   "summary": "NestJS 12.7.4: largest form body (urlencoded): 102,400 bytes (100 KB). Past that: HTTP 413 {\"statusCode\":413,\"message\":\"request entity too large\"}."
+  },
+  {
+   "id": "nestjs.urlencoded-fields",
+   "program": "nestjs",
+   "program_name": "NestJS",
+   "group": "framework",
+   "limit": "urlencoded-fields",
+   "title": "Form fields",
+   "counts": "Fields in one urlencoded form.",
+   "unit": "fields",
+   "version": "12.7.4",
+   "max": 1000,
+   "silent": false,
+   "what_happens": "HTTP 413 {\"statusCode\":413,\"message\":\"too many parameters\"}.",
+   "setting": "parameterLimit (1000), from Express",
+   "fix": {
+    "code": "const app = await NestFactory.create<NestExpressApplication>(AppModule);\napp.useBodyParser('urlencoded', { extended: true, parameterLimit: 10000 });",
+    "language": "ts",
+    "tested_with": 5000
+   },
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "12.7.4",
+     "source": "npm",
+     "max": 1000,
+     "past_it": {
+      "kind": "error",
+      "what_happens": "HTTP 413 {\"statusCode\":413,\"message\":\"too many parameters\"}."
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "too many parameters parameterLimit",
+   "url": "https://navjotsingh-ca.github.io/real-limits/nestjs/#urlencoded-fields",
+   "summary": "NestJS 12.7.4: form fields: 1,000 fields. Past that: HTTP 413 {\"statusCode\":413,\"message\":\"too many parameters\"}."
+  },
+  {
+   "id": "hono.json-body-size",
+   "program": "hono",
+   "program_name": "Hono",
+   "group": "framework",
+   "limit": "json-body-size",
+   "title": "Largest JSON body",
+   "counts": "Bytes in the whole JSON body.",
+   "unit": "bytes",
+   "version": "5.0.4",
+   "max": null,
+   "silent": false,
+   "tested_to": 134217728,
+   "note": "There is no limit until you add the bodyLimit middleware, so anyone can send a huge body.",
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "5.0.4",
+     "source": "npm",
+     "max": null,
+     "tested_to": 134217728,
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "payload too large 413 request entity too large json limit",
+   "url": "https://navjotsingh-ca.github.io/real-limits/hono/#json-body-size",
+   "summary": "Hono 5.0.4: no limit found for \"largest JSON body\", tested up to 134,217,728 bytes."
+  },
+  {
+   "id": "hono.form-text-field-size",
+   "program": "hono",
+   "program_name": "Hono",
+   "group": "framework",
+   "limit": "form-text-field-size",
+   "title": "Largest text field in a multipart form",
+   "counts": "Bytes in one non-file field.",
+   "unit": "bytes",
+   "version": "5.0.4",
+   "max": null,
+   "silent": false,
+   "tested_to": 134217728,
+   "note": "There is no limit until you add the bodyLimit middleware.",
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "5.0.4",
+     "source": "npm",
+     "max": null,
+     "tested_to": 134217728,
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "form field too large textarea base64 413",
+   "url": "https://navjotsingh-ca.github.io/real-limits/hono/#form-text-field-size",
+   "summary": "Hono 5.0.4: no limit found for \"largest text field in a multipart form\", tested up to 134,217,728 bytes."
+  },
+  {
+   "id": "axum.url-length",
+   "program": "axum",
+   "program_name": "Axum (Rust)",
+   "group": "framework",
+   "limit": "url-length",
+   "title": "Longest URL",
+   "counts": "Characters after the host name: path and query together, in one GET request.",
+   "unit": "characters",
+   "version": "0.8.9",
+   "max": 65534,
+   "silent": false,
+   "what_happens": "HTTP 414.",
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "0.8.9",
+     "source": "crates.io",
+     "max": 65534,
+     "past_it": {
+      "kind": "error",
+      "what_happens": "HTTP 414."
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "max url length uri too long 414 request line query string",
+   "url": "https://navjotsingh-ca.github.io/real-limits/axum/#url-length",
+   "summary": "Axum (Rust) 0.8.9: longest URL: 65,534 characters (64 KB). Past that: HTTP 414."
+  },
+  {
+   "id": "axum.header-size",
+   "program": "axum",
+   "program_name": "Axum (Rust)",
+   "group": "framework",
+   "limit": "header-size",
+   "title": "Largest single request header",
+   "counts": "Characters in one header's value (a cookie or token, for example). The whole request had only the usual few headers besides this.",
+   "unit": "characters",
+   "version": "0.8.9",
+   "max": 417955,
+   "silent": false,
+   "what_happens": "HTTP 431.",
+   "note": "Up to 489,471 can work when the request arrives in one go. On a slow connection it arrives in pieces, and then this lower number counts. Measured twice: 417,955 and 491,475. The lower one is shown.",
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "0.8.9",
+     "source": "crates.io",
+     "max": 417955,
+     "past_it": {
+      "kind": "error",
+      "what_happens": "HTTP 431."
+     },
+     "other_run": 491475,
+     "max_when_sent_in_one_go": 489471,
+     "edge_moves": true,
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "max header size cookie too large 431 400 bad request authorization jwt token",
+   "url": "https://navjotsingh-ca.github.io/real-limits/axum/#header-size",
+   "summary": "Axum (Rust) 0.8.9: largest single request header: 417,955 characters (about 408.2 KB). Past that: HTTP 431."
+  },
+  {
+   "id": "axum.headers-total",
+   "program": "axum",
+   "program_name": "Axum (Rust)",
+   "group": "framework",
+   "limit": "headers-total",
+   "title": "All request headers together",
+   "counts": "Bytes in all header lines, names and line endings included, sent as lines of up to 4,000 bytes.",
+   "unit": "bytes",
+   "version": "0.8.9",
+   "max": 396017,
+   "silent": false,
+   "what_happens": "HTTP 431.",
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "0.8.9",
+     "source": "crates.io",
+     "max": 396017,
+     "past_it": {
+      "kind": "error",
+      "what_happens": "HTTP 431."
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "total header size limit 431 request header fields too large",
+   "url": "https://navjotsingh-ca.github.io/real-limits/axum/#headers-total",
+   "summary": "Axum (Rust) 0.8.9: all request headers together: 396,017 bytes (about 386.7 KB). Past that: HTTP 431."
+  },
+  {
+   "id": "axum.header-count",
+   "program": "axum",
+   "program_name": "Axum (Rust)",
+   "group": "framework",
+   "limit": "header-count",
+   "title": "Number of request headers",
+   "counts": "Header lines in one request, Host included.",
+   "unit": "headers",
+   "version": "0.8.9",
+   "max": 100,
+   "silent": false,
+   "what_happens": "HTTP 431.",
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "0.8.9",
+     "source": "crates.io",
+     "max": 100,
+     "past_it": {
+      "kind": "error",
+      "what_happens": "HTTP 431."
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "max number of headers too many headers",
+   "url": "https://navjotsingh-ca.github.io/real-limits/axum/#header-count",
+   "summary": "Axum (Rust) 0.8.9: number of request headers: 100 headers. Past that: HTTP 431."
+  },
+  {
+   "id": "axum.body-size",
+   "program": "axum",
+   "program_name": "Axum (Rust)",
+   "group": "framework",
+   "limit": "body-size",
+   "title": "Largest request body",
+   "counts": "Bytes in one POST body.",
+   "unit": "bytes",
+   "version": "0.8.9",
+   "max": 2097152,
+   "silent": false,
+   "what_happens": "HTTP 413 Failed to buffer the request body: length limit exceeded.",
+   "setting": "DefaultBodyLimit (2 MB)",
+   "fix": {
+    "code": "let app = app.layer(axum::extract::DefaultBodyLimit::max(10 * 1024 * 1024));",
+    "language": "rust",
+    "tested_with": 5242880
+   },
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "0.8.9",
+     "source": "crates.io",
+     "max": 2097152,
+     "past_it": {
+      "kind": "error",
+      "what_happens": "HTTP 413 Failed to buffer the request body: length limit exceeded."
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "max upload size body too large 413 payload too large file upload",
+   "url": "https://navjotsingh-ca.github.io/real-limits/axum/#body-size",
+   "summary": "Axum (Rust) 0.8.9: largest request body: 2,097,152 bytes (2 MB). Past that: HTTP 413 Failed to buffer the request body: length limit exceeded."
+  },
+  {
+   "id": "axum.keepalive-idle",
+   "program": "axum",
+   "program_name": "Axum (Rust)",
+   "group": "framework",
+   "limit": "keepalive-idle",
+   "title": "Idle time before a connection is closed",
+   "counts": "Seconds an open connection may sit unused after a request.",
+   "unit": "seconds",
+   "version": "0.8.9",
+   "max": null,
+   "silent": false,
+   "tested_to": 400,
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "0.8.9",
+     "source": "crates.io",
+     "max": null,
+     "tested_to": 400,
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "keep-alive timeout idle connection reset 502 econnreset",
+   "url": "https://navjotsingh-ca.github.io/real-limits/axum/#keepalive-idle",
+   "summary": "Axum (Rust) 0.8.9: no limit found for \"idle time before a connection is closed\", tested up to 400 seconds."
+  },
+  {
+   "id": "axum.slow-request-headers",
+   "program": "axum",
+   "program_name": "Axum (Rust)",
+   "group": "framework",
+   "limit": "slow-request-headers",
+   "title": "Time allowed to finish sending headers",
+   "counts": "Seconds from connecting until the server gives up on headers that never finish.",
+   "unit": "seconds",
+   "version": "0.8.9",
+   "max": null,
+   "silent": false,
+   "tested_to": 400,
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "0.8.9",
+     "source": "crates.io",
+     "max": null,
+     "tested_to": 400,
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "slowloris header timeout 408 request timeout",
+   "url": "https://navjotsingh-ca.github.io/real-limits/axum/#slow-request-headers",
+   "summary": "Axum (Rust) 0.8.9: no limit found for \"time allowed to finish sending headers\", tested up to 400 seconds."
+  },
+  {
+   "id": "axum.requests-per-connection",
+   "program": "axum",
+   "program_name": "Axum (Rust)",
+   "group": "framework",
+   "limit": "requests-per-connection",
+   "title": "Requests per connection",
+   "counts": "Requests one connection gets before the server closes it.",
+   "unit": "requests",
+   "version": "0.8.9",
+   "max": null,
+   "silent": false,
+   "tested_to": 5000,
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "0.8.9",
+     "source": "crates.io",
+     "max": null,
+     "tested_to": 5000,
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "keepalive_requests max keep alive requests",
+   "url": "https://navjotsingh-ca.github.io/real-limits/axum/#requests-per-connection",
+   "summary": "Axum (Rust) 0.8.9: no limit found for \"requests per connection\", tested up to 5,000 requests."
+  },
+  {
+   "id": "axum.json-body-size",
+   "program": "axum",
+   "program_name": "Axum (Rust)",
+   "group": "framework",
+   "limit": "json-body-size",
+   "title": "Largest JSON body",
+   "counts": "Bytes in the whole JSON body.",
+   "unit": "bytes",
+   "version": "0.8.9",
+   "max": 2097152,
+   "silent": false,
+   "what_happens": "HTTP 413 Failed to buffer the request body: length limit exceeded.",
+   "setting": "DefaultBodyLimit (2 MB)",
+   "fix": {
+    "code": "let app = app.layer(axum::extract::DefaultBodyLimit::max(10 * 1024 * 1024));",
+    "language": "rust",
+    "tested_with": 5242880
+   },
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "0.8.9",
+     "source": "crates.io",
+     "max": 2097152,
+     "past_it": {
+      "kind": "error",
+      "what_happens": "HTTP 413 Failed to buffer the request body: length limit exceeded."
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "payload too large 413 request entity too large json limit",
+   "url": "https://navjotsingh-ca.github.io/real-limits/axum/#json-body-size",
+   "summary": "Axum (Rust) 0.8.9: largest JSON body: 2,097,152 bytes (2 MB). Past that: HTTP 413 Failed to buffer the request body: length limit exceeded."
+  },
+  {
+   "id": "axum.urlencoded-body-size",
+   "program": "axum",
+   "program_name": "Axum (Rust)",
+   "group": "framework",
+   "limit": "urlencoded-body-size",
+   "title": "Largest form body (urlencoded)",
+   "counts": "Bytes in the whole form body.",
+   "unit": "bytes",
+   "version": "0.8.9",
+   "max": 2097152,
+   "silent": false,
+   "what_happens": "HTTP 413 Failed to buffer the request body: length limit exceeded.",
+   "setting": "DefaultBodyLimit (2 MB)",
+   "fix": {
+    "code": "let app = app.layer(axum::extract::DefaultBodyLimit::max(10 * 1024 * 1024));",
+    "language": "rust",
+    "tested_with": 5242880
+   },
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "0.8.9",
+     "source": "crates.io",
+     "max": 2097152,
+     "past_it": {
+      "kind": "error",
+      "what_happens": "HTTP 413 Failed to buffer the request body: length limit exceeded."
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "form post too large 413 urlencoded limit",
+   "url": "https://navjotsingh-ca.github.io/real-limits/axum/#urlencoded-body-size",
+   "summary": "Axum (Rust) 0.8.9: largest form body (urlencoded): 2,097,152 bytes (2 MB). Past that: HTTP 413 Failed to buffer the request body: length limit exceeded."
+  },
+  {
+   "id": "axum.text-body-size",
+   "program": "axum",
+   "program_name": "Axum (Rust)",
+   "group": "framework",
+   "limit": "text-body-size",
+   "title": "Largest text body",
+   "counts": "Bytes in the whole body.",
+   "unit": "bytes",
+   "version": "0.8.9",
+   "max": 2097152,
+   "silent": false,
+   "what_happens": "HTTP 413 Failed to buffer the request body: length limit exceeded.",
+   "setting": "DefaultBodyLimit (2 MB)",
+   "fix": {
+    "code": "let app = app.layer(axum::extract::DefaultBodyLimit::max(10 * 1024 * 1024));",
+    "language": "rust",
+    "tested_with": 5242880
+   },
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "0.8.9",
+     "source": "crates.io",
+     "max": 2097152,
+     "past_it": {
+      "kind": "error",
+      "what_happens": "HTTP 413 Failed to buffer the request body: length limit exceeded."
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "payload too large text",
+   "url": "https://navjotsingh-ca.github.io/real-limits/axum/#text-body-size",
+   "summary": "Axum (Rust) 0.8.9: largest text body: 2,097,152 bytes (2 MB). Past that: HTTP 413 Failed to buffer the request body: length limit exceeded."
+  },
+  {
+   "id": "axum.file-size",
+   "program": "axum",
+   "program_name": "Axum (Rust)",
+   "group": "framework",
+   "limit": "file-size",
+   "title": "Largest file",
+   "counts": "Bytes in one uploaded file.",
+   "unit": "bytes",
+   "version": "0.8.9",
+   "max": 2097026,
+   "silent": false,
+   "what_happens": "HTTP 413 Request payload is too large.",
+   "setting": "DefaultBodyLimit (2 MB)",
+   "fix": {
+    "code": "let app = app.layer(axum::extract::DefaultBodyLimit::max(10 * 1024 * 1024));",
+    "language": "rust",
+    "tested_with": 5242880
+   },
+   "note": "The whole form may have 2 MB, so the file has a little less.",
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "0.8.9",
+     "source": "crates.io",
+     "max": 2097026,
+     "past_it": {
+      "kind": "error",
+      "what_happens": "HTTP 413 Request payload is too large."
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "file too large upload limit",
+   "url": "https://navjotsingh-ca.github.io/real-limits/axum/#file-size",
+   "summary": "Axum (Rust) 0.8.9: largest file: 2,097,026 bytes (2 MB). Past that: HTTP 413 Request payload is too large."
+  },
+  {
+   "id": "actix.url-length",
+   "program": "actix",
+   "program_name": "Actix Web (Rust)",
+   "group": "framework",
+   "limit": "url-length",
+   "title": "Longest URL",
+   "counts": "Characters after the host name: path and query together, in one GET request.",
+   "unit": "characters",
+   "version": "4.24.2",
+   "max": 65534,
+   "silent": false,
+   "what_happens": "HTTP 400.",
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "4.24.2",
+     "source": "crates.io",
+     "max": 65534,
+     "past_it": {
+      "kind": "error",
+      "what_happens": "HTTP 400."
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "max url length uri too long 414 request line query string",
+   "url": "https://navjotsingh-ca.github.io/real-limits/actix/#url-length",
+   "summary": "Actix Web (Rust) 4.24.2: longest URL: 65,534 characters (64 KB). Past that: HTTP 400."
+  },
+  {
+   "id": "actix.header-size",
+   "program": "actix",
+   "program_name": "Actix Web (Rust)",
+   "group": "framework",
+   "limit": "header-size",
+   "title": "Largest single request header",
+   "counts": "Characters in one header's value (a cookie or token, for example). The whole request had only the usual few headers besides this.",
+   "unit": "characters",
+   "version": "4.24.2",
+   "max": 131027,
+   "silent": false,
+   "what_happens": "HTTP 431.",
+   "note": "Up to 131,955 can work when the request arrives in one go. On a slow connection it arrives in pieces, and then this lower number counts.",
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "4.24.2",
+     "source": "crates.io",
+     "max": 131027,
+     "past_it": {
+      "kind": "error",
+      "what_happens": "HTTP 431."
+     },
+     "max_when_sent_in_one_go": 131955,
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "max header size cookie too large 431 400 bad request authorization jwt token",
+   "url": "https://navjotsingh-ca.github.io/real-limits/actix/#header-size",
+   "summary": "Actix Web (Rust) 4.24.2: largest single request header: 131,027 characters (about 128 KB). Past that: HTTP 431."
+  },
+  {
+   "id": "actix.headers-total",
+   "program": "actix",
+   "program_name": "Actix Web (Rust)",
+   "group": "framework",
+   "limit": "headers-total",
+   "title": "All request headers together",
+   "counts": "Bytes in all header lines, names and line endings included, sent as lines of up to 4,000 bytes.",
+   "unit": "bytes",
+   "version": "4.24.2",
+   "max": 131054,
+   "silent": false,
+   "what_happens": "HTTP 431.",
+   "note": "Up to 131,982 can work when the request arrives in one go. On a slow connection it arrives in pieces, and then this lower number counts.",
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "4.24.2",
+     "source": "crates.io",
+     "max": 131054,
+     "past_it": {
+      "kind": "error",
+      "what_happens": "HTTP 431."
+     },
+     "max_when_sent_in_one_go": 131982,
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "total header size limit 431 request header fields too large",
+   "url": "https://navjotsingh-ca.github.io/real-limits/actix/#headers-total",
+   "summary": "Actix Web (Rust) 4.24.2: all request headers together: 131,054 bytes (about 128 KB). Past that: HTTP 431."
+  },
+  {
+   "id": "actix.header-count",
+   "program": "actix",
+   "program_name": "Actix Web (Rust)",
+   "group": "framework",
+   "limit": "header-count",
+   "title": "Number of request headers",
+   "counts": "Header lines in one request, Host included.",
+   "unit": "headers",
+   "version": "4.24.2",
+   "max": 96,
+   "silent": false,
+   "what_happens": "HTTP 431.",
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "4.24.2",
+     "source": "crates.io",
+     "max": 96,
+     "past_it": {
+      "kind": "error",
+      "what_happens": "HTTP 431."
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "max number of headers too many headers",
+   "url": "https://navjotsingh-ca.github.io/real-limits/actix/#header-count",
+   "summary": "Actix Web (Rust) 4.24.2: number of request headers: 96 headers. Past that: HTTP 431."
+  },
+  {
+   "id": "actix.body-size",
+   "program": "actix",
+   "program_name": "Actix Web (Rust)",
+   "group": "framework",
+   "limit": "body-size",
+   "title": "Largest request body",
+   "counts": "Bytes in one POST body.",
+   "unit": "bytes",
+   "version": "4.24.2",
+   "max": 262144,
+   "silent": false,
+   "what_happens": "HTTP 413 Payload reached size limit.",
+   "setting": "PayloadConfig::limit (256 KB)",
+   "fix": {
+    "code": "App::new().app_data(web::PayloadConfig::default().limit(10 * 1024 * 1024))",
+    "language": "rust",
+    "tested_with": 5242880
+   },
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "4.24.2",
+     "source": "crates.io",
+     "max": 262144,
+     "past_it": {
+      "kind": "error",
+      "what_happens": "HTTP 413 Payload reached size limit."
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "max upload size body too large 413 payload too large file upload",
+   "url": "https://navjotsingh-ca.github.io/real-limits/actix/#body-size",
+   "summary": "Actix Web (Rust) 4.24.2: largest request body: 262,144 bytes (256 KB). Past that: HTTP 413 Payload reached size limit."
+  },
+  {
+   "id": "actix.keepalive-idle",
+   "program": "actix",
+   "program_name": "Actix Web (Rust)",
+   "group": "framework",
+   "limit": "keepalive-idle",
+   "title": "Idle time before a connection is closed",
+   "counts": "Seconds an open connection may sit unused after a request.",
+   "unit": "seconds",
+   "version": "4.24.2",
+   "max": 5,
+   "silent": false,
+   "what_happens": "The connection is closed.",
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "4.24.2",
+     "source": "crates.io",
+     "max": 5,
+     "past_it": {
+      "kind": "disconnect",
+      "what_happens": "The connection is closed."
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "keep-alive timeout idle connection reset 502 econnreset",
+   "url": "https://navjotsingh-ca.github.io/real-limits/actix/#keepalive-idle",
+   "summary": "Actix Web (Rust) 4.24.2: idle time before a connection is closed: about 5 seconds. Past that: The connection is closed."
+  },
+  {
+   "id": "actix.slow-request-headers",
+   "program": "actix",
+   "program_name": "Actix Web (Rust)",
+   "group": "framework",
+   "limit": "slow-request-headers",
+   "title": "Time allowed to finish sending headers",
+   "counts": "Seconds from connecting until the server gives up on headers that never finish.",
+   "unit": "seconds",
+   "version": "4.24.2",
+   "max": 5,
+   "silent": false,
+   "what_happens": "HTTP/1.1 408 Request Timeout.",
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "4.24.2",
+     "source": "crates.io",
+     "max": 5,
+     "past_it": {
+      "kind": "timeout",
+      "what_happens": "HTTP/1.1 408 Request Timeout."
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "slowloris header timeout 408 request timeout",
+   "url": "https://navjotsingh-ca.github.io/real-limits/actix/#slow-request-headers",
+   "summary": "Actix Web (Rust) 4.24.2: time allowed to finish sending headers: about 5 seconds. Past that: HTTP/1.1 408 Request Timeout."
+  },
+  {
+   "id": "actix.requests-per-connection",
+   "program": "actix",
+   "program_name": "Actix Web (Rust)",
+   "group": "framework",
+   "limit": "requests-per-connection",
+   "title": "Requests per connection",
+   "counts": "Requests one connection gets before the server closes it.",
+   "unit": "requests",
+   "version": "4.24.2",
+   "max": null,
+   "silent": false,
+   "tested_to": 5000,
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "4.24.2",
+     "source": "crates.io",
+     "max": null,
+     "tested_to": 5000,
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "keepalive_requests max keep alive requests",
+   "url": "https://navjotsingh-ca.github.io/real-limits/actix/#requests-per-connection",
+   "summary": "Actix Web (Rust) 4.24.2: no limit found for \"requests per connection\", tested up to 5,000 requests."
+  },
+  {
+   "id": "actix.json-body-size",
+   "program": "actix",
+   "program_name": "Actix Web (Rust)",
+   "group": "framework",
+   "limit": "json-body-size",
+   "title": "Largest JSON body",
+   "counts": "Bytes in the whole JSON body.",
+   "unit": "bytes",
+   "version": "4.24.2",
+   "max": 2097152,
+   "silent": false,
+   "what_happens": "HTTP 413 JSON payload (2097153 bytes) is larger than allowed (limit: 2097152 bytes)",
+   "setting": "JsonConfig::limit (2 MB)",
+   "fix": {
+    "code": "App::new().app_data(web::JsonConfig::default().limit(10 * 1024 * 1024))",
+    "language": "rust",
+    "tested_with": 5242880
+   },
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "4.24.2",
+     "source": "crates.io",
+     "max": 2097152,
+     "past_it": {
+      "kind": "error",
+      "what_happens": "HTTP 413 JSON payload (2097153 bytes) is larger than allowed (limit: 2097152 bytes)"
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "payload too large 413 request entity too large json limit",
+   "url": "https://navjotsingh-ca.github.io/real-limits/actix/#json-body-size",
+   "summary": "Actix Web (Rust) 4.24.2: largest JSON body: 2,097,152 bytes (2 MB). Past that: HTTP 413 JSON payload (2097153 bytes) is larger than allowed (limit: 2097152 bytes)"
+  },
+  {
+   "id": "actix.urlencoded-body-size",
+   "program": "actix",
+   "program_name": "Actix Web (Rust)",
+   "group": "framework",
+   "limit": "urlencoded-body-size",
+   "title": "Largest form body (urlencoded)",
+   "counts": "Bytes in the whole form body.",
+   "unit": "bytes",
+   "version": "4.24.2",
+   "max": 32768,
+   "silent": false,
+   "what_happens": "HTTP 413 URL-encoded payload is larger (32769 bytes) than allowed (limit: 32768 bytes)",
+   "setting": "FormConfig::limit",
+   "fix": {
+    "code": "App::new().app_data(web::FormConfig::default().limit(10 * 1024 * 1024))",
+    "language": "rust",
+    "tested_with": 5242880
+   },
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "4.24.2",
+     "source": "crates.io",
+     "max": 32768,
+     "past_it": {
+      "kind": "error",
+      "what_happens": "HTTP 413 URL-encoded payload is larger (32769 bytes) than allowed (limit: 32768 bytes)"
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "form post too large 413 urlencoded limit",
+   "url": "https://navjotsingh-ca.github.io/real-limits/actix/#urlencoded-body-size",
+   "summary": "Actix Web (Rust) 4.24.2: largest form body (urlencoded): 32,768 bytes (32 KB). Past that: HTTP 413 URL-encoded payload is larger (32769 bytes) than allowed (limit: 32768 bytes)"
+  },
+  {
+   "id": "actix.text-body-size",
+   "program": "actix",
+   "program_name": "Actix Web (Rust)",
+   "group": "framework",
+   "limit": "text-body-size",
+   "title": "Largest text body",
+   "counts": "Bytes in the whole body.",
+   "unit": "bytes",
+   "version": "4.24.2",
+   "max": 262144,
+   "silent": false,
+   "what_happens": "HTTP 413 Payload reached size limit.",
+   "setting": "PayloadConfig::limit (256 KB)",
+   "fix": {
+    "code": "App::new().app_data(web::PayloadConfig::default().limit(10 * 1024 * 1024))",
+    "language": "rust",
+    "tested_with": 5242880
+   },
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "4.24.2",
+     "source": "crates.io",
+     "max": 262144,
+     "past_it": {
+      "kind": "error",
+      "what_happens": "HTTP 413 Payload reached size limit."
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "payload too large text",
+   "url": "https://navjotsingh-ca.github.io/real-limits/actix/#text-body-size",
+   "summary": "Actix Web (Rust) 4.24.2: largest text body: 262,144 bytes (256 KB). Past that: HTTP 413 Payload reached size limit."
+  },
+  {
+   "id": "rocket.url-length",
+   "program": "rocket",
+   "program_name": "Rocket (Rust)",
+   "group": "framework",
+   "limit": "url-length",
+   "title": "Longest URL",
+   "counts": "Characters after the host name: path and query together, in one GET request.",
+   "unit": "characters",
+   "version": "0.5.4",
+   "max": 65534,
+   "silent": false,
+   "what_happens": "HTTP 414.",
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "0.5.4",
+     "source": "crates.io",
+     "max": 65534,
+     "past_it": {
+      "kind": "error",
+      "what_happens": "HTTP 414."
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "max url length uri too long 414 request line query string",
+   "url": "https://navjotsingh-ca.github.io/real-limits/rocket/#url-length",
+   "summary": "Rocket (Rust) 0.5.4: longest URL: 65,534 characters (64 KB). Past that: HTTP 414."
+  },
+  {
+   "id": "rocket.header-size",
+   "program": "rocket",
+   "program_name": "Rocket (Rust)",
+   "group": "framework",
+   "limit": "header-size",
+   "title": "Largest single request header",
+   "counts": "Characters in one header's value (a cookie or token, for example). The whole request had only the usual few headers besides this.",
+   "unit": "characters",
+   "version": "0.5.4",
+   "max": 417955,
+   "silent": false,
+   "what_happens": "HTTP 431.",
+   "note": "Up to 491,475 can work when the request arrives in one go. On a slow connection it arrives in pieces, and then this lower number counts.",
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "0.5.4",
+     "source": "crates.io",
+     "max": 417955,
+     "past_it": {
+      "kind": "error",
+      "what_happens": "HTTP 431."
+     },
+     "max_when_sent_in_one_go": 491475,
+     "edge_moves": true,
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "max header size cookie too large 431 400 bad request authorization jwt token",
+   "url": "https://navjotsingh-ca.github.io/real-limits/rocket/#header-size",
+   "summary": "Rocket (Rust) 0.5.4: largest single request header: 417,955 characters (about 408.2 KB). Past that: HTTP 431."
+  },
+  {
+   "id": "rocket.headers-total",
+   "program": "rocket",
+   "program_name": "Rocket (Rust)",
+   "group": "framework",
+   "limit": "headers-total",
+   "title": "All request headers together",
+   "counts": "Bytes in all header lines, names and line endings included, sent as lines of up to 4,000 bytes.",
+   "unit": "bytes",
+   "version": "0.5.4",
+   "max": 396017,
+   "silent": false,
+   "what_happens": "HTTP 431.",
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "0.5.4",
+     "source": "crates.io",
+     "max": 396017,
+     "past_it": {
+      "kind": "error",
+      "what_happens": "HTTP 431."
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "total header size limit 431 request header fields too large",
+   "url": "https://navjotsingh-ca.github.io/real-limits/rocket/#headers-total",
+   "summary": "Rocket (Rust) 0.5.4: all request headers together: 396,017 bytes (about 386.7 KB). Past that: HTTP 431."
+  },
+  {
+   "id": "rocket.header-count",
+   "program": "rocket",
+   "program_name": "Rocket (Rust)",
+   "group": "framework",
+   "limit": "header-count",
+   "title": "Number of request headers",
+   "counts": "Header lines in one request, Host included.",
+   "unit": "headers",
+   "version": "0.5.4",
+   "max": 100,
+   "silent": false,
+   "what_happens": "HTTP 431.",
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "0.5.4",
+     "source": "crates.io",
+     "max": 100,
+     "past_it": {
+      "kind": "error",
+      "what_happens": "HTTP 431."
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "max number of headers too many headers",
+   "url": "https://navjotsingh-ca.github.io/real-limits/rocket/#header-count",
+   "summary": "Rocket (Rust) 0.5.4: number of request headers: 100 headers. Past that: HTTP 431."
+  },
+  {
+   "id": "rocket.body-size",
+   "program": "rocket",
+   "program_name": "Rocket (Rust)",
+   "group": "framework",
+   "limit": "body-size",
+   "title": "Largest request body",
+   "counts": "Bytes in one POST body.",
+   "unit": "bytes",
+   "version": "0.5.4",
+   "max": 8192,
+   "silent": false,
+   "what_happens": "HTTP 400 Bad Request.",
+   "setting": "limits.bytes (8 KiB)",
+   "fix": {
+    "code": "# Rocket.toml\n[default.limits]\nbytes = \"10 MiB\"",
+    "language": "toml",
+    "tested_with": 5242880
+   },
+   "note": "Only 8 KB, and the answer is 400 Bad Request, which does not say that the body was too long.",
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "0.5.4",
+     "source": "crates.io",
+     "max": 8192,
+     "past_it": {
+      "kind": "error",
+      "what_happens": "HTTP 400 Bad Request."
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "max upload size body too large 413 payload too large file upload",
+   "url": "https://navjotsingh-ca.github.io/real-limits/rocket/#body-size",
+   "summary": "Rocket (Rust) 0.5.4: largest request body: 8,192 bytes. Past that: HTTP 400 Bad Request."
+  },
+  {
+   "id": "rocket.keepalive-idle",
+   "program": "rocket",
+   "program_name": "Rocket (Rust)",
+   "group": "framework",
+   "limit": "keepalive-idle",
+   "title": "Idle time before a connection is closed",
+   "counts": "Seconds an open connection may sit unused after a request.",
+   "unit": "seconds",
+   "version": "0.5.4",
+   "max": null,
+   "silent": false,
+   "tested_to": 400,
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "0.5.4",
+     "source": "crates.io",
+     "max": null,
+     "tested_to": 400,
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "keep-alive timeout idle connection reset 502 econnreset",
+   "url": "https://navjotsingh-ca.github.io/real-limits/rocket/#keepalive-idle",
+   "summary": "Rocket (Rust) 0.5.4: no limit found for \"idle time before a connection is closed\", tested up to 400 seconds."
+  },
+  {
+   "id": "rocket.slow-request-headers",
+   "program": "rocket",
+   "program_name": "Rocket (Rust)",
+   "group": "framework",
+   "limit": "slow-request-headers",
+   "title": "Time allowed to finish sending headers",
+   "counts": "Seconds from connecting until the server gives up on headers that never finish.",
+   "unit": "seconds",
+   "version": "0.5.4",
+   "max": null,
+   "silent": false,
+   "tested_to": 400,
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "0.5.4",
+     "source": "crates.io",
+     "max": null,
+     "tested_to": 400,
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "slowloris header timeout 408 request timeout",
+   "url": "https://navjotsingh-ca.github.io/real-limits/rocket/#slow-request-headers",
+   "summary": "Rocket (Rust) 0.5.4: no limit found for \"time allowed to finish sending headers\", tested up to 400 seconds."
+  },
+  {
+   "id": "rocket.requests-per-connection",
+   "program": "rocket",
+   "program_name": "Rocket (Rust)",
+   "group": "framework",
+   "limit": "requests-per-connection",
+   "title": "Requests per connection",
+   "counts": "Requests one connection gets before the server closes it.",
+   "unit": "requests",
+   "version": "0.5.4",
+   "max": null,
+   "silent": false,
+   "tested_to": 5000,
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "0.5.4",
+     "source": "crates.io",
+     "max": null,
+     "tested_to": 5000,
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "keepalive_requests max keep alive requests",
+   "url": "https://navjotsingh-ca.github.io/real-limits/rocket/#requests-per-connection",
+   "summary": "Rocket (Rust) 0.5.4: no limit found for \"requests per connection\", tested up to 5,000 requests."
+  },
+  {
+   "id": "rocket.json-body-size",
+   "program": "rocket",
+   "program_name": "Rocket (Rust)",
+   "group": "framework",
+   "limit": "json-body-size",
+   "title": "Largest JSON body",
+   "counts": "Bytes in the whole JSON body.",
+   "unit": "bytes",
+   "version": "0.5.4",
+   "max": 1048576,
+   "silent": false,
+   "what_happens": "HTTP 413 Payload Too Large.",
+   "setting": "limits.json (1 MiB)",
+   "fix": {
+    "code": "# Rocket.toml\n[default.limits]\njson = \"10 MiB\"",
+    "language": "toml",
+    "tested_with": 5242880
+   },
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "0.5.4",
+     "source": "crates.io",
+     "max": 1048576,
+     "past_it": {
+      "kind": "error",
+      "what_happens": "HTTP 413 Payload Too Large."
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "payload too large 413 request entity too large json limit",
+   "url": "https://navjotsingh-ca.github.io/real-limits/rocket/#json-body-size",
+   "summary": "Rocket (Rust) 0.5.4: largest JSON body: 1,048,576 bytes (1 MB). Past that: HTTP 413 Payload Too Large."
+  },
+  {
+   "id": "rocket.urlencoded-body-size",
+   "program": "rocket",
+   "program_name": "Rocket (Rust)",
+   "group": "framework",
+   "limit": "urlencoded-body-size",
+   "title": "Largest form body (urlencoded)",
+   "counts": "Bytes in the whole form body.",
+   "unit": "bytes",
+   "version": "0.5.4",
+   "max": 32768,
+   "silent": false,
+   "what_happens": "HTTP 413 Payload Too Large.",
+   "setting": "limits.form (32 KiB)",
+   "fix": {
+    "code": "# Rocket.toml\n[default.limits]\nform = \"10 MiB\"",
+    "language": "toml",
+    "tested_with": 5242880
+   },
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "0.5.4",
+     "source": "crates.io",
+     "max": 32768,
+     "past_it": {
+      "kind": "error",
+      "what_happens": "HTTP 413 Payload Too Large."
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "form post too large 413 urlencoded limit",
+   "url": "https://navjotsingh-ca.github.io/real-limits/rocket/#urlencoded-body-size",
+   "summary": "Rocket (Rust) 0.5.4: largest form body (urlencoded): 32,768 bytes (32 KB). Past that: HTTP 413 Payload Too Large."
+  },
+  {
+   "id": "rocket.text-body-size",
+   "program": "rocket",
+   "program_name": "Rocket (Rust)",
+   "group": "framework",
+   "limit": "text-body-size",
+   "title": "Largest text body",
+   "counts": "Bytes in the whole body.",
+   "unit": "bytes",
+   "version": "0.5.4",
+   "max": 8192,
+   "silent": false,
+   "what_happens": "HTTP 400 Bad Request.",
+   "setting": "limits.string (8 KiB)",
+   "fix": {
+    "code": "# Rocket.toml\n[default.limits]\nstring = \"10 MiB\"",
+    "language": "toml",
+    "tested_with": 5242880
+   },
+   "note": "Only 8 KB, and the answer is 400 Bad Request, which does not say that the text was too long.",
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "0.5.4",
+     "source": "crates.io",
+     "max": 8192,
+     "past_it": {
+      "kind": "error",
+      "what_happens": "HTTP 400 Bad Request."
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "payload too large text",
+   "url": "https://navjotsingh-ca.github.io/real-limits/rocket/#text-body-size",
+   "summary": "Rocket (Rust) 0.5.4: largest text body: 8,192 bytes. Past that: HTTP 400 Bad Request."
+  },
+  {
    "id": "chromium.cookie-size",
    "program": "chromium",
    "program_name": "Chromium",
@@ -20944,6 +22320,1386 @@
    "summary": "MinIO (S3 API) 2025-10-15: objects in one listing page: 1,000 objects. Past that: No error. The page has only 1000."
   },
   {
+   "id": "kubernetes.configmap-size",
+   "program": "kubernetes",
+   "program_name": "Kubernetes",
+   "group": "platform",
+   "limit": "configmap-size",
+   "title": "ConfigMap size",
+   "counts": "Bytes in all values together.",
+   "unit": "bytes",
+   "version": "1.38.0",
+   "max": 1048576,
+   "silent": false,
+   "what_happens": "[]: Too long: may not be more than 1048576 bytes.",
+   "note": "kubectl apply gives up much earlier, at about 262,000 bytes. See the limit for kubectl apply.",
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "1.38.0",
+     "source": "conda-forge",
+     "max": 1048576,
+     "past_it": {
+      "kind": "error",
+      "what_happens": "[]: Too long: may not be more than 1048576 bytes."
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "configmap too long may not be more than 1048576 bytes 1mb limit helm",
+   "url": "https://navjotsingh-ca.github.io/real-limits/kubernetes/#configmap-size",
+   "summary": "Kubernetes 1.38.0: ConfigMap size: 1,048,576 bytes (1 MB). Past that: []: Too long: may not be more than 1048576 bytes."
+  },
+  {
+   "id": "kubernetes.secret-size",
+   "program": "kubernetes",
+   "program_name": "Kubernetes",
+   "group": "platform",
+   "limit": "secret-size",
+   "title": "Secret size",
+   "counts": "Bytes in all values together, after base64 is decoded.",
+   "unit": "bytes",
+   "version": "1.38.0",
+   "max": 1048576,
+   "silent": false,
+   "what_happens": "data: Too long: may not be more than 1048576 bytes.",
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "1.38.0",
+     "source": "conda-forge",
+     "max": 1048576,
+     "past_it": {
+      "kind": "error",
+      "what_happens": "data: Too long: may not be more than 1048576 bytes."
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "secret too long may not be more than 1048576 bytes 1mb",
+   "url": "https://navjotsingh-ca.github.io/real-limits/kubernetes/#secret-size",
+   "summary": "Kubernetes 1.38.0: secret size: 1,048,576 bytes (1 MB). Past that: data: Too long: may not be more than 1048576 bytes."
+  },
+  {
+   "id": "kubernetes.annotations-size",
+   "program": "kubernetes",
+   "program_name": "Kubernetes",
+   "group": "platform",
+   "limit": "annotations-size",
+   "title": "All annotations on one object",
+   "counts": "Bytes in all names and values together.",
+   "unit": "bytes",
+   "version": "1.38.0",
+   "max": 262144,
+   "silent": false,
+   "what_happens": "metadata.annotations: Too long: may not be more than 262144 bytes.",
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "1.38.0",
+     "source": "conda-forge",
+     "max": 262144,
+     "past_it": {
+      "kind": "error",
+      "what_happens": "metadata.annotations: Too long: may not be more than 262144 bytes."
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "metadata.annotations too long must have at most 262144 bytes",
+   "url": "https://navjotsingh-ca.github.io/real-limits/kubernetes/#annotations-size",
+   "summary": "Kubernetes 1.38.0: all annotations on one object: 262,144 bytes (256 KB). Past that: metadata.annotations: Too long: may not be more than 262144 bytes."
+  },
+  {
+   "id": "kubernetes.kubectl-apply-size",
+   "program": "kubernetes",
+   "program_name": "Kubernetes",
+   "group": "platform",
+   "limit": "kubectl-apply-size",
+   "title": "kubectl apply: ConfigMap size",
+   "counts": "Bytes in one value of a ConfigMap in a JSON file.",
+   "unit": "bytes",
+   "version": "1.38.0",
+   "max": 261972,
+   "silent": false,
+   "what_happens": "metadata.annotations: Too long: may not be more than 262144 bytes.",
+   "fix": {
+    "code": "kubectl apply --server-side -f file.yaml",
+    "language": "shell",
+    "tested_with": 900000
+   },
+   "note": "kubectl apply keeps a copy of the whole object in an annotation, and all annotations together may hold 262,144 bytes. Server-side apply does not need the copy. Large custom resource definitions fail for the same reason.",
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "1.38.0",
+     "source": "conda-forge",
+     "max": 261972,
+     "past_it": {
+      "kind": "error",
+      "what_happens": "metadata.annotations: Too long: may not be more than 262144 bytes."
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "metadata.annotations too long must have at most 262144 bytes last-applied-configuration kubectl apply crd",
+   "url": "https://navjotsingh-ca.github.io/real-limits/kubernetes/#kubectl-apply-size",
+   "summary": "Kubernetes 1.38.0: kubectl apply: ConfigMap size: 261,972 bytes (about 255.8 KB). Past that: metadata.annotations: Too long: may not be more than 262144 bytes."
+  },
+  {
+   "id": "kubernetes.label-value-length",
+   "program": "kubernetes",
+   "program_name": "Kubernetes",
+   "group": "platform",
+   "limit": "label-value-length",
+   "title": "Longest label value",
+   "counts": "Characters.",
+   "unit": "characters",
+   "version": "1.38.0",
+   "max": 63,
+   "silent": false,
+   "what_happens": "metadata.labels: Invalid value: \"aaa…\": must be no more than 63 bytes.",
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "1.38.0",
+     "source": "conda-forge",
+     "max": 63,
+     "past_it": {
+      "kind": "error",
+      "what_happens": "metadata.labels: Invalid value: \"aaa…\": must be no more than 63 bytes."
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "must be no more than 63 characters label value invalid",
+   "url": "https://navjotsingh-ca.github.io/real-limits/kubernetes/#label-value-length",
+   "summary": "Kubernetes 1.38.0: longest label value: 63 characters. Past that: metadata.labels: Invalid value: \"aaa…\": must be no more than 63 bytes."
+  },
+  {
+   "id": "kubernetes.label-name-length",
+   "program": "kubernetes",
+   "program_name": "Kubernetes",
+   "group": "platform",
+   "limit": "label-name-length",
+   "title": "Longest label name",
+   "counts": "Characters, without a prefix.",
+   "unit": "characters",
+   "version": "1.38.0",
+   "max": 63,
+   "silent": false,
+   "what_happens": "metadata.labels: Invalid value: \"aaa…\": name part must be no more than 63 bytes.",
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "1.38.0",
+     "source": "conda-forge",
+     "max": 63,
+     "past_it": {
+      "kind": "error",
+      "what_happens": "metadata.labels: Invalid value: \"aaa…\": name part must be no more than 63 bytes."
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "name part must be no more than 63 characters label key",
+   "url": "https://navjotsingh-ca.github.io/real-limits/kubernetes/#label-name-length",
+   "summary": "Kubernetes 1.38.0: longest label name: 63 characters. Past that: metadata.labels: Invalid value: \"aaa…\": name part must be no more than 63 bytes."
+  },
+  {
+   "id": "kubernetes.object-name-length",
+   "program": "kubernetes",
+   "program_name": "Kubernetes",
+   "group": "platform",
+   "limit": "object-name-length",
+   "title": "Longest object name",
+   "counts": "Characters in the name of a ConfigMap. Pods, Deployments and most other kinds use the same rule.",
+   "unit": "characters",
+   "version": "1.38.0",
+   "max": 253,
+   "silent": false,
+   "what_happens": "metadata.name: Invalid value: \"aaa…\": must be no m.",
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "1.38.0",
+     "source": "conda-forge",
+     "max": 253,
+     "past_it": {
+      "kind": "error",
+      "what_happens": "metadata.name: Invalid value: \"aaa…\": must be no m."
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "must be no more than 253 characters metadata.name resource name",
+   "url": "https://navjotsingh-ca.github.io/real-limits/kubernetes/#object-name-length",
+   "summary": "Kubernetes 1.38.0: longest object name: 253 characters. Past that: metadata.name: Invalid value: \"aaa…\": must be no m."
+  },
+  {
+   "id": "kubernetes.configmap-key-length",
+   "program": "kubernetes",
+   "program_name": "Kubernetes",
+   "group": "platform",
+   "limit": "configmap-key-length",
+   "title": "Longest ConfigMap key",
+   "counts": "Characters.",
+   "unit": "characters",
+   "version": "1.38.0",
+   "max": 253,
+   "silent": false,
+   "what_happens": "data[aaa…]: Invalid value: \"aaa…",
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "1.38.0",
+     "source": "conda-forge",
+     "max": 253,
+     "past_it": {
+      "kind": "error",
+      "what_happens": "data[aaa…]: Invalid value: \"aaa…"
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "configmap key must be no more than 253 characters",
+   "url": "https://navjotsingh-ca.github.io/real-limits/kubernetes/#configmap-key-length",
+   "summary": "Kubernetes 1.38.0: longest ConfigMap key: 253 characters. Past that: data[aaa…]: Invalid value: \"aaa…"
+  },
+  {
+   "id": "kubernetes.namespace-name-length",
+   "program": "kubernetes",
+   "program_name": "Kubernetes",
+   "group": "platform",
+   "limit": "namespace-name-length",
+   "title": "Longest namespace name",
+   "counts": "Characters.",
+   "unit": "characters",
+   "version": "1.38.0",
+   "max": 63,
+   "silent": false,
+   "what_happens": "[metadata.name: Invalid value: \"aaa…\": must be no more than 63 characters, metadata.labels: Invalid value: \"aaa…\": must be no more than 63 bytes].",
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "1.38.0",
+     "source": "conda-forge",
+     "max": 63,
+     "past_it": {
+      "kind": "error",
+      "what_happens": "[metadata.name: Invalid value: \"aaa…\": must be no more than 63 characters, metadata.labels: Invalid value: \"aaa…\": must be no more than 63 bytes]."
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "namespace must be no more than 63 characters",
+   "url": "https://navjotsingh-ca.github.io/real-limits/kubernetes/#namespace-name-length",
+   "summary": "Kubernetes 1.38.0: longest namespace name: 63 characters. Past that: [metadata.name: Invalid value: \"aaa…\": must be no more than 63 characters, metadata.labels: Invalid value: \"aaa…\": must be no more than 63 bytes]."
+  },
+  {
+   "id": "kubernetes.service-name-length",
+   "program": "kubernetes",
+   "program_name": "Kubernetes",
+   "group": "platform",
+   "limit": "service-name-length",
+   "title": "Longest Service name",
+   "counts": "Characters.",
+   "unit": "characters",
+   "version": "1.38.0",
+   "max": 63,
+   "silent": false,
+   "what_happens": "metadata.name: Invalid value: \"aaa…\": must be no more than 63 characters.",
+   "note": "Service names become part of a domain name, and one part of a domain name can have 63 characters.",
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "1.38.0",
+     "source": "conda-forge",
+     "max": 63,
+     "past_it": {
+      "kind": "error",
+      "what_happens": "metadata.name: Invalid value: \"aaa…\": must be no more than 63 characters."
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "service name must be no more than 63 characters",
+   "url": "https://navjotsingh-ca.github.io/real-limits/kubernetes/#service-name-length",
+   "summary": "Kubernetes 1.38.0: longest Service name: 63 characters. Past that: metadata.name: Invalid value: \"aaa…\": must be no more than 63 characters."
+  },
+  {
+   "id": "kubernetes.container-name-length",
+   "program": "kubernetes",
+   "program_name": "Kubernetes",
+   "group": "platform",
+   "limit": "container-name-length",
+   "title": "Longest container name",
+   "counts": "Characters.",
+   "unit": "characters",
+   "version": "1.38.0",
+   "max": 63,
+   "silent": false,
+   "what_happens": "spec.containers[0].name: Invalid value: \"aaa…\": must be no more than 63 characters.",
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "1.38.0",
+     "source": "conda-forge",
+     "max": 63,
+     "past_it": {
+      "kind": "error",
+      "what_happens": "spec.containers[0].name: Invalid value: \"aaa…\": must be no more than 63 characters."
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "container name must be no more than 63 characters",
+   "url": "https://navjotsingh-ca.github.io/real-limits/kubernetes/#container-name-length",
+   "summary": "Kubernetes 1.38.0: longest container name: 63 characters. Past that: spec.containers[0].name: Invalid value: \"aaa…\": must be no more than 63 characters."
+  },
+  {
+   "id": "kubernetes.port-name-length",
+   "program": "kubernetes",
+   "program_name": "Kubernetes",
+   "group": "platform",
+   "limit": "port-name-length",
+   "title": "Longest port name",
+   "counts": "Characters in the name of a container port.",
+   "unit": "characters",
+   "version": "1.38.0",
+   "max": 15,
+   "silent": false,
+   "what_happens": "spec.containers[0].ports[0].name: Invalid value: \"aaaaaaaaaaaaaaaa\": must be no more than 15 characters.",
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "1.38.0",
+     "source": "conda-forge",
+     "max": 15,
+     "past_it": {
+      "kind": "error",
+      "what_happens": "spec.containers[0].ports[0].name: Invalid value: \"aaaaaaaaaaaaaaaa\": must be no more than 15 characters."
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "must be no more than 15 characters port name",
+   "url": "https://navjotsingh-ca.github.io/real-limits/kubernetes/#port-name-length",
+   "summary": "Kubernetes 1.38.0: longest port name: 15 characters. Past that: spec.containers[0].ports[0].name: Invalid value: \"aaaaaaaaaaaaaaaa\": must be no more than 15 characters."
+  },
+  {
+   "id": "kubernetes.pod-hostname-length",
+   "program": "kubernetes",
+   "program_name": "Kubernetes",
+   "group": "platform",
+   "limit": "pod-hostname-length",
+   "title": "Longest pod hostname",
+   "counts": "Characters in spec.hostname.",
+   "unit": "characters",
+   "version": "1.38.0",
+   "max": 63,
+   "silent": false,
+   "what_happens": "spec.hostname: Invalid value: \"aaa…\": must be no more than 63 characters.",
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "1.38.0",
+     "source": "conda-forge",
+     "max": 63,
+     "past_it": {
+      "kind": "error",
+      "what_happens": "spec.hostname: Invalid value: \"aaa…\": must be no more than 63 characters."
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "hostname must be no more than 63 characters",
+   "url": "https://navjotsingh-ca.github.io/real-limits/kubernetes/#pod-hostname-length",
+   "summary": "Kubernetes 1.38.0: longest pod hostname: 63 characters. Past that: spec.hostname: Invalid value: \"aaa…\": must be no more than 63 characters."
+  },
+  {
+   "id": "kubernetes.cronjob-name-length",
+   "program": "kubernetes",
+   "program_name": "Kubernetes",
+   "group": "platform",
+   "limit": "cronjob-name-length",
+   "title": "Longest CronJob name",
+   "counts": "Characters.",
+   "unit": "characters",
+   "version": "1.38.0",
+   "max": 52,
+   "silent": false,
+   "what_happens": "metadata.name: Invalid value: \"aaa…\": must be no more than 52 characters.",
+   "note": "Shorter than other names, because Kubernetes adds 11 characters for each job it starts.",
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "1.38.0",
+     "source": "conda-forge",
+     "max": 52,
+     "past_it": {
+      "kind": "error",
+      "what_happens": "metadata.name: Invalid value: \"aaa…\": must be no more than 52 characters."
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "must be no more than 52 characters cronjob name",
+   "url": "https://navjotsingh-ca.github.io/real-limits/kubernetes/#cronjob-name-length",
+   "summary": "Kubernetes 1.38.0: longest CronJob name: 52 characters. Past that: metadata.name: Invalid value: \"aaa…\": must be no more than 52 characters."
+  },
+  {
+   "id": "kubernetes.node-port",
+   "program": "kubernetes",
+   "program_name": "Kubernetes",
+   "group": "platform",
+   "limit": "node-port",
+   "title": "Highest NodePort",
+   "counts": "The port number. The range starts at 30,000.",
+   "unit": "value",
+   "version": "1.38.0",
+   "max": 32767,
+   "silent": false,
+   "what_happens": "spec.ports[0].nodePort: Invalid value: 32768: provided port is not in the valid range. The range of valid ports is 30000-32767.",
+   "setting": "--service-node-port-range (30000-32767)",
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "1.38.0",
+     "source": "conda-forge",
+     "max": 32767,
+     "past_it": {
+      "kind": "error",
+      "what_happens": "spec.ports[0].nodePort: Invalid value: 32768: provided port is not in the valid range. The range of valid ports is 30000-32767."
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "provided port is not in the valid range the range of valid ports is 30000-32767 nodeport",
+   "url": "https://navjotsingh-ca.github.io/real-limits/kubernetes/#node-port",
+   "summary": "Kubernetes 1.38.0: highest NodePort: 32,767. Past that: spec.ports[0].nodePort: Invalid value: 32768: provided port is not in the valid range. The range of valid ports is 30000-32767."
+  },
+  {
+   "id": "kubernetes.custom-resource-size",
+   "program": "kubernetes",
+   "program_name": "Kubernetes",
+   "group": "platform",
+   "limit": "custom-resource-size",
+   "title": "Largest custom resource",
+   "counts": "Bytes in one value of a custom object. etcd sets this limit.",
+   "unit": "bytes",
+   "version": "1.38.0",
+   "max": 1572528,
+   "silent": false,
+   "what_happens": "etcdserver: request is too large.",
+   "setting": "etcd's --max-request-bytes (1.5 MB)",
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "1.38.0",
+     "source": "conda-forge",
+     "max": 1572528,
+     "past_it": {
+      "kind": "error",
+      "what_happens": "etcdserver: request is too large."
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "etcdserver request is too large custom resource crd 1.5mb",
+   "url": "https://navjotsingh-ca.github.io/real-limits/kubernetes/#custom-resource-size",
+   "summary": "Kubernetes 1.38.0: largest custom resource: 1,572,528 bytes (about 1.5 MB). Past that: etcdserver: request is too large."
+  },
+  {
+   "id": "opensearch.url-length",
+   "program": "opensearch",
+   "program_name": "OpenSearch",
+   "group": "platform",
+   "limit": "url-length",
+   "title": "Longest URL",
+   "counts": "Characters after the host name: path and query together, in one GET request.",
+   "unit": "characters",
+   "version": "3.10.1",
+   "max": 4083,
+   "silent": false,
+   "what_happens": "too_long_http_line_exception: An HTTP line is larger than 4096 bytes.",
+   "setting": "http.max_initial_line_length (4kb)",
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "3.10.1",
+     "source": "conda-forge",
+     "max": 4083,
+     "past_it": {
+      "kind": "error",
+      "what_happens": "too_long_http_line_exception: An HTTP line is larger than 4096 bytes."
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "max url length uri too long 414 request line query string",
+   "url": "https://navjotsingh-ca.github.io/real-limits/opensearch/#url-length",
+   "summary": "OpenSearch 3.10.1: longest URL: 4,083 characters. Past that: too_long_http_line_exception: An HTTP line is larger than 4096 bytes."
+  },
+  {
+   "id": "opensearch.regex-length",
+   "program": "opensearch",
+   "program_name": "OpenSearch",
+   "group": "platform",
+   "limit": "regex-length",
+   "title": "Longest regular expression in a query",
+   "counts": "Characters in one regexp query.",
+   "unit": "characters",
+   "version": "3.10.1",
+   "max": 1000,
+   "silent": false,
+   "what_happens": "illegal_argument_exception: The length of regex [1001] used in the Regexp Query request has exceeded the allowed maximum of [1000]. This maximum can be set by changing the [index.max_regex_length] index level setting.",
+   "setting": "index.max_regex_length (1000)",
+   "fix": {
+    "code": "PUT /my-index/_settings\n{ \"index.max_regex_length\": 5000 }",
+    "language": "json",
+    "tested_with": 4000
+   },
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "3.10.1",
+     "source": "conda-forge",
+     "max": 1000,
+     "past_it": {
+      "kind": "error",
+      "what_happens": "illegal_argument_exception: The length of regex [1001] used in the Regexp Query request has exceeded the allowed maximum of [1000]. This maximum can be set by changing the [index.max_regex_length] index level setting."
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "length of regex used in the regexp query request has exceeded the allowed maximum of 1000",
+   "url": "https://navjotsingh-ca.github.io/real-limits/opensearch/#regex-length",
+   "summary": "OpenSearch 3.10.1: longest regular expression in a query: 1,000 characters. Past that: illegal_argument_exception: The length of regex [1001] used in the Regexp Query request has exceeded the allowed maximum of [1000]. This maximum can be set by changing the [index.max_regex_length] index level setting."
+  },
+  {
+   "id": "opensearch.index-name-length",
+   "program": "opensearch",
+   "program_name": "OpenSearch",
+   "group": "platform",
+   "limit": "index-name-length",
+   "title": "Longest index name",
+   "counts": "Bytes.",
+   "unit": "bytes",
+   "version": "3.10.1",
+   "max": 255,
+   "silent": false,
+   "what_happens": "invalid_index_name_exception: Invalid index name [aaa…], index name is too long, (256 > 255)",
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "3.10.1",
+     "source": "conda-forge",
+     "max": 255,
+     "past_it": {
+      "kind": "error",
+      "what_happens": "invalid_index_name_exception: Invalid index name [aaa…], index name is too long, (256 > 255)"
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "index name is too long 255 invalid_index_name_exception",
+   "url": "https://navjotsingh-ca.github.io/real-limits/opensearch/#index-name-length",
+   "summary": "OpenSearch 3.10.1: longest index name: 255 bytes. Past that: invalid_index_name_exception: Invalid index name [aaa…], index name is too long, (256 > 255)"
+  },
+  {
+   "id": "opensearch.fields-per-index",
+   "program": "opensearch",
+   "program_name": "OpenSearch",
+   "group": "platform",
+   "limit": "fields-per-index",
+   "title": "Fields in an index",
+   "counts": "Fields in the mapping of one index.",
+   "unit": "fields",
+   "version": "3.10.1",
+   "max": 1000,
+   "silent": false,
+   "what_happens": "illegal_argument_exception: Limit of total fields [1000] has been exceeded.",
+   "setting": "index.mapping.total_fields.limit (1000)",
+   "fix": {
+    "code": "PUT /my-index/_settings\n{ \"index.mapping.total_fields.limit\": 5000 }",
+    "language": "json",
+    "tested_with": 4000
+   },
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "3.10.1",
+     "source": "conda-forge",
+     "max": 1000,
+     "past_it": {
+      "kind": "error",
+      "what_happens": "illegal_argument_exception: Limit of total fields [1000] has been exceeded."
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "limit of total fields 1000 has been exceeded mapping explosion",
+   "url": "https://navjotsingh-ca.github.io/real-limits/opensearch/#fields-per-index",
+   "summary": "OpenSearch 3.10.1: fields in an index: 1,000 fields. Past that: illegal_argument_exception: Limit of total fields [1000] has been exceeded."
+  },
+  {
+   "id": "opensearch.field-nesting",
+   "program": "opensearch",
+   "program_name": "OpenSearch",
+   "group": "platform",
+   "limit": "field-nesting",
+   "title": "Nesting of fields",
+   "counts": "Objects inside each other, the field itself included.",
+   "unit": "levels",
+   "version": "3.10.1",
+   "max": 20,
+   "silent": false,
+   "what_happens": "illegal_argument_exception: Limit of mapping depth [20] has been exceeded due to object field [a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a].",
+   "setting": "index.mapping.depth.limit (20)",
+   "fix": {
+    "code": "PUT /my-index/_settings\n{ \"index.mapping.depth.limit\": 50 }",
+    "language": "json",
+    "tested_with": 40
+   },
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "3.10.1",
+     "source": "conda-forge",
+     "max": 20,
+     "past_it": {
+      "kind": "error",
+      "what_happens": "illegal_argument_exception: Limit of mapping depth [20] has been exceeded due to object field [a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a]."
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "limit of mapping depth 20 has been exceeded",
+   "url": "https://navjotsingh-ca.github.io/real-limits/opensearch/#field-nesting",
+   "summary": "OpenSearch 3.10.1: nesting of fields: 20 levels. Past that: illegal_argument_exception: Limit of mapping depth [20] has been exceeded due to object field [a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a]."
+  },
+  {
+   "id": "opensearch.nested-fields-per-index",
+   "program": "opensearch",
+   "program_name": "OpenSearch",
+   "group": "platform",
+   "limit": "nested-fields-per-index",
+   "title": "Nested fields in an index",
+   "counts": "Fields of the type nested.",
+   "unit": "fields",
+   "version": "3.10.1",
+   "max": 50,
+   "silent": false,
+   "what_happens": "illegal_argument_exception: Limit of nested fields [50] has been exceeded.",
+   "setting": "index.mapping.nested_fields.limit (50)",
+   "fix": {
+    "code": "PUT /my-index/_settings\n{ \"index.mapping.nested_fields.limit\": 200 }",
+    "language": "json",
+    "tested_with": 150
+   },
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "3.10.1",
+     "source": "conda-forge",
+     "max": 50,
+     "past_it": {
+      "kind": "error",
+      "what_happens": "illegal_argument_exception: Limit of nested fields [50] has been exceeded."
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "limit of nested fields 50 has been exceeded",
+   "url": "https://navjotsingh-ca.github.io/real-limits/opensearch/#nested-fields-per-index",
+   "summary": "OpenSearch 3.10.1: nested fields in an index: 50 fields. Past that: illegal_argument_exception: Limit of nested fields [50] has been exceeded."
+  },
+  {
+   "id": "opensearch.nested-objects-per-document",
+   "program": "opensearch",
+   "program_name": "OpenSearch",
+   "group": "platform",
+   "limit": "nested-objects-per-document",
+   "title": "Nested objects in a document",
+   "counts": "Objects in all nested fields together.",
+   "unit": "objects",
+   "version": "3.10.1",
+   "max": 10000,
+   "silent": false,
+   "what_happens": "mapper_parsing_exception: The number of nested documents has exceeded the allowed limit of [10000]. This limit can be set by changing the [index.mapping.nested_objects.limit] index level setting.",
+   "setting": "index.mapping.nested_objects.limit (10000)",
+   "fix": {
+    "code": "PUT /my-index/_settings\n{ \"index.mapping.nested_objects.limit\": 50000 }",
+    "language": "json",
+    "tested_with": 30000
+   },
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "3.10.1",
+     "source": "conda-forge",
+     "max": 10000,
+     "past_it": {
+      "kind": "error",
+      "what_happens": "mapper_parsing_exception: The number of nested documents has exceeded the allowed limit of [10000]. This limit can be set by changing the [index.mapping.nested_objects.limit] index level setting."
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "number of nested documents has exceeded the allowed limit of 10000",
+   "url": "https://navjotsingh-ca.github.io/real-limits/opensearch/#nested-objects-per-document",
+   "summary": "OpenSearch 3.10.1: nested objects in a document: 10,000 objects. Past that: mapper_parsing_exception: The number of nested documents has exceeded the allowed limit of [10000]. This limit can be set by changing the [index.mapping.nested_objects.limit] index level setting."
+  },
+  {
+   "id": "opensearch.shards-per-node",
+   "program": "opensearch",
+   "program_name": "OpenSearch",
+   "group": "platform",
+   "limit": "shards-per-node",
+   "title": "Shards on one node",
+   "counts": "Primary shards of one new index, on an empty cluster with one node.",
+   "unit": "shards",
+   "version": "3.10.1",
+   "max": 1000,
+   "silent": false,
+   "what_happens": "validation_exception: Validation Failed: 1: this action would add [1024] total LOCAL_ONLY shards, but this cluster currently has [0]/[1000] maximum LOCAL_ONLY shards open;.",
+   "setting": "cluster.max_shards_per_node (1000)",
+   "note": "Replicas count too, and so do the shards of all other indexes.",
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "3.10.1",
+     "source": "conda-forge",
+     "max": 1000,
+     "past_it": {
+      "kind": "error",
+      "what_happens": "validation_exception: Validation Failed: 1: this action would add [1024] total LOCAL_ONLY shards, but this cluster currently has [0]/[1000] maximum LOCAL_ONLY shards open;."
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "this action would add shards but this cluster currently has maximum shards open 1000",
+   "url": "https://navjotsingh-ca.github.io/real-limits/opensearch/#shards-per-node",
+   "summary": "OpenSearch 3.10.1: shards on one node: 1,000 shards. Past that: validation_exception: Validation Failed: 1: this action would add [1024] total LOCAL_ONLY shards, but this cluster currently has [0]/[1000] maximum LOCAL_ONLY shards open;."
+  },
+  {
+   "id": "opensearch.keyword-size",
+   "program": "opensearch",
+   "program_name": "OpenSearch",
+   "group": "platform",
+   "limit": "keyword-size",
+   "title": "Longest keyword value",
+   "counts": "Bytes in one value of a keyword field.",
+   "unit": "bytes",
+   "version": "3.10.1",
+   "max": 32766,
+   "silent": false,
+   "what_happens": "max_bytes_length_exceeded_exception: bytes can be at most 32766 in length; got 32767.",
+   "note": "The whole document is refused. Set ignore_above on the field to keep the document and skip the long value.",
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "3.10.1",
+     "source": "conda-forge",
+     "max": 32766,
+     "past_it": {
+      "kind": "error",
+      "what_happens": "max_bytes_length_exceeded_exception: bytes can be at most 32766 in length; got 32767."
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "immense term bytes can be at most 32766 in length max_bytes_length_exceeded_exception",
+   "url": "https://navjotsingh-ca.github.io/real-limits/opensearch/#keyword-size",
+   "summary": "OpenSearch 3.10.1: longest keyword value: 32,766 bytes (32 KB). Past that: max_bytes_length_exceeded_exception: bytes can be at most 32766 in length; got 32767."
+  },
+  {
+   "id": "opensearch.document-id-length",
+   "program": "opensearch",
+   "program_name": "OpenSearch",
+   "group": "platform",
+   "limit": "document-id-length",
+   "title": "Longest document id",
+   "counts": "Bytes.",
+   "unit": "bytes",
+   "version": "3.10.1",
+   "max": 512,
+   "silent": false,
+   "what_happens": "action_request_validation_exception: Validation Failed: 1: id [aaa…",
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "3.10.1",
+     "source": "conda-forge",
+     "max": 512,
+     "past_it": {
+      "kind": "error",
+      "what_happens": "action_request_validation_exception: Validation Failed: 1: id [aaa…"
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "id is too long must be no longer than 512 bytes",
+   "url": "https://navjotsingh-ca.github.io/real-limits/opensearch/#document-id-length",
+   "summary": "OpenSearch 3.10.1: longest document id: 512 bytes. Past that: action_request_validation_exception: Validation Failed: 1: id [aaa…"
+  },
+  {
+   "id": "opensearch.result-window",
+   "program": "opensearch",
+   "program_name": "OpenSearch",
+   "group": "platform",
+   "limit": "result-window",
+   "title": "Search results you can page through",
+   "counts": "from and size together.",
+   "unit": "results",
+   "version": "3.10.1",
+   "max": 10000,
+   "silent": false,
+   "what_happens": "illegal_argument_exception: Result window is too large, from + size must be less than or equal to: [10000] but was [10001]. See the scroll api for a more efficient way to request large data sets. This limit can be set by changing the [inde…",
+   "setting": "index.max_result_window (10000)",
+   "fix": {
+    "code": "PUT /my-index/_settings\n{ \"index.max_result_window\": 50000 }",
+    "language": "json",
+    "tested_with": 40000
+   },
+   "note": "To read further, use search_after or a scroll instead of a higher limit: every page keeps all results before it in memory.",
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "3.10.1",
+     "source": "conda-forge",
+     "max": 10000,
+     "past_it": {
+      "kind": "error",
+      "what_happens": "illegal_argument_exception: Result window is too large, from + size must be less than or equal to: [10000] but was [10001]. See the scroll api for a more efficient way to request large data sets. This limit can be set by changing the [inde…"
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "result window is too large from + size must be less than or equal to 10000 pagination search_after scroll",
+   "url": "https://navjotsingh-ca.github.io/real-limits/opensearch/#result-window",
+   "summary": "OpenSearch 3.10.1: search results you can page through: 10,000 results. Past that: illegal_argument_exception: Result window is too large, from + size must be less than or equal to: [10000] but was [10001]. See the scroll api for a more efficient way to request large data sets. This limit can be set by changing the [inde…"
+  },
+  {
+   "id": "opensearch.terms-per-query",
+   "program": "opensearch",
+   "program_name": "OpenSearch",
+   "group": "platform",
+   "limit": "terms-per-query",
+   "title": "Terms in a terms query",
+   "counts": "Values in one terms query.",
+   "unit": "terms",
+   "version": "3.10.1",
+   "max": 65536,
+   "silent": false,
+   "what_happens": "illegal_argument_exception: The number of terms [65537] used in the Terms Query request has exceeded the allowed maximum of [65536]. This maximum can be set by changing the [index.max_terms_count] index level setting.",
+   "setting": "index.max_terms_count (65536)",
+   "fix": {
+    "code": "PUT /my-index/_settings\n{ \"index.max_terms_count\": 200000 }",
+    "language": "json",
+    "tested_with": 150000
+   },
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "3.10.1",
+     "source": "conda-forge",
+     "max": 65536,
+     "past_it": {
+      "kind": "error",
+      "what_happens": "illegal_argument_exception: The number of terms [65537] used in the Terms Query request has exceeded the allowed maximum of [65536]. This maximum can be set by changing the [index.max_terms_count] index level setting."
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "number of terms used in the terms query request has exceeded the allowed maximum of 65536",
+   "url": "https://navjotsingh-ca.github.io/real-limits/opensearch/#terms-per-query",
+   "summary": "OpenSearch 3.10.1: terms in a terms query: 65,536 terms. Past that: illegal_argument_exception: The number of terms [65537] used in the Terms Query request has exceeded the allowed maximum of [65536]. This maximum can be set by changing the [index.max_terms_count] index level setting."
+  },
+  {
+   "id": "opensearch.bool-clauses",
+   "program": "opensearch",
+   "program_name": "OpenSearch",
+   "group": "platform",
+   "limit": "bool-clauses",
+   "title": "Clauses in a bool query",
+   "counts": "Clauses in one should list.",
+   "unit": "clauses",
+   "version": "3.10.1",
+   "max": 1024,
+   "silent": false,
+   "what_happens": "too_many_clauses: maxClauseCount is set to 1024.",
+   "setting": "indices.query.bool.max_clause_count (1024)",
+   "fix": {
+    "code": "PUT /_cluster/settings\n{ \"persistent\": { \"indices.query.bool.max_clause_count\": 5000 } }",
+    "language": "json",
+    "tested_with": 4000
+   },
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "3.10.1",
+     "source": "conda-forge",
+     "max": 1024,
+     "past_it": {
+      "kind": "error",
+      "what_happens": "too_many_clauses: maxClauseCount is set to 1024."
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "too_many_clauses maxclausecount is set to 1024",
+   "url": "https://navjotsingh-ca.github.io/real-limits/opensearch/#bool-clauses",
+   "summary": "OpenSearch 3.10.1: clauses in a bool query: 1,024 clauses. Past that: too_many_clauses: maxClauseCount is set to 1024."
+  },
+  {
+   "id": "opensearch.inner-hits-window",
+   "program": "opensearch",
+   "program_name": "OpenSearch",
+   "group": "platform",
+   "limit": "inner-hits-window",
+   "title": "Inner hits",
+   "counts": "size in inner_hits.",
+   "unit": "results",
+   "version": "3.10.1",
+   "max": 100,
+   "silent": false,
+   "what_happens": "illegal_argument_exception: Inner result window is too large, the inner hit definition's [null]'s from + size must be less than or equal to: [100] but was [101]. This limit can be set by changing the [index.max_inner_result_window] index l…",
+   "setting": "index.max_inner_result_window (100)",
+   "fix": {
+    "code": "PUT /my-index/_settings\n{ \"index.max_inner_result_window\": 1000 }",
+    "language": "json",
+    "tested_with": 800
+   },
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "3.10.1",
+     "source": "conda-forge",
+     "max": 100,
+     "past_it": {
+      "kind": "error",
+      "what_happens": "illegal_argument_exception: Inner result window is too large, the inner hit definition's [null]'s from + size must be less than or equal to: [100] but was [101]. This limit can be set by changing the [index.max_inner_result_window] index l…"
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "inner result window is too large 100",
+   "url": "https://navjotsingh-ca.github.io/real-limits/opensearch/#inner-hits-window",
+   "summary": "OpenSearch 3.10.1: inner hits: 100 results. Past that: illegal_argument_exception: Inner result window is too large, the inner hit definition's [null]'s from + size must be less than or equal to: [100] but was [101]. This limit can be set by changing the [index.max_inner_result_window] index l…"
+  },
+  {
+   "id": "opensearch.aggregation-buckets",
+   "program": "opensearch",
+   "program_name": "OpenSearch",
+   "group": "platform",
+   "limit": "aggregation-buckets",
+   "title": "Buckets in an aggregation",
+   "counts": "Buckets of one histogram.",
+   "unit": "buckets",
+   "version": "3.10.1",
+   "max": 65535,
+   "silent": false,
+   "what_happens": "too_many_buckets_exception: Trying to create too many buckets. Must be less than or equal to: [65535] but was [65536]. This limit can be set by changing the [search.max_buckets] cluster level setting.",
+   "setting": "search.max_buckets (65535)",
+   "fix": {
+    "code": "PUT /_cluster/settings\n{ \"persistent\": { \"search.max_buckets\": 200000 } }",
+    "language": "json",
+    "tested_with": 150000
+   },
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "3.10.1",
+     "source": "conda-forge",
+     "max": 65535,
+     "past_it": {
+      "kind": "error",
+      "what_happens": "too_many_buckets_exception: Trying to create too many buckets. Must be less than or equal to: [65535] but was [65536]. This limit can be set by changing the [search.max_buckets] cluster level setting."
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "too_many_buckets_exception trying to create too many buckets 65535",
+   "url": "https://navjotsingh-ca.github.io/real-limits/opensearch/#aggregation-buckets",
+   "summary": "OpenSearch 3.10.1: buckets in an aggregation: 65,535 buckets. Past that: too_many_buckets_exception: Trying to create too many buckets. Must be less than or equal to: [65535] but was [65536]. This limit can be set by changing the [search.max_buckets] cluster level setting."
+  },
+  {
+   "id": "opensearch.request-body-size",
+   "program": "opensearch",
+   "program_name": "OpenSearch",
+   "group": "platform",
+   "limit": "request-body-size",
+   "title": "Largest request",
+   "counts": "Bytes in one request body. Bulk requests count too.",
+   "unit": "bytes",
+   "version": "3.10.1",
+   "max": 104857600,
+   "silent": false,
+   "what_happens": "HTTP 413.",
+   "setting": "http.max_content_length (100mb)",
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "3.10.1",
+     "source": "conda-forge",
+     "max": 104857600,
+     "past_it": {
+      "kind": "error",
+      "what_happens": "HTTP 413."
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "413 request entity too large bulk http.max_content_length 100mb",
+   "url": "https://navjotsingh-ca.github.io/real-limits/opensearch/#request-body-size",
+   "summary": "OpenSearch 3.10.1: largest request: 104,857,600 bytes (100 MB). Past that: HTTP 413."
+  },
+  {
+   "id": "grpc-python.metadata-size",
+   "program": "grpc-python",
+   "program_name": "gRPC in Python (grpcio)",
+   "group": "platform",
+   "limit": "metadata-size",
+   "title": "Largest metadata",
+   "counts": "Characters in one metadata value sent to a server.",
+   "unit": "characters",
+   "version": "1.86.1",
+   "max": 8094,
+   "silent": false,
+   "what_happens": "RESOURCE_EXHAUSTED: received metadata size exceeds hard limit (value length 16384 vs. 16384)",
+   "setting": "grpc.max_metadata_size (8192) and grpc.absolute_max_metadata_size (16384)",
+   "fix": {
+    "code": "grpc.server(pool, options=[('grpc.max_metadata_size', 1024 * 1024), ('grpc.absolute_max_metadata_size', 1024 * 1024)])",
+    "language": "python",
+    "tested_with": 100000
+   },
+   "note": "Above 8,192 bytes in total, requests are refused at random, more and more often, and always from 16,384. About 630 bytes of other metadata count too. To be safe, stay under 7,500. Measured twice: 8,094 and 8,314. The lower one is shown.",
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "1.86.1",
+     "source": "PyPI",
+     "max": 8094,
+     "past_it": {
+      "kind": "error",
+      "what_happens": "RESOURCE_EXHAUSTED: received metadata size exceeds hard limit (value length 16384 vs. 16384)"
+     },
+     "other_run": 8314,
+     "edge_moves": true,
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "received metadata size exceeds soft limit 8192 hard limit 16384 resource_exhausted",
+   "url": "https://navjotsingh-ca.github.io/real-limits/grpc-python/#metadata-size",
+   "summary": "gRPC in Python (grpcio) 1.86.1: largest metadata: 8,094 characters. Past that: RESOURCE_EXHAUSTED: received metadata size exceeds hard limit (value length 16384 vs. 16384)"
+  },
+  {
+   "id": "grpc-python.request-message-size",
+   "program": "grpc-python",
+   "program_name": "gRPC in Python (grpcio)",
+   "group": "platform",
+   "limit": "request-message-size",
+   "title": "Largest message a server accepts",
+   "counts": "Bytes in one message.",
+   "unit": "bytes",
+   "version": "1.86.1",
+   "max": 4194304,
+   "silent": false,
+   "what_happens": "RESOURCE_EXHAUSTED: SERVER: Received message larger than max (4194305 vs. 4194304)",
+   "setting": "grpc.max_receive_message_length (4 MB)",
+   "fix": {
+    "code": "grpc.server(pool, options=[('grpc.max_receive_message_length', 50 * 1024 * 1024)])",
+    "language": "python",
+    "tested_with": 20971520
+   },
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "1.86.1",
+     "source": "PyPI",
+     "max": 4194304,
+     "past_it": {
+      "kind": "error",
+      "what_happens": "RESOURCE_EXHAUSTED: SERVER: Received message larger than max (4194305 vs. 4194304)"
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "resource_exhausted received message larger than max 4194304 grpc 4mb",
+   "url": "https://navjotsingh-ca.github.io/real-limits/grpc-python/#request-message-size",
+   "summary": "gRPC in Python (grpcio) 1.86.1: largest message a server accepts: 4,194,304 bytes (4 MB). Past that: RESOURCE_EXHAUSTED: SERVER: Received message larger than max (4194305 vs. 4194304)"
+  },
+  {
+   "id": "grpc-python.answer-message-size",
+   "program": "grpc-python",
+   "program_name": "gRPC in Python (grpcio)",
+   "group": "platform",
+   "limit": "answer-message-size",
+   "title": "Largest message a client accepts",
+   "counts": "Bytes in one message.",
+   "unit": "bytes",
+   "version": "1.86.1",
+   "max": 4194304,
+   "silent": false,
+   "what_happens": "RESOURCE_EXHAUSTED: Stream removed (CLIENT: Received message larger than max (4194305 vs. 4194304))",
+   "setting": "grpc.max_receive_message_length (4 MB)",
+   "fix": {
+    "code": "grpc.insecure_channel(target, options=[('grpc.max_receive_message_length', 50 * 1024 * 1024)])",
+    "language": "python",
+    "tested_with": 20971520
+   },
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "1.86.1",
+     "source": "PyPI",
+     "max": 4194304,
+     "past_it": {
+      "kind": "error",
+      "what_happens": "RESOURCE_EXHAUSTED: Stream removed (CLIENT: Received message larger than max (4194305 vs. 4194304))"
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "resource_exhausted received message larger than max 4194304 grpc 4mb",
+   "url": "https://navjotsingh-ca.github.io/real-limits/grpc-python/#answer-message-size",
+   "summary": "gRPC in Python (grpcio) 1.86.1: largest message a client accepts: 4,194,304 bytes (4 MB). Past that: RESOURCE_EXHAUSTED: Stream removed (CLIENT: Received message larger than max (4194305 vs. 4194304))"
+  },
+  {
+   "id": "grpc-node.metadata-size",
+   "program": "grpc-node",
+   "program_name": "gRPC in Node.js (@grpc/grpc-js)",
+   "group": "platform",
+   "limit": "metadata-size",
+   "title": "Largest metadata",
+   "counts": "Characters in one metadata value sent to a server.",
+   "unit": "characters",
+   "version": "1.14.7",
+   "max": 104857,
+   "silent": false,
+   "what_happens": "INTERNAL: Received RST_STREAM with code 9.",
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "1.14.7",
+     "source": "npm",
+     "max": 104857,
+     "past_it": {
+      "kind": "error",
+      "what_happens": "INTERNAL: Received RST_STREAM with code 9."
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "rst_stream with code 9 metadata too large",
+   "url": "https://navjotsingh-ca.github.io/real-limits/grpc-node/#metadata-size",
+   "summary": "gRPC in Node.js (@grpc/grpc-js) 1.14.7: largest metadata: 104,857 characters (about 102.4 KB). Past that: INTERNAL: Received RST_STREAM with code 9."
+  },
+  {
+   "id": "grpc-node.request-message-size",
+   "program": "grpc-node",
+   "program_name": "gRPC in Node.js (@grpc/grpc-js)",
+   "group": "platform",
+   "limit": "request-message-size",
+   "title": "Largest message a server accepts",
+   "counts": "Bytes in one message.",
+   "unit": "bytes",
+   "version": "1.14.7",
+   "max": 4194304,
+   "silent": false,
+   "what_happens": "RESOURCE_EXHAUSTED: Received message larger than max (4194305 vs 4194304)",
+   "setting": "grpc.max_receive_message_length (4 MB)",
+   "fix": {
+    "code": "new grpc.Server({ 'grpc.max_receive_message_length': 50 * 1024 * 1024 })",
+    "language": "js",
+    "tested_with": 20971520
+   },
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "1.14.7",
+     "source": "npm",
+     "max": 4194304,
+     "past_it": {
+      "kind": "error",
+      "what_happens": "RESOURCE_EXHAUSTED: Received message larger than max (4194305 vs 4194304)"
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "resource_exhausted received message larger than max 4194304 grpc 4mb",
+   "url": "https://navjotsingh-ca.github.io/real-limits/grpc-node/#request-message-size",
+   "summary": "gRPC in Node.js (@grpc/grpc-js) 1.14.7: largest message a server accepts: 4,194,304 bytes (4 MB). Past that: RESOURCE_EXHAUSTED: Received message larger than max (4194305 vs 4194304)"
+  },
+  {
+   "id": "grpc-node.answer-message-size",
+   "program": "grpc-node",
+   "program_name": "gRPC in Node.js (@grpc/grpc-js)",
+   "group": "platform",
+   "limit": "answer-message-size",
+   "title": "Largest message a client accepts",
+   "counts": "Bytes in one message.",
+   "unit": "bytes",
+   "version": "1.14.7",
+   "max": 4194304,
+   "silent": false,
+   "what_happens": "RESOURCE_EXHAUSTED: Received message larger than max (4194305 vs 4194304)",
+   "setting": "grpc.max_receive_message_length (4 MB)",
+   "fix": {
+    "code": "new Client(address, credentials, { 'grpc.max_receive_message_length': 50 * 1024 * 1024 })",
+    "language": "js",
+    "tested_with": 20971520
+   },
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "1.14.7",
+     "source": "npm",
+     "max": 4194304,
+     "past_it": {
+      "kind": "error",
+      "what_happens": "RESOURCE_EXHAUSTED: Received message larger than max (4194305 vs 4194304)"
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "resource_exhausted received message larger than max 4194304 grpc 4mb",
+   "url": "https://navjotsingh-ca.github.io/real-limits/grpc-node/#answer-message-size",
+   "summary": "gRPC in Node.js (@grpc/grpc-js) 1.14.7: largest message a client accepts: 4,194,304 bytes (4 MB). Past that: RESOURCE_EXHAUSTED: Received message larger than max (4194305 vs 4194304)"
+  },
+  {
+   "id": "postfix.message-size",
+   "program": "postfix",
+   "program_name": "Postfix",
+   "group": "platform",
+   "limit": "message-size",
+   "title": "Largest email",
+   "counts": "Bytes of the message as sent, headers and encoded attachments included.",
+   "unit": "bytes",
+   "version": "3.8.6",
+   "max": 10239033,
+   "silent": false,
+   "what_happens": "552 5.3.4 Error: message file too big.",
+   "setting": "message_size_limit (10240000)",
+   "fix": {
+    "code": "message_size_limit = 52428800  # main.cf",
+    "language": "ini",
+    "tested_with": 31457280
+   },
+   "note": "Attachments grow by about a third when they are encoded for mail, so a file of about 7 MB is the most that fits. The exact number depends a little on the line lengths.",
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "3.8.6",
+     "source": "Ubuntu 24.04 package",
+     "max": 10239033,
+     "past_it": {
+      "kind": "error",
+      "what_happens": "552 5.3.4 Error: message file too big."
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "552 5.3.4 message size exceeds fixed limit message file too big 10240000 attachment",
+   "url": "https://navjotsingh-ca.github.io/real-limits/postfix/#message-size",
+   "summary": "Postfix 3.8.6: largest email: 10,239,033 bytes (about 9.8 MB). Past that: 552 5.3.4 Error: message file too big."
+  },
+  {
+   "id": "postfix.connections",
+   "program": "postfix",
+   "program_name": "Postfix",
+   "group": "platform",
+   "limit": "connections",
+   "title": "Connections at the same time",
+   "counts": "Open connections when a new one has to wait.",
+   "unit": "connections",
+   "version": "3.8.6",
+   "max": 100,
+   "silent": false,
+   "what_happens": "no greeting comes until another connection is closed.",
+   "setting": "default_process_limit (100)",
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "3.8.6",
+     "source": "Ubuntu 24.04 package",
+     "max": 100,
+     "past_it": {
+      "kind": "timeout",
+      "what_happens": "no greeting comes until another connection is closed."
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "default_process_limit 100 warning smtp max processes",
+   "url": "https://navjotsingh-ca.github.io/real-limits/postfix/#connections",
+   "summary": "Postfix 3.8.6: connections at the same time: 100 connections. Past that: no greeting comes until another connection is closed."
+  },
+  {
+   "id": "postfix.recipients-per-message",
+   "program": "postfix",
+   "program_name": "Postfix",
+   "group": "platform",
+   "limit": "recipients-per-message",
+   "title": "Recipients per message",
+   "counts": "RCPT TO commands in one message.",
+   "unit": "recipients",
+   "version": "3.8.6",
+   "max": 1000,
+   "silent": false,
+   "what_happens": "452 4.5.3 Error: too many recipients.",
+   "setting": "smtpd_recipient_limit (1000)",
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "3.8.6",
+     "source": "Ubuntu 24.04 package",
+     "max": 1000,
+     "past_it": {
+      "kind": "error",
+      "what_happens": "452 4.5.3 Error: too many recipients."
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "452 4.5.3 too many recipients",
+   "url": "https://navjotsingh-ca.github.io/real-limits/postfix/#recipients-per-message",
+   "summary": "Postfix 3.8.6: recipients per message: 1,000 recipients. Past that: 452 4.5.3 Error: too many recipients."
+  },
+  {
+   "id": "postfix.idle-seconds",
+   "program": "postfix",
+   "program_name": "Postfix",
+   "group": "platform",
+   "limit": "idle-seconds",
+   "title": "Idle time before a connection is closed",
+   "counts": "Seconds a connection may sit unused after the greeting.",
+   "unit": "seconds",
+   "version": "3.8.6",
+   "max": 300,
+   "silent": false,
+   "what_happens": "421 4.4.2 localhost.example Error: timeout exceeded.",
+   "setting": "smtpd_timeout (300s)",
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "3.8.6",
+     "source": "Ubuntu 24.04 package",
+     "max": 300,
+     "past_it": {
+      "kind": "timeout",
+      "what_happens": "421 4.4.2 localhost.example Error: timeout exceeded."
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "421 4.4.2 timeout exceeded",
+   "url": "https://navjotsingh-ca.github.io/real-limits/postfix/#idle-seconds",
+   "summary": "Postfix 3.8.6: idle time before a connection is closed: about 300 seconds. Past that: 421 4.4.2 localhost.example Error: timeout exceeded."
+  },
+  {
    "id": "curl.url-length",
    "program": "curl",
    "program_name": "curl",
@@ -23076,6 +25832,123 @@
    "search_words": "default timeout request hangs forever",
    "url": "https://navjotsingh-ca.github.io/real-limits/go-http-get/#wait-for-response",
    "summary": "http.Get in Go 1.27.5: no limit found for \"wait for a response\", tested up to 400 seconds."
+  },
+  {
+   "id": "reqwest.response-header-size",
+   "program": "reqwest",
+   "program_name": "reqwest (Rust)",
+   "group": "client",
+   "limit": "response-header-size",
+   "title": "Largest response header",
+   "counts": "Characters in one header of the answer.",
+   "unit": "characters",
+   "version": "0.13.5",
+   "max": 507857,
+   "silent": false,
+   "what_happens": "message head is too large.",
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "0.13.5",
+     "source": "crates.io",
+     "max": 507857,
+     "past_it": {
+      "kind": "error",
+      "what_happens": "message head is too large."
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "upstream sent too big header 502 bad gateway set-cookie large response header overflow",
+   "url": "https://navjotsingh-ca.github.io/real-limits/reqwest/#response-header-size",
+   "summary": "reqwest (Rust) 0.13.5: largest response header: 507,857 characters (about 496 KB). Past that: message head is too large."
+  },
+  {
+   "id": "reqwest.response-header-count",
+   "program": "reqwest",
+   "program_name": "reqwest (Rust)",
+   "group": "client",
+   "limit": "response-header-count",
+   "title": "Number of response headers",
+   "counts": "Header lines in one answer.",
+   "unit": "headers",
+   "version": "0.13.5",
+   "max": 100,
+   "silent": false,
+   "what_happens": "message head is too large.",
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "0.13.5",
+     "source": "crates.io",
+     "max": 100,
+     "past_it": {
+      "kind": "error",
+      "what_happens": "message head is too large."
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "too many response headers",
+   "url": "https://navjotsingh-ca.github.io/real-limits/reqwest/#response-header-count",
+   "summary": "reqwest (Rust) 0.13.5: number of response headers: 100 headers. Past that: message head is too large."
+  },
+  {
+   "id": "reqwest.redirects",
+   "program": "reqwest",
+   "program_name": "reqwest (Rust)",
+   "group": "client",
+   "limit": "redirects",
+   "title": "Redirects followed",
+   "counts": "Redirects in a row that still end in a normal answer.",
+   "unit": "redirects",
+   "version": "0.13.5",
+   "max": 10,
+   "silent": false,
+   "what_happens": "too many redirects.",
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "0.13.5",
+     "source": "crates.io",
+     "max": 10,
+     "past_it": {
+      "kind": "error",
+      "what_happens": "too many redirects."
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "too many redirects max redirects",
+   "url": "https://navjotsingh-ca.github.io/real-limits/reqwest/#redirects",
+   "summary": "reqwest (Rust) 0.13.5: redirects followed: 10 redirects. Past that: too many redirects."
+  },
+  {
+   "id": "reqwest.wait-for-response",
+   "program": "reqwest",
+   "program_name": "reqwest (Rust)",
+   "group": "client",
+   "limit": "wait-for-response",
+   "title": "Wait for a response",
+   "counts": "Seconds the client waits for a server that accepted the request but has not answered.",
+   "unit": "seconds",
+   "version": "0.13.5",
+   "max": null,
+   "silent": false,
+   "tested_to": 400,
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "0.13.5",
+     "source": "crates.io",
+     "max": null,
+     "tested_to": 400,
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "default timeout request hangs forever",
+   "url": "https://navjotsingh-ca.github.io/real-limits/reqwest/#wait-for-response",
+   "summary": "reqwest (Rust) 0.13.5: no limit found for \"wait for a response\", tested up to 400 seconds."
   },
   {
    "id": "java-httpclient.response-header-size",

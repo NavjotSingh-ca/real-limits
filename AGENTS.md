@@ -1,6 +1,6 @@
 # Real Limits: notes for AI agents
 
-This repository holds the default limits of about 100 programs (sizes, counts, timeouts), found by running each program until it failed.
+This repository holds the default limits of about 110 programs (sizes, counts, timeouts), found by running each program until it failed.
 
 ## If you only need a number
 

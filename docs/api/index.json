@@ -6,9 +6,9 @@
   "source": "https://github.com/NavjotSingh-ca/real-limits",
   "license": "CC0-1.0 (data), MIT (code)",
   "measured_on": "2026-12-21",
-  "limits": 692,
-  "measurements": 912,
-  "programs": 101,
+  "limits": 777,
+  "measurements": 997,
+  "programs": 112,
   "how_to_read": "max is the largest value that worked in the version named. The next larger whole value failed; what_happens says how. max null means nothing failed up to tested_to. silent true means there was no error, so data is lost or changed without warning. fix was tested: it made tested_with work."
  },
  "programs": [
@@ -596,6 +596,66 @@
    "limits": 1
   },
   {
+   "id": "nestjs",
+   "name": "NestJS",
+   "group": "framework",
+   "also_called": [
+    "nest"
+   ],
+   "setup": "A controller on the default Express platform. No body options.",
+   "url": "https://navjotsingh-ca.github.io/real-limits/nestjs/",
+   "api": "https://navjotsingh-ca.github.io/real-limits/api/nestjs.json",
+   "limits": 3
+  },
+  {
+   "id": "hono",
+   "name": "Hono",
+   "group": "framework",
+   "also_called": [],
+   "setup": "Served by @hono/node-server. No body limit middleware.",
+   "url": "https://navjotsingh-ca.github.io/real-limits/hono/",
+   "api": "https://navjotsingh-ca.github.io/real-limits/api/hono.json",
+   "limits": 2
+  },
+  {
+   "id": "axum",
+   "name": "Axum (Rust)",
+   "group": "framework",
+   "also_called": [
+    "rust",
+    "hyper"
+   ],
+   "setup": "axum::serve() with the usual extractors: Json, String, Form, Bytes and Multipart.",
+   "url": "https://navjotsingh-ca.github.io/real-limits/axum/",
+   "api": "https://navjotsingh-ca.github.io/real-limits/api/axum.json",
+   "limits": 12
+  },
+  {
+   "id": "actix",
+   "name": "Actix Web (Rust)",
+   "group": "framework",
+   "also_called": [
+    "rust",
+    "actix-web"
+   ],
+   "setup": "HttpServer with the usual extractors: web::Json, String, web::Form and web::Bytes.",
+   "url": "https://navjotsingh-ca.github.io/real-limits/actix/",
+   "api": "https://navjotsingh-ca.github.io/real-limits/api/actix.json",
+   "limits": 11
+  },
+  {
+   "id": "rocket",
+   "name": "Rocket (Rust)",
+   "group": "framework",
+   "also_called": [
+    "rust"
+   ],
+   "setup": "The usual data guards: Json, String, Form and Vec<u8>. No Rocket.toml.",
+   "url": "https://navjotsingh-ca.github.io/real-limits/rocket/",
+   "api": "https://navjotsingh-ca.github.io/real-limits/api/rocket.json",
+   "limits": 11
+  },
+  {
    "id": "chromium",
    "name": "Chromium",
    "group": "browser",
@@ -762,6 +822,77 @@
    "url": "https://navjotsingh-ca.github.io/real-limits/minio/",
    "api": "https://navjotsingh-ca.github.io/real-limits/api/minio.json",
    "limits": 10
+  },
+  {
+   "id": "kubernetes",
+   "name": "Kubernetes",
+   "group": "platform",
+   "also_called": [
+    "k8s",
+    "kubectl",
+    "kube",
+    "helm"
+   ],
+   "setup": "The API server with etcd, default flags. No cluster behind it: these limits are checked when an object is saved. Your provider may set others.",
+   "url": "https://navjotsingh-ca.github.io/real-limits/kubernetes/",
+   "api": "https://navjotsingh-ca.github.io/real-limits/api/kubernetes.json",
+   "limits": 16
+  },
+  {
+   "id": "opensearch",
+   "name": "OpenSearch",
+   "group": "platform",
+   "also_called": [
+    "elasticsearch",
+    "elastic",
+    "es"
+   ],
+   "setup": "One node, no limits set. OpenSearch began as a copy of Elasticsearch and kept many of its defaults, but this is not a test of Elasticsearch.",
+   "url": "https://navjotsingh-ca.github.io/real-limits/opensearch/",
+   "api": "https://navjotsingh-ca.github.io/real-limits/api/opensearch.json",
+   "limits": 16
+  },
+  {
+   "id": "grpc-python",
+   "name": "gRPC in Python (grpcio)",
+   "group": "platform",
+   "also_called": [
+    "grpc",
+    "grpcio",
+    "python"
+   ],
+   "setup": "grpc.server() and an insecure channel. The other side had its own limit switched off.",
+   "url": "https://navjotsingh-ca.github.io/real-limits/grpc-python/",
+   "api": "https://navjotsingh-ca.github.io/real-limits/api/grpc-python.json",
+   "limits": 3
+  },
+  {
+   "id": "grpc-node",
+   "name": "gRPC in Node.js (@grpc/grpc-js)",
+   "group": "platform",
+   "also_called": [
+    "grpc",
+    "node",
+    "nodejs"
+   ],
+   "setup": "new Server() and new Client(). The other side had its own limit switched off.",
+   "url": "https://navjotsingh-ca.github.io/real-limits/grpc-node/",
+   "api": "https://navjotsingh-ca.github.io/real-limits/api/grpc-node.json",
+   "limits": 3
+  },
+  {
+   "id": "postfix",
+   "name": "Postfix",
+   "group": "platform",
+   "also_called": [
+    "smtp",
+    "email",
+    "mail"
+   ],
+   "setup": "Postfix's own defaults, not those of a distribution's main.cf. Every message was thrown away after it was accepted.",
+   "url": "https://navjotsingh-ca.github.io/real-limits/postfix/",
+   "api": "https://navjotsingh-ca.github.io/real-limits/api/postfix.json",
+   "limits": 4
   },
   {
    "id": "python",
@@ -1031,6 +1162,18 @@
    "setup": "The default client.",
    "url": "https://navjotsingh-ca.github.io/real-limits/go-http-get/",
    "api": "https://navjotsingh-ca.github.io/real-limits/api/go-http-get.json",
+   "limits": 4
+  },
+  {
+   "id": "reqwest",
+   "name": "reqwest (Rust)",
+   "group": "client",
+   "also_called": [
+    "rust"
+   ],
+   "setup": "reqwest::get(url).",
+   "url": "https://navjotsingh-ca.github.io/real-limits/reqwest/",
+   "api": "https://navjotsingh-ca.github.io/real-limits/api/reqwest.json",
    "limits": 4
   },
   {

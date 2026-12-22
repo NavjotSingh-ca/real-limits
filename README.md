@@ -1,6 +1,6 @@
 # Real Limits
 
-**How much software takes before it breaks.** We ran <!--programs-->101<!--/--> programs until they did, and wrote down the exact number, what happens one step past it, and a fix that we tested.
+**How much software takes before it breaks.** We ran <!--programs-->112<!--/--> programs until they did, and wrote down the exact number, what happens one step past it, and a fix that we tested.
 
 **[Search the limits](https://navjotsingh-ca.github.io/real-limits/)**, [connect your AI agent](#use-it-from-an-ai-agent), or [get all the data](data/limits.json).
 
@@ -139,9 +139,9 @@ You can also [fill in the form yourself](https://github.com/NavjotSingh-ca/real-
 
 For web servers, the requests were sent twice: in one go, and in small pieces like on a slow connection. Where that changed the number, the lower one is published.
 
-Then everything was measured a second time: of <!--twice-->912<!--/--> numbers, <!--same-->898<!--/--> came out the same. The other <!--different-->14<!--/--> depend on timing or on free memory. For those the lower value is shown. Both runs are in [`data/runs`](data/runs) and [`data/first-run`](data/first-run).
+Then everything was measured a second time: of <!--twice-->996<!--/--> numbers, <!--same-->980<!--/--> came out the same. The other <!--different-->16<!--/--> depend on timing or on free memory. For those the lower value is shown. Both runs are in [`data/runs`](data/runs) and [`data/first-run`](data/first-run).
 
-As a further check, separate code in another language ([`bin/measure.js`](bin/measure.js)) measured 37 web servers again. 172 of 185 numbers were identical. The other 13 are limits that depend on how the data arrives, that differ between a long path and a long query, or that fail silently and can't be seen from outside. The notes on those limits say so.
+As a further check, separate code in another language ([`bin/measure.js`](bin/measure.js)) measured 40 web servers again. 185 of 200 numbers were identical. The other 15 are limits that depend on how the data arrives, that differ between a long path and a long query, or that fail silently and can't be seen from outside. The notes on those limits say so.
 
 ## Know before you rely on it
 
@@ -157,7 +157,7 @@ As a further check, separate code in another language ([`bin/measure.js`](bin/me
 In a throwaway Ubuntu 24.04 container, as root:
 
 ```bash
-probes/setup.sh                                   # installs about 100 programs, needs about 30 GB
+probes/setup.sh                                   # installs about 110 programs, needs about 30 GB
 ONLY=nginx.header-size probes/run.sh http_proxies # or probes/run.sh for everything
 python3 site/build.py                             # rebuilds the data files and the website
 ```

@@ -657,6 +657,70 @@ Setup: Default server, WebSocket transport.
 
 - Socket.IO 4.8.4: largest message the server accepts: 999,990 characters (about 976.6 KB). Past that: disconnected: transport close. Setting: maxHttpBufferSize (1e6). Tested fix: `const io = new Server(server, { maxHttpBufferSize: 1e8 });`
 
+## NestJS
+
+Setup: A controller on the default Express platform. No body options.
+
+- NestJS 12.7.4: largest JSON body: 102,400 bytes (100 KB). Past that: HTTP 413 {"statusCode":413,"message":"request entity too large"}. Setting: limit ('100kb'), from Express. Tested fix: `const app = await NestFactory.create<NestExpressApplication>(AppModule); app.useBodyParser('json', { limit: '10mb' });`
+- NestJS 12.7.4: largest form body (urlencoded): 102,400 bytes (100 KB). Past that: HTTP 413 {"statusCode":413,"message":"request entity too large"}. Setting: limit ('100kb'), from Express. Tested fix: `const app = await NestFactory.create<NestExpressApplication>(AppModule); app.useBodyParser('urlencoded', { limit: '10mb', extended: true });`
+- NestJS 12.7.4: form fields: 1,000 fields. Past that: HTTP 413 {"statusCode":413,"message":"too many parameters"}. Setting: parameterLimit (1000), from Express. Tested fix: `const app = await NestFactory.create<NestExpressApplication>(AppModule); app.useBodyParser('urlencoded', { extended: true, parameterLimit: 10000 });`
+
+## Hono
+
+Setup: Served by @hono/node-server. No body limit middleware.
+
+- Hono 5.0.4: no limit found for "largest JSON body", tested up to 134,217,728 bytes. Note: There is no limit until you add the bodyLimit middleware, so anyone can send a huge body.
+- Hono 5.0.4: no limit found for "largest text field in a multipart form", tested up to 134,217,728 bytes. Note: There is no limit until you add the bodyLimit middleware.
+
+## Axum (Rust)
+
+Setup: axum::serve() with the usual extractors: Json, String, Form, Bytes and Multipart.
+
+- Axum (Rust) 0.8.9: longest URL: 65,534 characters (64 KB). Past that: HTTP 414.
+- Axum (Rust) 0.8.9: largest single request header: 417,955 characters (about 408.2 KB). Past that: HTTP 431. Note: Up to 489,471 can work when the request arrives in one go. On a slow connection it arrives in pieces, and then this lower number counts. Measured twice: 417,955 and 491,475. The lower one is shown.
+- Axum (Rust) 0.8.9: all request headers together: 396,017 bytes (about 386.7 KB). Past that: HTTP 431.
+- Axum (Rust) 0.8.9: number of request headers: 100 headers. Past that: HTTP 431.
+- Axum (Rust) 0.8.9: largest request body: 2,097,152 bytes (2 MB). Past that: HTTP 413 Failed to buffer the request body: length limit exceeded. Setting: DefaultBodyLimit (2 MB). Tested fix: `let app = app.layer(axum::extract::DefaultBodyLimit::max(10 * 1024 * 1024));`
+- Axum (Rust) 0.8.9: no limit found for "idle time before a connection is closed", tested up to 400 seconds.
+- Axum (Rust) 0.8.9: no limit found for "time allowed to finish sending headers", tested up to 400 seconds.
+- Axum (Rust) 0.8.9: no limit found for "requests per connection", tested up to 5,000 requests.
+- Axum (Rust) 0.8.9: largest JSON body: 2,097,152 bytes (2 MB). Past that: HTTP 413 Failed to buffer the request body: length limit exceeded. Setting: DefaultBodyLimit (2 MB). Tested fix: `let app = app.layer(axum::extract::DefaultBodyLimit::max(10 * 1024 * 1024));`
+- Axum (Rust) 0.8.9: largest form body (urlencoded): 2,097,152 bytes (2 MB). Past that: HTTP 413 Failed to buffer the request body: length limit exceeded. Setting: DefaultBodyLimit (2 MB). Tested fix: `let app = app.layer(axum::extract::DefaultBodyLimit::max(10 * 1024 * 1024));`
+- Axum (Rust) 0.8.9: largest text body: 2,097,152 bytes (2 MB). Past that: HTTP 413 Failed to buffer the request body: length limit exceeded. Setting: DefaultBodyLimit (2 MB). Tested fix: `let app = app.layer(axum::extract::DefaultBodyLimit::max(10 * 1024 * 1024));`
+- Axum (Rust) 0.8.9: largest file: 2,097,026 bytes (2 MB). Past that: HTTP 413 Request payload is too large. Setting: DefaultBodyLimit (2 MB). Tested fix: `let app = app.layer(axum::extract::DefaultBodyLimit::max(10 * 1024 * 1024));` Note: The whole form may have 2 MB, so the file has a little less.
+
+## Actix Web (Rust)
+
+Setup: HttpServer with the usual extractors: web::Json, String, web::Form and web::Bytes.
+
+- Actix Web (Rust) 4.24.2: longest URL: 65,534 characters (64 KB). Past that: HTTP 400.
+- Actix Web (Rust) 4.24.2: largest single request header: 131,027 characters (about 128 KB). Past that: HTTP 431. Note: Up to 131,955 can work when the request arrives in one go. On a slow connection it arrives in pieces, and then this lower number counts.
+- Actix Web (Rust) 4.24.2: all request headers together: 131,054 bytes (about 128 KB). Past that: HTTP 431. Note: Up to 131,982 can work when the request arrives in one go. On a slow connection it arrives in pieces, and then this lower number counts.
+- Actix Web (Rust) 4.24.2: number of request headers: 96 headers. Past that: HTTP 431.
+- Actix Web (Rust) 4.24.2: largest request body: 262,144 bytes (256 KB). Past that: HTTP 413 Payload reached size limit. Setting: PayloadConfig::limit (256 KB). Tested fix: `App::new().app_data(web::PayloadConfig::default().limit(10 * 1024 * 1024))`
+- Actix Web (Rust) 4.24.2: idle time before a connection is closed: about 5 seconds. Past that: The connection is closed.
+- Actix Web (Rust) 4.24.2: time allowed to finish sending headers: about 5 seconds. Past that: HTTP/1.1 408 Request Timeout.
+- Actix Web (Rust) 4.24.2: no limit found for "requests per connection", tested up to 5,000 requests.
+- Actix Web (Rust) 4.24.2: largest JSON body: 2,097,152 bytes (2 MB). Past that: HTTP 413 JSON payload (2097153 bytes) is larger than allowed (limit: 2097152 bytes) Setting: JsonConfig::limit (2 MB). Tested fix: `App::new().app_data(web::JsonConfig::default().limit(10 * 1024 * 1024))`
+- Actix Web (Rust) 4.24.2: largest form body (urlencoded): 32,768 bytes (32 KB). Past that: HTTP 413 URL-encoded payload is larger (32769 bytes) than allowed (limit: 32768 bytes) Setting: FormConfig::limit. Tested fix: `App::new().app_data(web::FormConfig::default().limit(10 * 1024 * 1024))`
+- Actix Web (Rust) 4.24.2: largest text body: 262,144 bytes (256 KB). Past that: HTTP 413 Payload reached size limit. Setting: PayloadConfig::limit (256 KB). Tested fix: `App::new().app_data(web::PayloadConfig::default().limit(10 * 1024 * 1024))`
+
+## Rocket (Rust)
+
+Setup: The usual data guards: Json, String, Form and Vec<u8>. No Rocket.toml.
+
+- Rocket (Rust) 0.5.4: longest URL: 65,534 characters (64 KB). Past that: HTTP 414.
+- Rocket (Rust) 0.5.4: largest single request header: 417,955 characters (about 408.2 KB). Past that: HTTP 431. Note: Up to 491,475 can work when the request arrives in one go. On a slow connection it arrives in pieces, and then this lower number counts.
+- Rocket (Rust) 0.5.4: all request headers together: 396,017 bytes (about 386.7 KB). Past that: HTTP 431.
+- Rocket (Rust) 0.5.4: number of request headers: 100 headers. Past that: HTTP 431.
+- Rocket (Rust) 0.5.4: largest request body: 8,192 bytes. Past that: HTTP 400 Bad Request. Setting: limits.bytes (8 KiB). Tested fix: `# Rocket.toml [default.limits] bytes = "10 MiB"` Note: Only 8 KB, and the answer is 400 Bad Request, which does not say that the body was too long.
+- Rocket (Rust) 0.5.4: no limit found for "idle time before a connection is closed", tested up to 400 seconds.
+- Rocket (Rust) 0.5.4: no limit found for "time allowed to finish sending headers", tested up to 400 seconds.
+- Rocket (Rust) 0.5.4: no limit found for "requests per connection", tested up to 5,000 requests.
+- Rocket (Rust) 0.5.4: largest JSON body: 1,048,576 bytes (1 MB). Past that: HTTP 413 Payload Too Large. Setting: limits.json (1 MiB). Tested fix: `# Rocket.toml [default.limits] json = "10 MiB"`
+- Rocket (Rust) 0.5.4: largest form body (urlencoded): 32,768 bytes (32 KB). Past that: HTTP 413 Payload Too Large. Setting: limits.form (32 KiB). Tested fix: `# Rocket.toml [default.limits] form = "10 MiB"`
+- Rocket (Rust) 0.5.4: largest text body: 8,192 bytes. Past that: HTTP 400 Bad Request. Setting: limits.string (8 KiB). Tested fix: `# Rocket.toml [default.limits] string = "10 MiB"` Note: Only 8 KB, and the answer is 400 Bad Request, which does not say that the text was too long.
+
 ## Chromium
 
 Setup: Headless, fresh profile. Chrome, Edge, Brave and Opera are built on it.
@@ -906,6 +970,73 @@ Setup: One node, default settings. MinIO follows Amazon S3's documented limits, 
 - MinIO (S3 API) 2025-10-15: lifetime of a presigned URL: 604,800 seconds (7 days). Past that: AuthorizationQueryParametersError: X-Amz-Expires must be less than a week (in seconds); that is, the given X-Amz-Expires must be less than 604800 seconds.
 - MinIO (S3 API) 2025-10-15: objects in one listing page: 1,000 objects. Past that: No error. The page has only 1000.
 
+## Kubernetes
+
+Setup: The API server with etcd, default flags. No cluster behind it: these limits are checked when an object is saved. Your provider may set others.
+
+- Kubernetes 1.38.0: ConfigMap size: 1,048,576 bytes (1 MB). Past that: []: Too long: may not be more than 1048576 bytes. Note: kubectl apply gives up much earlier, at about 262,000 bytes. See the limit for kubectl apply.
+- Kubernetes 1.38.0: secret size: 1,048,576 bytes (1 MB). Past that: data: Too long: may not be more than 1048576 bytes.
+- Kubernetes 1.38.0: all annotations on one object: 262,144 bytes (256 KB). Past that: metadata.annotations: Too long: may not be more than 262144 bytes.
+- Kubernetes 1.38.0: kubectl apply: ConfigMap size: 261,972 bytes (about 255.8 KB). Past that: metadata.annotations: Too long: may not be more than 262144 bytes. Tested fix: `kubectl apply --server-side -f file.yaml` Note: kubectl apply keeps a copy of the whole object in an annotation, and all annotations together may hold 262,144 bytes. Server-side apply does not need the copy. Large custom resource definitions fail for the same reason.
+- Kubernetes 1.38.0: longest label value: 63 characters. Past that: metadata.labels: Invalid value: "aaa…": must be no more than 63 bytes.
+- Kubernetes 1.38.0: longest label name: 63 characters. Past that: metadata.labels: Invalid value: "aaa…": name part must be no more than 63 bytes.
+- Kubernetes 1.38.0: longest object name: 253 characters. Past that: metadata.name: Invalid value: "aaa…": must be no m.
+- Kubernetes 1.38.0: longest ConfigMap key: 253 characters. Past that: data[aaa…]: Invalid value: "aaa…
+- Kubernetes 1.38.0: longest namespace name: 63 characters. Past that: [metadata.name: Invalid value: "aaa…": must be no more than 63 characters, metadata.labels: Invalid value: "aaa…": must be no more than 63 bytes].
+- Kubernetes 1.38.0: longest Service name: 63 characters. Past that: metadata.name: Invalid value: "aaa…": must be no more than 63 characters. Note: Service names become part of a domain name, and one part of a domain name can have 63 characters.
+- Kubernetes 1.38.0: longest container name: 63 characters. Past that: spec.containers[0].name: Invalid value: "aaa…": must be no more than 63 characters.
+- Kubernetes 1.38.0: longest port name: 15 characters. Past that: spec.containers[0].ports[0].name: Invalid value: "aaaaaaaaaaaaaaaa": must be no more than 15 characters.
+- Kubernetes 1.38.0: longest pod hostname: 63 characters. Past that: spec.hostname: Invalid value: "aaa…": must be no more than 63 characters.
+- Kubernetes 1.38.0: longest CronJob name: 52 characters. Past that: metadata.name: Invalid value: "aaa…": must be no more than 52 characters. Note: Shorter than other names, because Kubernetes adds 11 characters for each job it starts.
+- Kubernetes 1.38.0: highest NodePort: 32,767. Past that: spec.ports[0].nodePort: Invalid value: 32768: provided port is not in the valid range. The range of valid ports is 30000-32767. Setting: --service-node-port-range (30000-32767).
+- Kubernetes 1.38.0: largest custom resource: 1,572,528 bytes (about 1.5 MB). Past that: etcdserver: request is too large. Setting: etcd's --max-request-bytes (1.5 MB).
+
+## OpenSearch
+
+Setup: One node, no limits set. OpenSearch began as a copy of Elasticsearch and kept many of its defaults, but this is not a test of Elasticsearch.
+
+- OpenSearch 3.10.1: longest URL: 4,083 characters. Past that: too_long_http_line_exception: An HTTP line is larger than 4096 bytes. Setting: http.max_initial_line_length (4kb).
+- OpenSearch 3.10.1: longest regular expression in a query: 1,000 characters. Past that: illegal_argument_exception: The length of regex [1001] used in the Regexp Query request has exceeded the allowed maximum of [1000]. This maximum can be set by changing the [index.max_regex_length] index level setting. Setting: index.max_regex_length (1000). Tested fix: `PUT /my-index/_settings { "index.max_regex_length": 5000 }`
+- OpenSearch 3.10.1: longest index name: 255 bytes. Past that: invalid_index_name_exception: Invalid index name [aaa…], index name is too long, (256 > 255)
+- OpenSearch 3.10.1: fields in an index: 1,000 fields. Past that: illegal_argument_exception: Limit of total fields [1000] has been exceeded. Setting: index.mapping.total_fields.limit (1000). Tested fix: `PUT /my-index/_settings { "index.mapping.total_fields.limit": 5000 }`
+- OpenSearch 3.10.1: nesting of fields: 20 levels. Past that: illegal_argument_exception: Limit of mapping depth [20] has been exceeded due to object field [a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a]. Setting: index.mapping.depth.limit (20). Tested fix: `PUT /my-index/_settings { "index.mapping.depth.limit": 50 }`
+- OpenSearch 3.10.1: nested fields in an index: 50 fields. Past that: illegal_argument_exception: Limit of nested fields [50] has been exceeded. Setting: index.mapping.nested_fields.limit (50). Tested fix: `PUT /my-index/_settings { "index.mapping.nested_fields.limit": 200 }`
+- OpenSearch 3.10.1: nested objects in a document: 10,000 objects. Past that: mapper_parsing_exception: The number of nested documents has exceeded the allowed limit of [10000]. This limit can be set by changing the [index.mapping.nested_objects.limit] index level setting. Setting: index.mapping.nested_objects.limit (10000). Tested fix: `PUT /my-index/_settings { "index.mapping.nested_objects.limit": 50000 }`
+- OpenSearch 3.10.1: shards on one node: 1,000 shards. Past that: validation_exception: Validation Failed: 1: this action would add [1024] total LOCAL_ONLY shards, but this cluster currently has [0]/[1000] maximum LOCAL_ONLY shards open;. Setting: cluster.max_shards_per_node (1000). Note: Replicas count too, and so do the shards of all other indexes.
+- OpenSearch 3.10.1: longest keyword value: 32,766 bytes (32 KB). Past that: max_bytes_length_exceeded_exception: bytes can be at most 32766 in length; got 32767. Note: The whole document is refused. Set ignore_above on the field to keep the document and skip the long value.
+- OpenSearch 3.10.1: longest document id: 512 bytes. Past that: action_request_validation_exception: Validation Failed: 1: id [aaa…
+- OpenSearch 3.10.1: search results you can page through: 10,000 results. Past that: illegal_argument_exception: Result window is too large, from + size must be less than or equal to: [10000] but was [10001]. See the scroll api for a more efficient way to request large data sets. This limit can be set by changing the [inde… Setting: index.max_result_window (10000). Tested fix: `PUT /my-index/_settings { "index.max_result_window": 50000 }` Note: To read further, use search_after or a scroll instead of a higher limit: every page keeps all results before it in memory.
+- OpenSearch 3.10.1: terms in a terms query: 65,536 terms. Past that: illegal_argument_exception: The number of terms [65537] used in the Terms Query request has exceeded the allowed maximum of [65536]. This maximum can be set by changing the [index.max_terms_count] index level setting. Setting: index.max_terms_count (65536). Tested fix: `PUT /my-index/_settings { "index.max_terms_count": 200000 }`
+- OpenSearch 3.10.1: clauses in a bool query: 1,024 clauses. Past that: too_many_clauses: maxClauseCount is set to 1024. Setting: indices.query.bool.max_clause_count (1024). Tested fix: `PUT /_cluster/settings { "persistent": { "indices.query.bool.max_clause_count": 5000 } }`
+- OpenSearch 3.10.1: inner hits: 100 results. Past that: illegal_argument_exception: Inner result window is too large, the inner hit definition's [null]'s from + size must be less than or equal to: [100] but was [101]. This limit can be set by changing the [index.max_inner_result_window] index l… Setting: index.max_inner_result_window (100). Tested fix: `PUT /my-index/_settings { "index.max_inner_result_window": 1000 }`
+- OpenSearch 3.10.1: buckets in an aggregation: 65,535 buckets. Past that: too_many_buckets_exception: Trying to create too many buckets. Must be less than or equal to: [65535] but was [65536]. This limit can be set by changing the [search.max_buckets] cluster level setting. Setting: search.max_buckets (65535). Tested fix: `PUT /_cluster/settings { "persistent": { "search.max_buckets": 200000 } }`
+- OpenSearch 3.10.1: largest request: 104,857,600 bytes (100 MB). Past that: HTTP 413. Setting: http.max_content_length (100mb).
+
+## gRPC in Python (grpcio)
+
+Setup: grpc.server() and an insecure channel. The other side had its own limit switched off.
+
+- gRPC in Python (grpcio) 1.86.1: largest metadata: 8,094 characters. Past that: RESOURCE_EXHAUSTED: received metadata size exceeds hard limit (value length 16384 vs. 16384) Setting: grpc.max_metadata_size (8192) and grpc.absolute_max_metadata_size (16384). Tested fix: `grpc.server(pool, options=[('grpc.max_metadata_size', 1024 * 1024), ('grpc.absolute_max_metadata_size', 1024 * 1024)])` Note: Above 8,192 bytes in total, requests are refused at random, more and more often, and always from 16,384. About 630 bytes of other metadata count too. To be safe, stay under 7,500. Measured twice: 8,094 and 8,314. The lower one is shown.
+- gRPC in Python (grpcio) 1.86.1: largest message a server accepts: 4,194,304 bytes (4 MB). Past that: RESOURCE_EXHAUSTED: SERVER: Received message larger than max (4194305 vs. 4194304) Setting: grpc.max_receive_message_length (4 MB). Tested fix: `grpc.server(pool, options=[('grpc.max_receive_message_length', 50 * 1024 * 1024)])`
+- gRPC in Python (grpcio) 1.86.1: largest message a client accepts: 4,194,304 bytes (4 MB). Past that: RESOURCE_EXHAUSTED: Stream removed (CLIENT: Received message larger than max (4194305 vs. 4194304)) Setting: grpc.max_receive_message_length (4 MB). Tested fix: `grpc.insecure_channel(target, options=[('grpc.max_receive_message_length', 50 * 1024 * 1024)])`
+
+## gRPC in Node.js (@grpc/grpc-js)
+
+Setup: new Server() and new Client(). The other side had its own limit switched off.
+
+- gRPC in Node.js (@grpc/grpc-js) 1.14.7: largest metadata: 104,857 characters (about 102.4 KB). Past that: INTERNAL: Received RST_STREAM with code 9.
+- gRPC in Node.js (@grpc/grpc-js) 1.14.7: largest message a server accepts: 4,194,304 bytes (4 MB). Past that: RESOURCE_EXHAUSTED: Received message larger than max (4194305 vs 4194304) Setting: grpc.max_receive_message_length (4 MB). Tested fix: `new grpc.Server({ 'grpc.max_receive_message_length': 50 * 1024 * 1024 })`
+- gRPC in Node.js (@grpc/grpc-js) 1.14.7: largest message a client accepts: 4,194,304 bytes (4 MB). Past that: RESOURCE_EXHAUSTED: Received message larger than max (4194305 vs 4194304) Setting: grpc.max_receive_message_length (4 MB). Tested fix: `new Client(address, credentials, { 'grpc.max_receive_message_length': 50 * 1024 * 1024 })`
+
+## Postfix
+
+Setup: Postfix's own defaults, not those of a distribution's main.cf. Every message was thrown away after it was accepted.
+
+- Postfix 3.8.6: largest email: 10,239,033 bytes (about 9.8 MB). Past that: 552 5.3.4 Error: message file too big. Setting: message_size_limit (10240000). Tested fix: `message_size_limit = 52428800 # main.cf` Note: Attachments grow by about a third when they are encoded for mail, so a file of about 7 MB is the most that fits. The exact number depends a little on the line lengths.
+- Postfix 3.8.6: connections at the same time: 100 connections. Past that: no greeting comes until another connection is closed. Setting: default_process_limit (100).
+- Postfix 3.8.6: recipients per message: 1,000 recipients. Past that: 452 4.5.3 Error: too many recipients. Setting: smtpd_recipient_limit (1000).
+- Postfix 3.8.6: idle time before a connection is closed: about 300 seconds. Past that: 421 4.4.2 localhost.example Error: timeout exceeded. Setting: smtpd_timeout (300s).
+
 ## Python
 
 Setup: CPython, no flags.
@@ -1100,6 +1231,15 @@ Setup: The default client.
 - http.Get in Go 1.27.5: no limit found for "number of response headers", tested up to 20,000 headers.
 - http.Get in Go 1.27.5: redirects followed: 9 redirects. Past that: Get "http://localhost/…": stopped after 10 redirects.
 - http.Get in Go 1.27.5: no limit found for "wait for a response", tested up to 400 seconds. Setting: Client.Timeout (none).
+
+## reqwest (Rust)
+
+Setup: reqwest::get(url).
+
+- reqwest (Rust) 0.13.5: largest response header: 507,857 characters (about 496 KB). Past that: message head is too large.
+- reqwest (Rust) 0.13.5: number of response headers: 100 headers. Past that: message head is too large.
+- reqwest (Rust) 0.13.5: redirects followed: 10 redirects. Past that: too many redirects.
+- reqwest (Rust) 0.13.5: no limit found for "wait for a response", tested up to 400 seconds.
 
 ## HttpClient in Java
 

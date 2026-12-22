@@ -1,6 +1,6 @@
 {
   "name": "real-limits",
-  "description": "Look up the real default limits of about 100 programs (web servers, databases, browsers, frameworks, Linux), measured by running them until they broke.",
+  "description": "Look up the real default limits of about 110 programs (web servers, databases, browsers, frameworks, Linux), measured by running them until they broke.",
   "version": "1.1.0",
   "author": {
     "name": "Navjot Singh",

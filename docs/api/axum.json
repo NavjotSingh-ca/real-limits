@@ -1,0 +1,413 @@
+{
+ "meta": {
+  "name": "Real Limits",
+  "about": "The limits software really has by default, found by running it until it breaks.",
+  "website": "https://navjotsingh-ca.github.io/real-limits",
+  "source": "https://github.com/NavjotSingh-ca/real-limits",
+  "license": "CC0-1.0 (data), MIT (code)",
+  "measured_on": "2026-12-21",
+  "limits": 777,
+  "measurements": 997,
+  "programs": 112,
+  "how_to_read": "max is the largest value that worked in the version named. The next larger whole value failed; what_happens says how. max null means nothing failed up to tested_to. silent true means there was no error, so data is lost or changed without warning. fix was tested: it made tested_with work."
+ },
+ "program": {
+  "id": "axum",
+  "name": "Axum (Rust)",
+  "group": "framework",
+  "also_called": [
+   "rust",
+   "hyper"
+  ],
+  "setup": "axum::serve() with the usual extractors: Json, String, Form, Bytes and Multipart.",
+  "url": "https://navjotsingh-ca.github.io/real-limits/axum/"
+ },
+ "limits": [
+  {
+   "id": "axum.url-length",
+   "program": "axum",
+   "program_name": "Axum (Rust)",
+   "group": "framework",
+   "limit": "url-length",
+   "title": "Longest URL",
+   "counts": "Characters after the host name: path and query together, in one GET request.",
+   "unit": "characters",
+   "version": "0.8.9",
+   "max": 65534,
+   "silent": false,
+   "what_happens": "HTTP 414.",
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "0.8.9",
+     "source": "crates.io",
+     "max": 65534,
+     "past_it": {
+      "kind": "error",
+      "what_happens": "HTTP 414."
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "max url length uri too long 414 request line query string",
+   "url": "https://navjotsingh-ca.github.io/real-limits/axum/#url-length",
+   "summary": "Axum (Rust) 0.8.9: longest URL: 65,534 characters (64 KB). Past that: HTTP 414."
+  },
+  {
+   "id": "axum.header-size",
+   "program": "axum",
+   "program_name": "Axum (Rust)",
+   "group": "framework",
+   "limit": "header-size",
+   "title": "Largest single request header",
+   "counts": "Characters in one header's value (a cookie or token, for example). The whole request had only the usual few headers besides this.",
+   "unit": "characters",
+   "version": "0.8.9",
+   "max": 417955,
+   "silent": false,
+   "what_happens": "HTTP 431.",
+   "note": "Up to 489,471 can work when the request arrives in one go. On a slow connection it arrives in pieces, and then this lower number counts. Measured twice: 417,955 and 491,475. The lower one is shown.",
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "0.8.9",
+     "source": "crates.io",
+     "max": 417955,
+     "past_it": {
+      "kind": "error",
+      "what_happens": "HTTP 431."
+     },
+     "other_run": 491475,
+     "max_when_sent_in_one_go": 489471,
+     "edge_moves": true,
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "max header size cookie too large 431 400 bad request authorization jwt token",
+   "url": "https://navjotsingh-ca.github.io/real-limits/axum/#header-size",
+   "summary": "Axum (Rust) 0.8.9: largest single request header: 417,955 characters (about 408.2 KB). Past that: HTTP 431."
+  },
+  {
+   "id": "axum.headers-total",
+   "program": "axum",
+   "program_name": "Axum (Rust)",
+   "group": "framework",
+   "limit": "headers-total",
+   "title": "All request headers together",
+   "counts": "Bytes in all header lines, names and line endings included, sent as lines of up to 4,000 bytes.",
+   "unit": "bytes",
+   "version": "0.8.9",
+   "max": 396017,
+   "silent": false,
+   "what_happens": "HTTP 431.",
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "0.8.9",
+     "source": "crates.io",
+     "max": 396017,
+     "past_it": {
+      "kind": "error",
+      "what_happens": "HTTP 431."
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "total header size limit 431 request header fields too large",
+   "url": "https://navjotsingh-ca.github.io/real-limits/axum/#headers-total",
+   "summary": "Axum (Rust) 0.8.9: all request headers together: 396,017 bytes (about 386.7 KB). Past that: HTTP 431."
+  },
+  {
+   "id": "axum.header-count",
+   "program": "axum",
+   "program_name": "Axum (Rust)",
+   "group": "framework",
+   "limit": "header-count",
+   "title": "Number of request headers",
+   "counts": "Header lines in one request, Host included.",
+   "unit": "headers",
+   "version": "0.8.9",
+   "max": 100,
+   "silent": false,
+   "what_happens": "HTTP 431.",
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "0.8.9",
+     "source": "crates.io",
+     "max": 100,
+     "past_it": {
+      "kind": "error",
+      "what_happens": "HTTP 431."
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "max number of headers too many headers",
+   "url": "https://navjotsingh-ca.github.io/real-limits/axum/#header-count",
+   "summary": "Axum (Rust) 0.8.9: number of request headers: 100 headers. Past that: HTTP 431."
+  },
+  {
+   "id": "axum.body-size",
+   "program": "axum",
+   "program_name": "Axum (Rust)",
+   "group": "framework",
+   "limit": "body-size",
+   "title": "Largest request body",
+   "counts": "Bytes in one POST body.",
+   "unit": "bytes",
+   "version": "0.8.9",
+   "max": 2097152,
+   "silent": false,
+   "what_happens": "HTTP 413 Failed to buffer the request body: length limit exceeded.",
+   "setting": "DefaultBodyLimit (2 MB)",
+   "fix": {
+    "code": "let app = app.layer(axum::extract::DefaultBodyLimit::max(10 * 1024 * 1024));",
+    "language": "rust",
+    "tested_with": 5242880
+   },
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "0.8.9",
+     "source": "crates.io",
+     "max": 2097152,
+     "past_it": {
+      "kind": "error",
+      "what_happens": "HTTP 413 Failed to buffer the request body: length limit exceeded."
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "max upload size body too large 413 payload too large file upload",
+   "url": "https://navjotsingh-ca.github.io/real-limits/axum/#body-size",
+   "summary": "Axum (Rust) 0.8.9: largest request body: 2,097,152 bytes (2 MB). Past that: HTTP 413 Failed to buffer the request body: length limit exceeded."
+  },
+  {
+   "id": "axum.keepalive-idle",
+   "program": "axum",
+   "program_name": "Axum (Rust)",
+   "group": "framework",
+   "limit": "keepalive-idle",
+   "title": "Idle time before a connection is closed",
+   "counts": "Seconds an open connection may sit unused after a request.",
+   "unit": "seconds",
+   "version": "0.8.9",
+   "max": null,
+   "silent": false,
+   "tested_to": 400,
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "0.8.9",
+     "source": "crates.io",
+     "max": null,
+     "tested_to": 400,
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "keep-alive timeout idle connection reset 502 econnreset",
+   "url": "https://navjotsingh-ca.github.io/real-limits/axum/#keepalive-idle",
+   "summary": "Axum (Rust) 0.8.9: no limit found for \"idle time before a connection is closed\", tested up to 400 seconds."
+  },
+  {
+   "id": "axum.slow-request-headers",
+   "program": "axum",
+   "program_name": "Axum (Rust)",
+   "group": "framework",
+   "limit": "slow-request-headers",
+   "title": "Time allowed to finish sending headers",
+   "counts": "Seconds from connecting until the server gives up on headers that never finish.",
+   "unit": "seconds",
+   "version": "0.8.9",
+   "max": null,
+   "silent": false,
+   "tested_to": 400,
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "0.8.9",
+     "source": "crates.io",
+     "max": null,
+     "tested_to": 400,
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "slowloris header timeout 408 request timeout",
+   "url": "https://navjotsingh-ca.github.io/real-limits/axum/#slow-request-headers",
+   "summary": "Axum (Rust) 0.8.9: no limit found for \"time allowed to finish sending headers\", tested up to 400 seconds."
+  },
+  {
+   "id": "axum.requests-per-connection",
+   "program": "axum",
+   "program_name": "Axum (Rust)",
+   "group": "framework",
+   "limit": "requests-per-connection",
+   "title": "Requests per connection",
+   "counts": "Requests one connection gets before the server closes it.",
+   "unit": "requests",
+   "version": "0.8.9",
+   "max": null,
+   "silent": false,
+   "tested_to": 5000,
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "0.8.9",
+     "source": "crates.io",
+     "max": null,
+     "tested_to": 5000,
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "keepalive_requests max keep alive requests",
+   "url": "https://navjotsingh-ca.github.io/real-limits/axum/#requests-per-connection",
+   "summary": "Axum (Rust) 0.8.9: no limit found for \"requests per connection\", tested up to 5,000 requests."
+  },
+  {
+   "id": "axum.json-body-size",
+   "program": "axum",
+   "program_name": "Axum (Rust)",
+   "group": "framework",
+   "limit": "json-body-size",
+   "title": "Largest JSON body",
+   "counts": "Bytes in the whole JSON body.",
+   "unit": "bytes",
+   "version": "0.8.9",
+   "max": 2097152,
+   "silent": false,
+   "what_happens": "HTTP 413 Failed to buffer the request body: length limit exceeded.",
+   "setting": "DefaultBodyLimit (2 MB)",
+   "fix": {
+    "code": "let app = app.layer(axum::extract::DefaultBodyLimit::max(10 * 1024 * 1024));",
+    "language": "rust",
+    "tested_with": 5242880
+   },
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "0.8.9",
+     "source": "crates.io",
+     "max": 2097152,
+     "past_it": {
+      "kind": "error",
+      "what_happens": "HTTP 413 Failed to buffer the request body: length limit exceeded."
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "payload too large 413 request entity too large json limit",
+   "url": "https://navjotsingh-ca.github.io/real-limits/axum/#json-body-size",
+   "summary": "Axum (Rust) 0.8.9: largest JSON body: 2,097,152 bytes (2 MB). Past that: HTTP 413 Failed to buffer the request body: length limit exceeded."
+  },
+  {
+   "id": "axum.urlencoded-body-size",
+   "program": "axum",
+   "program_name": "Axum (Rust)",
+   "group": "framework",
+   "limit": "urlencoded-body-size",
+   "title": "Largest form body (urlencoded)",
+   "counts": "Bytes in the whole form body.",
+   "unit": "bytes",
+   "version": "0.8.9",
+   "max": 2097152,
+   "silent": false,
+   "what_happens": "HTTP 413 Failed to buffer the request body: length limit exceeded.",
+   "setting": "DefaultBodyLimit (2 MB)",
+   "fix": {
+    "code": "let app = app.layer(axum::extract::DefaultBodyLimit::max(10 * 1024 * 1024));",
+    "language": "rust",
+    "tested_with": 5242880
+   },
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "0.8.9",
+     "source": "crates.io",
+     "max": 2097152,
+     "past_it": {
+      "kind": "error",
+      "what_happens": "HTTP 413 Failed to buffer the request body: length limit exceeded."
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "form post too large 413 urlencoded limit",
+   "url": "https://navjotsingh-ca.github.io/real-limits/axum/#urlencoded-body-size",
+   "summary": "Axum (Rust) 0.8.9: largest form body (urlencoded): 2,097,152 bytes (2 MB). Past that: HTTP 413 Failed to buffer the request body: length limit exceeded."
+  },
+  {
+   "id": "axum.text-body-size",
+   "program": "axum",
+   "program_name": "Axum (Rust)",
+   "group": "framework",
+   "limit": "text-body-size",
+   "title": "Largest text body",
+   "counts": "Bytes in the whole body.",
+   "unit": "bytes",
+   "version": "0.8.9",
+   "max": 2097152,
+   "silent": false,
+   "what_happens": "HTTP 413 Failed to buffer the request body: length limit exceeded.",
+   "setting": "DefaultBodyLimit (2 MB)",
+   "fix": {
+    "code": "let app = app.layer(axum::extract::DefaultBodyLimit::max(10 * 1024 * 1024));",
+    "language": "rust",
+    "tested_with": 5242880
+   },
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "0.8.9",
+     "source": "crates.io",
+     "max": 2097152,
+     "past_it": {
+      "kind": "error",
+      "what_happens": "HTTP 413 Failed to buffer the request body: length limit exceeded."
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "payload too large text",
+   "url": "https://navjotsingh-ca.github.io/real-limits/axum/#text-body-size",
+   "summary": "Axum (Rust) 0.8.9: largest text body: 2,097,152 bytes (2 MB). Past that: HTTP 413 Failed to buffer the request body: length limit exceeded."
+  },
+  {
+   "id": "axum.file-size",
+   "program": "axum",
+   "program_name": "Axum (Rust)",
+   "group": "framework",
+   "limit": "file-size",
+   "title": "Largest file",
+   "counts": "Bytes in one uploaded file.",
+   "unit": "bytes",
+   "version": "0.8.9",
+   "max": 2097026,
+   "silent": false,
+   "what_happens": "HTTP 413 Request payload is too large.",
+   "setting": "DefaultBodyLimit (2 MB)",
+   "fix": {
+    "code": "let app = app.layer(axum::extract::DefaultBodyLimit::max(10 * 1024 * 1024));",
+    "language": "rust",
+    "tested_with": 5242880
+   },
+   "note": "The whole form may have 2 MB, so the file has a little less.",
+   "changed_between_versions": false,
+   "results": [
+    {
+     "version": "0.8.9",
+     "source": "crates.io",
+     "max": 2097026,
+     "past_it": {
+      "kind": "error",
+      "what_happens": "HTTP 413 Request payload is too large."
+     },
+     "measured_on": "2026-12-21"
+    }
+   ],
+   "search_words": "file too large upload limit",
+   "url": "https://navjotsingh-ca.github.io/real-limits/axum/#file-size",
+   "summary": "Axum (Rust) 0.8.9: largest file: 2,097,026 bytes (2 MB). Past that: HTTP 413 Request payload is too large."
+  }
+ ]
+}

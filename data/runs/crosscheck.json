@@ -42,5 +42,21 @@
  "granian.header-size|2.8.10": {
   "one_go": 524243,
   "in_pieces": 417955
+ },
+ "axum.header-size|0.8.9": {
+  "one_go": 489471,
+  "in_pieces": 417955
+ },
+ "actix.header-size|4.24.2": {
+  "one_go": 131027,
+  "in_pieces": 131955
+ },
+ "actix.headers-total|4.24.2": {
+  "one_go": 131054,
+  "in_pieces": 131982
+ },
+ "rocket.header-size|0.5.4": {
+  "one_go": 491475,
+  "in_pieces": 417955
  }
 }
