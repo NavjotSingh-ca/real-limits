@@ -18,7 +18,7 @@ printf '#!/bin/sh\nexit 101\n' > /usr/sbin/policy-rc.d && chmod +x /usr/sbin/pol
 retry apt-get update -qq
 retry apt-get install -y -qq -o Dpkg::Options::=--force-confold nginx apache2 haproxy caddy lighttpd varnish squid h2o trafficserver tomcat10 jetty9 postgresql mysql-server sqlite3 redis-server memcached \
   rabbitmq-server mosquitto nats-server etcd-server postfix php8.3-cli puma ruby-rack uwsgi-core uwsgi-plugin-python3 openssh-server zsh dash mawk git curl wget openssl bind9-dnsutils default-jdk-headless \
-  python3-venv zstd bzip2 xz-utils ca-certificates liburing2 libpmem1 libaio1t64 procps iproute2 > /dev/null
+  python3-venv zstd bzip2 xz-utils ca-certificates liburing2 libpmem1 libaio1t64 procps iproute2 gawk libgtk-3-0t64 libx11-xcb1 libasound2t64 libxt6t64 > /dev/null
 
 # MariaDB has the same package names as MySQL, so it is only unpacked.
 mkdir -p /opt/mariadb /tmp/mariadb && chmod 777 /tmp/mariadb && cd /tmp/mariadb
