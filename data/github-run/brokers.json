@@ -24,7 +24,7 @@
     "detail": "etcdserver: too many operations in txn request"
    },
    "calls": 22,
-   "seconds": 0.1,
+   "seconds": 0.0,
    "package": "3.4.30-1ubuntu0.24.04.3",
    "measured_on": "2026-12-22"
   },
@@ -45,7 +45,7 @@
    "id": "etcd.value-size",
    "version": "3.4.30",
    "source": "ubuntu-24.04",
-   "max": 1572839,
+   "max": 1572840,
    "over": {
     "kind": "error",
     "detail": "etcdserver: request is too large"
@@ -78,7 +78,7 @@
     "detail": "MalformedXML: The XML you provided was not well-formed or did not validate against our published schema."
    },
    "calls": 26,
-   "seconds": 0.4,
+   "seconds": 0.5,
    "measured_on": "2026-12-22"
   },
   {
@@ -104,7 +104,7 @@
     "detail": "MetadataTooLarge: Your metadata headers exceed the maximum allowed metadata size."
    },
    "calls": 27,
-   "seconds": 0.0,
+   "seconds": 0.1,
    "measured_on": "2026-12-22"
   },
   {
@@ -140,7 +140,7 @@
    "max": 604800,
    "over": {
     "kind": "error",
-    "detail": "AuthorizationQueryParametersError X-Amz-Expires must be less than a week (in seconds); that is, the given X-Amz-Expires must be less than 604800 seconds m lim /lim/m 18F37386AEDFB5D4 6088715"
+    "detail": "AuthorizationQueryParametersError X-Amz-Expires must be less than a week (in seconds); that is, the given X-Amz-Expires must be less than 604800 seconds m lim /lim/m 18F375A1B7223857 4a23720"
    },
    "calls": 39,
    "seconds": 0.1,
@@ -222,7 +222,7 @@
     "detail": "Packet too large"
    },
    "calls": 48,
-   "seconds": 101.6,
+   "seconds": 107.6,
    "measured_on": "2026-12-22"
   },
   {
@@ -235,7 +235,7 @@
     "detail": "Packet too large"
    },
    "calls": 48,
-   "seconds": 102.9,
+   "seconds": 110.4,
    "package": "2.0.18-1build3",
    "measured_on": "2026-12-22"
   },
@@ -354,7 +354,7 @@
    "max": 256,
    "over": {
     "kind": "error",
-    "detail": "NoFreeChannels: The connection has run out of free channels (host='127.0.0.1', port=36965)"
+    "detail": "NoFreeChannels: The connection has run out of free channels (host='127.0.0.1', port=57535)"
    },
    "calls": 20,
    "seconds": 0.9,
@@ -367,10 +367,10 @@
    "max": 2047,
    "over": {
     "kind": "error",
-    "detail": "NoFreeChannels: The connection has run out of free channels (host='127.0.0.1', port=58627)"
+    "detail": "NoFreeChannels: The connection has run out of free channels (host='127.0.0.1', port=55323)"
    },
    "calls": 24,
-   "seconds": 8.4,
+   "seconds": 9.0,
    "package": "3.12.1-1ubuntu1.7",
    "measured_on": "2026-12-22"
   },
@@ -381,10 +381,10 @@
    "max": 255,
    "over": {
     "kind": "error",
-    "detail": "PRECONDITION_FAILED - invalid arg 'x-max-priority' for queue 'amq.gen-TgSr3kPJRoKPwzd2jZK2GA' in vhost '/': {max_value_exceeded,256}"
+    "detail": "PRECONDITION_FAILED - invalid arg 'x-max-priority' for queue 'amq.gen-DLCCDzkZTdab8aN8iY_90A' in vhost '/': {max_value_exceeded,256}"
    },
    "calls": 22,
-   "seconds": 2.5,
+   "seconds": 2.6,
    "measured_on": "2026-12-22"
   },
   {
@@ -394,10 +394,10 @@
    "max": 255,
    "over": {
     "kind": "error",
-    "detail": "PRECONDITION_FAILED - invalid arg 'x-max-priority' for queue 'amq.gen-HCljv_G807Zi9og0bwJGUA' in vhost '/': {max_value_exceeded,256}"
+    "detail": "PRECONDITION_FAILED - invalid arg 'x-max-priority' for queue 'amq.gen-XyApterRBJC3qbl4u5uY2A' in vhost '/': {max_value_exceeded,256}"
    },
    "calls": 22,
-   "seconds": 1.4,
+   "seconds": 1.6,
    "package": "3.12.1-1ubuntu1.7",
    "measured_on": "2026-12-22"
   },
@@ -411,7 +411,7 @@
     "detail": "PRECONDITION_FAILED - message size 16777217 is larger than configured max size 16777216"
    },
    "calls": 42,
-   "seconds": 0.4,
+   "seconds": 0.5,
    "measured_on": "2026-12-22"
   },
   {
@@ -424,7 +424,7 @@
     "detail": "PRECONDITION_FAILED - message size 134217729 is larger than configured max size 134217728"
    },
    "calls": 48,
-   "seconds": 4.9,
+   "seconds": 5.4,
    "package": "3.12.1-1ubuntu1.7",
    "measured_on": "2026-12-22"
   },

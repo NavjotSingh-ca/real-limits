@@ -11,7 +11,7 @@
     "detail": "RESOURCE_EXHAUSTED: Received message larger than max (4194305 vs 4194304)"
    },
    "calls": 50,
-   "seconds": 6.0,
+   "seconds": 6.4,
    "measured_on": "2026-12-22"
   },
   {
@@ -24,7 +24,7 @@
     "detail": "INTERNAL: Received RST_STREAM with code 9"
    },
    "calls": 40,
-   "seconds": 4.6,
+   "seconds": 5.0,
    "measured_on": "2026-12-22"
   },
   {
@@ -37,7 +37,7 @@
     "detail": "RESOURCE_EXHAUSTED: Received message larger than max (4194305 vs 4194304)"
    },
    "calls": 50,
-   "seconds": 6.0,
+   "seconds": 6.4,
    "measured_on": "2026-12-22"
   },
   {
@@ -50,21 +50,21 @@
     "detail": "RESOURCE_EXHAUSTED: Stream removed (CLIENT: Received message larger than max (4194305 vs. 4194304))"
    },
    "calls": 50,
-   "seconds": 3.2,
+   "seconds": 3.5,
    "measured_on": "2026-12-22"
   },
   {
    "id": "grpc-python.metadata-size",
    "version": "1.86.1",
    "source": "pypi",
-   "max": 8784,
+   "max": 7933,
    "over": {
     "kind": "error",
-    "detail": "RESOURCE_EXHAUSTED: received metadata size exceeds hard limit (value length 16384 vs. 16384)"
+    "detail": "RESOURCE_EXHAUSTED: received metadata size exceeds soft limit (8722 vs. 8192); :path:41B :authority:57B :method:43B :scheme:43B content-type:60B te:42B grpc-accept-encoding:75B grpc-timeout:46B user-agent:90B x:8225B"
    },
-   "calls": 28,
+   "calls": 26,
    "fuzzy": true,
-   "seconds": 15.3,
+   "seconds": 16.5,
    "measured_on": "2026-12-22"
   },
   {
@@ -77,7 +77,7 @@
     "detail": "RESOURCE_EXHAUSTED: SERVER: Received message larger than max (4194305 vs. 4194304)"
    },
    "calls": 50,
-   "seconds": 7.4,
+   "seconds": 8.3,
    "measured_on": "2026-12-22"
   }
  ]

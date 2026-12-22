@@ -273,7 +273,7 @@
     "detail": "no error: 9007199254740993 becomes 9007199254740992"
    },
    "calls": 64,
-   "seconds": 4.0,
+   "seconds": 3.9,
    "measured_on": "2026-12-22"
   },
   {
@@ -309,7 +309,7 @@
    "max": 64,
    "over": {
     "kind": "error",
-    "detail": "4077CF551F7F0000:error:06800097:asn1 encoding routines:ASN1_mbstring_ncopy:string too long:../crypto/asn1/a_mbstr.c:106:maxsize=64"
+    "detail": "40274791D07F0000:error:06800097:asn1 encoding routines:ASN1_mbstring_ncopy:string too long:../crypto/asn1/a_mbstr.c:106:maxsize=64"
    },
    "calls": 20,
    "seconds": 0.1,

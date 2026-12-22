@@ -19,7 +19,7 @@
    "id": "postfix.idle-seconds",
    "version": "3.8.6",
    "source": "ubuntu-24.04",
-   "max": 300.0,
+   "max": 300.1,
    "over": {
     "kind": "timeout",
     "detail": "421 4.4.2 localhost.example Error: timeout exceeded"
@@ -37,7 +37,7 @@
     "detail": "552 5.3.4 Error: message file too big"
    },
    "calls": 45,
-   "seconds": 1.8,
+   "seconds": 1.9,
    "package": "3.8.6-1ubuntu0.1",
    "measured_on": "2026-12-22"
   },
@@ -51,7 +51,7 @@
     "detail": "452 4.5.3 Error: too many recipients"
    },
    "calls": 26,
-   "seconds": 1.9,
+   "seconds": 2.0,
    "package": "3.8.6-1ubuntu0.1",
    "measured_on": "2026-12-22"
   }

@@ -1,5 +1,5 @@
 {
- "machine": "Linux 7.0.0-1018-aws x86_64",
+ "machine": "Linux 7.0.0-1020-azure x86_64",
  "results": [
   {
    "id": "mariadb.column-alias-length",
@@ -39,7 +39,7 @@
     "detail": "Can't create table `lim`.`t` (errno: 185 \"Too many columns\")"
    },
    "calls": 26,
-   "seconds": 0.2,
+   "seconds": 0.6,
    "package": "1:10.11.14-0ubuntu0.24.04.1",
    "measured_on": "2026-12-22"
   },
@@ -53,7 +53,7 @@
     "detail": "Too many connections"
    },
    "calls": 20,
-   "seconds": 8.5,
+   "seconds": 9.2,
    "package": "1:10.11.14-0ubuntu0.24.04.1",
    "measured_on": "2026-12-22"
   },
@@ -81,7 +81,7 @@
     "detail": "no error: the result was cut (Row 1 was cut by GROUP_CONCAT())"
    },
    "calls": 48,
-   "seconds": 0.1,
+   "seconds": 0.2,
    "package": "1:10.11.14-0ubuntu0.24.04.1",
    "measured_on": "2026-12-22"
   },
@@ -176,7 +176,7 @@
     "detail": "Got a packet bigger than 'max_allowed_packet' bytes"
    },
    "calls": 45,
-   "seconds": 1.8,
+   "seconds": 2.4,
    "package": "1:10.11.14-0ubuntu0.24.04.1",
    "measured_on": "2026-12-22"
   },
@@ -190,7 +190,7 @@
     "detail": "Comment for table 't' is too long (max = 2048)"
    },
    "calls": 30,
-   "seconds": 0.0,
+   "seconds": 0.1,
    "package": "1:10.11.14-0ubuntu0.24.04.1",
    "measured_on": "2026-12-22"
   },
@@ -218,7 +218,7 @@
     "detail": "Data too long for column 'x' at row 1"
    },
    "calls": 38,
-   "seconds": 0.1,
+   "seconds": 0.2,
    "package": "1:10.11.14-0ubuntu0.24.04.1",
    "measured_on": "2026-12-22"
   },
@@ -246,7 +246,7 @@
     "detail": "Column length too big for column 'x' (max = 65532); use BLOB or TEXT instead"
    },
    "calls": 37,
-   "seconds": 0.0,
+   "seconds": 0.1,
    "package": "1:10.11.14-0ubuntu0.24.04.1",
    "measured_on": "2026-12-22"
   },
@@ -260,7 +260,7 @@
     "detail": "Column length too big for column 'x' (max = 16383); use BLOB or TEXT instead"
    },
    "calls": 34,
-   "seconds": 0.0,
+   "seconds": 0.1,
    "package": "1:10.11.14-0ubuntu0.24.04.1",
    "measured_on": "2026-12-22"
   },
@@ -316,7 +316,7 @@
     "detail": "Write batch sizes must be between 1 and 100000. Got 100001 operations."
    },
    "calls": 36,
-   "seconds": 2.2,
+   "seconds": 4.0,
    "measured_on": "2026-12-22"
   },
   {
@@ -329,7 +329,7 @@
     "detail": "Fully qualified namespace is too long. Namespace: lim.ccc… Max: 255"
    },
    "calls": 22,
-   "seconds": 0.0,
+   "seconds": 0.1,
    "measured_on": "2026-12-22"
   },
   {
@@ -342,7 +342,7 @@
     "detail": "too many compound keys"
    },
    "calls": 18,
-   "seconds": 0.1,
+   "seconds": 0.3,
    "measured_on": "2026-12-22"
   },
   {
@@ -368,7 +368,7 @@
     "detail": "object to insert too large. size in bytes: 16777217, max size: 16777216"
    },
    "calls": 45,
-   "seconds": 0.8,
+   "seconds": 1.5,
    "measured_on": "2026-12-22"
   },
   {
@@ -381,7 +381,7 @@
     "detail": "add index fails, too many indexes for lim.c key:{ f63: 1 }"
    },
    "calls": 20,
-   "seconds": 1.3,
+   "seconds": 1.8,
    "measured_on": "2026-12-22"
   },
   {
@@ -424,6 +424,20 @@
    "measured_on": "2026-12-22"
   },
   {
+   "id": "mysql.column-alias-length",
+   "version": "8.0.46",
+   "source": "ubuntu-24.04",
+   "max": 256,
+   "over": {
+    "kind": "silent",
+    "detail": "no error: the name was cut to 256 characters"
+   },
+   "calls": 24,
+   "seconds": 0.0,
+   "package": "8.0.46-0ubuntu0.24.04.6",
+   "measured_on": "2026-12-22"
+  },
+  {
    "id": "mysql.column-comment-length",
    "version": "9.7.4",
    "source": "conda-forge",
@@ -433,7 +447,21 @@
     "detail": "The maximum supported character limit for the field, 'x', has been exceeded (max = 1024)"
    },
    "calls": 28,
+   "seconds": 0.2,
+   "measured_on": "2026-12-22"
+  },
+  {
+   "id": "mysql.column-comment-length",
+   "version": "8.0.46",
+   "source": "ubuntu-24.04",
+   "max": 1024,
+   "over": {
+    "kind": "error",
+    "detail": "Comment for field 'x' is too long (max = 1024)"
+   },
+   "calls": 28,
    "seconds": 0.1,
+   "package": "8.0.46-0ubuntu0.24.04.6",
    "measured_on": "2026-12-22"
   },
   {
@@ -446,7 +474,21 @@
     "detail": "Too many columns"
    },
    "calls": 26,
-   "seconds": 1.4,
+   "seconds": 1.8,
+   "measured_on": "2026-12-22"
+  },
+  {
+   "id": "mysql.columns-per-table",
+   "version": "8.0.46",
+   "source": "ubuntu-24.04",
+   "max": 1017,
+   "over": {
+    "kind": "error",
+    "detail": "Too many columns"
+   },
+   "calls": 26,
+   "seconds": 2.7,
+   "package": "8.0.46-0ubuntu0.24.04.6",
    "measured_on": "2026-12-22"
   },
   {
@@ -459,7 +501,21 @@
     "detail": "Too many connections"
    },
    "calls": 20,
-   "seconds": 12.4,
+   "seconds": 12.6,
+   "measured_on": "2026-12-22"
+  },
+  {
+   "id": "mysql.connections",
+   "version": "8.0.46",
+   "source": "ubuntu-24.04",
+   "max": 151,
+   "over": {
+    "kind": "error",
+    "detail": "Too many connections"
+   },
+   "calls": 20,
+   "seconds": 13.0,
+   "package": "8.0.46-0ubuntu0.24.04.6",
    "measured_on": "2026-12-22"
   },
   {
@@ -472,7 +528,21 @@
     "detail": "Too-big precision 66 specified for 'x'. Maximum is 65."
    },
    "calls": 20,
-   "seconds": 0.0,
+   "seconds": 0.2,
+   "measured_on": "2026-12-22"
+  },
+  {
+   "id": "mysql.decimal-digits",
+   "version": "8.0.46",
+   "source": "ubuntu-24.04",
+   "max": 65,
+   "over": {
+    "kind": "error",
+    "detail": "Too-big precision 66 specified for 'x'. Maximum is 65."
+   },
+   "calls": 20,
+   "seconds": 0.1,
+   "package": "8.0.46-0ubuntu0.24.04.6",
    "measured_on": "2026-12-22"
   },
   {
@@ -485,7 +555,21 @@
     "detail": "Too many enumeration values for column x."
    },
    "calls": 35,
-   "seconds": 390.4,
+   "seconds": 463.1,
+   "measured_on": "2026-12-22"
+  },
+  {
+   "id": "mysql.enum-members",
+   "version": "8.0.46",
+   "source": "ubuntu-24.04",
+   "max": 65535,
+   "over": {
+    "kind": "error",
+    "detail": "Too many enumeration values for column x."
+   },
+   "calls": 35,
+   "seconds": 441.7,
+   "package": "8.0.46-0ubuntu0.24.04.6",
    "measured_on": "2026-12-22"
   },
   {
@@ -502,6 +586,20 @@
    "measured_on": "2026-12-22"
   },
   {
+   "id": "mysql.group-concat-length",
+   "version": "8.0.46",
+   "source": "ubuntu-24.04",
+   "max": 1024,
+   "over": {
+    "kind": "silent",
+    "detail": "no error: the result was cut (Row 1 was cut by GROUP_CONCAT())"
+   },
+   "calls": 28,
+   "seconds": 0.0,
+   "package": "8.0.46-0ubuntu0.24.04.6",
+   "measured_on": "2026-12-22"
+  },
+  {
    "id": "mysql.identifier-length",
    "version": "9.7.4",
    "source": "conda-forge",
@@ -511,7 +609,21 @@
     "detail": "Identifier name 'aaa…' is too long"
    },
    "calls": 20,
-   "seconds": 0.0,
+   "seconds": 0.1,
+   "measured_on": "2026-12-22"
+  },
+  {
+   "id": "mysql.identifier-length",
+   "version": "8.0.46",
+   "source": "ubuntu-24.04",
+   "max": 64,
+   "over": {
+    "kind": "error",
+    "detail": "Identifier name 'aaa…' is too long"
+   },
+   "calls": 20,
+   "seconds": 0.3,
+   "package": "8.0.46-0ubuntu0.24.04.6",
    "measured_on": "2026-12-22"
   },
   {
@@ -524,7 +636,21 @@
     "detail": "Too many key parts specified; max 16 parts allowed"
    },
    "calls": 16,
-   "seconds": 0.0,
+   "seconds": 0.1,
+   "measured_on": "2026-12-22"
+  },
+  {
+   "id": "mysql.index-columns",
+   "version": "8.0.46",
+   "source": "ubuntu-24.04",
+   "max": 16,
+   "over": {
+    "kind": "error",
+    "detail": "Too many key parts specified; max 16 parts allowed"
+   },
+   "calls": 16,
+   "seconds": 0.1,
+   "package": "8.0.46-0ubuntu0.24.04.6",
    "measured_on": "2026-12-22"
   },
   {
@@ -537,7 +663,21 @@
     "detail": "Specified key was too long; max key length is 3072 bytes"
    },
    "calls": 26,
+   "seconds": 0.2,
+   "measured_on": "2026-12-22"
+  },
+  {
+   "id": "mysql.indexed-varchar-utf8mb4",
+   "version": "8.0.46",
+   "source": "ubuntu-24.04",
+   "max": 768,
+   "over": {
+    "kind": "error",
+    "detail": "Specified key was too long; max key length is 3072 bytes"
+   },
+   "calls": 26,
    "seconds": 0.1,
+   "package": "8.0.46-0ubuntu0.24.04.6",
    "measured_on": "2026-12-22"
   },
   {
@@ -550,7 +690,21 @@
     "detail": "Too many keys specified; max 64 keys allowed"
    },
    "calls": 20,
-   "seconds": 0.2,
+   "seconds": 0.5,
+   "measured_on": "2026-12-22"
+  },
+  {
+   "id": "mysql.indexes-per-table",
+   "version": "8.0.46",
+   "source": "ubuntu-24.04",
+   "max": 64,
+   "over": {
+    "kind": "error",
+    "detail": "Too many keys specified; max 64 keys allowed"
+   },
+   "calls": 20,
+   "seconds": 0.8,
+   "package": "8.0.46-0ubuntu0.24.04.6",
    "measured_on": "2026-12-22"
   },
   {
@@ -567,6 +721,20 @@
    "measured_on": "2026-12-22"
   },
   {
+   "id": "mysql.json-nesting",
+   "version": "8.0.46",
+   "source": "ubuntu-24.04",
+   "max": 100,
+   "over": {
+    "kind": "error",
+    "detail": "The JSON document exceeds the maximum depth."
+   },
+   "calls": 20,
+   "seconds": 0.0,
+   "package": "8.0.46-0ubuntu0.24.04.6",
+   "measured_on": "2026-12-22"
+  },
+  {
    "id": "mysql.prepared-placeholders",
    "version": "9.7.4",
    "source": "conda-forge",
@@ -580,6 +748,20 @@
    "measured_on": "2026-12-22"
   },
   {
+   "id": "mysql.prepared-placeholders",
+   "version": "8.0.46",
+   "source": "ubuntu-24.04",
+   "max": 65535,
+   "over": {
+    "kind": "error",
+    "detail": "Prepared statement contains too many placeholders"
+   },
+   "calls": 38,
+   "seconds": 0.5,
+   "package": "8.0.46-0ubuntu0.24.04.6",
+   "measured_on": "2026-12-22"
+  },
+  {
    "id": "mysql.query-size",
    "version": "9.7.4",
    "source": "conda-forge",
@@ -589,7 +771,21 @@
     "detail": "Got a packet bigger than 'max_allowed_packet' bytes"
    },
    "calls": 48,
-   "seconds": 11.7,
+   "seconds": 13.6,
+   "measured_on": "2026-12-22"
+  },
+  {
+   "id": "mysql.query-size",
+   "version": "8.0.46",
+   "source": "ubuntu-24.04",
+   "max": 67108862,
+   "over": {
+    "kind": "error",
+    "detail": "Got a packet bigger than 'max_allowed_packet' bytes"
+   },
+   "calls": 48,
+   "seconds": 14.0,
+   "package": "8.0.46-0ubuntu0.24.04.6",
    "measured_on": "2026-12-22"
   },
   {
@@ -606,6 +802,20 @@
    "measured_on": "2026-12-22"
   },
   {
+   "id": "mysql.table-comment-length",
+   "version": "8.0.46",
+   "source": "ubuntu-24.04",
+   "max": 2048,
+   "over": {
+    "kind": "error",
+    "detail": "Comment for table 't' is too long (max = 2048)"
+   },
+   "calls": 30,
+   "seconds": 0.5,
+   "package": "8.0.46-0ubuntu0.24.04.6",
+   "measured_on": "2026-12-22"
+  },
+  {
    "id": "mysql.tables-per-join",
    "version": "9.7.4",
    "source": "conda-forge",
@@ -619,6 +829,20 @@
    "measured_on": "2026-12-22"
   },
   {
+   "id": "mysql.tables-per-join",
+   "version": "8.0.46",
+   "source": "ubuntu-24.04",
+   "max": 61,
+   "over": {
+    "kind": "error",
+    "detail": "Too many tables; MySQL can only use 61 tables in a join"
+   },
+   "calls": 18,
+   "seconds": 0.0,
+   "package": "8.0.46-0ubuntu0.24.04.6",
+   "measured_on": "2026-12-22"
+  },
+  {
    "id": "mysql.text-column-size",
    "version": "9.7.4",
    "source": "conda-forge",
@@ -628,7 +852,21 @@
     "detail": "Data too long for column 'x' at row 1"
    },
    "calls": 38,
-   "seconds": 0.2,
+   "seconds": 0.5,
+   "measured_on": "2026-12-22"
+  },
+  {
+   "id": "mysql.text-column-size",
+   "version": "8.0.46",
+   "source": "ubuntu-24.04",
+   "max": 65535,
+   "over": {
+    "kind": "error",
+    "detail": "Data too long for column 'x' at row 1"
+   },
+   "calls": 38,
+   "seconds": 0.8,
+   "package": "8.0.46-0ubuntu0.24.04.6",
    "measured_on": "2026-12-22"
   },
   {
@@ -645,6 +883,20 @@
    "measured_on": "2026-12-22"
   },
   {
+   "id": "mysql.user-name-length",
+   "version": "8.0.46",
+   "source": "ubuntu-24.04",
+   "max": 32,
+   "over": {
+    "kind": "error",
+    "detail": "String 'aaa…' is too long for user name (should be no longer than 32)"
+   },
+   "calls": 18,
+   "seconds": 0.2,
+   "package": "8.0.46-0ubuntu0.24.04.6",
+   "measured_on": "2026-12-22"
+  },
+  {
    "id": "mysql.varchar-latin1-declared",
    "version": "9.7.4",
    "source": "conda-forge",
@@ -654,7 +906,21 @@
     "detail": "Row size too large. The maximum row size for the used table type, not counting BLOBs, is 65535. This includes storage overhead, check the manual. You have to change some columns to TEXT or BLOBs"
    },
    "calls": 37,
-   "seconds": 0.1,
+   "seconds": 0.4,
+   "measured_on": "2026-12-22"
+  },
+  {
+   "id": "mysql.varchar-latin1-declared",
+   "version": "8.0.46",
+   "source": "ubuntu-24.04",
+   "max": 65532,
+   "over": {
+    "kind": "error",
+    "detail": "Row size too large. The maximum row size for the used table type, not counting BLOBs, is 65535. This includes storage overhead, check the manual. You have to change some columns to TEXT or BLOBs"
+   },
+   "calls": 37,
+   "seconds": 0.4,
+   "package": "8.0.46-0ubuntu0.24.04.6",
    "measured_on": "2026-12-22"
   },
   {
@@ -667,7 +933,21 @@
     "detail": "Column length too big for column 'x' (max = 16383); use BLOB or TEXT instead"
    },
    "calls": 34,
-   "seconds": 0.1,
+   "seconds": 0.3,
+   "measured_on": "2026-12-22"
+  },
+  {
+   "id": "mysql.varchar-utf8mb4-declared",
+   "version": "8.0.46",
+   "source": "ubuntu-24.04",
+   "max": 16383,
+   "over": {
+    "kind": "error",
+    "detail": "Column length too big for column 'x' (max = 16383); use BLOB or TEXT instead"
+   },
+   "calls": 34,
+   "seconds": 0.5,
+   "package": "8.0.46-0ubuntu0.24.04.6",
    "measured_on": "2026-12-22"
   },
   {
@@ -840,7 +1120,7 @@
     "detail": "remaining connection slots are reserved for roles with the SUPERUSER attribute"
    },
    "calls": 18,
-   "seconds": 3.4,
+   "seconds": 4.0,
    "measured_on": "2026-12-22"
   },
   {
@@ -853,7 +1133,7 @@
     "detail": "remaining connection slots are reserved for roles with the SUPERUSER attribute"
    },
    "calls": 18,
-   "seconds": 3.4,
+   "seconds": 4.0,
    "measured_on": "2026-12-22"
   },
   {
@@ -866,7 +1146,7 @@
     "detail": "remaining connection slots are reserved for roles with the SUPERUSER attribute"
    },
    "calls": 18,
-   "seconds": 3.3,
+   "seconds": 3.9,
    "package": "16.16-0ubuntu0.24.04.1",
    "measured_on": "2026-12-22"
   },
@@ -880,103 +1160,103 @@
     "detail": "no error: the name was cut to 63 bytes"
    },
    "calls": 18,
+   "seconds": 1.1,
+   "measured_on": "2026-12-22"
+  },
+  {
+   "id": "postgresql.database-name-length",
+   "version": "19.0",
+   "source": "conda-forge",
+   "max": 63,
+   "over": {
+    "kind": "silent",
+    "detail": "no error: the name was cut to 63 bytes"
+   },
+   "calls": 18,
+   "seconds": 1.0,
+   "measured_on": "2026-12-22"
+  },
+  {
+   "id": "postgresql.database-name-length",
+   "version": "16.16",
+   "source": "ubuntu-24.04",
+   "max": 63,
+   "over": {
+    "kind": "silent",
+    "detail": "no error: the name was cut to 63 bytes"
+   },
+   "calls": 18,
+   "seconds": 0.8,
+   "package": "16.16-0ubuntu0.24.04.1",
+   "measured_on": "2026-12-22"
+  },
+  {
+   "id": "postgresql.enum-label-length",
+   "version": "18.7",
+   "source": "conda-forge",
+   "max": 63,
+   "over": {
+    "kind": "error",
+    "detail": "invalid enum label \"aaa…\""
+   },
+   "calls": 18,
+   "seconds": 0.0,
+   "measured_on": "2026-12-22"
+  },
+  {
+   "id": "postgresql.enum-label-length",
+   "version": "19.0",
+   "source": "conda-forge",
+   "max": 63,
+   "over": {
+    "kind": "error",
+    "detail": "invalid enum label \"aaa…\""
+   },
+   "calls": 18,
+   "seconds": 0.0,
+   "measured_on": "2026-12-22"
+  },
+  {
+   "id": "postgresql.enum-label-length",
+   "version": "16.16",
+   "source": "ubuntu-24.04",
+   "max": 63,
+   "over": {
+    "kind": "error",
+    "detail": "invalid enum label \"aaa…\""
+   },
+   "calls": 18,
+   "seconds": 0.0,
+   "package": "16.16-0ubuntu0.24.04.1",
+   "measured_on": "2026-12-22"
+  },
+  {
+   "id": "postgresql.filled-bigint-columns",
+   "version": "18.7",
+   "source": "conda-forge",
+   "max": 1017,
+   "over": {
+    "kind": "error",
+    "detail": "row is too big: size 8168, maximum size 8160"
+   },
+   "calls": 25,
+   "seconds": 0.2,
+   "measured_on": "2026-12-22"
+  },
+  {
+   "id": "postgresql.filled-bigint-columns",
+   "version": "19.0",
+   "source": "conda-forge",
+   "max": 1017,
+   "over": {
+    "kind": "error",
+    "detail": "row is too big: size 8168, maximum size 8160"
+   },
+   "calls": 25,
    "seconds": 0.3,
    "measured_on": "2026-12-22"
   },
   {
-   "id": "postgresql.database-name-length",
-   "version": "19.0",
-   "source": "conda-forge",
-   "max": 63,
-   "over": {
-    "kind": "silent",
-    "detail": "no error: the name was cut to 63 bytes"
-   },
-   "calls": 18,
-   "seconds": 0.4,
-   "measured_on": "2026-12-22"
-  },
-  {
-   "id": "postgresql.database-name-length",
-   "version": "16.16",
-   "source": "ubuntu-24.04",
-   "max": 63,
-   "over": {
-    "kind": "silent",
-    "detail": "no error: the name was cut to 63 bytes"
-   },
-   "calls": 18,
-   "seconds": 0.3,
-   "package": "16.16-0ubuntu0.24.04.1",
-   "measured_on": "2026-12-22"
-  },
-  {
-   "id": "postgresql.enum-label-length",
-   "version": "18.7",
-   "source": "conda-forge",
-   "max": 63,
-   "over": {
-    "kind": "error",
-    "detail": "invalid enum label \"aaa…\""
-   },
-   "calls": 18,
-   "seconds": 0.0,
-   "measured_on": "2026-12-22"
-  },
-  {
-   "id": "postgresql.enum-label-length",
-   "version": "19.0",
-   "source": "conda-forge",
-   "max": 63,
-   "over": {
-    "kind": "error",
-    "detail": "invalid enum label \"aaa…\""
-   },
-   "calls": 18,
-   "seconds": 0.0,
-   "measured_on": "2026-12-22"
-  },
-  {
-   "id": "postgresql.enum-label-length",
-   "version": "16.16",
-   "source": "ubuntu-24.04",
-   "max": 63,
-   "over": {
-    "kind": "error",
-    "detail": "invalid enum label \"aaa…\""
-   },
-   "calls": 18,
-   "seconds": 0.0,
-   "package": "16.16-0ubuntu0.24.04.1",
-   "measured_on": "2026-12-22"
-  },
-  {
-   "id": "postgresql.filled-bigint-columns",
-   "version": "18.7",
-   "source": "conda-forge",
-   "max": 1017,
-   "over": {
-    "kind": "error",
-    "detail": "row is too big: size 8168, maximum size 8160"
-   },
-   "calls": 25,
-   "seconds": 0.1,
-   "measured_on": "2026-12-22"
-  },
-  {
-   "id": "postgresql.filled-bigint-columns",
-   "version": "19.0",
-   "source": "conda-forge",
-   "max": 1017,
-   "over": {
-    "kind": "error",
-    "detail": "row is too big: size 8168, maximum size 8160"
-   },
-   "calls": 25,
-   "seconds": 0.1,
-   "measured_on": "2026-12-22"
-  },
-  {
    "id": "postgresql.filled-bigint-columns",
    "version": "16.16",
    "source": "ubuntu-24.04",
@@ -986,7 +1266,7 @@
     "detail": "row is too big: size 8168, maximum size 8160"
    },
    "calls": 25,
-   "seconds": 0.1,
+   "seconds": 0.2,
    "package": "16.16-0ubuntu0.24.04.1",
    "measured_on": "2026-12-22"
   },
@@ -1013,7 +1293,7 @@
     "detail": "functions cannot have more than 100 arguments"
    },
    "calls": 20,
-   "seconds": 0.0,
+   "seconds": 0.2,
    "measured_on": "2026-12-22"
   },
   {
@@ -1040,7 +1320,7 @@
     "detail": "no error: the name was cut to 63 bytes"
    },
    "calls": 18,
-   "seconds": 0.0,
+   "seconds": 0.1,
    "measured_on": "2026-12-22"
   },
   {
@@ -1093,7 +1373,7 @@
     "detail": "cannot use more than 32 columns in an index"
    },
    "calls": 18,
-   "seconds": 0.0,
+   "seconds": 0.2,
    "measured_on": "2026-12-22"
   },
   {
@@ -1120,7 +1400,7 @@
     "detail": "index row size 2712 exceeds btree version 4 maximum 2704 for index \"lim_x_key\" DETAIL: Index row references tuple (0,1) in relation \"lim\". HINT: Values larger than 1/3 of a buffer page cannot be indexed. Consider a function index of an MD5…"
    },
    "calls": 30,
-   "seconds": 0.0,
+   "seconds": 0.1,
    "measured_on": "2026-12-22"
   },
   {
@@ -1133,7 +1413,7 @@
     "detail": "index row size 2712 exceeds btree version 4 maximum 2704 for index \"lim_x_key\" DETAIL: Index row references tuple (0,1) in relation \"lim\". HINT: Values larger than 1/3 of a buffer page cannot be indexed. Consider a function index of an MD5…"
    },
    "calls": 30,
-   "seconds": 0.0,
+   "seconds": 0.1,
    "measured_on": "2026-12-22"
   },
   {
@@ -1253,7 +1533,7 @@
     "detail": "NUMERIC precision 1001 must be between 1 and 1000"
    },
    "calls": 26,
-   "seconds": 0.0,
+   "seconds": 0.1,
    "measured_on": "2026-12-22"
   },
   {
@@ -1266,7 +1546,7 @@
     "detail": "NUMERIC precision 1001 must be between 1 and 1000"
    },
    "calls": 26,
-   "seconds": 0.0,
+   "seconds": 0.1,
    "package": "16.16-0ubuntu0.24.04.1",
    "measured_on": "2026-12-22"
   },
@@ -1280,7 +1560,7 @@
     "detail": "executing query failed: number of parameters must be between 0 and 65535"
    },
    "calls": 38,
-   "seconds": 0.8,
+   "seconds": 1.2,
    "measured_on": "2026-12-22"
   },
   {
@@ -1293,7 +1573,7 @@
     "detail": "executing query failed: number of parameters must be between 0 and 65535"
    },
    "calls": 38,
-   "seconds": 0.9,
+   "seconds": 1.2,
    "measured_on": "2026-12-22"
   },
   {
@@ -1306,7 +1586,7 @@
     "detail": "executing query failed: number of parameters must be between 0 and 65535"
    },
    "calls": 38,
-   "seconds": 0.8,
+   "seconds": 1.2,
    "package": "16.16-0ubuntu0.24.04.1",
    "measured_on": "2026-12-22"
   },
@@ -1360,7 +1640,7 @@
     "detail": "invalid memory alloc request size 1073741824"
    },
    "calls": 42,
-   "seconds": 182.7,
+   "seconds": 251.9,
    "measured_on": "2026-12-22"
   },
   {
@@ -1373,7 +1653,7 @@
     "detail": "invalid memory alloc request size 1073741824"
    },
    "calls": 42,
-   "seconds": 100.3,
+   "seconds": 149.2,
    "measured_on": "2026-12-22"
   },
   {
@@ -1386,7 +1666,7 @@
     "detail": "invalid memory alloc request size 1073741824"
    },
    "calls": 42,
-   "seconds": 170.8,
+   "seconds": 257.2,
    "package": "16.16-0ubuntu0.24.04.1",
    "measured_on": "2026-12-22"
   },
@@ -1453,7 +1733,7 @@
     "detail": "length for type varchar cannot exceed 10485760"
    },
    "calls": 54,
-   "seconds": 0.0,
+   "seconds": 0.3,
    "measured_on": "2026-12-22"
   },
   {
@@ -1466,7 +1746,7 @@
     "detail": "length for type varchar cannot exceed 10485760"
    },
    "calls": 54,
-   "seconds": 0.0,
+   "seconds": 0.1,
    "package": "16.16-0ubuntu0.24.04.1",
    "measured_on": "2026-12-22"
   },
@@ -1480,7 +1760,7 @@
     "detail": "ERR string exceeds maximum allowed size (proto-max-bulk-len)"
    },
    "calls": 42,
-   "seconds": 0.7,
+   "seconds": 0.9,
    "measured_on": "2026-12-22"
   },
   {
@@ -1493,7 +1773,7 @@
     "detail": "ERR string exceeds maximum allowed size (proto-max-bulk-len)"
    },
    "calls": 42,
-   "seconds": 0.7,
+   "seconds": 0.8,
    "package": "5:7.0.15-1ubuntu0.24.04.6",
    "measured_on": "2026-12-22"
   },
@@ -1504,7 +1784,7 @@
    "max": null,
    "tested_to": 4194304,
    "calls": 22,
-   "seconds": 33.9,
+   "seconds": 66.6,
    "measured_on": "2026-12-22"
   },
   {
@@ -1514,7 +1794,7 @@
    "max": null,
    "tested_to": 4194304,
    "calls": 22,
-   "seconds": 41.5,
+   "seconds": 60.7,
    "package": "5:7.0.15-1ubuntu0.24.04.6",
    "measured_on": "2026-12-22"
   },
@@ -1582,7 +1862,7 @@
     "detail": "ERR Protocol error: invalid bulk length"
    },
    "calls": 37,
-   "seconds": 2.7,
+   "seconds": 2.2,
    "measured_on": "2026-12-22"
   },
   {
@@ -1595,7 +1875,7 @@
     "detail": "ERR Protocol error: invalid bulk length"
    },
    "calls": 37,
-   "seconds": 3.8,
+   "seconds": 2.5,
    "package": "5:7.0.15-1ubuntu0.24.04.6",
    "measured_on": "2026-12-22"
   },
@@ -1609,7 +1889,7 @@
     "detail": "ERR Protocol error: invalid bulk length"
    },
    "calls": 37,
-   "seconds": 0.7,
+   "seconds": 0.9,
    "measured_on": "2026-12-22"
   },
   {
@@ -1622,7 +1902,7 @@
     "detail": "ERR Protocol error: invalid bulk length"
    },
    "calls": 37,
-   "seconds": 0.7,
+   "seconds": 0.9,
    "package": "5:7.0.15-1ubuntu0.24.04.6",
    "measured_on": "2026-12-22"
   },
@@ -1676,7 +1956,7 @@
     "detail": "Parse error near line 1: too many columns on t"
    },
    "calls": 28,
-   "seconds": 0.1,
+   "seconds": 0.5,
    "package": "3.45.1-1ubuntu2.12",
    "measured_on": "2026-12-22"
   },
@@ -1690,7 +1970,7 @@
     "detail": "Parse error near line 1: Expression tree is too large (maximum depth 10000)"
    },
    "calls": 34,
-   "seconds": 0.1,
+   "seconds": 0.2,
    "measured_on": "2026-12-22"
   },
   {
@@ -1741,7 +2021,7 @@
    "max": null,
    "tested_to": 500000,
    "calls": 20,
-   "seconds": 0.0,
+   "seconds": 0.1,
    "measured_on": "2026-12-22"
   },
   {
@@ -1751,7 +2031,7 @@
    "max": null,
    "tested_to": 500000,
    "calls": 20,
-   "seconds": 0.0,
+   "seconds": 0.1,
    "package": "3.45.1-1ubuntu2.12",
    "measured_on": "2026-12-22"
   },
@@ -1792,7 +2072,7 @@
     "detail": "Error near line 1: LIKE or GLOB pattern too complex"
    },
    "calls": 38,
-   "seconds": 0.0,
+   "seconds": 0.1,
    "measured_on": "2026-12-22"
   },
   {
@@ -1819,7 +2099,7 @@
     "detail": "Parse error near line 1: variable number must be between ?1 and ?250000"
    },
    "calls": 42,
-   "seconds": 0.3,
+   "seconds": 0.4,
    "measured_on": "2026-12-22"
   },
   {
@@ -1843,7 +2123,7 @@
    "max": null,
    "tested_to": 67108864,
    "calls": 21,
-   "seconds": 1.4,
+   "seconds": 1.5,
    "measured_on": "2026-12-22"
   },
   {
@@ -1853,7 +2133,7 @@
    "max": null,
    "tested_to": 67108864,
    "calls": 21,
-   "seconds": 1.6,
+   "seconds": 1.5,
    "package": "3.45.1-1ubuntu2.12",
    "measured_on": "2026-12-22"
   },

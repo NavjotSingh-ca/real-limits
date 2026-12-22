@@ -1,5 +1,5 @@
 {
- "machine": "Linux 7.0.0-1018-aws x86_64",
+ "machine": "Linux 7.0.0-1020-azure x86_64",
  "results": [
   {
    "id": "bcrypt-npm.password-bytes",
@@ -11,7 +11,7 @@
     "detail": "no error: the rest of the password is ignored, so a different password also logs in"
    },
    "calls": 20,
-   "seconds": 1.5,
+   "seconds": 1.8,
    "measured_on": "2026-12-22"
   },
   {
@@ -37,7 +37,7 @@
     "detail": "no error: the rest of the password is ignored, so a different password also logs in"
    },
    "calls": 20,
-   "seconds": 1.7,
+   "seconds": 1.9,
    "measured_on": "2026-12-22"
   },
   {
@@ -50,14 +50,14 @@
     "detail": "RangeError: Out of memory: BigInt generated from this operation is too big"
    },
    "calls": 54,
-   "seconds": 0.6,
+   "seconds": 1.0,
    "measured_on": "2026-12-22"
   },
   {
    "id": "bun.call-depth",
    "version": "1.4.5",
    "source": "conda-forge",
-   "max": 67153,
+   "max": 68381,
    "over": {
     "kind": "error",
     "detail": "RangeError: Maximum call stack size exceeded."
@@ -74,7 +74,7 @@
     "detail": "stdout maxBuffer length exceeded"
    },
    "calls": 46,
-   "seconds": 0.9,
+   "seconds": 1.3,
    "measured_on": "2026-12-22"
   },
   {
@@ -84,7 +84,7 @@
    "max": null,
    "tested_to": 1048576,
    "calls": 21,
-   "seconds": 0.1,
+   "seconds": 0.2,
    "measured_on": "2026-12-22"
   },
   {
@@ -94,7 +94,7 @@
    "max": null,
    "tested_to": 4194304,
    "calls": 23,
-   "seconds": 0.8,
+   "seconds": 1.0,
    "measured_on": "2026-12-22"
   },
   {
@@ -115,7 +115,7 @@
     "detail": "no error: it fires immediately"
    },
    "calls": 52,
-   "seconds": 2.4,
+   "seconds": 2.7,
    "measured_on": "2026-12-22"
   },
   {
@@ -128,7 +128,7 @@
     "detail": "RangeError: Maximum call stack size exceeded."
    },
    "calls": 46,
-   "seconds": 0.4,
+   "seconds": 0.7,
    "measured_on": "2026-12-22"
   },
   {
@@ -141,7 +141,7 @@
     "detail": "RangeError: Out of memory"
    },
    "calls": 47,
-   "seconds": 38.9,
+   "seconds": 37.0,
    "measured_on": "2026-12-22"
   },
   {
@@ -154,7 +154,7 @@
     "detail": "RangeError: Maximum BigInt size exceeded"
    },
    "calls": 52,
-   "seconds": 2.2,
+   "seconds": 3.3,
    "measured_on": "2026-12-22"
   },
   {
@@ -178,7 +178,7 @@
     "detail": "stdout maxBuffer length exceeded"
    },
    "calls": 46,
-   "seconds": 1.7,
+   "seconds": 2.2,
    "measured_on": "2026-12-22"
   },
   {
@@ -191,7 +191,7 @@
     "detail": "QuotaExceededError: The ArrayBufferView's byte length (65537) exceeds the number of bytes of entropy available via this API (65536)"
    },
    "calls": 40,
-   "seconds": 0.9,
+   "seconds": 1.5,
    "measured_on": "2026-12-22"
   },
   {
@@ -201,7 +201,7 @@
    "max": null,
    "tested_to": 4194304,
    "calls": 23,
-   "seconds": 1.8,
+   "seconds": 2.3,
    "measured_on": "2026-12-22"
   },
   {
@@ -225,7 +225,7 @@
     "detail": "no error: it fires immediately"
    },
    "calls": 52,
-   "seconds": 3.4,
+   "seconds": 3.8,
    "measured_on": "2026-12-22"
   },
   {
@@ -238,7 +238,7 @@
     "detail": "RangeError: Maximum call stack size exceeded"
    },
    "calls": 40,
-   "seconds": 0.9,
+   "seconds": 1.5,
    "measured_on": "2026-12-22"
   },
   {
@@ -251,7 +251,7 @@
     "detail": "RangeError: Invalid string length"
    },
    "calls": 44,
-   "seconds": 1.1,
+   "seconds": 2.4,
    "measured_on": "2026-12-22"
   },
   {
@@ -290,7 +290,7 @@
     "detail": "array type has too many dimensions"
    },
    "calls": 22,
-   "seconds": 7.5,
+   "seconds": 8.9,
    "measured_on": "2026-12-22"
   },
   {
@@ -303,7 +303,7 @@
     "detail": "code too large"
    },
    "calls": 34,
-   "seconds": 13.4,
+   "seconds": 16.4,
    "measured_on": "2026-12-22"
   },
   {
@@ -316,7 +316,7 @@
     "detail": "code too large"
    },
    "calls": 30,
-   "seconds": 20.5,
+   "seconds": 24.4,
    "measured_on": "2026-12-22"
   },
   {
@@ -329,7 +329,7 @@
     "detail": "too many constants"
    },
    "calls": 36,
-   "seconds": 23.6,
+   "seconds": 28.6,
    "measured_on": "2026-12-22"
   },
   {
@@ -342,7 +342,7 @@
     "detail": "too many parameters"
    },
    "calls": 22,
-   "seconds": 7.6,
+   "seconds": 9.0,
    "measured_on": "2026-12-22"
   },
   {
@@ -355,7 +355,7 @@
     "detail": "constant string too long"
    },
    "calls": 38,
-   "seconds": 13.6,
+   "seconds": 16.7,
    "measured_on": "2026-12-22"
   },
   {
@@ -368,7 +368,7 @@
     "detail": "RangeError: Maximum BigInt size exceeded"
    },
    "calls": 54,
-   "seconds": 3.6,
+   "seconds": 4.4,
    "measured_on": "2026-12-22"
   },
   {
@@ -381,7 +381,7 @@
     "detail": "RangeError: Maximum BigInt size exceeded"
    },
    "calls": 54,
-   "seconds": 4.0,
+   "seconds": 4.7,
    "measured_on": "2026-12-22"
   },
   {
@@ -394,7 +394,7 @@
     "detail": "RangeError: Maximum BigInt size exceeded"
    },
    "calls": 54,
-   "seconds": 3.5,
+   "seconds": 4.1,
    "measured_on": "2026-12-22"
   },
   {
@@ -407,7 +407,7 @@
     "detail": "RangeError: Maximum BigInt size exceeded"
    },
    "calls": 54,
-   "seconds": 3.7,
+   "seconds": 4.4,
    "measured_on": "2026-12-22"
   },
   {
@@ -464,7 +464,7 @@
     "detail": "stdout maxBuffer length exceeded"
    },
    "calls": 46,
-   "seconds": 3.3,
+   "seconds": 4.1,
    "measured_on": "2026-12-22"
   },
   {
@@ -477,7 +477,7 @@
     "detail": "stdout maxBuffer length exceeded"
    },
    "calls": 46,
-   "seconds": 3.7,
+   "seconds": 4.4,
    "measured_on": "2026-12-22"
   },
   {
@@ -490,7 +490,7 @@
     "detail": "stdout maxBuffer length exceeded"
    },
    "calls": 46,
-   "seconds": 3.3,
+   "seconds": 3.9,
    "measured_on": "2026-12-22"
   },
   {
@@ -503,7 +503,7 @@
     "detail": "stdout maxBuffer length exceeded"
    },
    "calls": 46,
-   "seconds": 3.3,
+   "seconds": 4.0,
    "measured_on": "2026-12-22"
   },
   {
@@ -516,7 +516,7 @@
     "detail": "QuotaExceededError: The requested length exceeds 65,536 bytes"
    },
    "calls": 40,
-   "seconds": 3.0,
+   "seconds": 3.5,
    "measured_on": "2026-12-22"
   },
   {
@@ -529,7 +529,7 @@
     "detail": "QuotaExceededError: The requested length exceeds 65,536 bytes"
    },
    "calls": 40,
-   "seconds": 2.7,
+   "seconds": 3.2,
    "measured_on": "2026-12-22"
   },
   {
@@ -542,7 +542,7 @@
     "detail": "QuotaExceededError: The requested length exceeds 65,536 bytes"
    },
    "calls": 40,
-   "seconds": 2.9,
+   "seconds": 3.4,
    "measured_on": "2026-12-22"
   },
   {
@@ -552,7 +552,7 @@
    "max": null,
    "tested_to": 4194304,
    "calls": 23,
-   "seconds": 3.4,
+   "seconds": 4.4,
    "measured_on": "2026-12-22"
   },
   {
@@ -562,7 +562,7 @@
    "max": null,
    "tested_to": 4194304,
    "calls": 23,
-   "seconds": 4.2,
+   "seconds": 4.8,
    "measured_on": "2026-12-22"
   },
   {
@@ -572,7 +572,7 @@
    "max": null,
    "tested_to": 4194304,
    "calls": 23,
-   "seconds": 2.9,
+   "seconds": 3.6,
    "measured_on": "2026-12-22"
   },
   {
@@ -582,7 +582,7 @@
    "max": null,
    "tested_to": 4194304,
    "calls": 23,
-   "seconds": 2.8,
+   "seconds": 3.5,
    "measured_on": "2026-12-22"
   },
   {
@@ -639,12 +639,25 @@
     "detail": "no error: it fires immediately"
    },
    "calls": 52,
-   "seconds": 5.4,
+   "seconds": 5.9,
    "measured_on": "2026-12-22"
   },
   {
    "id": "node.settimeout-delay-ms",
    "version": "20.20.2",
+   "source": "conda-forge",
+   "max": 2147483647,
+   "over": {
+    "kind": "silent",
+    "detail": "no error: it fires immediately"
+   },
+   "calls": 52,
+   "seconds": 6.2,
+   "measured_on": "2026-12-22"
+  },
+  {
+   "id": "node.settimeout-delay-ms",
+   "version": "24.24.0",
    "source": "conda-forge",
    "max": 2147483647,
    "over": {
@@ -657,19 +670,6 @@
   },
   {
    "id": "node.settimeout-delay-ms",
-   "version": "24.24.0",
-   "source": "conda-forge",
-   "max": 2147483647,
-   "over": {
-    "kind": "silent",
-    "detail": "no error: it fires immediately"
-   },
-   "calls": 52,
-   "seconds": 5.2,
-   "measured_on": "2026-12-22"
-  },
-  {
-   "id": "node.settimeout-delay-ms",
    "version": "26.15.1",
    "source": "conda-forge",
    "max": 2147483647,
@@ -678,7 +678,7 @@
     "detail": "no error: it fires immediately"
    },
    "calls": 52,
-   "seconds": 5.3,
+   "seconds": 5.9,
    "measured_on": "2026-12-22"
   },
   {
@@ -691,7 +691,7 @@
     "detail": "RangeError: Maximum call stack size exceeded"
    },
    "calls": 40,
-   "seconds": 2.6,
+   "seconds": 3.1,
    "measured_on": "2026-12-22"
   },
   {
@@ -704,7 +704,7 @@
     "detail": "RangeError: Maximum call stack size exceeded"
    },
    "calls": 40,
-   "seconds": 2.9,
+   "seconds": 3.4,
    "measured_on": "2026-12-22"
   },
   {
@@ -717,7 +717,7 @@
     "detail": "RangeError: Maximum call stack size exceeded"
    },
    "calls": 40,
-   "seconds": 2.6,
+   "seconds": 2.9,
    "measured_on": "2026-12-22"
   },
   {
@@ -730,7 +730,7 @@
     "detail": "RangeError: Maximum call stack size exceeded"
    },
    "calls": 40,
-   "seconds": 2.5,
+   "seconds": 3.1,
    "measured_on": "2026-12-22"
   },
   {
@@ -743,7 +743,7 @@
     "detail": "RangeError: Invalid string length"
    },
    "calls": 44,
-   "seconds": 2.8,
+   "seconds": 3.6,
    "measured_on": "2026-12-22"
   },
   {
@@ -756,7 +756,7 @@
     "detail": "RangeError: Invalid string length"
    },
    "calls": 44,
-   "seconds": 3.2,
+   "seconds": 4.0,
    "measured_on": "2026-12-22"
   },
   {
@@ -769,7 +769,7 @@
     "detail": "RangeError: Invalid string length"
    },
    "calls": 44,
-   "seconds": 2.8,
+   "seconds": 3.2,
    "measured_on": "2026-12-22"
   },
   {
@@ -782,7 +782,7 @@
     "detail": "RangeError: Invalid string length"
    },
    "calls": 44,
-   "seconds": 2.8,
+   "seconds": 3.5,
    "measured_on": "2026-12-22"
   },
   {
@@ -795,7 +795,7 @@
     "detail": "no error: json_decode() returns null (Maximum stack depth exceeded near location 1:512)"
    },
    "calls": 24,
-   "seconds": 0.3,
+   "seconds": 0.6,
    "measured_on": "2026-12-22"
   },
   {
@@ -808,7 +808,7 @@
     "detail": "no error: json_decode() returns null (Maximum stack depth exceeded)"
    },
    "calls": 24,
-   "seconds": 0.1,
+   "seconds": 0.5,
    "package": "8.3.6-0ubuntu0.24.04.15",
    "measured_on": "2026-12-22"
   },
@@ -822,7 +822,7 @@
     "detail": "no error: json_encode() returns false (Maximum stack depth exceeded)"
    },
    "calls": 26,
-   "seconds": 0.3,
+   "seconds": 0.5,
    "measured_on": "2026-12-22"
   },
   {
@@ -835,7 +835,7 @@
     "detail": "no error: json_encode() returns false (Maximum stack depth exceeded)"
    },
    "calls": 26,
-   "seconds": 0.1,
+   "seconds": 0.2,
    "package": "8.3.6-0ubuntu0.24.04.15",
    "measured_on": "2026-12-22"
   },
@@ -849,7 +849,7 @@
     "detail": "Fatal error: Allowed memory size of 134217728 bytes exhausted (tried to allocate 132124672 bytes) in …/rt/php8.6.1-memory-one-string-bytes.php on line 3"
    },
    "calls": 40,
-   "seconds": 1.6,
+   "seconds": 2.3,
    "measured_on": "2026-12-22"
   },
   {
@@ -862,7 +862,7 @@
     "detail": "Fatal error: Allowed memory size of 134217728 bytes exhausted (tried to allocate 132124672 bytes) in …/rt/php8.3.6-memory-one-string-bytes.php on line 3"
    },
    "calls": 40,
-   "seconds": 1.3,
+   "seconds": 1.9,
    "package": "8.3.6-0ubuntu0.24.04.15",
    "measured_on": "2026-12-22"
   },
@@ -876,7 +876,7 @@
     "detail": "no error: the rest of the password is ignored, so a different password also logs in"
    },
    "calls": 20,
-   "seconds": 0.3,
+   "seconds": 0.4,
    "measured_on": "2026-12-22"
   },
   {
@@ -889,7 +889,7 @@
     "detail": "no error: the rest of the password is ignored, so a different password also logs in"
    },
    "calls": 20,
-   "seconds": 0.1,
+   "seconds": 0.2,
    "package": "8.3.6-0ubuntu0.24.04.15",
    "measured_on": "2026-12-22"
   },
@@ -903,7 +903,7 @@
     "detail": "Error: field larger than field limit (131072)"
    },
    "calls": 42,
-   "seconds": 0.5,
+   "seconds": 0.6,
    "measured_on": "2026-12-22"
   },
   {
@@ -916,7 +916,7 @@
     "detail": "Error: field larger than field limit (131072)"
    },
    "calls": 42,
-   "seconds": 0.4,
+   "seconds": 0.5,
    "measured_on": "2026-12-22"
   },
   {
@@ -929,7 +929,7 @@
     "detail": "Error: field larger than field limit (131072)"
    },
    "calls": 42,
-   "seconds": 0.5,
+   "seconds": 0.7,
    "package": "3.12.3-1ubuntu0.19",
    "measured_on": "2026-12-22"
   },
@@ -956,7 +956,7 @@
     "detail": "ValueError: year must be in 1..9999, not 10000"
    },
    "calls": 34,
-   "seconds": 0.3,
+   "seconds": 0.4,
    "measured_on": "2026-12-22"
   },
   {
@@ -980,7 +980,7 @@
    "max": null,
    "tested_to": 100000,
    "calls": 18,
-   "seconds": 0.3,
+   "seconds": 0.4,
    "measured_on": "2026-12-22"
   },
   {
@@ -990,7 +990,7 @@
    "max": null,
    "tested_to": 100000,
    "calls": 18,
-   "seconds": 0.4,
+   "seconds": 0.5,
    "measured_on": "2026-12-22"
   },
   {
@@ -1000,7 +1000,7 @@
    "max": null,
    "tested_to": 100000,
    "calls": 18,
-   "seconds": 0.4,
+   "seconds": 0.5,
    "package": "3.12.3-1ubuntu0.19",
    "measured_on": "2026-12-22"
   },
@@ -1014,7 +1014,7 @@
     "detail": "ValueError: Exceeds the limit (4300) for integer string conversion: value has 4301 digits; use sys.set_int_max_str_digits() to increase the limit"
    },
    "calls": 32,
-   "seconds": 0.2,
+   "seconds": 0.3,
    "measured_on": "2026-12-22"
   },
   {
@@ -1040,7 +1040,7 @@
     "detail": "ValueError: Exceeds the limit (4300 digits) for integer string conversion: value has 4301 digits; use sys.set_int_max_str_digits() to increase the limit"
    },
    "calls": 32,
-   "seconds": 0.2,
+   "seconds": 0.3,
    "package": "3.12.3-1ubuntu0.19",
    "measured_on": "2026-12-22"
   },
@@ -1061,13 +1061,13 @@
    "id": "python.json-nesting",
    "version": "3.15.3",
    "source": "conda-forge",
-   "max": 104608,
+   "max": 104597,
    "over": {
     "kind": "error",
     "detail": "RecursionError: Stack overflow (used 16348 kB) while decoding a JSON array from a unicode string"
    },
    "calls": 38,
-   "seconds": 0.8,
+   "seconds": 1.1,
    "measured_on": "2026-12-22"
   },
   {
@@ -1080,7 +1080,7 @@
     "detail": "RecursionError: maximum recursion depth exceeded while decoding a JSON array from a unicode string"
    },
    "calls": 32,
-   "seconds": 0.4,
+   "seconds": 0.6,
    "package": "3.12.3-1ubuntu0.19",
    "measured_on": "2026-12-22"
   },
@@ -1107,7 +1107,7 @@
     "detail": "RecursionError: maximum recursion depth exceeded"
    },
    "calls": 26,
-   "seconds": 0.2,
+   "seconds": 0.3,
    "measured_on": "2026-12-22"
   },
   {
@@ -1214,7 +1214,7 @@
     "detail": "SyntaxError: too many statically nested blocks (x, line 21)"
    },
    "calls": 16,
-   "seconds": 0.1,
+   "seconds": 0.2,
    "measured_on": "2026-12-22"
   },
   {
@@ -1240,7 +1240,7 @@
     "detail": "SyntaxError: too many statically nested blocks (x, line 21)"
    },
    "calls": 16,
-   "seconds": 0.1,
+   "seconds": 0.2,
    "package": "3.12.3-1ubuntu0.19",
    "measured_on": "2026-12-22"
   },
@@ -1254,7 +1254,7 @@
     "detail": "JSON::NestingError: nesting of 100 is too deep. Did you try to serialize objects with circular references?"
    },
    "calls": 20,
-   "seconds": 0.7,
+   "seconds": 1.0,
    "measured_on": "2026-12-22"
   },
   {
@@ -1267,7 +1267,7 @@
     "detail": "JSON::NestingError: nesting of 101 is too deep"
    },
    "calls": 20,
-   "seconds": 0.8,
+   "seconds": 1.0,
    "measured_on": "2026-12-22"
   },
   {
@@ -1280,7 +1280,7 @@
     "detail": "SystemStackError: stack level too deep"
    },
    "calls": 34,
-   "seconds": 1.2,
+   "seconds": 1.5,
    "measured_on": "2026-12-22"
   }
  ]

@@ -76,7 +76,7 @@
     "detail": "etcdserver: request is too large"
    },
    "calls": 46,
-   "seconds": 1.0,
+   "seconds": 1.1,
    "measured_on": "2026-12-22"
   },
   {
@@ -89,7 +89,7 @@
     "detail": "metadata.annotations: Too long: may not be more than 262144 bytes"
    },
    "calls": 40,
-   "seconds": 2.5,
+   "seconds": 2.7,
    "measured_on": "2026-12-22"
   },
   {
@@ -154,7 +154,7 @@
     "detail": "metadata.name: Invalid value: \"aaa…\": must be no m"
    },
    "calls": 22,
-   "seconds": 0.1,
+   "seconds": 0.0,
    "measured_on": "2026-12-22"
   },
   {
@@ -167,7 +167,7 @@
     "detail": "spec.hostname: Invalid value: \"aaa…\": must be no more than 63 characters"
    },
    "calls": 18,
-   "seconds": 0.0,
+   "seconds": 0.1,
    "measured_on": "2026-12-22"
   },
   {
@@ -193,7 +193,7 @@
     "detail": "data: Too long: may not be more than 1048576 bytes"
    },
    "calls": 46,
-   "seconds": 0.5,
+   "seconds": 0.6,
    "measured_on": "2026-12-22"
   },
   {
@@ -219,7 +219,7 @@
     "detail": "too_many_buckets_exception: Trying to create too many buckets. Must be less than or equal to: [65535] but was [65536]. This limit can be set by changing the [search.max_buckets] cluster level setting."
    },
    "calls": 36,
-   "seconds": 0.8,
+   "seconds": 0.9,
    "measured_on": "2026-12-22"
   },
   {
@@ -258,7 +258,7 @@
     "detail": "illegal_argument_exception: Limit of mapping depth [20] has been exceeded due to object field [a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a]"
    },
    "calls": 16,
-   "seconds": 0.5,
+   "seconds": 0.6,
    "measured_on": "2026-12-22"
   },
   {
@@ -271,7 +271,7 @@
     "detail": "illegal_argument_exception: Limit of total fields [1000] has been exceeded"
    },
    "calls": 24,
-   "seconds": 1.4,
+   "seconds": 1.2,
    "measured_on": "2026-12-22"
   },
   {
@@ -297,7 +297,7 @@
     "detail": "illegal_argument_exception: Inner result window is too large, the inner hit definition's [null]'s from + size must be less than or equal to: [100] but was [101]. This limit can be set by changing the [index.max_inner_result_window] index l…"
    },
    "calls": 20,
-   "seconds": 0.3,
+   "seconds": 0.2,
    "measured_on": "2026-12-22"
   },
   {
@@ -310,7 +310,7 @@
     "detail": "max_bytes_length_exceeded_exception: bytes can be at most 32766 in length; got 32767"
    },
    "calls": 36,
-   "seconds": 0.5,
+   "seconds": 0.6,
    "measured_on": "2026-12-22"
   },
   {
@@ -336,7 +336,7 @@
     "detail": "mapper_parsing_exception: The number of nested documents has exceeded the allowed limit of [10000]. This limit can be set by changing the [index.mapping.nested_objects.limit] index level setting."
    },
    "calls": 32,
-   "seconds": 0.7,
+   "seconds": 0.8,
    "measured_on": "2026-12-22"
   },
   {
@@ -362,7 +362,7 @@
     "detail": "HTTP 413"
    },
    "calls": 53,
-   "seconds": 5.2,
+   "seconds": 5.7,
    "measured_on": "2026-12-22"
   },
   {
@@ -375,7 +375,7 @@
     "detail": "illegal_argument_exception: Result window is too large, from + size must be less than or equal to: [10000] but was [10001]. See the scroll api for a more efficient way to request large data sets. This limit can be set by changing the [inde…"
    },
    "calls": 34,
-   "seconds": 0.6,
+   "seconds": 0.5,
    "measured_on": "2026-12-22"
   },
   {
@@ -388,7 +388,7 @@
     "detail": "validation_exception: Validation Failed: 1: this action would add [1024] total LOCAL_ONLY shards, but this cluster currently has [0]/[1000] maximum LOCAL_ONLY shards open;"
    },
    "calls": 20,
-   "seconds": 77.9,
+   "seconds": 80.7,
    "measured_on": "2026-12-22"
   },
   {

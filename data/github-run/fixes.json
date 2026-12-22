@@ -429,6 +429,11 @@
   "lang": "lighttpd",
   "tested_with": 40000
  },
+ "mawk.sprintf-characters": {
+  "how": "sudo apt install gawk  # gawk has no such limit",
+  "lang": "sh",
+  "tested_with": 1000000
+ },
  "memcached.ttl-seconds": {
   "how": "expires = int(time.time()) + 60 * 86400  # past 30 days, send a date instead of a number of seconds",
   "lang": "python",

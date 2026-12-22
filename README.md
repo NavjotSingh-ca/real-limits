@@ -145,7 +145,7 @@ Then everything was measured a second time: of <!--twice-->997<!--/--> numbers, 
 
 Two more checks, so that you don't have to take our word for it:
 
-- **On another computer, in public.** GitHub's own computers install every program from scratch and run every test. Of <!--public-->877<!--/--> numbers for the same versions, <!--publicsame-->870<!--/--> came out the same. The others differ by a few bytes, or depend on timing or free memory. [The runs and their full logs](https://github.com/NavjotSingh-ca/real-limits/actions/workflows/measure.yml) are open, and so are [the results](data/github-run).
+- **On another computer, in public.** GitHub's own computers install every program from scratch and run every test. Of <!--public-->931<!--/--> numbers for the same versions, <!--publicsame-->921<!--/--> came out the same. The others differ by a few bytes, or depend on timing or free memory. [The runs and their full logs](https://github.com/NavjotSingh-ca/real-limits/actions/workflows/measure.yml) are open, and so are [the results](data/github-run).
 - **With other code.** [`bin/measure.js`](bin/measure.js), written separately in another language, measured 40 web servers again. 185 of 200 numbers were identical. The other 15 are limits that depend on how the data arrives, that differ between a long path and a long query, or that fail silently and can't be seen from outside. The notes on those limits say so.
 
 **It keeps itself up to date.** Every month GitHub does all of this again with the newest version of every program, and opens an issue that lists what changed.

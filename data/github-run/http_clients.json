@@ -1,5 +1,5 @@
 {
- "machine": "Linux 7.0.0-1018-aws x86_64",
+ "machine": "Linux 7.0.0-1020-azure x86_64",
  "results": [
   {
    "id": "aiohttp-client.redirects",
@@ -8,10 +8,10 @@
    "max": 9,
    "over": {
     "kind": "error",
-    "detail": "TooManyRedirects: 0, message='', url='http://127.0.0.1:43067/redirect/10'"
+    "detail": "TooManyRedirects: 0, message='', url='http://127.0.0.1:35479/redirect/10'"
    },
    "calls": 14,
-   "seconds": 1.8,
+   "seconds": 1.9,
    "measured_on": "2026-12-22"
   },
   {
@@ -21,10 +21,10 @@
    "max": 128,
    "over": {
     "kind": "error",
-    "detail": "ClientResponseError: 400, message='Too many headers received', url='http://127.0.0.1:43067/resp-count/129'"
+    "detail": "ClientResponseError: 400, message='Too many headers received', url='http://127.0.0.1:35479/resp-count/129'"
    },
    "calls": 20,
-   "seconds": 2.5,
+   "seconds": 2.7,
    "measured_on": "2026-12-22"
   },
   {
@@ -34,10 +34,10 @@
    "max": 8185,
    "over": {
     "kind": "error",
-    "detail": "ClientResponseError: 400, message=\"Got more than 8190 bytes when reading: b'aaa…...'.\", url='http://127.0.0.1:43067/resp-header/8186'"
+    "detail": "ClientResponseError: 400, message=\"Got more than 8190 bytes when reading: b'aaa…...'.\", url='http://127.0.0.1:35479/resp-header/8186'"
    },
    "calls": 30,
-   "seconds": 3.7,
+   "seconds": 4.0,
    "measured_on": "2026-12-22"
   },
   {
@@ -61,7 +61,7 @@
     "detail": "Maximum number of redirects exceeded (ERR_FR_TOO_MANY_REDIRECTS)"
    },
    "calls": 16,
-   "seconds": 2.5,
+   "seconds": 2.8,
    "measured_on": "2026-12-22"
   },
   {
@@ -74,7 +74,7 @@
     "detail": "no error: headers were dropped"
    },
    "calls": 24,
-   "seconds": 4.8,
+   "seconds": 5.2,
    "measured_on": "2026-12-22"
   },
   {
@@ -87,7 +87,7 @@
     "detail": "Parse Error: Header overflow (HPE_HEADER_OVERFLOW)"
    },
    "calls": 32,
-   "seconds": 4.7,
+   "seconds": 5.2,
    "measured_on": "2026-12-22"
   },
   {
@@ -108,7 +108,7 @@
     "detail": "TooManyRedirects: The response redirected too many times. For more information, pass `verbose: true` in the second argument to fetch() (TooManyRedirects)"
    },
    "calls": 19,
-   "seconds": 0.3,
+   "seconds": 0.5,
    "measured_on": "2026-12-22"
   },
   {
@@ -118,23 +118,24 @@
    "max": 256,
    "over": {
     "kind": "error",
-    "detail": "Malformed_HTTP_Response fetching \"http://127.0.0.1:43067/resp-count/257\". For more information, pass `verbose: true` in the second argument to fetch() (Malformed_HTTP_Response)"
+    "detail": "Malformed_HTTP_Response fetching \"http://127.0.0.1:35479/resp-count/257\". For more information, pass `verbose: true` in the second argument to fetch() (Malformed_HTTP_Response)"
    },
    "calls": 22,
-   "seconds": 0.1,
+   "seconds": 0.2,
    "measured_on": "2026-12-22"
   },
   {
    "id": "bun-fetch.response-header-size",
    "version": "1.4.5",
    "source": "conda-forge",
-   "max": 1128889,
+   "max": 1123196,
    "over": {
     "kind": "error",
-    "detail": "ResponseHeadersTooLarge fetching \"http://127.0.0.1:43067/resp-header/1128890\". For more information, pass `verbose: true` in the second argument to fetch() (ResponseHeadersTooLarge)"
+    "detail": "ResponseHeadersTooLarge fetching \"http://127.0.0.1:35479/resp-header/2097152\". For more information, pass `verbose: true` in the second argument to fetch() (ResponseHeadersTooLarge)"
    },
-   "calls": 46,
-   "seconds": 0.3,
+   "calls": 42,
+   "fuzzy": true,
+   "seconds": 3.0,
    "measured_on": "2026-12-22"
   },
   {
@@ -185,7 +186,7 @@
     "detail": "curl: (100) Too many response headers, 5000 is max"
    },
    "calls": 30,
-   "seconds": 0.2,
+   "seconds": 0.3,
    "measured_on": "2026-12-22"
   },
   {
@@ -253,7 +254,7 @@
     "detail": "Fetch failed: Maximum number of redirects (20) reached"
    },
    "calls": 16,
-   "seconds": 0.6,
+   "seconds": 0.7,
    "measured_on": "2026-12-22"
   },
   {
@@ -263,23 +264,23 @@
    "max": 100,
    "over": {
     "kind": "error",
-    "detail": "error sending request from 127.0.0.1:59850 for http://127.0.0.1:43067/resp-count/101 (127.0.0.1:43067): client error (SendRequest): message head is too large"
+    "detail": "error sending request from 127.0.0.1:38206 for http://127.0.0.1:35479/resp-count/101 (127.0.0.1:35479): client error (SendRequest): message head is too large"
    },
    "calls": 18,
-   "seconds": 0.6,
+   "seconds": 0.7,
    "measured_on": "2026-12-22"
   },
   {
    "id": "deno-fetch.response-header-size",
    "version": "2.9.8",
    "source": "conda-forge",
-   "max": 491473,
+   "max": 491482,
    "over": {
     "kind": "error",
-    "detail": "error sending request from 127.0.0.1:59686 for http://127.0.0.1:43067/resp-header/491474 (127.0.0.1:43067): client error (SendRequest): message head is too large"
+    "detail": "error sending request from 127.0.0.1:38044 for http://127.0.0.1:35479/resp-header/491483 (127.0.0.1:35479): client error (SendRequest): message head is too large"
    },
    "calls": 42,
-   "seconds": 1.3,
+   "seconds": 1.6,
    "measured_on": "2026-12-22"
   },
   {
@@ -297,7 +298,7 @@
    "max": 9,
    "over": {
     "kind": "error",
-    "detail": "Get \"http://127.0.0.1:43067/redirect/0\": stopped after 10 redirects"
+    "detail": "Get \"http://127.0.0.1:35479/redirect/0\": stopped after 10 redirects"
    },
    "calls": 14,
    "seconds": 0.0,
@@ -310,7 +311,7 @@
    "max": null,
    "tested_to": 20000,
    "calls": 16,
-   "seconds": 0.0,
+   "seconds": 0.1,
    "measured_on": "2026-12-22"
   },
   {
@@ -320,10 +321,10 @@
    "max": 10485713,
    "over": {
     "kind": "error",
-    "detail": "Get \"http://127.0.0.1:43067/resp-header/10485714\": net/http: HTTP/1.x transport connection broken: net/http: server response headers exceeded 10485760 bytes; aborted"
+    "detail": "Get \"http://127.0.0.1:35479/resp-header/10485714\": net/http: HTTP/1.x transport connection broken: net/http: server response headers exceeded 10485760 bytes; aborted"
    },
    "calls": 51,
-   "seconds": 1.5,
+   "seconds": 1.9,
    "measured_on": "2026-12-22"
   },
   {
@@ -344,7 +345,7 @@
     "detail": "Redirected 10 times. Aborting."
    },
    "calls": 14,
-   "seconds": 2.4,
+   "seconds": 2.7,
    "measured_on": "2026-12-22"
   },
   {
@@ -357,7 +358,7 @@
     "detail": "no error: headers were dropped"
    },
    "calls": 24,
-   "seconds": 4.0,
+   "seconds": 4.4,
    "measured_on": "2026-12-22"
   },
   {
@@ -370,7 +371,7 @@
     "detail": "Parse Error: Header overflow (HPE_HEADER_OVERFLOW)"
    },
    "calls": 32,
-   "seconds": 5.3,
+   "seconds": 5.8,
    "measured_on": "2026-12-22"
   },
   {
@@ -391,7 +392,7 @@
     "detail": "TooManyRedirects: Exceeded maximum allowed redirects."
    },
    "calls": 16,
-   "seconds": 2.8,
+   "seconds": 2.9,
    "measured_on": "2026-12-22"
   },
   {
@@ -404,21 +405,20 @@
     "detail": "RemoteProtocolError: Receive buffer too long"
    },
    "calls": 31,
-   "seconds": 5.5,
+   "seconds": 5.8,
    "measured_on": "2026-12-22"
   },
   {
    "id": "httpx.response-header-size",
    "version": "0.29.0",
    "source": "pypi",
-   "max": 131024,
+   "max": 131032,
    "over": {
     "kind": "error",
     "detail": "RemoteProtocolError: Receive buffer too long"
    },
-   "calls": 34,
-   "fuzzy": true,
-   "seconds": 44.7,
+   "calls": 38,
+   "seconds": 6.6,
    "measured_on": "2026-12-22"
   },
   {
@@ -442,7 +442,7 @@
     "detail": "stops and hands you the HTTP 302 redirect"
    },
    "calls": 12,
-   "seconds": 7.4,
+   "seconds": 7.7,
    "measured_on": "2026-12-22"
   },
   {
@@ -455,7 +455,7 @@
     "detail": "java.net.ProtocolException: Header size too big: 393217 > 393216"
    },
    "calls": 32,
-   "seconds": 19.7,
+   "seconds": 20.6,
    "measured_on": "2026-12-22"
   },
   {
@@ -468,7 +468,7 @@
     "detail": "java.net.ProtocolException: Header size too big: 393217 > 393216"
    },
    "calls": 42,
-   "seconds": 25.8,
+   "seconds": 27.2,
    "measured_on": "2026-12-22"
   },
   {
@@ -489,7 +489,7 @@
     "detail": "java.net.ProtocolException: Server redirected too many times (20)"
    },
    "calls": 16,
-   "seconds": 1.2,
+   "seconds": 1.4,
    "measured_on": "2026-12-22"
   },
   {
@@ -502,7 +502,7 @@
     "detail": "java.net.ProtocolException: Header size too big: 393217 > 393216"
    },
    "calls": 32,
-   "seconds": 3.2,
+   "seconds": 3.9,
    "measured_on": "2026-12-22"
   },
   {
@@ -515,7 +515,7 @@
     "detail": "java.net.ProtocolException: Header size too big: 393217 > 393216"
    },
    "calls": 42,
-   "seconds": 3.5,
+   "seconds": 4.2,
    "measured_on": "2026-12-22"
   },
   {
@@ -536,7 +536,7 @@
     "detail": "redirect count exceeded"
    },
    "calls": 16,
-   "seconds": 2.6,
+   "seconds": 2.9,
    "measured_on": "2026-12-22"
   },
   {
@@ -549,7 +549,7 @@
     "detail": "redirect count exceeded"
    },
    "calls": 16,
-   "seconds": 2.6,
+   "seconds": 2.8,
    "measured_on": "2026-12-22"
   },
   {
@@ -562,7 +562,7 @@
     "detail": "Headers Overflow Error (UND_ERR_HEADERS_OVERFLOW)"
    },
    "calls": 28,
-   "seconds": 4.5,
+   "seconds": 5.0,
    "measured_on": "2026-12-22"
   },
   {
@@ -575,7 +575,7 @@
     "detail": "Headers Overflow Error (UND_ERR_HEADERS_OVERFLOW)"
    },
    "calls": 28,
-   "seconds": 4.5,
+   "seconds": 4.9,
    "measured_on": "2026-12-22"
   },
   {
@@ -588,7 +588,7 @@
     "detail": "Headers Overflow Error (UND_ERR_HEADERS_OVERFLOW)"
    },
    "calls": 32,
-   "seconds": 4.1,
+   "seconds": 4.5,
    "measured_on": "2026-12-22"
   },
   {
@@ -601,14 +601,14 @@
     "detail": "Headers Overflow Error (UND_ERR_HEADERS_OVERFLOW)"
    },
    "calls": 32,
-   "seconds": 4.3,
+   "seconds": 4.7,
    "measured_on": "2026-12-22"
   },
   {
    "id": "node-fetch-builtin.wait-for-response",
    "version": "24.24.0",
    "source": "conda-forge",
-   "max": 300.8,
+   "max": 300.7,
    "over": {
     "kind": "timeout",
     "detail": "Headers Timeout Error (UND_ERR_HEADERS_TIMEOUT)"
@@ -619,7 +619,7 @@
    "id": "node-fetch-builtin.wait-for-response",
    "version": "26.15.1",
    "source": "conda-forge",
-   "max": 300.8,
+   "max": 300.7,
    "over": {
     "kind": "timeout",
     "detail": "Headers Timeout Error (UND_ERR_HEADERS_TIMEOUT)"
@@ -633,10 +633,10 @@
    "max": 20,
    "over": {
     "kind": "error",
-    "detail": "maximum redirect reached at: http://127.0.0.1:43067/redirect/1"
+    "detail": "maximum redirect reached at: http://127.0.0.1:35479/redirect/1"
    },
    "calls": 16,
-   "seconds": 2.3,
+   "seconds": 2.5,
    "measured_on": "2026-12-22"
   },
   {
@@ -649,7 +649,7 @@
     "detail": "no error: headers were dropped"
    },
    "calls": 24,
-   "seconds": 3.4,
+   "seconds": 3.8,
    "measured_on": "2026-12-22"
   },
   {
@@ -659,10 +659,10 @@
    "max": 16361,
    "over": {
     "kind": "error",
-    "detail": "request to http://127.0.0.1:43067/resp-header/16362 failed, reason: Parse Error: Header overflow (HPE_HEADER_OVERFLOW)"
+    "detail": "request to http://127.0.0.1:35479/resp-header/16362 failed, reason: Parse Error: Header overflow (HPE_HEADER_OVERFLOW)"
    },
    "calls": 32,
-   "seconds": 4.2,
+   "seconds": 4.7,
    "measured_on": "2026-12-22"
   },
   {
@@ -683,7 +683,7 @@
     "detail": "no error: headers were dropped"
    },
    "calls": 24,
-   "seconds": 1.8,
+   "seconds": 2.1,
    "measured_on": "2026-12-22"
   },
   {
@@ -696,7 +696,7 @@
     "detail": "Parse Error: Header overflow (HPE_HEADER_OVERFLOW)"
    },
    "calls": 32,
-   "seconds": 2.4,
+   "seconds": 2.6,
    "measured_on": "2026-12-22"
   },
   {
@@ -717,7 +717,7 @@
     "detail": "file_get_contents(): Failed to open stream: Redirection limit reached, aborting"
    },
    "calls": 16,
-   "seconds": 0.2,
+   "seconds": 0.3,
    "measured_on": "2026-12-22"
   },
   {
@@ -727,10 +727,10 @@
    "max": 19,
    "over": {
     "kind": "error",
-    "detail": "file_get_contents(http://127.0.0.1:43067/redirect/20): Failed to open stream: Redirection limit reached, aborting"
+    "detail": "file_get_contents(http://127.0.0.1:35479/redirect/20): Failed to open stream: Redirection limit reached, aborting"
    },
    "calls": 16,
-   "seconds": 0.1,
+   "seconds": 0.2,
    "package": "8.3.6-0ubuntu0.24.04.15",
    "measured_on": "2026-12-22"
   },
@@ -741,7 +741,7 @@
    "max": null,
    "tested_to": 20000,
    "calls": 16,
-   "seconds": 0.2,
+   "seconds": 0.3,
    "measured_on": "2026-12-22"
   },
   {
@@ -762,7 +762,7 @@
    "max": null,
    "tested_to": 16777216,
    "calls": 25,
-   "seconds": 0.4,
+   "seconds": 0.5,
    "measured_on": "2026-12-22"
   },
   {
@@ -772,7 +772,7 @@
    "max": null,
    "tested_to": 16777216,
    "calls": 25,
-   "seconds": 0.2,
+   "seconds": 0.3,
    "package": "8.3.6-0ubuntu0.24.04.15",
    "measured_on": "2026-12-22"
   },
@@ -791,10 +791,10 @@
    "id": "php-file-get-contents.wait-for-response",
    "version": "8.3.6",
    "source": "ubuntu-24.04",
-   "max": 60.1,
+   "max": 60.0,
    "over": {
     "kind": "timeout",
-    "detail": "file_get_contents(http://127.0.0.1:43067/slow/400/php-file-get-contents-8.3.6): Failed to open stream: HTTP request failed!"
+    "detail": "file_get_contents(http://127.0.0.1:35479/slow/400/php-file-get-contents-8.3.6): Failed to open stream: HTTP request failed!"
    },
    "package": "8.3.6-0ubuntu0.24.04.15",
    "measured_on": "2026-12-22"
@@ -809,7 +809,7 @@
     "detail": "HTTPError: HTTP Error 302: The HTTP server returned a redirect error that would lead to an infinite loop."
    },
    "calls": 14,
-   "seconds": 1.0,
+   "seconds": 1.1,
    "measured_on": "2026-12-22"
   },
   {
@@ -822,7 +822,7 @@
     "detail": "HTTPError: HTTP Error 302: The HTTP server returned a redirect error that would lead to an infinite loop."
    },
    "calls": 14,
-   "seconds": 1.0,
+   "seconds": 1.2,
    "package": "3.12.3-1ubuntu0.19",
    "measured_on": "2026-12-22"
   },
@@ -836,7 +836,7 @@
     "detail": "HTTPException: got more than 100 headers"
    },
    "calls": 18,
-   "seconds": 1.3,
+   "seconds": 1.4,
    "measured_on": "2026-12-22"
   },
   {
@@ -849,7 +849,7 @@
     "detail": "HTTPException: got more than 100 headers"
    },
    "calls": 18,
-   "seconds": 1.3,
+   "seconds": 1.4,
    "package": "3.12.3-1ubuntu0.19",
    "measured_on": "2026-12-22"
   },
@@ -863,7 +863,7 @@
     "detail": "LineTooLong: got more than 65536 bytes when reading header line"
    },
    "calls": 36,
-   "seconds": 2.5,
+   "seconds": 2.7,
    "measured_on": "2026-12-22"
   },
   {
@@ -876,7 +876,7 @@
     "detail": "LineTooLong: got more than 65536 bytes when reading header line"
    },
    "calls": 36,
-   "seconds": 2.6,
+   "seconds": 2.8,
    "package": "3.12.3-1ubuntu0.19",
    "measured_on": "2026-12-22"
   },
@@ -907,7 +907,7 @@
     "detail": "TooManyRedirects: Exceeded 30 redirects."
    },
    "calls": 16,
-   "seconds": 1.7,
+   "seconds": 1.9,
    "measured_on": "2026-12-22"
   },
   {
@@ -920,7 +920,7 @@
     "detail": "ConnectionError: ('Connection aborted.', HTTPException('got more than 100 headers'))"
    },
    "calls": 18,
-   "seconds": 1.8,
+   "seconds": 1.9,
    "measured_on": "2026-12-22"
   },
   {
@@ -933,7 +933,7 @@
     "detail": "ConnectionError: ('Connection aborted.', LineTooLong('got more than 65536 bytes when reading header line'))"
    },
    "calls": 36,
-   "seconds": 3.6,
+   "seconds": 3.9,
    "measured_on": "2026-12-22"
   },
   {
@@ -974,14 +974,13 @@
    "id": "reqwest.response-header-size",
    "version": "0.13.5",
    "source": "crates.io",
-   "max": 505787,
+   "max": 507857,
    "over": {
     "kind": "error",
     "detail": "message head is too large"
    },
-   "calls": 38,
-   "fuzzy": true,
-   "seconds": 0.6,
+   "calls": 42,
+   "seconds": 0.1,
    "measured_on": "2026-12-22"
   },
   {
@@ -1002,7 +1001,7 @@
     "detail": "Found"
    },
    "calls": 12,
-   "seconds": 1.6,
+   "seconds": 1.8,
    "measured_on": "2026-12-22"
   },
   {
@@ -1015,7 +1014,7 @@
     "detail": "no error: headers were dropped"
    },
    "calls": 24,
-   "seconds": 3.1,
+   "seconds": 3.6,
    "measured_on": "2026-12-22"
   },
   {
@@ -1028,7 +1027,7 @@
     "detail": "Parse Error: Header overflow (HPE_HEADER_OVERFLOW)"
    },
    "calls": 32,
-   "seconds": 4.1,
+   "seconds": 4.7,
    "measured_on": "2026-12-22"
   },
   {
@@ -1046,10 +1045,10 @@
    "max": 3,
    "over": {
     "kind": "error",
-    "detail": "MaxRetryError: HTTPConnectionPool(host='127.0.0.1', port=43067): Max retries exceeded with url: http://127.0.0.1:43067/redirect/1 (Caused by ResponseError('too many redirects'))"
+    "detail": "MaxRetryError: HTTPConnectionPool(host='127.0.0.1', port=35479): Max retries exceeded with url: http://127.0.0.1:35479/redirect/1 (Caused by ResponseError('too many redirects'))"
    },
    "calls": 10,
-   "seconds": 0.8,
+   "seconds": 0.9,
    "measured_on": "2026-12-22"
   },
   {
@@ -1059,10 +1058,10 @@
    "max": 99,
    "over": {
     "kind": "error",
-    "detail": "MaxRetryError: HTTPConnectionPool(host='127.0.0.1', port=43067): Max retries exceeded with url: /resp-count/100 (Caused by ProtocolError('Connection aborted.', HTTPException('got more than 100 headers')))"
+    "detail": "MaxRetryError: HTTPConnectionPool(host='127.0.0.1', port=35479): Max retries exceeded with url: /resp-count/100 (Caused by ProtocolError('Connection aborted.', HTTPException('got more than 100 headers')))"
    },
    "calls": 18,
-   "seconds": 1.4,
+   "seconds": 1.6,
    "measured_on": "2026-12-22"
   },
   {
@@ -1072,10 +1071,10 @@
    "max": 65527,
    "over": {
     "kind": "error",
-    "detail": "MaxRetryError: HTTPConnectionPool(host='127.0.0.1', port=43067): Max retries exceeded with url: /resp-header/65528 (Caused by ProtocolError('Connection aborted.', LineTooLong('got more than 65536 bytes when reading header line')))"
+    "detail": "MaxRetryError: HTTPConnectionPool(host='127.0.0.1', port=35479): Max retries exceeded with url: /resp-header/65528 (Caused by ProtocolError('Connection aborted.', LineTooLong('got more than 65536 bytes when reading header line')))"
    },
    "calls": 36,
-   "seconds": 2.9,
+   "seconds": 3.1,
    "measured_on": "2026-12-22"
   },
   {
@@ -1085,7 +1084,7 @@
    "max": 3.0,
    "over": {
     "kind": "timeout",
-    "detail": "MaxRetryError: HTTPConnectionPool(host='127.0.0.1', port=43067): Max retries exceeded with url: /slow/400/urllib3-2.8.1 (Caused by ReadTimeoutError(\"HTTPConnectionPool(host='127.0.0.1', port=43067): Read timed out. (read timeout=3)\"))"
+    "detail": "MaxRetryError: HTTPConnectionPool(host='127.0.0.1', port=35479): Max retries exceeded with url: /slow/400/urllib3-2.8.1 (Caused by ReadTimeoutError(\"HTTPConnectionPool(host='127.0.0.1', port=35479): Read timed out. (read timeout=3)\"))"
    },
    "measured_on": "2026-12-22"
   },
