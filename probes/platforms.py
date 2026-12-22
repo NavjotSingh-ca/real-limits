@@ -65,7 +65,7 @@ def kubernetes(rec, version):
         r = web.post(url, json=thing, timeout=60)
         if r.status_code >= 300:
             text = r.json().get("message", r.text) if "json" in r.headers.get("content-type", "") else r.text
-            raise Fail(re.sub(r"^.*? is invalid: ", "", text.replace("\n", " "))[:300])
+            raise Fail(re.sub(r"a{20,}", "aaa…", re.sub(r"^.*? is invalid: ", "", text.replace("\n", " ")))[:300])
         if "dryRun" not in url:
             web.delete(f"{url}/{r.json()['metadata']['name']}", json={"gracePeriodSeconds": 0}, timeout=60)
         return True

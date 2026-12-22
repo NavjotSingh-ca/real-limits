@@ -56,14 +56,14 @@ Past that: metadata.labels: Invalid value: "aaa…": name part must be no more t
 ## Longest object name
 
 **253 characters** in version 1.38.0.
-Past that: metadata.name: Invalid value: "aaa…": must be no m.
+Past that: metadata.name: Invalid value: "aaa…": must be no more than 253 characters.
 
 - Counted: Characters in the name of a ConfigMap. Pods, Deployments and most other kinds use the same rule.
 
 ## Longest ConfigMap key
 
 **253 characters** in version 1.38.0.
-Past that: data[aaa…]: Invalid value: "aaa…
+Past that: data[aaa…]: Invalid value: "aaa…": must be no more than 253 characters.
 
 - Counted: Characters.
 

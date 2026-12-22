@@ -45,11 +45,11 @@
 <p>Characters, without a prefix.</p>
 <p class="differ"><a href="https://github.com/NavjotSingh-ca/real-limits/issues/new?template=report.yml&amp;title=%5Breport%5D+kubernetes.label-name-length&amp;limit=kubernetes.label-name-length">Saw a different number?</a></p>
 </article><article id="object-name-length"><h2><a href="#object-name-length">Longest object name</a></h2>
-<div class="plate loud"><div class="ok"><strong>253</strong><span>characters</span></div><div class="over"><b>At 254</b><span>metadata.name: Invalid value: &quot;aaa…&quot;: must be no m.</span></div></div>
+<div class="plate loud"><div class="ok"><strong>253</strong><span>characters</span></div><div class="over"><b>At 254</b><span>metadata.name: Invalid value: &quot;aaa…&quot;: must be no more than 253 characters.</span></div></div>
 <p>Characters in the name of a ConfigMap. Pods, Deployments and most other kinds use the same rule.</p>
 <p class="differ"><a href="https://github.com/NavjotSingh-ca/real-limits/issues/new?template=report.yml&amp;title=%5Breport%5D+kubernetes.object-name-length&amp;limit=kubernetes.object-name-length">Saw a different number?</a></p>
 </article><article id="configmap-key-length"><h2><a href="#configmap-key-length">Longest ConfigMap key</a></h2>
-<div class="plate loud"><div class="ok"><strong>253</strong><span>characters</span></div><div class="over"><b>At 254</b><span>data[aaa…]: Invalid value: &quot;aaa…</span></div></div>
+<div class="plate loud"><div class="ok"><strong>253</strong><span>characters</span></div><div class="over"><b>At 254</b><span>data[aaa…]: Invalid value: &quot;aaa…&quot;: must be no more than 253 characters.</span></div></div>
 <p class="differ"><a href="https://github.com/NavjotSingh-ca/real-limits/issues/new?template=report.yml&amp;title=%5Breport%5D+kubernetes.configmap-key-length&amp;limit=kubernetes.configmap-key-length">Saw a different number?</a></p>
 </article><article id="namespace-name-length"><h2><a href="#namespace-name-length">Longest namespace name</a></h2>
 <div class="plate loud"><div class="ok"><strong>63</strong><span>characters</span></div><div class="over"><b>At 64</b><span>[metadata.name: Invalid value: &quot;aaa…&quot;: must be no more than 63 characters, metadata.labels: Invalid value: &quot;aaa…&quot;: must be no more than 63 bytes].</span></div></div>

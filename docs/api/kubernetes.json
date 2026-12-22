@@ -224,7 +224,7 @@
    "version": "1.38.0",
    "max": 253,
    "silent": false,
-   "what_happens": "metadata.name: Invalid value: \"aaa…\": must be no m.",
+   "what_happens": "metadata.name: Invalid value: \"aaa…\": must be no more than 253 characters.",
    "changed_between_versions": false,
    "results": [
     {
@@ -233,14 +233,14 @@
      "max": 253,
      "past_it": {
       "kind": "error",
-      "what_happens": "metadata.name: Invalid value: \"aaa…\": must be no m."
+      "what_happens": "metadata.name: Invalid value: \"aaa…\": must be no more than 253 characters."
      },
      "measured_on": "2026-12-21"
     }
    ],
    "search_words": "must be no more than 253 characters metadata.name resource name",
    "url": "https://navjotsingh-ca.github.io/real-limits/kubernetes/#object-name-length",
-   "summary": "Kubernetes 1.38.0: longest object name: 253 characters. Past that: metadata.name: Invalid value: \"aaa…\": must be no m."
+   "summary": "Kubernetes 1.38.0: longest object name: 253 characters. Past that: metadata.name: Invalid value: \"aaa…\": must be no more than 253 characters."
   },
   {
    "id": "kubernetes.configmap-key-length",
@@ -254,7 +254,7 @@
    "version": "1.38.0",
    "max": 253,
    "silent": false,
-   "what_happens": "data[aaa…]: Invalid value: \"aaa…",
+   "what_happens": "data[aaa…]: Invalid value: \"aaa…\": must be no more than 253 characters.",
    "changed_between_versions": false,
    "results": [
     {
@@ -263,14 +263,14 @@
      "max": 253,
      "past_it": {
       "kind": "error",
-      "what_happens": "data[aaa…]: Invalid value: \"aaa…"
+      "what_happens": "data[aaa…]: Invalid value: \"aaa…\": must be no more than 253 characters."
      },
      "measured_on": "2026-12-21"
     }
    ],
    "search_words": "configmap key must be no more than 253 characters",
    "url": "https://navjotsingh-ca.github.io/real-limits/kubernetes/#configmap-key-length",
-   "summary": "Kubernetes 1.38.0: longest ConfigMap key: 253 characters. Past that: data[aaa…]: Invalid value: \"aaa…"
+   "summary": "Kubernetes 1.38.0: longest ConfigMap key: 253 characters. Past that: data[aaa…]: Invalid value: \"aaa…\": must be no more than 253 characters."
   },
   {
    "id": "kubernetes.namespace-name-length",

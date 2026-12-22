@@ -1,5 +1,5 @@
 {
- "machine": "Linux 6.18.44-fc-v3140 x86_64",
+ "machine": "Linux 6.18.44-fc-v4990 x86_64",
  "results": [
   {
    "id": "kubernetes.annotations-size",
@@ -21,7 +21,7 @@
    "max": 253,
    "over": {
     "kind": "error",
-    "detail": "data[aaa…]: Invalid value: \"aaa…"
+    "detail": "data[aaa…]: Invalid value: \"aaa…\": must be no more than 253 characters"
    },
    "calls": 22,
    "seconds": 0.1,
@@ -151,7 +151,7 @@
    "max": 253,
    "over": {
     "kind": "error",
-    "detail": "metadata.name: Invalid value: \"aaa…\": must be no m"
+    "detail": "metadata.name: Invalid value: \"aaa…\": must be no more than 253 characters"
    },
    "calls": 22,
    "seconds": 0.1,

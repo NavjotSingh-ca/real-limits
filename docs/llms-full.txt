@@ -980,8 +980,8 @@ Setup: The API server with etcd, default flags. No cluster behind it: these limi
 - Kubernetes 1.38.0: kubectl apply: ConfigMap size: 261,972 bytes (about 255.8 KB). Past that: metadata.annotations: Too long: may not be more than 262144 bytes. Tested fix: `kubectl apply --server-side -f file.yaml` Note: kubectl apply keeps a copy of the whole object in an annotation, and all annotations together may hold 262,144 bytes. Server-side apply does not need the copy. Large custom resource definitions fail for the same reason.
 - Kubernetes 1.38.0: longest label value: 63 characters. Past that: metadata.labels: Invalid value: "aaa…": must be no more than 63 bytes.
 - Kubernetes 1.38.0: longest label name: 63 characters. Past that: metadata.labels: Invalid value: "aaa…": name part must be no more than 63 bytes.
-- Kubernetes 1.38.0: longest object name: 253 characters. Past that: metadata.name: Invalid value: "aaa…": must be no m.
-- Kubernetes 1.38.0: longest ConfigMap key: 253 characters. Past that: data[aaa…]: Invalid value: "aaa…
+- Kubernetes 1.38.0: longest object name: 253 characters. Past that: metadata.name: Invalid value: "aaa…": must be no more than 253 characters.
+- Kubernetes 1.38.0: longest ConfigMap key: 253 characters. Past that: data[aaa…]: Invalid value: "aaa…": must be no more than 253 characters.
 - Kubernetes 1.38.0: longest namespace name: 63 characters. Past that: [metadata.name: Invalid value: "aaa…": must be no more than 63 characters, metadata.labels: Invalid value: "aaa…": must be no more than 63 bytes].
 - Kubernetes 1.38.0: longest Service name: 63 characters. Past that: metadata.name: Invalid value: "aaa…": must be no more than 63 characters. Note: Service names become part of a domain name, and one part of a domain name can have 63 characters.
 - Kubernetes 1.38.0: longest container name: 63 characters. Past that: spec.containers[0].name: Invalid value: "aaa…": must be no more than 63 characters.
