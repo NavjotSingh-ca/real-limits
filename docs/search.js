@@ -5,7 +5,7 @@ import { all as limits, el, plate } from "./plate.js";
 {
   const box = document.getElementById("q"), list = document.getElementById("results"), home = document.getElementById("home");
   let data;
-  const load = () => (data ??= limits().then((all) => ({ all, rows: all.map((r) => row(r[0] + " " + r[8].split("|")[0], r[1], r[8].split("|")[1], r[6], r[3])) })));
+  const load = () => (data ??= limits().then((all) => ({ all, rows: all.map((r) => row(r[0] + " " + r[8].split("|")[0], r[1], r[8].split("|")[1], r[6] + " " + (r[8].split("|")[2] ?? ""), r[3])) })));
   async function show() {
     const text = box.value.trim();
     home.hidden = !!text; list.hidden = !text;

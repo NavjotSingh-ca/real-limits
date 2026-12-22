@@ -3,6 +3,8 @@
 
 const STOP = new Set("a an the is are was be of in on to for and or not my me i it at by from with what why how when which does do can will this that get getting got after when more than just only our we you your have has i'm im problem issue too many much big large long max maximum default limit limits error errors failed exceeded value size node_modules".split(" "));
 
+const COMMON = new Set(["nginx", "node", "express", "postgresql", "chromium", "python"]);
+
 export const words = (text, stem = true) => String(text).toLowerCase().replace(/(\d)[,_](?=\d{3})/g, "$1").split(/[^a-z0-9.#+_$-]+/).map((w) => w.replace(/^[.\-]+|[.\-]+$/g, "")).map((w) => (stem ? w.replace(/([a-z]{2}[^s\W\d])s$/, "$1") : w)).filter(Boolean);
 
 const PIECES = /[^a-z0-9]+|(?<=[a-z])(?=\d)/;
@@ -23,7 +25,7 @@ export function find(rows, question, most = 30) {
   const all = words(question).flatMap(parts), useful = all.filter((w) => !dull(w));
   const ask = [...new Set(useful.length ? useful : all)].slice(0, 40);
   if (!ask.length) return [];
-  const long = ask.length > 6;
+  const long = ask.length > 6, phrase = ask.length > 1 && all.length > 2 ? ` ${words(question).join(" ")} ` : null;
   // A word that is everywhere says little; a rare one says a lot.
   const weight = new Map(ask.map((w) => { const n = count(w); return [w, n ? Math.log(1 + rows.length / n) : 0]; }));
   const isName = names(question);
@@ -35,11 +37,13 @@ export function find(rows, question, most = 30) {
       const near = (list) => w.length > 2 && list.some((x) => x.startsWith(w));
       // An HTTP status counts most where the program really answers with it.
       const status = /^[45]\d\d$/.test(w) && r.after.includes(w);
-      const s = isName(r, w) ? 3 : status ? 2.5 : r.title.includes(w) ? 2 : r.rest.includes(w) ? 1.7 : near(r.name) ? 1.5 : near(r.title) || near(r.rest) ? 1 : r.after.includes(w) ? 1.2 : w.length > 2 && r.max !== null && (String(r.max) === w || String(r.max + 1) === w) ? 2 : 0;
+      const s = isName(r, w) ? 3 : status ? (r.rest.includes(w) ? 2.6 : 2.5) : r.title.includes(w) ? 2 : r.rest.includes(w) ? 1.7 : near(r.name) ? 1.5 : near(r.title) || near(r.rest) ? 1 : r.after.includes(w) ? 1.2 : w.length > 2 && r.max !== null && (String(r.max) === w || String(r.max + 1) === w) ? 2 : 0;
       if (s) hits++;
       score += s * weight.get(w);
     }
     if (named.size && !r.name.some((w) => named.has(w))) score *= 0.35;
+    if (phrase && r.said.includes(phrase)) score *= 1.6; // word for word what this program says
+    if (r.typed.some((w) => COMMON.has(w))) score *= 1.05; // when all else is equal, the one that most people run
     return { index, hits, score: score * (hits / ask.length) ** (long ? 0.4 : 1.3) };
   }).filter((r) => r.hits >= least && r.score > 0).sort((a, b) => b.score - a.score || a.index - b.index).slice(0, most).map((r) => r.index);
   const found = rank(Math.min(ask.length, long ? 2 : Math.ceil(ask.length / 2)));
@@ -67,5 +71,6 @@ export function row(name, title, rest, after, max) {
   const r = { name: words(name), typed: words(name, false), title: words(title), rest: words(rest), after: words(after), max };
   r.list = [...r.name, ...r.title, ...r.rest, ...r.after];
   r.set = new Set(r.list);
+  r.said = ` ${r.after.join(" ")} `;
   return r;
 }

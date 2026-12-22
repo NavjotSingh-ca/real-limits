@@ -1,4 +1,8 @@
-**1.2.1:** the descriptions now give the right number of programs (112).
+**Fixed: login cookies.** `stack` said that a cookie of 4,656 characters fits everywhere through Chrome, nginx and Node. It does not: the browser drops it without a word, and nginx answers the login with an error. Now there are `stack cookie` and `stack token`, which check both directions.
+
+**Better search.** "nginx 413", "502 bad gateway" and pasted errors such as `OSError: [Errno 36] File name too long` lead to the right limit first. For things that are not in the data, such as AWS Lambda, the answer says so.
+
+**The numbers were tested again.** 410 of the 1,062 measurements were repeated, and 405 came out the same. The other 5 move a little from run to run.
 
 ## From 1.2
 

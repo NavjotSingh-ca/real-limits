@@ -13,7 +13,7 @@ const DATA = JSON.parse(readFileSync(new URL("../data/limits.json", import.meta.
 const { version: VERSION } = JSON.parse(readFileSync(new URL("../package.json", import.meta.url), "utf8"));
 const { meta, programs, limits } = DATA;
 const byId = new Map(limits.map((l) => [l.id, l]));
-const rows = limits.map((l) => { const p = programs.find((x) => x.id === l.program); return row([p.id, p.name, ...p.also_called].join(" "), l.title, [l.limit.replaceAll("-", " "), l.search_words, l.setting ?? "", l.unit].join(" "), l.what_happens ?? "", l.max); });
+const rows = limits.map((l) => { const p = programs.find((x) => x.id === l.program); return row([p.id, p.name, ...p.also_called].join(" "), l.title, [l.limit.replaceAll("-", " "), l.search_words, l.setting ?? "", l.unit].join(" "), [l.what_happens ?? "", l.results[0]?.past_it?.further_on ?? ""].join(" "), l.max); });
 
 // ---- finding things ---------------------------------------------------------------------------
 
@@ -25,6 +25,7 @@ const newerFirst = (a, b) => b.localeCompare(a, "en", { numeric: true });
 /** "nginx", "Postgres 16" or "node@18" to a program and, when given, a version. */
 function program(text) {
   const [, name, version] = plain(text).replace("@", " ").replace(/^([a-z]{3,})(\d[\d.]*)$/, "$1 $2").match(/^(.*?)(?:[ @]v?(\d[\w.]*))?$/) ?? [];
+  if (/^[45]\d\d$/.test(version ?? "")) return undefined; // "nginx 413" is about an error, not about a version
   for (const wanted of [plain(text), name]) {
     const p = programs.find((x) => x.id === wanted) ?? programs.find((x) => plain(x.name) === wanted) ?? programs.find((x) => x.also_called.includes(wanted));
     if (p) return { ...p, version: wanted === name ? version : undefined };

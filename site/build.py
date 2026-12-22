@@ -449,7 +449,7 @@ def write_site(limits, meta, programs):
 <script type="module" src="search.js"></script>
 <script type="module" src="stack.js"></script>"""
     out("docs/index.html", page("Real Limits: how much software takes before it breaks", f"{meta['measurements']} tests of {meta['programs']} programs: the real default limits of nginx, Node.js, PostgreSQL, Chrome, PHP and more, with tested fixes.", body, "", "llms.txt", f'\n<script type="application/ld+json">{json.dumps(ld)}</script>'))
-    small = [[i["program_name"], i["title"], slug(i["program"]) + "/#" + i["limit"], i["max"], i.get("tested_to"), i["unit"], i.get("what_happens", ""), int(i["silent"]), " ".join([i["program"], *ALIASES.get(i["program"], [])]).lower() + "|" + " ".join([i["limit"].replace("-", " "), i["search_words"], i.get("setting", ""), i["unit"]]).replace("|", " ")] for i in limits]
+    small = [[i["program_name"], i["title"], slug(i["program"]) + "/#" + i["limit"], i["max"], i.get("tested_to"), i["unit"], i.get("what_happens", ""), int(i["silent"]), " ".join([i["program"], *ALIASES.get(i["program"], [])]).lower() + "|" + " ".join([i["limit"].replace("-", " "), i["search_words"], i.get("setting", ""), i["unit"]]).replace("|", " ") + "|" + (i["results"][0].get("past_it") or {}).get("further_on", "")] for i in limits]
     out("docs/search.json", json.dumps(small, ensure_ascii=False, separators=(",", ":")) + "\n")
     urls = ["", "silent/"] + [slug(p["id"]) + "/" for p in programs]
     out("docs/sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"<url><loc>{SITE}/{u}</loc><lastmod>{meta['measured_on']}</lastmod></url>\n" for u in urls) + "</urlset>\n")

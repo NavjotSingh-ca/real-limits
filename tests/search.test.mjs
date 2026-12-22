@@ -29,6 +29,7 @@ for (const [question, id] of Object.entries(ASK)) {
 
 // These must be right at the first place: agents often read only one answer.
 const FIRST = {
+  "nginx 413": /^nginx\.body-size/, "413 Request Entity Too Large": /^nginx\.body-size/, "nginx 502": /^nginx\.response-header/, "502 bad gateway": /^nginx\.response-header/, "express 413": /^express\.(json|raw)/, "node 431": /^node\.header/, "nginx 414": /^nginx\.url-length/,
   "413 Request Entity Too Large nginx": /^nginx\.body-size/, "431 cookies": /^(caddy|node|bun)\.header-size/, "ERR_CONNECTION_RESET upload 5 MB express": /^express\.(json|raw)-body-size/, "OSError: [Errno 36] File name too long": /^linux\.filename-bytes/, "Argument list too long": /^linux\..*argument/,
   "java.lang.IllegalArgumentException: Request header is too large": /^tomcat\.header/, "Error: request entity too large at readStream (/app/node_modules/raw-body/index.js:163:17)": /^express\.(json|raw)/, "node18 max header size": /^node\.header/, "requests hangs forever": /^requests\.wait/, "maximum number of cookies per domain": /^chromium\.cookies-per-site/,
   "psycopg2.errors.StringDataRightTruncation: value too long for type character varying(255)": /^postgresql\.varchar/, "prisma P2035 too many bind variables in prepared statement, expected maximum of 32767, received 32768": /^postgresql\.query-parameters/, "Row size too large 65535 mysql": /^mysql\.varchar-latin1/, "Nginx returns 502 after login when setting a big cookie": /^nginx\.response-header-size/,

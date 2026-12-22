@@ -189,6 +189,23 @@ Want a program added? [Open an issue](https://github.com/NavjotSingh-ca/real-lim
 - [proxyprober](https://github.com/Lekensteyn/proxyprober) and [upload-limit-check](https://github.com/saizul/upload-limit-check): find the limits of your own live site
 - The website uses [Overpass](https://github.com/RedHatOfficial/Overpass), a typeface based on North American road signs (SIL Open Font License)
 
+## Works well with
+
+Three tools for AI agents, for three different moments. Each works alone.
+
+| Tool | When | What it does |
+| --- | --- | --- |
+| [homebound](https://github.com/NavjotSingh-ca/homebound) | before a command runs | It says no if the command would change files outside your project. |
+| [Halfway](https://github.com/NavjotSingh-ca/halfway) | after a command was killed | It says what is left behind, and which cleanup was tested. |
+
+In Claude Code you get them from the same list:
+
+```
+claude plugin install homebound@real-limits
+claude plugin install halfway@real-limits
+```
+
+
 ## License
 
 The data is [CC0](data/LICENSE): use it for anything, no credit needed. The code is [MIT](LICENSE).
