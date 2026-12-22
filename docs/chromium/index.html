@@ -30,8 +30,8 @@
 <div class="plate silent"><div class="ok"><strong>180</strong><span>cookies</span></div><div class="over"><b>At 181: no error</b><span>Only 150 of 181 cookies were kept.</span></div></div>
 <p>Cookies one site can keep at the same time.</p>
 <p class="note">Cookie number 181 makes the browser throw away the oldest ones until 150 are left. A login cookie can be among them.</p>
-<p class="differ"><a href="https://github.com/NavjotSingh-ca/real-limits/issues/new?template=report.yml&amp;title=%5Breport%5D+chromium.cookies-per-site&amp;limit=chromium.cookies-per-site">Saw a different number?</a></p>
 <ul class="claims"><li><a href="https://en.sorumatik.co/t/maximum-size-of-a-cookie/177128" rel="nofollow">Sorumatik</a> says 20 to 50: too low.</li><li><a href="https://flowsery.com/blog/cookie-size-limit" rel="nofollow">Flowsery</a> says 180, then purged to 150: matches.</li></ul>
+<p class="differ"><a href="https://github.com/NavjotSingh-ca/real-limits/issues/new?template=report.yml&amp;title=%5Breport%5D+chromium.cookies-per-site&amp;limit=chromium.cookies-per-site">Saw a different number?</a></p>
 </article><article id="cookie-lifetime-days"><h2><a href="#cookie-lifetime-days">Longest cookie lifetime</a></h2>
 <div class="plate silent"><div class="ok"><strong>400</strong><span>days</span></div><div class="over"><b>At 401: no error</b><span>It was shortened to 400 days.</span></div></div>
 <p>Days set with Max-Age.</p>
@@ -52,8 +52,8 @@
 </article><article id="page-url-length"><h2><a href="#page-url-length">Longest page address</a></h2>
 <div class="plate loud"><div class="ok"><strong>2,097,152</strong><span>characters, 2 MB</span></div><div class="over"><b>At 2,097,153</b><span>The page does not open (net::ERR_ABORTED)</span></div></div>
 <p>Characters in the whole URL when opening a page.</p>
-<p class="differ"><a href="https://github.com/NavjotSingh-ca/real-limits/issues/new?template=report.yml&amp;title=%5Breport%5D+chromium.page-url-length&amp;limit=chromium.page-url-length">Saw a different number?</a></p>
 <ul class="claims"><li><a href="https://www.baeldung.com/cs/max-url-length" rel="nofollow">Baeldung</a> says 2,048 characters: too low.</li><li><a href="https://techdepot.blog/maximum-url-length-guide" rel="nofollow">TechDepot</a> says 32,767 characters: too low.</li></ul>
+<p class="differ"><a href="https://github.com/NavjotSingh-ca/real-limits/issues/new?template=report.yml&amp;title=%5Breport%5D+chromium.page-url-length&amp;limit=chromium.page-url-length">Saw a different number?</a></p>
 </article><article id="fetch-request-header-size"><h2><a href="#fetch-request-header-size">Largest request header in fetch()</a></h2>
 <div class="plate open"><div class="ok"><strong>No limit found</strong><span>tested up to 33,554,432 characters (32 MB)</span></div></div>
 <p>Characters in one header&#x27;s value.</p>

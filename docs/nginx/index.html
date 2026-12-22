@@ -24,8 +24,8 @@
 <div class="fix"><h3>Fix</h3><pre><code>large_client_header_buffers 8 256k;</code></pre><p>We ran this, and 60,000 characters worked.</p></div>
 <p>Setting: <code>large_client_header_buffers (4 8k)</code></p>
 <details><summary>Versions tested</summary><div class="scroll"><table><tr><th>Version</th><th class="n">Limit</th><th>Installed from</th></tr><tr><td>1.31.11</td><td class="n">8,177</td><td>conda-forge</td></tr><tr><td>1.24.0</td><td class="n">8,177</td><td>Ubuntu 24.04 package (1.24.0-2ubuntu7.23)</td></tr></table></div></details>
-<p class="differ"><a href="https://github.com/NavjotSingh-ca/real-limits/issues/new?template=report.yml&amp;title=%5Breport%5D+nginx.url-length&amp;limit=nginx.url-length">Saw a different number?</a></p>
 <ul class="claims"><li><a href="https://urlencodedecode.com/blog/url-length-limits-by-browser.html" rel="nofollow">URLEncodeDecode</a> says 4,096 bytes: too low.</li></ul>
+<p class="differ"><a href="https://github.com/NavjotSingh-ca/real-limits/issues/new?template=report.yml&amp;title=%5Breport%5D+nginx.url-length&amp;limit=nginx.url-length">Saw a different number?</a></p>
 </article><article id="header-size"><h2><a href="#header-size">Largest single request header</a></h2>
 <div class="plate loud"><div class="ok"><strong>8,182</strong><span>characters</span></div><div class="over"><b>At 8,183</b><span>HTTP 400 Request Header Or Cookie Too Large.</span></div></div>
 <p>Characters in one header&#x27;s value (a cookie or token, for example). The whole request had only the usual few headers besides this.</p>

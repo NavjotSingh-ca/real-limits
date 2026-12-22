@@ -392,9 +392,9 @@ def limit_html(i):
     if len(i["results"]) > 1 or i["results"][0].get("package"):
         rows = "".join(f'<tr><td>{e(r["version"])}</td><td class="n">{number(r["max"]) if r["max"] is not None else "none up to " + number(r["tested_to"])}</td><td>{e(r["source"])}{" (" + e(r["package"]) + ")" if r.get("package") else ""}</td></tr>' for r in i["results"])
         parts.append(f'<details{" open" if i["changed_between_versions"] else ""}><summary>{"Changed between versions" if i["changed_between_versions"] else "Versions tested"}</summary><div class="scroll"><table><tr><th>Version</th><th class="n">Limit</th><th>Installed from</th></tr>{rows}</table></div></details>')
-    parts.append(f'<p class="differ"><a href="{e(report_link(i))}">Saw a different number?</a></p>')
     if "elsewhere" in i:
         parts.append('<ul class="claims">' + "".join(f'<li><a href="{e(c["url"])}" rel="nofollow">{e(c["who"])}</a> says {e(c["says"])}: {e(c["verdict"])}.</li>' for c in i["elsewhere"]) + "</ul>")
+    parts.append(f'<p class="differ"><a href="{e(report_link(i))}">Saw a different number?</a></p>')
     parts.append("</article>")
     return "\n".join(parts)
 

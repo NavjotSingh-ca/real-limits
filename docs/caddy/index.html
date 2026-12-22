@@ -41,8 +41,8 @@
 }</code></pre><p>We ran this, and 100,000 characters worked.</p></div>
 <p>Setting: <code>max_header_size</code></p>
 <details open><summary>Changed between versions</summary><div class="scroll"><table><tr><th>Version</th><th class="n">Limit</th><th>Installed from</th></tr><tr><td>2.11.9</td><td class="n">20,449</td><td>conda-forge</td></tr><tr><td>2.6.2</td><td class="n">1,052,627</td><td>Ubuntu 24.04 package (2.6.2-6ubuntu0.24.04.3)</td></tr></table></div></details>
-<p class="differ"><a href="https://github.com/NavjotSingh-ca/real-limits/issues/new?template=report.yml&amp;title=%5Breport%5D+caddy.header-size&amp;limit=caddy.header-size">Saw a different number?</a></p>
 <ul class="claims"><li><a href="https://bdon.org/2025/01/13/multiple-http-ranges" rel="nofollow">bdon.org (Jan 2025)</a> says 1 MB: out of date.</li><li><a href="https://github.com/caddyserver/caddy/releases" rel="nofollow">Caddy release notes</a> says 16 KB, before it was 1 MB: matches, apart from about 4 KB of slack.</li></ul>
+<p class="differ"><a href="https://github.com/NavjotSingh-ca/real-limits/issues/new?template=report.yml&amp;title=%5Breport%5D+caddy.header-size&amp;limit=caddy.header-size">Saw a different number?</a></p>
 </article><article id="headers-total"><h2><a href="#headers-total">All request headers together</a></h2>
 <div class="plate loud"><div class="ok"><strong>20,476</strong><span>bytes, 20 KB</span></div><div class="over"><b>At 20,477</b><span>HTTP 431 Request Header Fields Too Large.</span></div></div>
 <p>Bytes in all header lines, names and line endings included, sent as lines of up to 4,000 bytes.</p>

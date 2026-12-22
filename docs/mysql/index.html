@@ -57,8 +57,8 @@ max_connections = 500</code></pre><p>We ran this, and 400 connections worked.</p
 <div class="plate loud"><div class="ok"><strong>16,383</strong><span>characters, 16 KB</span></div><div class="over"><b>At 16,384</b><span>Column length too big for column &#x27;x&#x27; (max = 16383); use BLOB or TEXT instead.</span></div></div>
 <p>The n, for a table with only this column.</p>
 <details><summary>Versions tested</summary><div class="scroll"><table><tr><th>Version</th><th class="n">Limit</th><th>Installed from</th></tr><tr><td>9.7.4</td><td class="n">16,383</td><td>conda-forge</td></tr><tr><td>8.0.46</td><td class="n">16,383</td><td>Ubuntu 24.04 package (8.0.46-0ubuntu0.24.04.6)</td></tr></table></div></details>
-<p class="differ"><a href="https://github.com/NavjotSingh-ca/real-limits/issues/new?template=report.yml&amp;title=%5Breport%5D+mysql.varchar-utf8mb4-declared&amp;limit=mysql.varchar-utf8mb4-declared">Saw a different number?</a></p>
 <ul class="claims"><li><a href="https://www.digibeatrix.com/db/en/mysql-en/data-types-en/mysql-varchar-type-guide/" rel="nofollow">Practical MySQL</a> says 16,383: matches.</li></ul>
+<p class="differ"><a href="https://github.com/NavjotSingh-ca/real-limits/issues/new?template=report.yml&amp;title=%5Breport%5D+mysql.varchar-utf8mb4-declared&amp;limit=mysql.varchar-utf8mb4-declared">Saw a different number?</a></p>
 </article><article id="varchar-latin1-declared"><h2><a href="#varchar-latin1-declared">Largest VARCHAR(n) in latin1</a></h2>
 <div class="plate loud"><div class="ok"><strong>65,532</strong><span>characters, 64 KB</span></div><div class="over"><b>At 65,533</b><span>Row size too large. The maximum row size for the used table type, not counting BLOBs, is 65535. This includes storage overhead, check the manual. You have to change some columns to TEXT or BLOBs.</span></div></div>
 <p>The n, for a table with only this column that allows NULL.</p>

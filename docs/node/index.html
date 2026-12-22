@@ -119,8 +119,8 @@
 <div class="fix"><h3>Fix</h3><pre><code>exec(command, { maxBuffer: 50 * 1024 * 1024 }, callback);</code></pre><p>We ran this, and 10,485,760 bytes worked.</p></div>
 <p>Setting: <code>maxBuffer (1024 * 1024)</code></p>
 <details><summary>Versions tested</summary><div class="scroll"><table><tr><th>Version</th><th class="n">Limit</th><th>Installed from</th></tr><tr><td>26.15.1</td><td class="n">1,048,576</td><td>conda-forge</td></tr><tr><td>24.24.0</td><td class="n">1,048,576</td><td>conda-forge</td></tr><tr><td>20.20.2</td><td class="n">1,048,576</td><td>conda-forge</td></tr><tr><td>18.20.5</td><td class="n">1,048,576</td><td>conda-forge</td></tr></table></div></details>
-<p class="differ"><a href="https://github.com/NavjotSingh-ca/real-limits/issues/new?template=report.yml&amp;title=%5Breport%5D+node.exec-output-bytes&amp;limit=node.exec-output-bytes">Saw a different number?</a></p>
 <ul class="claims"><li><a href="https://www.xjavascript.com/blog/execute-an-exe-file-using-node-js/" rel="nofollow">xjavascript.com</a> says 200 KB: out of date.</li></ul>
+<p class="differ"><a href="https://github.com/NavjotSingh-ca/real-limits/issues/new?template=report.yml&amp;title=%5Breport%5D+node.exec-output-bytes&amp;limit=node.exec-output-bytes">Saw a different number?</a></p>
 </article><article id="json-whole-number"><h2><a href="#json-whole-number">Largest whole number in JSON</a></h2>
 <div class="plate silent"><div class="ok"><strong>9,007,199,254,740,992</strong><span></span></div><div class="over"><b>At 9,007,199,254,740,993: no error</b><span>9007199254740993 becomes 9007199254740992.</span></div></div>
 <p>Every whole number up to this one is read exactly.</p>

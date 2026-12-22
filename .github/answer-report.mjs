@@ -1,6 +1,7 @@
 // Answers a report: compares it with the published data, counts who else saw the same, and sets a label.
 // The text of an issue can be written by anyone. It is only read here, never run, and only checked values are repeated.
 import { readFileSync } from "node:fs";
+import { fileURLToPath } from "node:url";
 import { compare, read } from "../bin/report.js";
 
 const LABEL = { matches: "report: matches", differs: "report: differs", "other-version": "report: other version", "other-version-differs": "report: other version", "not-listed": "report: not listed", unclear: "report: unclear" };
@@ -25,7 +26,7 @@ export function answer(limits, body, others = 0) {
   };
 }
 
-if (process.env.GITHUB_EVENT_PATH) {
+if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const { issue, repository } = JSON.parse(readFileSync(process.env.GITHUB_EVENT_PATH, "utf8"));
   const { limits } = JSON.parse(readFileSync(new URL("../data/limits.json", import.meta.url), "utf8"));
   const api = async (path, options = {}) => {

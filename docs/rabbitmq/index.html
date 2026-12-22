@@ -25,8 +25,8 @@
 <div class="fix"><h3>Fix</h3><pre><code>max_message_size = 134217728  # rabbitmq.conf</code></pre><p>We ran this, and 52,428,800 bytes worked.</p></div>
 <p>Setting: <code>max_message_size</code></p>
 <details open><summary>Changed between versions</summary><div class="scroll"><table><tr><th>Version</th><th class="n">Limit</th><th>Installed from</th></tr><tr><td>4.4.2</td><td class="n">16,777,216</td><td>conda-forge</td></tr><tr><td>3.12.1</td><td class="n">134,217,728</td><td>Ubuntu 24.04 package (3.12.1-1ubuntu1.7)</td></tr></table></div></details>
-<p class="differ"><a href="https://github.com/NavjotSingh-ca/real-limits/issues/new?template=report.yml&amp;title=%5Breport%5D+rabbitmq.message-size&amp;limit=rabbitmq.message-size">Saw a different number?</a></p>
 <ul class="claims"><li><a href="https://devopsaitoolkit.com/blog/rabbitmq-error-message-size-exceeds-limit/" rel="nofollow">DevOps AI Toolkit</a> says 128 MB &quot;in modern versions&quot;: out of date.</li><li><a href="https://www.cloudamqp.com/blog/what-is-the-message-size-limit-in-rabbitmq/" rel="nofollow">CloudAMQP</a> says 16 MB since 4.0, 128 MB before: matches.</li></ul>
+<p class="differ"><a href="https://github.com/NavjotSingh-ca/real-limits/issues/new?template=report.yml&amp;title=%5Breport%5D+rabbitmq.message-size&amp;limit=rabbitmq.message-size">Saw a different number?</a></p>
 </article><article id="queue-name-length"><h2><a href="#queue-name-length">Longest queue name</a></h2>
 <div class="plate loud"><div class="ok"><strong>255</strong><span>bytes</span></div><div class="over"><b>At 256</b><span>It cannot be sent, because AMQP keeps the length in one byte. The client library raises an error.</span></div></div>
 <p>Bytes.</p>

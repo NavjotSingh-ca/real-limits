@@ -35,8 +35,8 @@
 <p class="note">This is Ubuntu&#x27;s and conda-forge&#x27;s build. SQLite&#x27;s own default is 32,766 since version 3.32 and was 999 before. Phones and bundled copies often use those.</p>
 <p>Setting: <code>SQLITE_MAX_VARIABLE_NUMBER, set when SQLite is compiled</code></p>
 <details><summary>Versions tested</summary><div class="scroll"><table><tr><th>Version</th><th class="n">Limit</th><th>Installed from</th></tr><tr><td>3.55.0</td><td class="n">250,000</td><td>conda-forge</td></tr><tr><td>3.45.1</td><td class="n">250,000</td><td>Ubuntu 24.04 package (3.45.1-1ubuntu2.12)</td></tr></table></div></details>
-<p class="differ"><a href="https://github.com/NavjotSingh-ca/real-limits/issues/new?template=report.yml&amp;title=%5Breport%5D+sqlite.query-parameters&amp;limit=sqlite.query-parameters">Saw a different number?</a></p>
 <ul class="claims"><li><a href="https://www.slingacademy.com/article/sqlite-error-too-many-sql-variables/" rel="nofollow">Sling Academy</a> says 999: out of date.</li><li><a href="https://www.dbpro.app/learn/sqlite/errors/too-many-variables" rel="nofollow">DB Pro</a> says 32,766 since 3.32: right for SQLite&#x27;s own default, lower than this build.</li></ul>
+<p class="differ"><a href="https://github.com/NavjotSingh-ca/real-limits/issues/new?template=report.yml&amp;title=%5Breport%5D+sqlite.query-parameters&amp;limit=sqlite.query-parameters">Saw a different number?</a></p>
 </article><article id="function-arguments"><h2><a href="#function-arguments">Function arguments</a></h2>
 <div class="plate loud"><div class="ok"><strong>1,000</strong><span>arguments</span></div><div class="over"><b>At 1,001</b><span>Parse error near line 1: too many arguments on function max.</span></div></div>
 <p>Arguments of one function.</p>
