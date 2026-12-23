@@ -340,6 +340,11 @@ def page(title, description, body, path, alternate=None, extra=""):
 <meta name="description" content="{e(description)}">
 <link rel="canonical" href="{SITE}/{path}">
 <meta property="og:title" content="{e(title)}">
+<meta property="og:image" content="{SITE}/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Real Limits: the real point where software breaks">
+<meta name="twitter:card" content="summary_large_image">
 <meta property="og:description" content="{e(description)}">
 <meta property="og:type" content="website">
 <meta property="og:url" content="{SITE}/{path}">
@@ -413,7 +418,7 @@ def write_site(limits, meta, programs):
     ids = {i["id"]: i for i in limits}
     silent = [i for i in limits if i["silent"]]
     shutil.copy(os.path.join(ROOT, "bin", "find.js"), os.path.join(DOCS, "find.js"))
-    for name in ("style.css", "search.js", "plate.js", "stack.js", "icon.svg", "overpass.woff2", "overpass-mono.woff2", "OFL.txt"):
+    for name in ("style.css", "search.js", "plate.js", "stack.js", "icon.svg", "share.png", "overpass.woff2", "overpass-mono.woff2", "OFL.txt"):
         shutil.copy(os.path.join(HERE, name), os.path.join(DOCS, name))
     bar = '<nav class="bar"><a href="../">Real Limits</a></nav>'
     for p in programs:
