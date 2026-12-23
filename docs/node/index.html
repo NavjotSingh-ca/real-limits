@@ -70,7 +70,7 @@
 <details><summary>Versions tested</summary><div class="scroll"><table><tr><th>Version</th><th class="n">Limit</th><th>Installed from</th></tr><tr><td>26.15.1</td><td class="n">none up to 5,000</td><td>conda-forge</td></tr><tr><td>24.24.0</td><td class="n">none up to 5,000</td><td>conda-forge</td></tr><tr><td>20.20.2</td><td class="n">none up to 5,000</td><td>conda-forge</td></tr><tr><td>18.20.5</td><td class="n">none up to 5,000</td><td>conda-forge</td></tr></table></div></details>
 <p class="differ"><a href="https://github.com/NavjotSingh-ca/real-limits/issues/new?template=report.yml&amp;title=%5Breport%5D+node.requests-per-connection&amp;limit=node.requests-per-connection">Saw a different number?</a></p>
 </article><article id="settimeout-delay-ms"><h2><a href="#settimeout-delay-ms">Longest setTimeout() delay</a></h2>
-<div class="plate silent"><div class="ok"><strong>2,147,483,647</strong><span>milliseconds, about 24.8 days</span></div><div class="over"><b>At 2,147,483,648: no error</b><span>It fires immediately.</span></div></div>
+<div class="plate silent"><div class="ok"><strong>2,147,483,647</strong><span>milliseconds, about 24.8 days</span></div><div class="over"><b>At 2,147,483,648: no error</b><span>It fires immediately. It prints a TimeoutOverflowWarning.</span></div></div>
 <p>Milliseconds. The limit is about 24.8 days.</p>
 <p class="note">2,147,483,647 ms is about 24.8 days. One more and it runs straight away.</p>
 <div class="fix"><h3>Fix</h3><pre><code>const wait = (ms) =&gt; ms &gt; 2147483647

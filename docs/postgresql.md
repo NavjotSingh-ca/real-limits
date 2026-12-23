@@ -6,7 +6,7 @@
 ## Longest table or column name
 
 **63 characters** in version 19.0.
-Past that: No error. The name was cut to 63 bytes. **This one is silent.**
+Past that: No error. The name was cut to 63 bytes. PostgreSQL only sends a NOTICE. **This one is silent.**
 
 - Counted: Characters (one byte each here).
 - Setting: NAMEDATALEN, set when PostgreSQL is compiled
@@ -16,7 +16,7 @@ Past that: No error. The name was cut to 63 bytes. **This one is silent.**
 ## Longest database name
 
 **63 characters** in version 19.0.
-Past that: No error. The name was cut to 63 bytes. **This one is silent.**
+Past that: No error. The name was cut to 63 bytes. PostgreSQL only sends a NOTICE. **This one is silent.**
 
 - Counted: Characters.
 - Versions: 19.0 (conda-forge): 63; 18.7 (conda-forge): 63; 16.16 (Ubuntu 24.04 package): 63; 16.15 (Ubuntu 24.04 package): 63
@@ -154,7 +154,7 @@ Past that: word is too long (2048 bytes, max 2047 bytes)
 ## application_name length
 
 **63 characters** in version 19.0.
-Past that: No error. The name was cut. **This one is silent.**
+Past that: No error. The name was cut. PostgreSQL only sends a NOTICE. **This one is silent.**
 
 - Counted: Characters.
 - Versions: 19.0 (conda-forge): 63; 18.7 (conda-forge): 63; 16.16 (Ubuntu 24.04 package): 63; 16.15 (Ubuntu 24.04 package): 63

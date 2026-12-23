@@ -10,7 +10,7 @@
   "limits": 777,
   "measurements": 1062,
   "programs": 112,
-  "how_to_read": "max is the largest value that worked in the version named. The next larger whole value failed; what_happens says how. max null means nothing failed up to tested_to. silent true means there was no error, so data is lost or changed without warning. fix was tested: it made tested_with work."
+  "how_to_read": "max is the largest value that worked in the version named. The next larger whole value failed; what_happens says how. max null means nothing failed up to tested_to. silent true means there was no error although data was lost or changed. If a warning is still printed or logged somewhere, the field warning says where. fix was tested: it made tested_with work."
  },
  "programs": [
   {
@@ -5506,7 +5506,8 @@
    "version": "26.15.1",
    "max": 2147483647,
    "silent": true,
-   "what_happens": "No error. It fires immediately.",
+   "what_happens": "No error. It fires immediately. It prints a TimeoutOverflowWarning.",
+   "warning": "It prints a TimeoutOverflowWarning.",
    "fix": {
     "code": "const wait = (ms) => ms > 2147483647\n  ? new Promise((r) => setTimeout(r, 2147483647)).then(() => wait(ms - 2147483647))\n  : new Promise((r) => setTimeout(r, ms));",
     "language": "js",
@@ -5558,7 +5559,7 @@
    ],
    "search_words": "settimeout fires immediately 2147483647 32-bit overflow 24.8 days",
    "url": "https://navjotsingh-ca.github.io/real-limits/node/#settimeout-delay-ms",
-   "summary": "Node.js 26.15.1: longest setTimeout() delay: 2,147,483,647 milliseconds (about 24.8 days). Past that: No error. It fires immediately."
+   "summary": "Node.js 26.15.1: longest setTimeout() delay: 2,147,483,647 milliseconds (about 24.8 days). Past that: No error. It fires immediately. It prints a TimeoutOverflowWarning."
   },
   {
    "id": "node.string-length",
@@ -6328,7 +6329,8 @@
    "version": "1.4.5",
    "max": 2147483647,
    "silent": true,
-   "what_happens": "No error. It fires immediately.",
+   "what_happens": "No error. It fires immediately. It prints a TimeoutOverflowWarning.",
+   "warning": "It prints a TimeoutOverflowWarning.",
    "changed_between_versions": false,
    "results": [
     {
@@ -6344,7 +6346,7 @@
    ],
    "search_words": "settimeout fires immediately 2147483647 32-bit overflow 24.8 days",
    "url": "https://navjotsingh-ca.github.io/real-limits/bun/#settimeout-delay-ms",
-   "summary": "Bun 1.4.5: longest setTimeout() delay: 2,147,483,647 milliseconds (about 24.8 days). Past that: No error. It fires immediately."
+   "summary": "Bun 1.4.5: longest setTimeout() delay: 2,147,483,647 milliseconds (about 24.8 days). Past that: No error. It fires immediately. It prints a TimeoutOverflowWarning."
   },
   {
    "id": "bun.string-length",
@@ -6818,7 +6820,8 @@
    "version": "2.9.8",
    "max": 2147483647,
    "silent": true,
-   "what_happens": "No error. It fires immediately.",
+   "what_happens": "No error. It fires immediately. It prints a TimeoutOverflowWarning.",
+   "warning": "It prints a TimeoutOverflowWarning.",
    "changed_between_versions": false,
    "results": [
     {
@@ -6834,7 +6837,7 @@
    ],
    "search_words": "settimeout fires immediately 2147483647 32-bit overflow 24.8 days",
    "url": "https://navjotsingh-ca.github.io/real-limits/deno/#settimeout-delay-ms",
-   "summary": "Deno 2.9.8: longest setTimeout() delay: 2,147,483,647 milliseconds (about 24.8 days). Past that: No error. It fires immediately."
+   "summary": "Deno 2.9.8: longest setTimeout() delay: 2,147,483,647 milliseconds (about 24.8 days). Past that: No error. It fires immediately. It prints a TimeoutOverflowWarning."
   },
   {
    "id": "deno.string-length",
@@ -13869,7 +13872,8 @@
    "version": "8.6.1",
    "max": 1001,
    "silent": true,
-   "what_happens": "No error. Only 1001 of 1002 fields arrive.",
+   "what_happens": "No error. Only 1001 of 1002 fields arrive. PHP only writes a warning to its error log.",
+   "warning": "PHP only writes a warning to its error log.",
    "setting": "max_input_vars (1000)",
    "fix": {
     "code": "max_input_vars = 10000  ; php.ini",
@@ -13903,7 +13907,7 @@
    ],
    "search_words": "too many form fields max_input_vars Input variables exceeded 1000 missing post fields",
    "url": "https://navjotsingh-ca.github.io/real-limits/php/#form-fields",
-   "summary": "PHP 8.6.1: form fields: 1,001 fields. Past that: No error. Only 1001 of 1002 fields arrive."
+   "summary": "PHP 8.6.1: form fields: 1,001 fields. Past that: No error. Only 1001 of 1002 fields arrive. PHP only writes a warning to its error log."
   },
   {
    "id": "php.upload-file-size",
@@ -14013,7 +14017,8 @@
    "version": "8.6.1",
    "max": 20,
    "silent": true,
-   "what_happens": "No error. Only 20 of 21 files arrive.",
+   "what_happens": "No error. Only 20 of 21 files arrive. PHP only writes a warning to its error log.",
+   "warning": "PHP only writes a warning to its error log.",
    "setting": "max_file_uploads (20)",
    "fix": {
     "code": "max_file_uploads = 200  ; php.ini",
@@ -14047,7 +14052,7 @@
    ],
    "search_words": "max_file_uploads missing files Maximum number of allowable file uploads has been exceeded",
    "url": "https://navjotsingh-ca.github.io/real-limits/php/#files-per-request",
-   "summary": "PHP 8.6.1: files per upload: 20 files. Past that: No error. Only 20 of 21 files arrive."
+   "summary": "PHP 8.6.1: files per upload: 20 files. Past that: No error. Only 20 of 21 files arrive. PHP only writes a warning to its error log."
   },
   {
    "id": "php.form-array-nesting",
@@ -14061,7 +14066,8 @@
    "version": "8.6.1",
    "max": 64,
    "silent": true,
-   "what_happens": "No error. The field is dropped.",
+   "what_happens": "No error. The field is dropped. PHP only writes a warning to its error log.",
+   "warning": "PHP only writes a warning to its error log.",
    "setting": "max_input_nesting_level (64)",
    "fix": {
     "code": "max_input_nesting_level = 200  ; php.ini",
@@ -14094,7 +14100,7 @@
    ],
    "search_words": "max_input_nesting_level",
    "url": "https://navjotsingh-ca.github.io/real-limits/php/#form-array-nesting",
-   "summary": "PHP 8.6.1: nesting of form arrays: 64 levels. Past that: No error. The field is dropped."
+   "summary": "PHP 8.6.1: nesting of form arrays: 64 levels. Past that: No error. The field is dropped. PHP only writes a warning to its error log."
   },
   {
    "id": "php.json-decode-depth",
@@ -16544,7 +16550,8 @@
    "version": "161.0.8219.4",
    "max": 200,
    "silent": true,
-   "what_happens": "No error. No error in the script: the call does nothing.",
+   "what_happens": "No error. No error in the script: the call does nothing. Only the browser console shows a warning.",
+   "warning": "Only the browser console shows a warning.",
    "note": "Further calls do nothing until some time has passed. Only a console warning says so.",
    "changed_between_versions": false,
    "results": [
@@ -16571,7 +16578,7 @@
    ],
    "search_words": "throttling navigation pushstate replaceState too many calls",
    "url": "https://navjotsingh-ca.github.io/real-limits/chromium/#pushstate-calls-in-a-burst",
-   "summary": "Chromium 161.0.8219.4: history.pushState() calls in a burst: 200 calls. Past that: No error. No error in the script: the call does nothing."
+   "summary": "Chromium 161.0.8219.4: history.pushState() calls in a burst: 200 calls. Past that: No error. No error in the script: the call does nothing. Only the browser console shows a warning."
   },
   {
    "id": "chromium.html-nesting-depth",
@@ -18206,7 +18213,8 @@
    "version": "19.0",
    "max": 63,
    "silent": true,
-   "what_happens": "No error. The name was cut to 63 bytes.",
+   "what_happens": "No error. The name was cut to 63 bytes. PostgreSQL only sends a NOTICE.",
+   "warning": "PostgreSQL only sends a NOTICE.",
    "setting": "NAMEDATALEN, set when PostgreSQL is compiled",
    "note": "PostgreSQL prints a NOTICE and cuts the name. Two long names that start the same then clash.",
    "changed_between_versions": false,
@@ -18256,7 +18264,7 @@
    ],
    "search_words": "identifier name too long truncated cut off 63 bytes shortened column index table",
    "url": "https://navjotsingh-ca.github.io/real-limits/postgresql/#identifier-length",
-   "summary": "PostgreSQL 19.0: longest table or column name: 63 characters. Past that: No error. The name was cut to 63 bytes."
+   "summary": "PostgreSQL 19.0: longest table or column name: 63 characters. Past that: No error. The name was cut to 63 bytes. PostgreSQL only sends a NOTICE."
   },
   {
    "id": "postgresql.database-name-length",
@@ -18270,7 +18278,8 @@
    "version": "19.0",
    "max": 63,
    "silent": true,
-   "what_happens": "No error. The name was cut to 63 bytes.",
+   "what_happens": "No error. The name was cut to 63 bytes. PostgreSQL only sends a NOTICE.",
+   "warning": "PostgreSQL only sends a NOTICE.",
    "changed_between_versions": false,
    "results": [
     {
@@ -18318,7 +18327,7 @@
    ],
    "search_words": "database name too long",
    "url": "https://navjotsingh-ca.github.io/real-limits/postgresql/#database-name-length",
-   "summary": "PostgreSQL 19.0: longest database name: 63 characters. Past that: No error. The name was cut to 63 bytes."
+   "summary": "PostgreSQL 19.0: longest database name: 63 characters. Past that: No error. The name was cut to 63 bytes. PostgreSQL only sends a NOTICE."
   },
   {
    "id": "postgresql.columns-per-table",
@@ -19271,7 +19280,8 @@
    "version": "19.0",
    "max": 63,
    "silent": true,
-   "what_happens": "No error. The name was cut.",
+   "what_happens": "No error. The name was cut. PostgreSQL only sends a NOTICE.",
+   "warning": "PostgreSQL only sends a NOTICE.",
    "changed_between_versions": false,
    "results": [
     {
@@ -19319,7 +19329,7 @@
    ],
    "search_words": "application_name truncated",
    "url": "https://navjotsingh-ca.github.io/real-limits/postgresql/#application-name-length",
-   "summary": "PostgreSQL 19.0: application_name length: 63 characters. Past that: No error. The name was cut."
+   "summary": "PostgreSQL 19.0: application_name length: 63 characters. Past that: No error. The name was cut. PostgreSQL only sends a NOTICE."
   },
   {
    "id": "postgresql.timestamp-year",
@@ -19676,8 +19686,9 @@
    "version": "9.7.4",
    "max": 256,
    "silent": true,
-   "what_happens": "No error. The name was cut to 256 characters.",
-   "note": "The alias is cut without a warning.",
+   "what_happens": "No error. The name was cut to 256 characters. MySQL 8.0 only warns about something else: “Leading spaces are removed from name”.",
+   "warning": "MySQL 8.0 only warns about something else: “Leading spaces are removed from name”.",
+   "note": "The alias is cut in the middle, and the only warning is about something else.",
    "changed_between_versions": false,
    "results": [
     {
@@ -19704,7 +19715,7 @@
    ],
    "search_words": "alias too long truncated",
    "url": "https://navjotsingh-ca.github.io/real-limits/mysql/#column-alias-length",
-   "summary": "MySQL 9.7.4: longest column alias: 256 characters. Past that: No error. The name was cut to 256 characters."
+   "summary": "MySQL 9.7.4: longest column alias: 256 characters. Past that: No error. The name was cut to 256 characters. MySQL 8.0 only warns about something else: “Leading spaces are removed from name”."
   },
   {
    "id": "mysql.varchar-utf8mb4-declared",
@@ -19973,7 +19984,8 @@
    "version": "9.7.4",
    "max": 1024,
    "silent": true,
-   "what_happens": "No error. The result was cut (Row 1 was cut by GROUP_CONCAT())",
+   "what_happens": "No error. The result was cut (Row 1 was cut by GROUP_CONCAT()) There is only a warning, which you see if you ask with SHOW WARNINGS.",
+   "warning": "There is only a warning, which you see if you ask with SHOW WARNINGS.",
    "setting": "group_concat_max_len (1024)",
    "fix": {
     "code": "SET SESSION group_concat_max_len = 1000000;",
@@ -20007,7 +20019,7 @@
    ],
    "search_words": "group_concat truncated 1024 cut off",
    "url": "https://navjotsingh-ca.github.io/real-limits/mysql/#group-concat-length",
-   "summary": "MySQL 9.7.4: GROUP_CONCAT() result: 1,024 bytes. Past that: No error. The result was cut (Row 1 was cut by GROUP_CONCAT())"
+   "summary": "MySQL 9.7.4: GROUP_CONCAT() result: 1,024 bytes. Past that: No error. The result was cut (Row 1 was cut by GROUP_CONCAT()) There is only a warning, which you see if you ask with SHOW WARNINGS."
   },
   {
    "id": "mysql.query-size",
@@ -20686,7 +20698,8 @@
    "version": "10.11.14",
    "max": 1048576,
    "silent": true,
-   "what_happens": "No error. The result was cut (Row 1 was cut by GROUP_CONCAT())",
+   "what_happens": "No error. The result was cut (Row 1 was cut by GROUP_CONCAT()) There is only a warning, which you see if you ask with SHOW WARNINGS.",
+   "warning": "There is only a warning, which you see if you ask with SHOW WARNINGS.",
    "setting": "group_concat_max_len (1M)",
    "changed_between_versions": false,
    "results": [
@@ -20704,7 +20717,7 @@
    ],
    "search_words": "group_concat truncated 1024 cut off",
    "url": "https://navjotsingh-ca.github.io/real-limits/mariadb/#group-concat-length",
-   "summary": "MariaDB 10.11.14: GROUP_CONCAT() result: 1,048,576 bytes (1 MB). Past that: No error. The result was cut (Row 1 was cut by GROUP_CONCAT())"
+   "summary": "MariaDB 10.11.14: GROUP_CONCAT() result: 1,048,576 bytes (1 MB). Past that: No error. The result was cut (Row 1 was cut by GROUP_CONCAT()) There is only a warning, which you see if you ask with SHOW WARNINGS."
   },
   {
    "id": "mariadb.query-size",

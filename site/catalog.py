@@ -280,7 +280,7 @@ NOTES = {
     "firefox.send-beacon-size": "Chromium stops at 65,536, so keep beacons under that.",
     "postgresql.identifier-length": "PostgreSQL prints a NOTICE and cuts the name. Two long names that start the same then clash.", "postgresql.connections": "The last 3 of the 100 slots are kept for superusers.", "postgresql.indexed-text-length": "Text that repeats a lot compresses, so it can be longer. Tokens and hashes do not.",
     "postgresql.search-word-length": "Changed: 2,046 in version 16.15. A later update, 16.16, made it 2,047 like the others.", "postgresql.varchar-declared": "Plain text or varchar without a number holds up to about 1 GB.",
-    "mysql.group-concat-length": "The result is cut in the middle, with only a warning. MariaDB's default is 1,000 times higher.", "mysql.columns-per-table": "InnoDB's own limit. The 4,096 in many guides is for other engines.", "mysql.varchar-latin1-declared": "65,535 bytes per row, minus 2 for the length and 1 for NULL.", "mysql.column-alias-length": "The alias is cut without a warning.",
+    "mysql.group-concat-length": "The result is cut in the middle, with only a warning. MariaDB's default is 1,000 times higher.", "mysql.columns-per-table": "InnoDB's own limit. The 4,096 in many guides is for other engines.", "mysql.varchar-latin1-declared": "65,535 bytes per row, minus 2 for the length and 1 for NULL.", "mysql.column-alias-length": "The alias is cut in the middle, and the only warning is about something else.",
     "mariadb.indexed-varchar-utf8mb4": "MariaDB quietly uses a hash index for long unique keys. A normal (not unique) index still stops at 3,072 bytes.", "mariadb.connections": "A normal user is refused after 151 connections.",
     "sqlite.query-parameters": "This is Ubuntu's and conda-forge's build. SQLite's own default is 32,766 since version 3.32 and was 999 before. Phones and bundled copies often use those.", "sqlite.expression-depth": "Changed: 1,000 in version 3.45.1.", "sqlite.function-arguments": "Changed: 127 in version 3.45.1.",
     "mongodb.nesting-depth": "MongoDB's manual promises only 100. More worked in this test, but stay under 100 to be safe.", "mongodb.collection-name-length": "The 255 byte limit covers the database name, the dot and the collection name together.",
@@ -385,4 +385,20 @@ AFTER = {
     "mongodb.indexes-per-collection": "add index fails, too many indexes",
     "npm.package-name-characters": "npm refuses the name: name can no longer contain more than 214 characters",
     "openssl.common-name-characters": "error:06800097:asn1 encoding routines:ASN1_mbstring_ncopy:string too long: maxsize=64",
+}
+
+# Limits with no error where the program still prints or records a warning. Checked on 2026-12-23 by going over each
+# limit again and reading stderr, the server log and SHOW WARNINGS (Node 22, Bun, Deno, PHP 8.3, PostgreSQL 16,
+# MySQL 8.0, Chrome 158). MariaDB's comes from the first run. The logs of Tomcat were not read.
+_TIMER = "It prints a TimeoutOverflowWarning."
+_PHP = "PHP only writes a warning to its error log."
+_NOTICE = "PostgreSQL only sends a NOTICE."
+_ASK = "There is only a warning, which you see if you ask with SHOW WARNINGS."
+WARNS = {
+    "node.settimeout-delay-ms": _TIMER, "bun.settimeout-delay-ms": _TIMER, "deno.settimeout-delay-ms": _TIMER,
+    "php.form-fields": _PHP, "php.files-per-request": _PHP, "php.form-array-nesting": _PHP,
+    "postgresql.identifier-length": _NOTICE, "postgresql.database-name-length": _NOTICE, "postgresql.application-name-length": _NOTICE,
+    "mysql.group-concat-length": _ASK, "mariadb.group-concat-length": _ASK,
+    "mysql.column-alias-length": "MySQL 8.0 only warns about something else: \u201cLeading spaces are removed from name\u201d.",
+    "chromium.pushstate-calls-in-a-burst": "Only the browser console shows a warning.",
 }

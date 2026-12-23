@@ -114,7 +114,7 @@
 <details><summary>Versions tested</summary><div class="scroll"><table><tr><th>Version</th><th class="n">Limit</th><th>Installed from</th></tr><tr><td>161.0.8219.4</td><td class="n">50</td><td>Playwright build</td></tr><tr><td>158.0.8127.107</td><td class="n">50</td><td>Playwright build</td></tr></table></div></details>
 <p class="differ"><a href="https://github.com/NavjotSingh-ca/real-limits/issues/new?template=report.yml&amp;title=%5Breport%5D+chromium.history-entries&amp;limit=chromium.history-entries">Saw a different number?</a></p>
 </article><article id="pushstate-calls-in-a-burst"><h2><a href="#pushstate-calls-in-a-burst">history.pushState() calls in a burst</a></h2>
-<div class="plate silent"><div class="ok"><strong>200</strong><span>calls</span></div><div class="over"><b>At 201: no error</b><span>No error in the script: the call does nothing.</span></div></div>
+<div class="plate silent"><div class="ok"><strong>200</strong><span>calls</span></div><div class="over"><b>At 201: no error</b><span>No error in the script: the call does nothing. Only the browser console shows a warning.</span></div></div>
 <p>Calls in one go that still change the address.</p>
 <p class="note">Further calls do nothing until some time has passed. Only a console warning says so.</p>
 <details><summary>Versions tested</summary><div class="scroll"><table><tr><th>Version</th><th class="n">Limit</th><th>Installed from</th></tr><tr><td>161.0.8219.4</td><td class="n">200</td><td>Playwright build</td></tr><tr><td>158.0.8127.107</td><td class="n">200</td><td>Playwright build</td></tr></table></div></details>

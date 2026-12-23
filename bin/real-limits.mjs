@@ -55,7 +55,7 @@ function limit(id, version) {
 
 function line(l, version) {
   const r = pick(l, version);
-  const value = r.max === null ? `no limit found (tested up to ${say(r.tested_to)}${unit(l)})` : `${l.unit === "seconds" && r.max < 86400 ? "about " : ""}${say(r.max)}${unit(l, r.max)}. Past that: ${r.past_it.what_happens}`;
+  const value = r.max === null ? `no limit found (tested up to ${say(r.tested_to)}${unit(l)})` : `${l.unit === "seconds" && r.max < 86400 ? "about " : ""}${say(r.max)}${unit(l, r.max)}. Past that: ${r.past_it.what_happens}${l.warning && r.past_it.kind === "silent" ? " " + l.warning : ""}`;
   return `${l.id} (${l.program_name} ${r.version}): ${l.title}: ${value}`;
 }
 

@@ -19,7 +19,7 @@
 <body>
 <a class="skip" href="#main">Skip to the content</a>
 <header class="top small"><nav class="bar"><a href="../">Real Limits</a></nav><h1>PHP limits</h1><p>php -n, so PHP&#x27;s own defaults with no php.ini. A php.ini from your system may differ. Tested versions 8.6.1, 8.3.6 on <time datetime="2026-12-22">22 December 2026</time>.</p></header><main id="main" class="program"><ul class="toc"><li><a href="#form-fields">Form fields</a> <span>1,001 fields</span></li><li><a href="#upload-file-size">Largest uploaded file</a> <span>2,097,152 bytes</span></li><li><a href="#post-body-size">Largest POST body</a> <span>8,388,608 bytes</span></li><li><a href="#files-per-request">Files per upload</a> <span>20 files</span></li><li><a href="#form-array-nesting">Nesting of form arrays</a> <span>64 levels</span></li><li><a href="#json-decode-depth">json_decode() nesting</a> <span>511 levels</span></li><li><a href="#json-encode-depth">json_encode() nesting</a> <span>512 levels</span></li><li><a href="#memory-one-string-bytes">Largest string before memory runs out</a> <span>132,120,544 bytes</span></li><li><a href="#password-hash-bytes">Password bytes that count (password_hash)</a> <span>72 bytes</span></li></ul><article id="form-fields"><h2><a href="#form-fields">Form fields</a></h2>
-<div class="plate silent"><div class="ok"><strong>1,001</strong><span>fields</span></div><div class="over"><b>At 1,002: no error</b><span>Only 1001 of 1002 fields arrive.</span></div></div>
+<div class="plate silent"><div class="ok"><strong>1,001</strong><span>fields</span></div><div class="over"><b>At 1,002: no error</b><span>Only 1001 of 1002 fields arrive. PHP only writes a warning to its error log.</span></div></div>
 <p>Fields in one form.</p>
 <p class="note">The setting is 1,000, but the check comes after adding a field, so 1,001 get in. The extra ones are missing from $_POST and your code is not told. PHP itself prints a startup warning: at the top of the page if display_errors is on, as it is without a php.ini, and otherwise only in the log.</p>
 <div class="fix"><h3>Fix</h3><pre><code>max_input_vars = 10000  ; php.ini</code></pre><p>We ran this, and 5,000 fields worked.</p></div>
@@ -44,7 +44,7 @@ post_max_size = 64M  ; must be at least as big</code></pre><p>We ran this, and 2
 <details><summary>Versions tested</summary><div class="scroll"><table><tr><th>Version</th><th class="n">Limit</th><th>Installed from</th></tr><tr><td>8.6.1</td><td class="n">8,388,608</td><td>conda-forge</td></tr><tr><td>8.3.6</td><td class="n">8,388,608</td><td>Ubuntu 24.04 package (8.3.6-0ubuntu0.24.04.15)</td></tr></table></div></details>
 <p class="differ"><a href="https://github.com/NavjotSingh-ca/real-limits/issues/new?template=report.yml&amp;title=%5Breport%5D+php.post-body-size&amp;limit=php.post-body-size">Saw a different number?</a></p>
 </article><article id="files-per-request"><h2><a href="#files-per-request">Files per upload</a></h2>
-<div class="plate silent"><div class="ok"><strong>20</strong><span>files</span></div><div class="over"><b>At 21: no error</b><span>Only 20 of 21 files arrive.</span></div></div>
+<div class="plate silent"><div class="ok"><strong>20</strong><span>files</span></div><div class="over"><b>At 21: no error</b><span>Only 20 of 21 files arrive. PHP only writes a warning to its error log.</span></div></div>
 <p>Files in one form.</p>
 <p class="note">The extra files are missing from $_FILES and your code is not told. PHP itself prints a startup warning: at the top of the page if display_errors is on, as it is without a php.ini, and otherwise only in the log.</p>
 <div class="fix"><h3>Fix</h3><pre><code>max_file_uploads = 200  ; php.ini</code></pre><p>We ran this, and 100 files worked.</p></div>
@@ -52,7 +52,7 @@ post_max_size = 64M  ; must be at least as big</code></pre><p>We ran this, and 2
 <details><summary>Versions tested</summary><div class="scroll"><table><tr><th>Version</th><th class="n">Limit</th><th>Installed from</th></tr><tr><td>8.6.1</td><td class="n">20</td><td>conda-forge</td></tr><tr><td>8.3.6</td><td class="n">20</td><td>Ubuntu 24.04 package (8.3.6-0ubuntu0.24.04.15)</td></tr></table></div></details>
 <p class="differ"><a href="https://github.com/NavjotSingh-ca/real-limits/issues/new?template=report.yml&amp;title=%5Breport%5D+php.files-per-request&amp;limit=php.files-per-request">Saw a different number?</a></p>
 </article><article id="form-array-nesting"><h2><a href="#form-array-nesting">Nesting of form arrays</a></h2>
-<div class="plate silent"><div class="ok"><strong>64</strong><span>levels</span></div><div class="over"><b>At 65: no error</b><span>The field is dropped.</span></div></div>
+<div class="plate silent"><div class="ok"><strong>64</strong><span>levels</span></div><div class="over"><b>At 65: no error</b><span>The field is dropped. PHP only writes a warning to its error log.</span></div></div>
 <p>Levels in a field name such as a[b][c].</p>
 <div class="fix"><h3>Fix</h3><pre><code>max_input_nesting_level = 200  ; php.ini</code></pre><p>We ran this, and 100 levels worked.</p></div>
 <p>Setting: <code>max_input_nesting_level (64)</code></p>

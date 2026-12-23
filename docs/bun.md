@@ -62,7 +62,7 @@ Past that: The connection is closed.
 ## Longest setTimeout() delay
 
 **2,147,483,647 milliseconds** in version 1.4.5. (about 24.8 days)
-Past that: No error. It fires immediately. **This one is silent.**
+Past that: No error. It fires immediately. It prints a TimeoutOverflowWarning. **This one is silent.**
 
 - Counted: Milliseconds. The limit is about 24.8 days.
 

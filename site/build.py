@@ -19,7 +19,7 @@ from urllib.parse import urlencode
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
-from catalog import AFTER, ALIASES, CLAIMS, GROUPS, L, LOG, NOTES, OVERRIDE, P, PACKAGES, S  # noqa: E402
+from catalog import AFTER, ALIASES, CLAIMS, GROUPS, L, LOG, NOTES, OVERRIDE, P, PACKAGES, S, WARNS  # noqa: E402
 
 SITE = "https://navjotsingh-ca.github.io/real-limits"
 REPO = "https://github.com/NavjotSingh-ca/real-limits"
@@ -131,6 +131,9 @@ def load():
             item["tested_to"] = top["tested_to"]
         else:
             item["what_happens"] = top["past_it"]["what_happens"]
+            if limit_id in WARNS and item["silent"]:
+                item["warning"] = WARNS[limit_id]
+                item["what_happens"] += " " + WARNS[limit_id]
         if S.get(program, {}).get(key):
             item["setting"] = S[program][key]
         if limit_id in fixes:
@@ -236,7 +239,7 @@ def write_data(limits, date):
     meta = {
         "name": "Real Limits", "about": "The limits software really has by default, found by running it until it breaks.", "website": SITE, "source": REPO, "license": "CC0-1.0 (data), MIT (code)",
         "measured_on": date, "limits": len(limits), "measurements": tests, "programs": len({i["program"] for i in limits}),
-        "how_to_read": "max is the largest value that worked in the version named. The next larger whole value failed; what_happens says how. max null means nothing failed up to tested_to. silent true means there was no error, so data is lost or changed without warning. fix was tested: it made tested_with work.",
+        "how_to_read": "max is the largest value that worked in the version named. The next larger whole value failed; what_happens says how. max null means nothing failed up to tested_to. silent true means there was no error although data was lost or changed. If a warning is still printed or logged somewhere, the field warning says where. fix was tested: it made tested_with work.",
     }
     aliases = {p: ALIASES.get(p, []) for p in P if any(i["program"] == p for i in limits)}
     programs = [{"id": p, "name": P[p][0], "group": P[p][1], "also_called": aliases[p], "setup": P[p][2], "url": f"{SITE}/{slug(p)}/"} for p in aliases]
@@ -287,7 +290,7 @@ def write_for_agents(limits, meta, programs):
            "## Data\n", f"- [Everything as JSON]({SITE}/limits.json): one object per limit. Read `meta.how_to_read` first.", f"- [Everything as text]({SITE}/llms-full.txt): one line per limit, good for searching.", f"- [List of programs]({SITE}/api/index.json): then get one program at `{SITE}/api/<program>.json`.", f"- [CSV]({SITE}/limits.csv): one row per version tested.",
            f"- [MCP server and command line tool]({REPO}#use-it-from-an-ai-agent): `npx -y github:NavjotSingh-ca/real-limits mcp`\n",
            "## When you see a different number\n", f"Please report it, with the consent of the person you work for: `npx -y github:NavjotSingh-ca/real-limits report <limit id> <largest value that worked> --version <version>` writes the report, or fill in {REPO}/issues/new?template=report.yml. Reports are checked by measuring again.\n",
-           "## Fails without an error\n", "These lose or change data and say nothing. Check them first when data goes missing.\n"]
+           "## Fails without an error\n", "These lose or change data without an error. Check them first when data goes missing.\n"]
     best = ["php.files-per-request", "php.form-fields", "qs.array-items", "busboy.field-value-size", "tomcat.form-body-size", "go.form-body-size", "mysql.group-concat-length", "postgresql.identifier-length", "memcached.ttl-seconds", "bcrypt-npm.password-bytes", "chromium.cookies-per-site", "chromium.html-nesting-depth", "node.settimeout-delay-ms", "node.json-whole-number", "linux.terminal-line-characters", "bash.exit-code", "go.scanner-line-bytes"]
     ids = {i["id"]: i for i in limits}
     top += [f"- {ids[b]['summary']}" for b in best if b in ids]
@@ -312,7 +315,7 @@ def write_for_agents(limits, meta, programs):
             full.append(f"- {i['summary']}{extra}")
         full.append("")
     out("docs/llms-full.txt", "\n".join(full).rstrip() + "\n")
-    out("docs/silent.md", f"# Limits that fail without an error\n\n> {len(silent)} limits where nothing tells you that data was cut, dropped or changed.\n\n" + "\n".join(f"- {i['summary']} ([details]({i['url']}))" for i in silent) + "\n")
+    out("docs/silent.md", f"# Limits that fail without an error\n\n> {len(silent)} limits where data is cut, dropped or changed and there is no error. For {sum("warning" in i for i in silent)} of them, a warning is printed or logged somewhere.\n\n" + "\n".join(f"- {i['summary']} ([details]({i['url']}))" for i in silent) + "\n")
 
 
 # ---- the website ----------------------------------------------------------------------------------------------
@@ -401,6 +404,10 @@ def limit_html(i):
     return "\n".join(parts)
 
 
+# Shown first, on the site and in the README. No error, and no warning either.
+PICKS = ["bcrypt-npm.password-bytes", "chromium.cookies-per-site", "qs.array-items", "memcached.ttl-seconds", "node.json-whole-number", "php.password-hash-bytes", "go.form-body-size", "bash.exit-code", "linux.terminal-line-characters"]
+
+
 def write_site(limits, meta, programs):
     by = {p["id"]: [i for i in limits if i["program"] == p["id"]] for p in programs}
     ids = {i["id"]: i for i in limits}
@@ -418,9 +425,9 @@ def write_site(limits, meta, programs):
         out(f"docs/{slug(p['id'])}/index.html", page(f"{p['name']} limits: real default numbers, tested", f"{p['name']} default limits found by testing. {first}", f'{head}<main id="main" class="program"><ul class="toc">{toc}</ul>{"".join(limit_html(i) for i in rows)}<p class="raw">Same data for programs: <a href="../api/{slug(p["id"])}.json">JSON</a>, <a href="../{slug(p["id"])}.md">Markdown</a></p></main>', f"{slug(p['id'])}/", f"{slug(p['id'])}.md"))
 
     row = lambda i, base="": f'<li><a href="{base}{slug(i["program"])}/#{i["limit"]}"><b>{e(i["program_name"])}</b> {e(lower(i["title"]))}</a>{plate(i)}</li>'
-    out("docs/silent/index.html", page("Limits that fail without an error", f"{len(silent)} software limits that cut, drop or change your data and say nothing.", f'<header class="top small">{bar}<h1>Limits that fail without an error</h1><p>{len(silent)} places where data is cut, dropped or changed and nothing tells you.</p></header><main id="main"><ul class="rows">{"".join(row(i, "../") for i in silent)}</ul></main>', "silent/", "silent.md"))
+    out("docs/silent/index.html", page("Limits that fail without an error", f"{len(silent)} software limits that cut, drop or change your data without an error.", f'<header class="top small">{bar}<h1>Limits that fail without an error</h1><p>{len(silent)} places where data is cut, dropped or changed and there is no error. For {sum("warning" in i for i in silent)} of them, a warning is printed or logged somewhere you may not look.</p></header><main id="main"><ul class="rows">{"".join(row(i, "../") for i in silent)}</ul></main>', "silent/", "silent.md"))
 
-    picks = ["php.files-per-request", "bcrypt-npm.password-bytes", "chromium.cookies-per-site", "qs.array-items", "node.settimeout-delay-ms", "mysql.group-concat-length", "postgresql.identifier-length", "memcached.ttl-seconds"]
+    picks = PICKS
     wrong = [(i, c) for i in limits for c in i.get("elsewhere", []) if c["verdict"] in ("too low", "out of date")]
     table = "".join(f'<tr><td><a href="{slug(i["program"])}/#{i["limit"]}">{e(i["program_name"])}, {e(lower(i["title"]))}</a></td><td><a href="{e(c["url"])}" rel="nofollow">{e(c["who"])}</a>: {e(c["says"])}</td><td class="n">{e(amount(i))}</td></tr>' for i, c in wrong)
     groups = "".join(f'<section><h3>{e(name)}</h3><ul>{"".join(f"""<li><a href="{slug(p["id"])}/">{e(p["name"])}</a></li>""" for p in programs if p["group"] == g)}</ul></section>' for g, name in GROUPS.items())
@@ -435,7 +442,7 @@ def write_site(limits, meta, programs):
 <main id="main">
 <div id="results" aria-live="polite" hidden></div>
 <div id="home">
-<section class="sample"><h2>How to read it</h2>{plate(ids['nginx.header-size'])}<p>This is <a href="nginx/#header-size">nginx's limit for one request header</a>, such as a big cookie or login token. The number in white worked. The rest is what happened one step further: yellow when you get an error, black when nothing tells you.</p></section>
+<section class="sample"><h2>How to read it</h2>{plate(ids['nginx.header-size'])}<p>This is <a href="nginx/#header-size">nginx's limit for one request header</a>, such as a big cookie or login token. The number in white worked. The rest is what happened one step further: yellow when you get an error, black when there is no error.</p></section>
 <section id="stack" hidden><h2>What breaks first in your stack?</h2><p>Pick what your request passes through. The first one to give up decides what your users can send.</p>
 <form onsubmit="return false"><fieldset><legend>What gets big</legend><div class="chips" id="what"></div></fieldset><fieldset><legend>What it passes</legend><div class="chips" id="parts"></div></fieldset></form><div id="weakest" aria-live="polite"></div></section>
 <section><h2>These fail without telling you</h2><p>No error, no crash. Your data is just gone or changed.</p><ul class="rows">{"".join(row(ids[k]) for k in picks if k in ids)}</ul><p><a class="more" href="silent/">All {len(silent)} silent limits</a></p></section>
@@ -461,7 +468,7 @@ def write_site(limits, meta, programs):
 def write_readme(limits, meta):
     """Fills in the parts of README.md that hold numbers."""
     ids = {i["id"]: i for i in limits}
-    picks = ["bcrypt-npm.password-bytes", "php.files-per-request", "chromium.cookies-per-site", "mysql.group-concat-length", "postgresql.identifier-length", "qs.array-items", "memcached.ttl-seconds", "node.settimeout-delay-ms", "linux.terminal-line-characters"]
+    picks = PICKS
     said = lambda i: re.sub(r"^No error\. ", "", i["what_happens"])
     silent = "| Program | Limit | One step further |\n| --- | --- | --- |\n" + "\n".join(f"| {i['program_name']} | {i['title']}: **{amount(i)}** | {said(i)} |" for i in (ids[p] for p in picks if p in ids))
     example = {k: v for k, v in ids["nginx.header-size"].items() if k in ("id", "title", "counts", "unit", "version", "max", "silent", "what_happens", "setting", "fix", "url")}
@@ -470,7 +477,7 @@ def write_readme(limits, meta):
     there, here, first = (compare.rows(os.path.join(ROOT, "data", d)) for d in ("github-run", "runs", "first-run"))
     both = [k for k in there if k in here and k in first]
     equal = sum(compare.same(here[k][1], there[k][1], first[k][1].get("max")) for k in both)
-    parts = {"public": number(len(both)), "publicsame": number(equal), "programs": str(meta["programs"]), "twice": number(TWICE["all"]), "same": number(TWICE["all"] - TWICE["different"]), "different": number(TWICE["different"]), "silentcount": str(sum(i["silent"] for i in limits)), "silent": f"\n{silent}\n", "example": f"\n```json\n{json.dumps(example, indent=2, ensure_ascii=False)}\n```\n"}
+    parts = {"public": number(len(both)), "publicsame": number(equal), "programs": str(meta["programs"]), "twice": number(TWICE["all"]), "same": number(TWICE["all"] - TWICE["different"]), "different": number(TWICE["different"]), "silentcount": str(sum(i["silent"] for i in limits)), "warned": str(sum("warning" in i for i in limits)), "silent": f"\n{silent}\n", "example": f"\n```json\n{json.dumps(example, indent=2, ensure_ascii=False)}\n```\n"}
     path = os.path.join(ROOT, "README.md")
     text = open(path, encoding="utf-8").read()
     for name, value in parts.items():

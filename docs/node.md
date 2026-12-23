@@ -94,7 +94,7 @@ Past that: HTTP/1.1 408 Request Timeout.
 ## Longest setTimeout() delay
 
 **2,147,483,647 milliseconds** in version 26.15.1. (about 24.8 days)
-Past that: No error. It fires immediately. **This one is silent.**
+Past that: No error. It fires immediately. It prints a TimeoutOverflowWarning. **This one is silent.**
 
 - Counted: Milliseconds. The limit is about 24.8 days.
 - Versions: 26.15.1 (conda-forge): 2,147,483,647; 24.24.0 (conda-forge): 2,147,483,647; 20.20.2 (conda-forge): 2,147,483,647; 18.20.5 (conda-forge): 2,147,483,647

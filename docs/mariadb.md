@@ -92,7 +92,7 @@ Past that: Too many tables; MariaDB can only use 61 tables in a join.
 ## GROUP_CONCAT() result
 
 **1,048,576 bytes** in version 10.11.14. (1 MB)
-Past that: No error. The result was cut (Row 1 was cut by GROUP_CONCAT()) **This one is silent.**
+Past that: No error. The result was cut (Row 1 was cut by GROUP_CONCAT()) There is only a warning, which you see if you ask with SHOW WARNINGS. **This one is silent.**
 
 - Counted: Bytes in the result.
 - Setting: group_concat_max_len (1M)

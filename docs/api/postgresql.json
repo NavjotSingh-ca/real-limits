@@ -9,7 +9,7 @@
   "limits": 777,
   "measurements": 1062,
   "programs": 112,
-  "how_to_read": "max is the largest value that worked in the version named. The next larger whole value failed; what_happens says how. max null means nothing failed up to tested_to. silent true means there was no error, so data is lost or changed without warning. fix was tested: it made tested_with work."
+  "how_to_read": "max is the largest value that worked in the version named. The next larger whole value failed; what_happens says how. max null means nothing failed up to tested_to. silent true means there was no error although data was lost or changed. If a warning is still printed or logged somewhere, the field warning says where. fix was tested: it made tested_with work."
  },
  "program": {
   "id": "postgresql",
@@ -38,7 +38,8 @@
    "version": "19.0",
    "max": 63,
    "silent": true,
-   "what_happens": "No error. The name was cut to 63 bytes.",
+   "what_happens": "No error. The name was cut to 63 bytes. PostgreSQL only sends a NOTICE.",
+   "warning": "PostgreSQL only sends a NOTICE.",
    "setting": "NAMEDATALEN, set when PostgreSQL is compiled",
    "note": "PostgreSQL prints a NOTICE and cuts the name. Two long names that start the same then clash.",
    "changed_between_versions": false,
@@ -88,7 +89,7 @@
    ],
    "search_words": "identifier name too long truncated cut off 63 bytes shortened column index table",
    "url": "https://navjotsingh-ca.github.io/real-limits/postgresql/#identifier-length",
-   "summary": "PostgreSQL 19.0: longest table or column name: 63 characters. Past that: No error. The name was cut to 63 bytes."
+   "summary": "PostgreSQL 19.0: longest table or column name: 63 characters. Past that: No error. The name was cut to 63 bytes. PostgreSQL only sends a NOTICE."
   },
   {
    "id": "postgresql.database-name-length",
@@ -102,7 +103,8 @@
    "version": "19.0",
    "max": 63,
    "silent": true,
-   "what_happens": "No error. The name was cut to 63 bytes.",
+   "what_happens": "No error. The name was cut to 63 bytes. PostgreSQL only sends a NOTICE.",
+   "warning": "PostgreSQL only sends a NOTICE.",
    "changed_between_versions": false,
    "results": [
     {
@@ -150,7 +152,7 @@
    ],
    "search_words": "database name too long",
    "url": "https://navjotsingh-ca.github.io/real-limits/postgresql/#database-name-length",
-   "summary": "PostgreSQL 19.0: longest database name: 63 characters. Past that: No error. The name was cut to 63 bytes."
+   "summary": "PostgreSQL 19.0: longest database name: 63 characters. Past that: No error. The name was cut to 63 bytes. PostgreSQL only sends a NOTICE."
   },
   {
    "id": "postgresql.columns-per-table",
@@ -1103,7 +1105,8 @@
    "version": "19.0",
    "max": 63,
    "silent": true,
-   "what_happens": "No error. The name was cut.",
+   "what_happens": "No error. The name was cut. PostgreSQL only sends a NOTICE.",
+   "warning": "PostgreSQL only sends a NOTICE.",
    "changed_between_versions": false,
    "results": [
     {
@@ -1151,7 +1154,7 @@
    ],
    "search_words": "application_name truncated",
    "url": "https://navjotsingh-ca.github.io/real-limits/postgresql/#application-name-length",
-   "summary": "PostgreSQL 19.0: application_name length: 63 characters. Past that: No error. The name was cut."
+   "summary": "PostgreSQL 19.0: application_name length: 63 characters. Past that: No error. The name was cut. PostgreSQL only sends a NOTICE."
   },
   {
    "id": "postgresql.timestamp-year",

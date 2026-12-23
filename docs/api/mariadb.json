@@ -9,7 +9,7 @@
   "limits": 777,
   "measurements": 1062,
   "programs": 112,
-  "how_to_read": "max is the largest value that worked in the version named. The next larger whole value failed; what_happens says how. max null means nothing failed up to tested_to. silent true means there was no error, so data is lost or changed without warning. fix was tested: it made tested_with work."
+  "how_to_read": "max is the largest value that worked in the version named. The next larger whole value failed; what_happens says how. max null means nothing failed up to tested_to. silent true means there was no error although data was lost or changed. If a warning is still printed or logged somewhere, the field warning says where. fix was tested: it made tested_with work."
  },
  "program": {
   "id": "mariadb",
@@ -406,7 +406,8 @@
    "version": "10.11.14",
    "max": 1048576,
    "silent": true,
-   "what_happens": "No error. The result was cut (Row 1 was cut by GROUP_CONCAT())",
+   "what_happens": "No error. The result was cut (Row 1 was cut by GROUP_CONCAT()) There is only a warning, which you see if you ask with SHOW WARNINGS.",
+   "warning": "There is only a warning, which you see if you ask with SHOW WARNINGS.",
    "setting": "group_concat_max_len (1M)",
    "changed_between_versions": false,
    "results": [
@@ -424,7 +425,7 @@
    ],
    "search_words": "group_concat truncated 1024 cut off",
    "url": "https://navjotsingh-ca.github.io/real-limits/mariadb/#group-concat-length",
-   "summary": "MariaDB 10.11.14: GROUP_CONCAT() result: 1,048,576 bytes (1 MB). Past that: No error. The result was cut (Row 1 was cut by GROUP_CONCAT())"
+   "summary": "MariaDB 10.11.14: GROUP_CONCAT() result: 1,048,576 bytes (1 MB). Past that: No error. The result was cut (Row 1 was cut by GROUP_CONCAT()) There is only a warning, which you see if you ask with SHOW WARNINGS."
   },
   {
    "id": "mariadb.query-size",

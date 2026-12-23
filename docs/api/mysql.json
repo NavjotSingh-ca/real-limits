@@ -9,7 +9,7 @@
   "limits": 777,
   "measurements": 1062,
   "programs": 112,
-  "how_to_read": "max is the largest value that worked in the version named. The next larger whole value failed; what_happens says how. max null means nothing failed up to tested_to. silent true means there was no error, so data is lost or changed without warning. fix was tested: it made tested_with work."
+  "how_to_read": "max is the largest value that worked in the version named. The next larger whole value failed; what_happens says how. max null means nothing failed up to tested_to. silent true means there was no error although data was lost or changed. If a warning is still printed or logged somewhere, the field warning says where. fix was tested: it made tested_with work."
  },
  "program": {
   "id": "mysql",
@@ -244,8 +244,9 @@
    "version": "9.7.4",
    "max": 256,
    "silent": true,
-   "what_happens": "No error. The name was cut to 256 characters.",
-   "note": "The alias is cut without a warning.",
+   "what_happens": "No error. The name was cut to 256 characters. MySQL 8.0 only warns about something else: “Leading spaces are removed from name”.",
+   "warning": "MySQL 8.0 only warns about something else: “Leading spaces are removed from name”.",
+   "note": "The alias is cut in the middle, and the only warning is about something else.",
    "changed_between_versions": false,
    "results": [
     {
@@ -272,7 +273,7 @@
    ],
    "search_words": "alias too long truncated",
    "url": "https://navjotsingh-ca.github.io/real-limits/mysql/#column-alias-length",
-   "summary": "MySQL 9.7.4: longest column alias: 256 characters. Past that: No error. The name was cut to 256 characters."
+   "summary": "MySQL 9.7.4: longest column alias: 256 characters. Past that: No error. The name was cut to 256 characters. MySQL 8.0 only warns about something else: “Leading spaces are removed from name”."
   },
   {
    "id": "mysql.varchar-utf8mb4-declared",
@@ -541,7 +542,8 @@
    "version": "9.7.4",
    "max": 1024,
    "silent": true,
-   "what_happens": "No error. The result was cut (Row 1 was cut by GROUP_CONCAT())",
+   "what_happens": "No error. The result was cut (Row 1 was cut by GROUP_CONCAT()) There is only a warning, which you see if you ask with SHOW WARNINGS.",
+   "warning": "There is only a warning, which you see if you ask with SHOW WARNINGS.",
    "setting": "group_concat_max_len (1024)",
    "fix": {
     "code": "SET SESSION group_concat_max_len = 1000000;",
@@ -575,7 +577,7 @@
    ],
    "search_words": "group_concat truncated 1024 cut off",
    "url": "https://navjotsingh-ca.github.io/real-limits/mysql/#group-concat-length",
-   "summary": "MySQL 9.7.4: GROUP_CONCAT() result: 1,024 bytes. Past that: No error. The result was cut (Row 1 was cut by GROUP_CONCAT())"
+   "summary": "MySQL 9.7.4: GROUP_CONCAT() result: 1,024 bytes. Past that: No error. The result was cut (Row 1 was cut by GROUP_CONCAT()) There is only a warning, which you see if you ask with SHOW WARNINGS."
   },
   {
    "id": "mysql.query-size",

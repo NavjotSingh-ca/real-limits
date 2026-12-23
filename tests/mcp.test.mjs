@@ -70,3 +70,8 @@ test("command line exit codes", () => {
   assert.match(run("--help").stdout, /real-limits check/);
   assert.ok(JSON.parse(run("--json", "--silent").stdout).limits.every((l) => l.silent));
 });
+
+test("a silent limit that still prints a warning says so", () => {
+  assert.match(run("settimeout", "node").stdout, /TimeoutOverflowWarning/);
+  assert.match(run("postgres", "column", "name", "length").stdout, /NOTICE/);
+});

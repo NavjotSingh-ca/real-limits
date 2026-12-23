@@ -1,6 +1,6 @@
 # Real Limits: every limit in one line
 
-> max is the largest value that worked in the version named. The next larger whole value failed; what_happens says how. max null means nothing failed up to tested_to. silent true means there was no error, so data is lost or changed without warning. fix was tested: it made tested_with work.
+> max is the largest value that worked in the version named. The next larger whole value failed; what_happens says how. max null means nothing failed up to tested_to. silent true means there was no error although data was lost or changed. If a warning is still printed or logged somewhere, the field warning says where. fix was tested: it made tested_with work.
 > Measured 2026-12-22. Details and fixes: https://navjotsingh-ca.github.io/real-limits/<program>.md
 
 ## nginx
@@ -175,7 +175,7 @@ Setup: Built-in http server and runtime, no flags.
 - Node.js 26.15.1: idle time before a connection is closed: about 6 seconds. Past that: The connection is closed. Setting: server.keepAliveTimeout (5000 ms) plus, since Node 20, a 1 second buffer. Note: If a proxy in front of Node keeps idle connections open longer than this, it can send a request into a connection Node is just closing, and users see a random 502. Make Node's value longer than the proxy's. Other versions: 18.20.5: 5.
 - Node.js 26.15.1: time allowed to finish sending headers: about 77 seconds. Past that: HTTP/1.1 408 Request Timeout. Setting: server.headersTimeout (60 s), checked every 30 s, so it lands between 60 and 90. Note: Checked on a timer, so the real value is anywhere from 60 to 90 seconds. Measured twice: 77 and 81. The lower one is shown. Other versions: 24.24.0: 73, 20.20.2: 68, 18.20.5: 65.
 - Node.js 26.15.1: no limit found for "requests per connection", tested up to 5,000 requests.
-- Node.js 26.15.1: longest setTimeout() delay: 2,147,483,647 milliseconds (about 24.8 days). Past that: No error. It fires immediately. Tested fix: `const wait = (ms) => ms > 2147483647 ? new Promise((r) => setTimeout(r, 2147483647)).then(() => wait(ms - 2147483647)) : new Promise((r) => setTimeout(r, ms));` Note: 2,147,483,647 ms is about 24.8 days. One more and it runs straight away.
+- Node.js 26.15.1: longest setTimeout() delay: 2,147,483,647 milliseconds (about 24.8 days). Past that: No error. It fires immediately. It prints a TimeoutOverflowWarning. Tested fix: `const wait = (ms) => ms > 2147483647 ? new Promise((r) => setTimeout(r, 2147483647)).then(() => wait(ms - 2147483647)) : new Promise((r) => setTimeout(r, ms));` Note: 2,147,483,647 ms is about 24.8 days. One more and it runs straight away.
 - Node.js 26.15.1: longest string: 536,870,888 characters (512 MB). Past that: RangeError: Invalid string length.
 - Node.js 26.15.1: crypto.getRandomValues() size: 65,536 bytes (64 KB). Past that: QuotaExceededError: The requested length exceeds 65,536 bytes.
 - Node.js 26.15.1: arguments when spreading an array: 125,218 arguments. Past that: RangeError: Maximum call stack size exceeded. Other versions: 24.24.0: 125,162, 20.20.2: 123,114, 18.20.5: 123,108.
@@ -198,7 +198,7 @@ Setup: Bun.serve() and runtime, no flags.
 - Bun 1.4.5: idle time before a connection is closed: about 12 seconds. Past that: The connection is closed.
 - Bun 1.4.5: time allowed to finish sending headers: about 12 seconds. Past that: The connection is closed.
 - Bun 1.4.5: no limit found for "requests per connection", tested up to 5,000 requests.
-- Bun 1.4.5: longest setTimeout() delay: 2,147,483,647 milliseconds (about 24.8 days). Past that: No error. It fires immediately.
+- Bun 1.4.5: longest setTimeout() delay: 2,147,483,647 milliseconds (about 24.8 days). Past that: No error. It fires immediately. It prints a TimeoutOverflowWarning.
 - Bun 1.4.5: longest string: 2,147,483,647 characters (2 GB). Past that: RangeError: Out of memory.
 - Bun 1.4.5: no limit found for "crypto.getRandomValues() size", tested up to 1,048,576 bytes.
 - Bun 1.4.5: arguments when spreading an array: 638,530 arguments. Past that: RangeError: Maximum call stack size exceeded.
@@ -220,7 +220,7 @@ Setup: Deno.serve() and runtime, no flags.
 - Deno 2.9.8: no limit found for "idle time before a connection is closed", tested up to 400 seconds.
 - Deno 2.9.8: no limit found for "time allowed to finish sending headers", tested up to 400 seconds.
 - Deno 2.9.8: no limit found for "requests per connection", tested up to 5,000 requests.
-- Deno 2.9.8: longest setTimeout() delay: 2,147,483,647 milliseconds (about 24.8 days). Past that: No error. It fires immediately.
+- Deno 2.9.8: longest setTimeout() delay: 2,147,483,647 milliseconds (about 24.8 days). Past that: No error. It fires immediately. It prints a TimeoutOverflowWarning.
 - Deno 2.9.8: longest string: 536,870,888 characters (512 MB). Past that: RangeError: Invalid string length.
 - Deno 2.9.8: crypto.getRandomValues() size: 65,536 bytes (64 KB). Past that: QuotaExceededError: The ArrayBufferView's byte length (65537) exceeds the number of bytes of entropy available via this API (65536)
 - Deno 2.9.8: arguments when spreading an array: 129,652 arguments. Past that: RangeError: Maximum call stack size exceeded.
@@ -620,11 +620,11 @@ Setup: Served by Uvicorn.
 
 Setup: php -n, so PHP's own defaults with no php.ini. A php.ini from your system may differ.
 
-- PHP 8.6.1: form fields: 1,001 fields. Past that: No error. Only 1001 of 1002 fields arrive. Setting: max_input_vars (1000). Tested fix: `max_input_vars = 10000 ; php.ini` Note: The setting is 1,000, but the check comes after adding a field, so 1,001 get in. The extra ones are missing from $_POST and your code is not told. PHP itself prints a startup warning: at the top of the page if display_errors is on, as it is without a php.ini, and otherwise only in the log.
+- PHP 8.6.1: form fields: 1,001 fields. Past that: No error. Only 1001 of 1002 fields arrive. PHP only writes a warning to its error log. Setting: max_input_vars (1000). Tested fix: `max_input_vars = 10000 ; php.ini` Note: The setting is 1,000, but the check comes after adding a field, so 1,001 get in. The extra ones are missing from $_POST and your code is not told. PHP itself prints a startup warning: at the top of the page if display_errors is on, as it is without a php.ini, and otherwise only in the log.
 - PHP 8.6.1: largest uploaded file: 2,097,152 bytes (2 MB). Past that: No error. $_FILES has size 0 and error code 1. Setting: upload_max_filesize (2M). Tested fix: `upload_max_filesize = 32M ; php.ini post_max_size = 64M ; must be at least as big` Note: $_FILES['f']['error'] is 1 and the size is 0. Nothing else tells you.
 - PHP 8.6.1: largest POST body: 8,388,608 bytes (8 MB). Past that: HTTP 413 Request Entity Too Large. Setting: post_max_size (8M). Tested fix: `post_max_size = 64M ; php.ini` Note: Changed: PHP 8.3 carries on with an empty $_POST. PHP 8.6's built-in server answers 413.
-- PHP 8.6.1: files per upload: 20 files. Past that: No error. Only 20 of 21 files arrive. Setting: max_file_uploads (20). Tested fix: `max_file_uploads = 200 ; php.ini` Note: The extra files are missing from $_FILES and your code is not told. PHP itself prints a startup warning: at the top of the page if display_errors is on, as it is without a php.ini, and otherwise only in the log.
-- PHP 8.6.1: nesting of form arrays: 64 levels. Past that: No error. The field is dropped. Setting: max_input_nesting_level (64). Tested fix: `max_input_nesting_level = 200 ; php.ini`
+- PHP 8.6.1: files per upload: 20 files. Past that: No error. Only 20 of 21 files arrive. PHP only writes a warning to its error log. Setting: max_file_uploads (20). Tested fix: `max_file_uploads = 200 ; php.ini` Note: The extra files are missing from $_FILES and your code is not told. PHP itself prints a startup warning: at the top of the page if display_errors is on, as it is without a php.ini, and otherwise only in the log.
+- PHP 8.6.1: nesting of form arrays: 64 levels. Past that: No error. The field is dropped. PHP only writes a warning to its error log. Setting: max_input_nesting_level (64). Tested fix: `max_input_nesting_level = 200 ; php.ini`
 - PHP 8.6.1: json_decode() nesting: 511 levels. Past that: No error. json_decode() returns null (Maximum stack depth exceeded near location 1:512) Setting: the depth argument (512). Tested fix: `json_decode($text, true, 5000);`
 - PHP 8.6.1: json_encode() nesting: 512 levels. Past that: No error. json_encode() returns false (Maximum stack depth exceeded) Setting: the depth argument (512). Tested fix: `json_encode($data, 0, 5000);`
 - PHP 8.6.1: largest string before memory runs out: 132,120,544 bytes (126 MB). Past that: Fatal error: Allowed memory size of 134217728 bytes exhausted (tried to allocate 132124672 bytes) in …/rt/php8.6.1-memory-one-string-bytes.php on line 3. Setting: memory_limit (128M). Tested fix: `memory_limit = 512M ; php.ini`
@@ -743,7 +743,7 @@ Setup: Headless, fresh profile. Chrome, Edge, Brave and Opera are built on it.
 - Chromium 161.0.8219.4: open WebSockets to one host: 255 sockets. Past that: 945 of 1200 sockets failed to open.
 - Chromium 161.0.8219.4: resource timing entries: 250 entries. Past that: No error. Later requests are not recorded.
 - Chromium 161.0.8219.4: pages in the history: 50 entries. Past that: No error. The oldest entry is forgotten.
-- Chromium 161.0.8219.4: history.pushState() calls in a burst: 200 calls. Past that: No error. No error in the script: the call does nothing. Note: Further calls do nothing until some time has passed. Only a console warning says so.
+- Chromium 161.0.8219.4: history.pushState() calls in a burst: 200 calls. Past that: No error. No error in the script: the call does nothing. Only the browser console shows a warning. Note: Further calls do nothing until some time has passed. Only a console warning says so.
 - Chromium 161.0.8219.4: nesting of HTML elements: 512 levels. Past that: No error. Only 512 levels were nested, the rest became siblings.
 - Chromium 161.0.8219.4: iframes on one page: 1,000 iframes. Past that: No error. The iframe has no window.
 - Chromium 161.0.8219.4: tallest element: 33,554,428 pixels. Past that: No error. Anything taller is drawn at this height.
@@ -803,8 +803,8 @@ Setup: Headless, fresh profile.
 
 Setup: A fresh database made by initdb, no settings changed.
 
-- PostgreSQL 19.0: longest table or column name: 63 characters. Past that: No error. The name was cut to 63 bytes. Setting: NAMEDATALEN, set when PostgreSQL is compiled. Note: PostgreSQL prints a NOTICE and cuts the name. Two long names that start the same then clash.
-- PostgreSQL 19.0: longest database name: 63 characters. Past that: No error. The name was cut to 63 bytes.
+- PostgreSQL 19.0: longest table or column name: 63 characters. Past that: No error. The name was cut to 63 bytes. PostgreSQL only sends a NOTICE. Setting: NAMEDATALEN, set when PostgreSQL is compiled. Note: PostgreSQL prints a NOTICE and cuts the name. Two long names that start the same then clash.
+- PostgreSQL 19.0: longest database name: 63 characters. Past that: No error. The name was cut to 63 bytes. PostgreSQL only sends a NOTICE.
 - PostgreSQL 19.0: columns in a table: 1,600 columns. Past that: tables can have at most 1600 columns.
 - PostgreSQL 19.0: columns in a SELECT: 1,664 columns. Past that: target lists can have at most 1664 entries.
 - PostgreSQL 19.0: BIGINT columns you can fill in one row: 1,017 columns. Past that: row is too big: size 8168, maximum size 8160.
@@ -820,7 +820,7 @@ Setup: A fresh database made by initdb, no settings changed.
 - PostgreSQL 19.0: NOTIFY payload: 7,999 characters. Past that: payload string too long.
 - PostgreSQL 19.0: JSON nesting: 16,327 levels. Past that: stack depth limit exceeded HINT: Increase the configuration parameter "max_stack_depth" (currently 2048kB), after ensuring the platform's stack depth limit is adequate. Setting: max_stack_depth (2MB). Other versions: 18.7: 16,337, 16.16: 16,361, 16.15: 16,362.
 - PostgreSQL 19.0: longest word in full text search: 2,047 bytes. Past that: word is too long (2048 bytes, max 2047 bytes) Note: Changed: 2,046 in version 16.15. A later update, 16.16, made it 2,047 like the others. Other versions: 16.15: 2,046.
-- PostgreSQL 19.0: application_name length: 63 characters. Past that: No error. The name was cut.
+- PostgreSQL 19.0: application_name length: 63 characters. Past that: No error. The name was cut. PostgreSQL only sends a NOTICE.
 - PostgreSQL 19.0: latest year in a timestamp: 294,276. Past that: timestamp out of range: "294277-01-01".
 - PostgreSQL 19.0: connections at the same time: 97 connections. Past that: remaining connection slots are reserved for roles with the SUPERUSER attribute. Setting: max_connections (100) minus superuser_reserved_connections (3). Tested fix: `max_connections = 300 # postgresql.conf, needs a restart` Note: The last 3 of the 100 slots are kept for superusers.
 
@@ -833,14 +833,14 @@ Setup: Fresh install with --no-defaults, InnoDB, default SQL mode.
 - MySQL 9.7.4: columns in an index: 16 columns. Past that: Too many key parts specified; max 16 parts allowed.
 - MySQL 9.7.4: JSON nesting: 100 levels. Past that: The JSON document exceeds the maximum depth.
 - MySQL 9.7.4: connections at the same time: 151 connections. Past that: Too many connections. Setting: max_connections (151). Tested fix: `[mysqld] max_connections = 500`
-- MySQL 9.7.4: longest column alias: 256 characters. Past that: No error. The name was cut to 256 characters. Note: The alias is cut without a warning.
+- MySQL 9.7.4: longest column alias: 256 characters. Past that: No error. The name was cut to 256 characters. MySQL 8.0 only warns about something else: “Leading spaces are removed from name”. Note: The alias is cut in the middle, and the only warning is about something else.
 - MySQL 9.7.4: largest VARCHAR(n) in utf8mb4: 16,383 characters (16 KB). Past that: Column length too big for column 'x' (max = 16383); use BLOB or TEXT instead.
 - MySQL 9.7.4: largest VARCHAR(n) in latin1: 65,532 characters (64 KB). Past that: Row size too large. The maximum row size for the used table type, not counting BLOBs, is 65535. This includes storage overhead, check the manual. You have to change some columns to TEXT or BLOBs. Note: 65,535 bytes per row, minus 2 for the length and 1 for NULL.
 - MySQL 9.7.4: largest indexed VARCHAR(n) in utf8mb4: 768 characters. Past that: Specified key was too long; max key length is 3072 bytes.
 - MySQL 9.7.4: TEXT column size: 65,535 bytes (64 KB). Past that: Data too long for column 'x' at row 1.
 - MySQL 9.7.4: indexes per table: 64 indexes. Past that: Too many keys specified; max 64 keys allowed.
 - MySQL 9.7.4: tables in a join: 61 tables. Past that: Too many tables; MySQL can only use 61 tables in a join.
-- MySQL 9.7.4: GROUP_CONCAT() result: 1,024 bytes. Past that: No error. The result was cut (Row 1 was cut by GROUP_CONCAT()) Setting: group_concat_max_len (1024). Tested fix: `SET SESSION group_concat_max_len = 1000000;` Note: The result is cut in the middle, with only a warning. MariaDB's default is 1,000 times higher.
+- MySQL 9.7.4: GROUP_CONCAT() result: 1,024 bytes. Past that: No error. The result was cut (Row 1 was cut by GROUP_CONCAT()) There is only a warning, which you see if you ask with SHOW WARNINGS. Setting: group_concat_max_len (1024). Tested fix: `SET SESSION group_concat_max_len = 1000000;` Note: The result is cut in the middle, with only a warning. MariaDB's default is 1,000 times higher.
 - MySQL 9.7.4: largest SQL statement: 67,108,862 bytes (64 MB). Past that: Got a packet bigger than 'max_allowed_packet' bytes. Setting: max_allowed_packet (64M). Tested fix: `[mysqld] max_allowed_packet = 256M`
 - MySQL 9.7.4: column comment: 1,024 characters. Past that: The maximum supported character limit for the field, 'x', has been exceeded (max = 1024)
 - MySQL 9.7.4: table comment: 2,048 characters. Past that: Comment for table 't' is too long (max = 2048)
@@ -865,7 +865,7 @@ Setup: Fresh install with --no-defaults, InnoDB, default SQL mode.
 - MariaDB 10.11.14: TEXT column size: 65,535 bytes (64 KB). Past that: Data too long for column 'x' at row 1.
 - MariaDB 10.11.14: indexes per table: 64 indexes. Past that: Too many keys specified; max 64 keys allowed.
 - MariaDB 10.11.14: tables in a join: 61 tables. Past that: Too many tables; MariaDB can only use 61 tables in a join.
-- MariaDB 10.11.14: GROUP_CONCAT() result: 1,048,576 bytes (1 MB). Past that: No error. The result was cut (Row 1 was cut by GROUP_CONCAT()) Setting: group_concat_max_len (1M).
+- MariaDB 10.11.14: GROUP_CONCAT() result: 1,048,576 bytes (1 MB). Past that: No error. The result was cut (Row 1 was cut by GROUP_CONCAT()) There is only a warning, which you see if you ask with SHOW WARNINGS. Setting: group_concat_max_len (1M).
 - MariaDB 10.11.14: largest SQL statement: 16,777,214 bytes (16 MB). Past that: Got a packet bigger than 'max_allowed_packet' bytes. Setting: max_allowed_packet (16M).
 - MariaDB 10.11.14: column comment: 1,024 characters. Past that: Comment for field 'x' is too long (max = 1024)
 - MariaDB 10.11.14: table comment: 2,048 characters. Past that: Comment for table 't' is too long (max = 2048)

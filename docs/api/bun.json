@@ -9,7 +9,7 @@
   "limits": 777,
   "measurements": 1062,
   "programs": 112,
-  "how_to_read": "max is the largest value that worked in the version named. The next larger whole value failed; what_happens says how. max null means nothing failed up to tested_to. silent true means there was no error, so data is lost or changed without warning. fix was tested: it made tested_with work."
+  "how_to_read": "max is the largest value that worked in the version named. The next larger whole value failed; what_happens says how. max null means nothing failed up to tested_to. silent true means there was no error although data was lost or changed. If a warning is still printed or logged somewhere, the field warning says where. fix was tested: it made tested_with work."
  },
  "program": {
   "id": "bun",
@@ -270,7 +270,8 @@
    "version": "1.4.5",
    "max": 2147483647,
    "silent": true,
-   "what_happens": "No error. It fires immediately.",
+   "what_happens": "No error. It fires immediately. It prints a TimeoutOverflowWarning.",
+   "warning": "It prints a TimeoutOverflowWarning.",
    "changed_between_versions": false,
    "results": [
     {
@@ -286,7 +287,7 @@
    ],
    "search_words": "settimeout fires immediately 2147483647 32-bit overflow 24.8 days",
    "url": "https://navjotsingh-ca.github.io/real-limits/bun/#settimeout-delay-ms",
-   "summary": "Bun 1.4.5: longest setTimeout() delay: 2,147,483,647 milliseconds (about 24.8 days). Past that: No error. It fires immediately."
+   "summary": "Bun 1.4.5: longest setTimeout() delay: 2,147,483,647 milliseconds (about 24.8 days). Past that: No error. It fires immediately. It prints a TimeoutOverflowWarning."
   },
   {
    "id": "bun.string-length",

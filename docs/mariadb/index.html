@@ -82,7 +82,7 @@
 <details><summary>Versions tested</summary><div class="scroll"><table><tr><th>Version</th><th class="n">Limit</th><th>Installed from</th></tr><tr><td>10.11.14</td><td class="n">61</td><td>Ubuntu 24.04 package (1:10.11.14-0ubuntu0.24.04.1)</td></tr></table></div></details>
 <p class="differ"><a href="https://github.com/NavjotSingh-ca/real-limits/issues/new?template=report.yml&amp;title=%5Breport%5D+mariadb.tables-per-join&amp;limit=mariadb.tables-per-join">Saw a different number?</a></p>
 </article><article id="group-concat-length"><h2><a href="#group-concat-length">GROUP_CONCAT() result</a></h2>
-<div class="plate silent"><div class="ok"><strong>1,048,576</strong><span>bytes, 1 MB</span></div><div class="over"><b>At 1,048,577: no error</b><span>The result was cut (Row 1 was cut by GROUP_CONCAT())</span></div></div>
+<div class="plate silent"><div class="ok"><strong>1,048,576</strong><span>bytes, 1 MB</span></div><div class="over"><b>At 1,048,577: no error</b><span>The result was cut (Row 1 was cut by GROUP_CONCAT()) There is only a warning, which you see if you ask with SHOW WARNINGS.</span></div></div>
 <p>Bytes in the result.</p>
 <p>Setting: <code>group_concat_max_len (1M)</code></p>
 <details><summary>Versions tested</summary><div class="scroll"><table><tr><th>Version</th><th class="n">Limit</th><th>Installed from</th></tr><tr><td>10.11.14</td><td class="n">1,048,576</td><td>Ubuntu 24.04 package (1:10.11.14-0ubuntu0.24.04.1)</td></tr></table></div></details>

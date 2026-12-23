@@ -48,9 +48,9 @@ max_connections = 500</code></pre><p>We ran this, and 400 connections worked.</p
 <details><summary>Versions tested</summary><div class="scroll"><table><tr><th>Version</th><th class="n">Limit</th><th>Installed from</th></tr><tr><td>9.7.4</td><td class="n">151</td><td>conda-forge</td></tr><tr><td>8.0.46</td><td class="n">151</td><td>Ubuntu 24.04 package (8.0.46-0ubuntu0.24.04.6)</td></tr></table></div></details>
 <p class="differ"><a href="https://github.com/NavjotSingh-ca/real-limits/issues/new?template=report.yml&amp;title=%5Breport%5D+mysql.connections&amp;limit=mysql.connections">Saw a different number?</a></p>
 </article><article id="column-alias-length"><h2><a href="#column-alias-length">Longest column alias</a></h2>
-<div class="plate silent"><div class="ok"><strong>256</strong><span>characters</span></div><div class="over"><b>At 257: no error</b><span>The name was cut to 256 characters.</span></div></div>
+<div class="plate silent"><div class="ok"><strong>256</strong><span>characters</span></div><div class="over"><b>At 257: no error</b><span>The name was cut to 256 characters. MySQL 8.0 only warns about something else: “Leading spaces are removed from name”.</span></div></div>
 <p>Characters in SELECT 1 AS alias.</p>
-<p class="note">The alias is cut without a warning.</p>
+<p class="note">The alias is cut in the middle, and the only warning is about something else.</p>
 <details><summary>Versions tested</summary><div class="scroll"><table><tr><th>Version</th><th class="n">Limit</th><th>Installed from</th></tr><tr><td>9.7.4</td><td class="n">256</td><td>conda-forge</td></tr><tr><td>8.0.46</td><td class="n">256</td><td>Ubuntu 24.04 package (8.0.46-0ubuntu0.24.04.6)</td></tr></table></div></details>
 <p class="differ"><a href="https://github.com/NavjotSingh-ca/real-limits/issues/new?template=report.yml&amp;title=%5Breport%5D+mysql.column-alias-length&amp;limit=mysql.column-alias-length">Saw a different number?</a></p>
 </article><article id="varchar-utf8mb4-declared"><h2><a href="#varchar-utf8mb4-declared">Largest VARCHAR(n) in utf8mb4</a></h2>
@@ -86,7 +86,7 @@ max_connections = 500</code></pre><p>We ran this, and 400 connections worked.</p
 <details><summary>Versions tested</summary><div class="scroll"><table><tr><th>Version</th><th class="n">Limit</th><th>Installed from</th></tr><tr><td>9.7.4</td><td class="n">61</td><td>conda-forge</td></tr><tr><td>8.0.46</td><td class="n">61</td><td>Ubuntu 24.04 package (8.0.46-0ubuntu0.24.04.6)</td></tr></table></div></details>
 <p class="differ"><a href="https://github.com/NavjotSingh-ca/real-limits/issues/new?template=report.yml&amp;title=%5Breport%5D+mysql.tables-per-join&amp;limit=mysql.tables-per-join">Saw a different number?</a></p>
 </article><article id="group-concat-length"><h2><a href="#group-concat-length">GROUP_CONCAT() result</a></h2>
-<div class="plate silent"><div class="ok"><strong>1,024</strong><span>bytes</span></div><div class="over"><b>At 1,025: no error</b><span>The result was cut (Row 1 was cut by GROUP_CONCAT())</span></div></div>
+<div class="plate silent"><div class="ok"><strong>1,024</strong><span>bytes</span></div><div class="over"><b>At 1,025: no error</b><span>The result was cut (Row 1 was cut by GROUP_CONCAT()) There is only a warning, which you see if you ask with SHOW WARNINGS.</span></div></div>
 <p>Bytes in the result.</p>
 <p class="note">The result is cut in the middle, with only a warning. MariaDB&#x27;s default is 1,000 times higher.</p>
 <div class="fix"><h3>Fix</h3><pre><code>SET SESSION group_concat_max_len = 1000000;</code></pre><p>We ran this, and 500,000 bytes worked.</p></div>

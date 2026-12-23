@@ -181,6 +181,10 @@
      "type": "boolean",
      "description": "true: going over the limit gives no error"
     },
+    "warning": {
+     "type": "string",
+     "description": "Only when silent is true and a warning is still printed or logged somewhere: where"
+    },
     "what_happens": {
      "type": "string",
      "description": "One step past max"

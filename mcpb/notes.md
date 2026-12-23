@@ -1,3 +1,9 @@
+**More honest about silent limits.** 70 limits fail without an error. We went over them again and found that for 13 of them a warning is still printed or logged somewhere. Each one now says where, in the new field `warning`.
+
+**Check us in ten seconds.** The README starts with a command that shows one of these limits on your own computer.
+
+## From 1.3.0
+
 **Fixed: login cookies.** `stack` said that a cookie of 4,656 characters fits everywhere through Chrome, nginx and Node. It does not: the browser drops it without a word, and nginx answers the login with an error. Now there are `stack cookie` and `stack token`, which check both directions.
 
 **Better search.** "nginx 413", "502 bad gateway" and pasted errors such as `OSError: [Errno 36] File name too long` lead to the right limit first. For things that are not in the data, such as AWS Lambda, the answer says so.

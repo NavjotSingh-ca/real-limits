@@ -6,23 +6,36 @@
 
 Every server, browser and database has limits you only meet when something fails: a login cookie gets too big, a list gets cut off, a message disappears. Guides often copy these numbers from each other, or from versions that are long gone. Here they come from running the real thing.
 
+## See one for yourself
+
+You need Node.js and ten seconds. Paste this into a terminal on Mac or Linux:
+
+```bash
+cd "$(mktemp -d)" && npm install --silent bcrypt && node -e '
+const bcrypt = require("bcrypt");
+const saved = bcrypt.hashSync("a".repeat(72) + "my secret", 10);
+console.log("Wrong password accepted:", bcrypt.compareSync("a".repeat(72) + "WRONG", saved));'
+```
+
+It prints `Wrong password accepted: true`. bcrypt reads only the first 72 bytes of a password and says nothing about the rest.
+
 ## Some that say nothing when they fail
 
 <!--silent-->
 | Program | Limit | One step further |
 | --- | --- | --- |
 | bcrypt (npm) | Password bytes that count: **72 bytes** | The rest of the password is ignored, so a different password also logs in. |
-| PHP | Files per upload: **20 files** | Only 20 of 21 files arrive. |
 | Chromium | Cookies per site: **180 cookies** | Only 150 of 181 cookies were kept. |
-| MySQL | GROUP_CONCAT() result: **1,024 bytes** | The result was cut (Row 1 was cut by GROUP_CONCAT()) |
-| PostgreSQL | Longest table or column name: **63 characters** | The name was cut to 63 bytes. |
 | qs (query string parser) | Items in an array: **20 items** | The array becomes an object with numbered keys. |
 | Memcached | Longest expiry time in seconds: **2,592,000 seconds** | Answers STORED, but the item is already gone when you read it. |
-| Node.js | Longest setTimeout() delay: **2,147,483,647 milliseconds** | It fires immediately. |
+| Node.js | Largest whole number in JSON: **9,007,199,254,740,992** | 9007199254740993 becomes 9007199254740992. |
+| PHP | Password bytes that count (password_hash): **72 bytes** | The rest of the password is ignored, so a different password also logs in. |
+| Go | Largest form body (urlencoded): **10,485,760 bytes** | r.FormValue() returns an empty string. |
+| Bash | Exit code: **255** | exit 256 becomes exit code 0. |
 | Linux | Line typed or pasted into a terminal: **4,095 characters** | The program receives only 4095 characters. |
 <!--/-->
 
-There are <!--silentcount-->70<!--/--> like these: [all limits that fail without an error](https://navjotsingh-ca.github.io/real-limits/silent/).
+There are <!--silentcount-->70<!--/--> limits like these that [fail without an error](https://navjotsingh-ca.github.io/real-limits/silent/). For <!--warned-->13<!--/--> of them a warning is printed or logged somewhere, and the list says where. The ones above gave no warning.
 
 ## Use it from an AI agent
 

@@ -9,7 +9,7 @@
   "limits": 777,
   "measurements": 1062,
   "programs": 112,
-  "how_to_read": "max is the largest value that worked in the version named. The next larger whole value failed; what_happens says how. max null means nothing failed up to tested_to. silent true means there was no error, so data is lost or changed without warning. fix was tested: it made tested_with work."
+  "how_to_read": "max is the largest value that worked in the version named. The next larger whole value failed; what_happens says how. max null means nothing failed up to tested_to. silent true means there was no error although data was lost or changed. If a warning is still printed or logged somewhere, the field warning says where. fix was tested: it made tested_with work."
  },
  "program": {
   "id": "chromium",
@@ -784,7 +784,8 @@
    "version": "161.0.8219.4",
    "max": 200,
    "silent": true,
-   "what_happens": "No error. No error in the script: the call does nothing.",
+   "what_happens": "No error. No error in the script: the call does nothing. Only the browser console shows a warning.",
+   "warning": "Only the browser console shows a warning.",
    "note": "Further calls do nothing until some time has passed. Only a console warning says so.",
    "changed_between_versions": false,
    "results": [
@@ -811,7 +812,7 @@
    ],
    "search_words": "throttling navigation pushstate replaceState too many calls",
    "url": "https://navjotsingh-ca.github.io/real-limits/chromium/#pushstate-calls-in-a-burst",
-   "summary": "Chromium 161.0.8219.4: history.pushState() calls in a burst: 200 calls. Past that: No error. No error in the script: the call does nothing."
+   "summary": "Chromium 161.0.8219.4: history.pushState() calls in a burst: 200 calls. Past that: No error. No error in the script: the call does nothing. Only the browser console shows a warning."
   },
   {
    "id": "chromium.html-nesting-depth",

@@ -156,7 +156,7 @@ Past that: No error. The oldest entry is forgotten. **This one is silent.**
 ## history.pushState() calls in a burst
 
 **200 calls** in version 161.0.8219.4.
-Past that: No error. No error in the script: the call does nothing. **This one is silent.**
+Past that: No error. No error in the script: the call does nothing. Only the browser console shows a warning. **This one is silent.**
 
 - Counted: Calls in one go that still change the address.
 - Versions: 161.0.8219.4 (Playwright build): 200; 158.0.8127.107 (Playwright build): 200

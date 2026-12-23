@@ -55,11 +55,11 @@ max_connections = 500
 ## Longest column alias
 
 **256 characters** in version 9.7.4.
-Past that: No error. The name was cut to 256 characters. **This one is silent.**
+Past that: No error. The name was cut to 256 characters. MySQL 8.0 only warns about something else: “Leading spaces are removed from name”. **This one is silent.**
 
 - Counted: Characters in SELECT 1 AS alias.
 - Versions: 9.7.4 (conda-forge): 256; 8.0.46 (Ubuntu 24.04 package): 256
-- Note: The alias is cut without a warning.
+- Note: The alias is cut in the middle, and the only warning is about something else.
 
 ## Largest VARCHAR(n) in utf8mb4
 
@@ -114,7 +114,7 @@ Past that: Too many tables; MySQL can only use 61 tables in a join.
 ## GROUP_CONCAT() result
 
 **1,024 bytes** in version 9.7.4.
-Past that: No error. The result was cut (Row 1 was cut by GROUP_CONCAT()) **This one is silent.**
+Past that: No error. The result was cut (Row 1 was cut by GROUP_CONCAT()) There is only a warning, which you see if you ask with SHOW WARNINGS. **This one is silent.**
 
 - Counted: Bytes in the result.
 - Setting: group_concat_max_len (1024)

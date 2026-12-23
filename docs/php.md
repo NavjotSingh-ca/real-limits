@@ -6,7 +6,7 @@
 ## Form fields
 
 **1,001 fields** in version 8.6.1.
-Past that: No error. Only 1001 of 1002 fields arrive. **This one is silent.**
+Past that: No error. Only 1001 of 1002 fields arrive. PHP only writes a warning to its error log. **This one is silent.**
 
 - Counted: Fields in one form.
 - Setting: max_input_vars (1000)
@@ -55,7 +55,7 @@ post_max_size = 64M  ; php.ini
 ## Files per upload
 
 **20 files** in version 8.6.1.
-Past that: No error. Only 20 of 21 files arrive. **This one is silent.**
+Past that: No error. Only 20 of 21 files arrive. PHP only writes a warning to its error log. **This one is silent.**
 
 - Counted: Files in one form.
 - Setting: max_file_uploads (20)
@@ -71,7 +71,7 @@ max_file_uploads = 200  ; php.ini
 ## Nesting of form arrays
 
 **64 levels** in version 8.6.1.
-Past that: No error. The field is dropped. **This one is silent.**
+Past that: No error. The field is dropped. PHP only writes a warning to its error log. **This one is silent.**
 
 - Counted: Levels in a field name such as a[b][c].
 - Setting: max_input_nesting_level (64)

@@ -52,7 +52,7 @@
 <p>Requests one connection gets before the server closes it.</p>
 <p class="differ"><a href="https://github.com/NavjotSingh-ca/real-limits/issues/new?template=report.yml&amp;title=%5Breport%5D+bun.requests-per-connection&amp;limit=bun.requests-per-connection">Saw a different number?</a></p>
 </article><article id="settimeout-delay-ms"><h2><a href="#settimeout-delay-ms">Longest setTimeout() delay</a></h2>
-<div class="plate silent"><div class="ok"><strong>2,147,483,647</strong><span>milliseconds, about 24.8 days</span></div><div class="over"><b>At 2,147,483,648: no error</b><span>It fires immediately.</span></div></div>
+<div class="plate silent"><div class="ok"><strong>2,147,483,647</strong><span>milliseconds, about 24.8 days</span></div><div class="over"><b>At 2,147,483,648: no error</b><span>It fires immediately. It prints a TimeoutOverflowWarning.</span></div></div>
 <p>Milliseconds. The limit is about 24.8 days.</p>
 <p class="differ"><a href="https://github.com/NavjotSingh-ca/real-limits/issues/new?template=report.yml&amp;title=%5Breport%5D+bun.settimeout-delay-ms&amp;limit=bun.settimeout-delay-ms">Saw a different number?</a></p>
 </article><article id="string-length"><h2><a href="#string-length">Longest string</a></h2>

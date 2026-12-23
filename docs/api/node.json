@@ -9,7 +9,7 @@
   "limits": 777,
   "measurements": 1062,
   "programs": 112,
-  "how_to_read": "max is the largest value that worked in the version named. The next larger whole value failed; what_happens says how. max null means nothing failed up to tested_to. silent true means there was no error, so data is lost or changed without warning. fix was tested: it made tested_with work."
+  "how_to_read": "max is the largest value that worked in the version named. The next larger whole value failed; what_happens says how. max null means nothing failed up to tested_to. silent true means there was no error although data was lost or changed. If a warning is still printed or logged somewhere, the field warning says where. fix was tested: it made tested_with work."
  },
  "program": {
   "id": "node",
@@ -520,7 +520,8 @@
    "version": "26.15.1",
    "max": 2147483647,
    "silent": true,
-   "what_happens": "No error. It fires immediately.",
+   "what_happens": "No error. It fires immediately. It prints a TimeoutOverflowWarning.",
+   "warning": "It prints a TimeoutOverflowWarning.",
    "fix": {
     "code": "const wait = (ms) => ms > 2147483647\n  ? new Promise((r) => setTimeout(r, 2147483647)).then(() => wait(ms - 2147483647))\n  : new Promise((r) => setTimeout(r, ms));",
     "language": "js",
@@ -572,7 +573,7 @@
    ],
    "search_words": "settimeout fires immediately 2147483647 32-bit overflow 24.8 days",
    "url": "https://navjotsingh-ca.github.io/real-limits/node/#settimeout-delay-ms",
-   "summary": "Node.js 26.15.1: longest setTimeout() delay: 2,147,483,647 milliseconds (about 24.8 days). Past that: No error. It fires immediately."
+   "summary": "Node.js 26.15.1: longest setTimeout() delay: 2,147,483,647 milliseconds (about 24.8 days). Past that: No error. It fires immediately. It prints a TimeoutOverflowWarning."
   },
   {
    "id": "node.string-length",

@@ -9,7 +9,7 @@
   "limits": 777,
   "measurements": 1062,
   "programs": 112,
-  "how_to_read": "max is the largest value that worked in the version named. The next larger whole value failed; what_happens says how. max null means nothing failed up to tested_to. silent true means there was no error, so data is lost or changed without warning. fix was tested: it made tested_with work."
+  "how_to_read": "max is the largest value that worked in the version named. The next larger whole value failed; what_happens says how. max null means nothing failed up to tested_to. silent true means there was no error although data was lost or changed. If a warning is still printed or logged somewhere, the field warning says where. fix was tested: it made tested_with work."
  },
  "program": {
   "id": "php",
@@ -32,7 +32,8 @@
    "version": "8.6.1",
    "max": 1001,
    "silent": true,
-   "what_happens": "No error. Only 1001 of 1002 fields arrive.",
+   "what_happens": "No error. Only 1001 of 1002 fields arrive. PHP only writes a warning to its error log.",
+   "warning": "PHP only writes a warning to its error log.",
    "setting": "max_input_vars (1000)",
    "fix": {
     "code": "max_input_vars = 10000  ; php.ini",
@@ -66,7 +67,7 @@
    ],
    "search_words": "too many form fields max_input_vars Input variables exceeded 1000 missing post fields",
    "url": "https://navjotsingh-ca.github.io/real-limits/php/#form-fields",
-   "summary": "PHP 8.6.1: form fields: 1,001 fields. Past that: No error. Only 1001 of 1002 fields arrive."
+   "summary": "PHP 8.6.1: form fields: 1,001 fields. Past that: No error. Only 1001 of 1002 fields arrive. PHP only writes a warning to its error log."
   },
   {
    "id": "php.upload-file-size",
@@ -176,7 +177,8 @@
    "version": "8.6.1",
    "max": 20,
    "silent": true,
-   "what_happens": "No error. Only 20 of 21 files arrive.",
+   "what_happens": "No error. Only 20 of 21 files arrive. PHP only writes a warning to its error log.",
+   "warning": "PHP only writes a warning to its error log.",
    "setting": "max_file_uploads (20)",
    "fix": {
     "code": "max_file_uploads = 200  ; php.ini",
@@ -210,7 +212,7 @@
    ],
    "search_words": "max_file_uploads missing files Maximum number of allowable file uploads has been exceeded",
    "url": "https://navjotsingh-ca.github.io/real-limits/php/#files-per-request",
-   "summary": "PHP 8.6.1: files per upload: 20 files. Past that: No error. Only 20 of 21 files arrive."
+   "summary": "PHP 8.6.1: files per upload: 20 files. Past that: No error. Only 20 of 21 files arrive. PHP only writes a warning to its error log."
   },
   {
    "id": "php.form-array-nesting",
@@ -224,7 +226,8 @@
    "version": "8.6.1",
    "max": 64,
    "silent": true,
-   "what_happens": "No error. The field is dropped.",
+   "what_happens": "No error. The field is dropped. PHP only writes a warning to its error log.",
+   "warning": "PHP only writes a warning to its error log.",
    "setting": "max_input_nesting_level (64)",
    "fix": {
     "code": "max_input_nesting_level = 200  ; php.ini",
@@ -257,7 +260,7 @@
    ],
    "search_words": "max_input_nesting_level",
    "url": "https://navjotsingh-ca.github.io/real-limits/php/#form-array-nesting",
-   "summary": "PHP 8.6.1: nesting of form arrays: 64 levels. Past that: No error. The field is dropped."
+   "summary": "PHP 8.6.1: nesting of form arrays: 64 levels. Past that: No error. The field is dropped. PHP only writes a warning to its error log."
   },
   {
    "id": "php.json-decode-depth",
