@@ -1,4 +1,6 @@
 {
+  "bcrypt 72": "bcrypt-npm.password-bytes",
+  "postgres 63": "postgresql.identifier-length",
  "first": {
   "413 request entity too large": "nginx.body-size",
   "413 payload too large": "nginx.body-size",

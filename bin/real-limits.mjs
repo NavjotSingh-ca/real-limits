@@ -22,13 +22,15 @@ const plain = (t) => String(t).toLowerCase().replace(/[^a-z0-9.+#-]+/g, " ").tri
 const unit = (l, n) => (["value", "year", "index"].includes(l.unit) ? "" : ` ${n === 1 && l.unit !== "queries" ? l.unit.replace(/ies$/, "y").replace(/s$/, "") : l.unit}`);
 const newerFirst = (a, b) => b.localeCompare(a, "en", { numeric: true });
 
+/** "bcrypt 72" is about the limit of 72, not about a version 72. */
+const ownNumber = (id, v) => limits.some((l) => l.program === id && l.results.some((r) => String(r.max) === v)) && !limits.some((l) => l.program === id && l.results.some((r) => matches(r.version, v)));
 /** "nginx", "Postgres 16" or "node@18" to a program and, when given, a version. */
 function program(text) {
   const [, name, version] = plain(text).replace("@", " ").replace(/^([a-z]{3,})(\d[\d.]*)$/, "$1 $2").match(/^(.*?)(?:[ @]v?(\d[\w.]*))?$/) ?? [];
   if (/^[45]\d\d$/.test(version ?? "")) return undefined; // "nginx 413" is about an error, not about a version
   for (const wanted of [plain(text), name]) {
     const p = programs.find((x) => x.id === wanted) ?? programs.find((x) => plain(x.name) === wanted) ?? programs.find((x) => x.also_called.includes(wanted));
-    if (p) return { ...p, version: wanted === name ? version : undefined };
+    if (p) return { ...p, version: wanted === name && !ownNumber(p.id, version) ? version : undefined };
   }
   const near = programs.filter((x) => name && (x.id.startsWith(name) || plain(x.name).startsWith(name)));
   if (near.length === 1) return { ...near[0], version };
@@ -91,7 +93,7 @@ function versionsIn(query) {
     if (at < 0 || /[\w.-]/.test(before)) continue;
     // "node 18 header count" is about Node 18, "php 25 files" is not about PHP 25.
     const [, v, counted] = text.slice(at + name.length).match(/^(?:[ @/-]| version )?v?(\d{1,3}(?:\.\d+)*)(?!\d)( ?(?:%|[kmg]i?b\b|bytes?|characters?|seconds?|fields?|files?|levels?|columns?|headers?|cookies?|connections?|redirects?|minutes?|days?|x\b))?/) ?? [];
-    if (v && (!counted || limits.some((l) => l.program === p.id && l.results.some((r) => matches(r.version, v)))) && !/^[45]\d\d$/.test(v) && !p.also_called.includes(name + v)) out[p.id] = v;
+    if (v && !ownNumber(p.id, v) && (!counted || limits.some((l) => l.program === p.id && l.results.some((r) => matches(r.version, v)))) && !/^[45]\d\d$/.test(v) && !p.also_called.includes(name + v)) out[p.id] = v;
   }
   return out;
 }
