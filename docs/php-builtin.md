@@ -1,6 +1,6 @@
 # PHP built-in server (php -S): default limits, tested
 
-> Measured 2026-12-23 by running the program until it broke. php -n -S, so no php.ini. Meant for development.
+> Measured 2026-12-24 by running the program until it broke. php -n -S, so no php.ini. Meant for development.
 > All data: https://navjotsingh-ca.github.io/real-limits/limits.json
 
 ## Longest URL

@@ -1,6 +1,6 @@
 # Express: default limits, tested
 
-> Measured 2026-12-23 by running the program until it broke. express.json(), express.urlencoded() and friends with no options.
+> Measured 2026-12-24 by running the program until it broke. express.json(), express.urlencoded() and friends with no options.
 > All data: https://navjotsingh-ca.github.io/real-limits/limits.json
 
 ## Largest JSON body

@@ -5,9 +5,9 @@
   "website": "https://navjotsingh-ca.github.io/real-limits",
   "source": "https://github.com/NavjotSingh-ca/real-limits",
   "license": "CC0-1.0 (data), MIT (code)",
-  "measured_on": "2026-12-23",
+  "measured_on": "2026-12-24",
   "limits": 777,
-  "measurements": 1062,
+  "measurements": 1084,
   "programs": 112,
   "how_to_read": "max is the largest value that worked in the version named. The next larger whole value failed; what_happens says how. max null means nothing failed up to tested_to. silent true means there was no error although data was lost or changed. If there is still a trace, such as a line in a log or a value your code can ask for, the field warning says where. fix was tested: it made tested_with work. fix.care says where it goes and what it costs."
  },
@@ -193,13 +193,23 @@
    "title": "All command line arguments",
    "counts": "Bytes in many 1,000 byte arguments, with an empty environment and the usual 8 MB stack limit.",
    "unit": "bytes",
-   "version": "kernel 6.18.44",
+   "version": "kernel 7.0.0",
    "max": 2078413,
    "silent": false,
    "what_happens": "Argument list too long.",
    "note": "2 MB in total, but every argument also costs 8 bytes for its pointer. A quarter of the stack limit (ulimit -s) decides, so it can differ.",
    "changed_between_versions": false,
    "results": [
+    {
+     "version": "kernel 7.0.0",
+     "source": "test machine",
+     "max": 2078413,
+     "past_it": {
+      "kind": "error",
+      "what_happens": "Argument list too long."
+     },
+     "measured_on": "2026-12-24"
+    },
     {
      "version": "kernel 6.18.44",
      "source": "test machine",
@@ -213,7 +223,7 @@
    ],
    "search_words": "argument list too long arg_max 2097152 rm mv glob E2BIG Argument list too long spawn",
    "url": "https://navjotsingh-ca.github.io/real-limits/linux/#all-arguments-bytes",
-   "summary": "Linux (kernel 6.18.44): all command line arguments: 2,078,413 bytes (about 2 MB). Past that: Argument list too long."
+   "summary": "Linux (kernel 7.0.0): all command line arguments: 2,078,413 bytes (about 2 MB). Past that: Argument list too long."
   },
   {
    "id": "linux.unix-socket-path-bytes",

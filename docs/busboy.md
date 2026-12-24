@@ -1,6 +1,6 @@
 # Busboy: default limits, tested
 
-> Measured 2026-12-23 by running the program until it broke. busboy() with only headers.
+> Measured 2026-12-24 by running the program until it broke. busboy() with only headers.
 > All data: https://navjotsingh-ca.github.io/real-limits/limits.json
 
 ## Largest text field

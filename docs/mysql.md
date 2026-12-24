@@ -1,6 +1,6 @@
 # MySQL: default limits, tested
 
-> Measured 2026-12-23 by running the program until it broke. Fresh install with --no-defaults, InnoDB, default SQL mode.
+> Measured 2026-12-24 by running the program until it broke. Fresh install with --no-defaults, InnoDB, default SQL mode.
 > All data: https://navjotsingh-ca.github.io/real-limits/limits.json
 
 ## Longest table or column name

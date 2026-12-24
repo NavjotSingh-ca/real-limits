@@ -1,6 +1,6 @@
 # PostgreSQL: default limits, tested
 
-> Measured 2026-12-23 by running the program until it broke. A fresh database made by initdb, no settings changed.
+> Measured 2026-12-24 by running the program until it broke. A fresh database made by initdb, no settings changed.
 > All data: https://navjotsingh-ca.github.io/real-limits/limits.json
 
 ## Longest table or column name

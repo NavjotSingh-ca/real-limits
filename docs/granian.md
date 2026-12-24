@@ -1,6 +1,6 @@
 # Granian: default limits, tested
 
-> Measured 2026-12-23 by running the program until it broke. --interface asgi.
+> Measured 2026-12-24 by running the program until it broke. --interface asgi.
 > All data: https://navjotsingh-ca.github.io/real-limits/limits.json
 
 ## Longest URL

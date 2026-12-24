@@ -58,7 +58,7 @@
 - Memcached 1.6.24: longest expiry time in seconds: 2,592,000 seconds (30 days). Past that: No error. Answers STORED, but the item is already gone when you read it. ([details](https://navjotsingh-ca.github.io/real-limits/memcached/#ttl-seconds))
 - MinIO (S3 API) 2025-10-15: objects in one listing page: 1,000 objects. Past that: No error. The page has only 1000. IsTruncated is true in the answer. ([details](https://navjotsingh-ca.github.io/real-limits/minio/#list-objects-page))
 - http.get in Node.js 24.24.0: number of response headers: 1,000 headers. Past that: No error. Headers were dropped. ([details](https://navjotsingh-ca.github.io/real-limits/node-http-get/#response-header-count))
-- axios 1.22.0: number of response headers: 1,000 headers. Past that: No error. Headers were dropped. ([details](https://navjotsingh-ca.github.io/real-limits/axios/#response-header-count))
+- axios 1.23.0: number of response headers: 1,000 headers. Past that: No error. Headers were dropped. ([details](https://navjotsingh-ca.github.io/real-limits/axios/#response-header-count))
 - got 16.3.2: number of response headers: 1,000 headers. Past that: No error. Headers were dropped. ([details](https://navjotsingh-ca.github.io/real-limits/got/#response-header-count))
 - node-fetch (npm) 3.3.2: number of response headers: 1,000 headers. Past that: No error. Headers were dropped. ([details](https://navjotsingh-ca.github.io/real-limits/node-fetch/#response-header-count))
 - superagent 10.4.2: number of response headers: 1,000 headers. Past that: No error. Headers were dropped. ([details](https://navjotsingh-ca.github.io/real-limits/superagent/#response-header-count))

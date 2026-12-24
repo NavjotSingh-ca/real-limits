@@ -1,6 +1,6 @@
 # Axum (Rust): default limits, tested
 
-> Measured 2026-12-23 by running the program until it broke. axum::serve() with the usual extractors: Json, String, Form, Bytes and Multipart.
+> Measured 2026-12-24 by running the program until it broke. axum::serve() with the usual extractors: Json, String, Form, Bytes and Multipart.
 > All data: https://navjotsingh-ca.github.io/real-limits/limits.json
 
 ## Longest URL

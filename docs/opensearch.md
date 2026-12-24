@@ -1,6 +1,6 @@
 # OpenSearch: default limits, tested
 
-> Measured 2026-12-23 by running the program until it broke. One node, no limits set. OpenSearch began as a copy of Elasticsearch and kept many of its defaults, but this is not a test of Elasticsearch.
+> Measured 2026-12-24 by running the program until it broke. One node, no limits set. OpenSearch began as a copy of Elasticsearch and kept many of its defaults, but this is not a test of Elasticsearch.
 > All data: https://navjotsingh-ca.github.io/real-limits/limits.json
 
 ## Longest URL

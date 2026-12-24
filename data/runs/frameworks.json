@@ -471,6 +471,16 @@
    "measured_on": "2026-12-21"
   },
   {
+   "id": "hono.form-text-field-size",
+   "version": "5.0.5",
+   "source": "npm",
+   "max": null,
+   "tested_to": 134217728,
+   "calls": 27,
+   "seconds": 1.9,
+   "measured_on": "2026-12-24"
+  },
+  {
    "id": "hono.json-body-size",
    "version": "5.0.4",
    "source": "npm",
@@ -479,6 +489,16 @@
    "calls": 25,
    "seconds": 1.2,
    "measured_on": "2026-12-21"
+  },
+  {
+   "id": "hono.json-body-size",
+   "version": "5.0.5",
+   "source": "npm",
+   "max": null,
+   "tested_to": 134217728,
+   "calls": 25,
+   "seconds": 1.1,
+   "measured_on": "2026-12-24"
   },
   {
    "id": "jetty.form-body-size",
@@ -520,6 +540,19 @@
    "measured_on": "2026-12-21"
   },
   {
+   "id": "kestrel.form-field-name-length",
+   "version": "11.0.1",
+   "source": "conda-forge",
+   "max": 2048,
+   "over": {
+    "kind": "error",
+    "detail": "HTTP 500"
+   },
+   "calls": 30,
+   "seconds": 0.0,
+   "measured_on": "2026-12-24"
+  },
+  {
    "id": "kestrel.form-fields",
    "version": "11.0.0",
    "source": "conda-forge",
@@ -531,6 +564,19 @@
    "calls": 28,
    "seconds": 0.1,
    "measured_on": "2026-12-21"
+  },
+  {
+   "id": "kestrel.form-fields",
+   "version": "11.0.1",
+   "source": "conda-forge",
+   "max": 1024,
+   "over": {
+    "kind": "error",
+    "detail": "HTTP 500"
+   },
+   "calls": 28,
+   "seconds": 0.0,
+   "measured_on": "2026-12-24"
   },
   {
    "id": "kestrel.form-value-size",
@@ -546,6 +592,19 @@
    "measured_on": "2026-12-21"
   },
   {
+   "id": "kestrel.form-value-size",
+   "version": "11.0.1",
+   "source": "conda-forge",
+   "max": 4194304,
+   "over": {
+    "kind": "error",
+    "detail": "HTTP 500"
+   },
+   "calls": 48,
+   "seconds": 0.3,
+   "measured_on": "2026-12-24"
+  },
+  {
    "id": "kestrel.json-nesting",
    "version": "11.0.0",
    "source": "conda-forge",
@@ -557,6 +616,19 @@
    "calls": 20,
    "seconds": 0.0,
    "measured_on": "2026-12-21"
+  },
+  {
+   "id": "kestrel.json-nesting",
+   "version": "11.0.1",
+   "source": "conda-forge",
+   "max": 64,
+   "over": {
+    "kind": "error",
+    "detail": "HTTP 400"
+   },
+   "calls": 20,
+   "seconds": 0.0,
+   "measured_on": "2026-12-24"
   },
   {
    "id": "koa-bodyparser.json-body-size",
@@ -634,6 +706,19 @@
    "measured_on": "2026-12-21"
   },
   {
+   "id": "nestjs.json-body-size",
+   "version": "12.7.6",
+   "source": "npm",
+   "max": 102400,
+   "over": {
+    "kind": "error",
+    "detail": "HTTP 413 {\"statusCode\":413,\"message\":\"request entity too large\"}"
+   },
+   "calls": 36,
+   "seconds": 0.0,
+   "measured_on": "2026-12-24"
+  },
+  {
    "id": "nestjs.urlencoded-body-size",
    "version": "12.7.4",
    "source": "npm",
@@ -647,6 +732,19 @@
    "measured_on": "2026-12-21"
   },
   {
+   "id": "nestjs.urlencoded-body-size",
+   "version": "12.7.6",
+   "source": "npm",
+   "max": 102400,
+   "over": {
+    "kind": "error",
+    "detail": "HTTP 413 {\"statusCode\":413,\"message\":\"request entity too large\"}"
+   },
+   "calls": 38,
+   "seconds": 0.0,
+   "measured_on": "2026-12-24"
+  },
+  {
    "id": "nestjs.urlencoded-fields",
    "version": "12.7.4",
    "source": "npm",
@@ -658,6 +756,19 @@
    "calls": 26,
    "seconds": 0.0,
    "measured_on": "2026-12-21"
+  },
+  {
+   "id": "nestjs.urlencoded-fields",
+   "version": "12.7.6",
+   "source": "npm",
+   "max": 1000,
+   "over": {
+    "kind": "error",
+    "detail": "HTTP 413 {\"statusCode\":413,\"message\":\"too many parameters\"}"
+   },
+   "calls": 26,
+   "seconds": 0.0,
+   "measured_on": "2026-12-24"
   },
   {
    "id": "nextjs.pages-api-body-size",

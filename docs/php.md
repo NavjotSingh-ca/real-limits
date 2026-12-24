@@ -1,6 +1,6 @@
 # PHP: default limits, tested
 
-> Measured 2026-12-23 by running the program until it broke. php -n, so PHP's own defaults with no php.ini, through its built-in server. A php.ini from your system may differ.
+> Measured 2026-12-24 by running the program until it broke. php -n, so PHP's own defaults with no php.ini, through its built-in server. A php.ini from your system may differ.
 > All data: https://navjotsingh-ca.github.io/real-limits/limits.json
 
 ## Form fields

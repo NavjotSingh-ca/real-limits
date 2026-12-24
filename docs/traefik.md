@@ -1,6 +1,6 @@
 # Traefik: default limits, tested
 
-> Measured 2026-12-23 by running the program until it broke. Run as a reverse proxy in front of a small app, with no limits set in its configuration.
+> Measured 2026-12-24 by running the program until it broke. Run as a reverse proxy in front of a small app, with no limits set in its configuration.
 > All data: https://navjotsingh-ca.github.io/real-limits/limits.json
 
 ## Longest URL

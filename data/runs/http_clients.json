@@ -65,6 +65,19 @@
    "measured_on": "2026-12-21"
   },
   {
+   "id": "axios.redirects",
+   "version": "1.23.0",
+   "source": "npm",
+   "max": 21,
+   "over": {
+    "kind": "error",
+    "detail": "Maximum number of redirects exceeded (ERR_FR_TOO_MANY_REDIRECTS)"
+   },
+   "calls": 16,
+   "seconds": 2.6,
+   "measured_on": "2026-12-24"
+  },
+  {
    "id": "axios.response-header-count",
    "version": "1.22.0",
    "source": "npm",
@@ -76,6 +89,19 @@
    "calls": 24,
    "seconds": 18.0,
    "measured_on": "2026-12-21"
+  },
+  {
+   "id": "axios.response-header-count",
+   "version": "1.23.0",
+   "source": "npm",
+   "max": 1000,
+   "over": {
+    "kind": "silent",
+    "detail": "no error: headers were dropped"
+   },
+   "calls": 24,
+   "seconds": 4.8,
+   "measured_on": "2026-12-24"
   },
   {
    "id": "axios.response-header-size",
@@ -91,12 +117,33 @@
    "measured_on": "2026-12-21"
   },
   {
+   "id": "axios.response-header-size",
+   "version": "1.23.0",
+   "source": "npm",
+   "max": 16361,
+   "over": {
+    "kind": "error",
+    "detail": "Parse Error: Header overflow (HPE_HEADER_OVERFLOW)"
+   },
+   "calls": 32,
+   "seconds": 4.7,
+   "measured_on": "2026-12-24"
+  },
+  {
    "id": "axios.wait-for-response",
    "version": "1.22.0",
    "source": "npm",
    "max": null,
    "tested_to": 400,
    "measured_on": "2026-12-21"
+  },
+  {
+   "id": "axios.wait-for-response",
+   "version": "1.23.0",
+   "source": "npm",
+   "max": null,
+   "tested_to": 400,
+   "measured_on": "2026-12-24"
   },
   {
    "id": "bun-fetch.redirects",

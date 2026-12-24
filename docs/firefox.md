@@ -1,6 +1,6 @@
 # Firefox: default limits, tested
 
-> Measured 2026-12-23 by running the program until it broke. Headless, fresh profile.
+> Measured 2026-12-24 by running the program until it broke. Headless, fresh profile.
 > All data: https://navjotsingh-ca.github.io/real-limits/limits.json
 
 ## Largest cookie

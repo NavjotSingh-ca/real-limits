@@ -6,9 +6,9 @@
   "website": "https://navjotsingh-ca.github.io/real-limits",
   "source": "https://github.com/NavjotSingh-ca/real-limits",
   "license": "CC0-1.0 (data), MIT (code)",
-  "measured_on": "2026-12-23",
+  "measured_on": "2026-12-24",
   "limits": 777,
-  "measurements": 1062,
+  "measurements": 1084,
   "programs": 112,
   "how_to_read": "max is the largest value that worked in the version named. The next larger whole value failed; what_happens says how. max null means nothing failed up to tested_to. silent true means there was no error although data was lost or changed. If there is still a trace, such as a line in a log or a value your code can ask for, the field warning says where. fix was tested: it made tested_with work. fix.care says where it goes and what it costs."
  },
@@ -8356,7 +8356,7 @@
    "title": "Longest URL",
    "counts": "Characters after the host name: path and query together, in one GET request.",
    "unit": "characters",
-   "version": "11.0.0",
+   "version": "11.0.1",
    "max": 8177,
    "silent": false,
    "what_happens": "HTTP 414.",
@@ -8370,6 +8370,16 @@
    "changed_between_versions": false,
    "results": [
     {
+     "version": "11.0.1",
+     "source": "conda-forge",
+     "max": 8177,
+     "past_it": {
+      "kind": "error",
+      "what_happens": "HTTP 414."
+     },
+     "measured_on": "2026-12-24"
+    },
+    {
      "version": "11.0.0",
      "source": "conda-forge",
      "max": 8177,
@@ -8382,7 +8392,7 @@
    ],
    "search_words": "max url length url too long uri too long 414 request line query string",
    "url": "https://navjotsingh-ca.github.io/real-limits/kestrel/#url-length",
-   "summary": "ASP.NET Core (Kestrel) 11.0.0: longest URL: 8,177 characters. Past that: HTTP 414."
+   "summary": "ASP.NET Core (Kestrel) 11.0.1: longest URL: 8,177 characters. Past that: HTTP 414."
   },
   {
    "id": "kestrel.header-size",
@@ -8393,7 +8403,7 @@
    "title": "Largest single request header",
    "counts": "Characters in one header's value (a cookie or token, for example). The whole request had only the usual few headers besides this.",
    "unit": "characters",
-   "version": "11.0.0",
+   "version": "11.0.1",
    "max": 32741,
    "silent": false,
    "what_happens": "HTTP 431.",
@@ -8407,6 +8417,16 @@
    "changed_between_versions": false,
    "results": [
     {
+     "version": "11.0.1",
+     "source": "conda-forge",
+     "max": 32741,
+     "past_it": {
+      "kind": "error",
+      "what_happens": "HTTP 431."
+     },
+     "measured_on": "2026-12-24"
+    },
+    {
      "version": "11.0.0",
      "source": "conda-forge",
      "max": 32741,
@@ -8419,7 +8439,7 @@
    ],
    "search_words": "max header size cookie too large 431 400 bad request authorization jwt token",
    "url": "https://navjotsingh-ca.github.io/real-limits/kestrel/#header-size",
-   "summary": "ASP.NET Core (Kestrel) 11.0.0: largest single request header: 32,741 characters (about 32 KB). Past that: HTTP 431."
+   "summary": "ASP.NET Core (Kestrel) 11.0.1: largest single request header: 32,741 characters (about 32 KB). Past that: HTTP 431."
   },
   {
    "id": "kestrel.headers-total",
@@ -8430,7 +8450,7 @@
    "title": "All request headers together",
    "counts": "Bytes in all header lines, names and line endings included, sent as lines of up to 4,000 bytes.",
    "unit": "bytes",
-   "version": "11.0.0",
+   "version": "11.0.1",
    "max": 32768,
    "silent": false,
    "what_happens": "HTTP 431.",
@@ -8444,6 +8464,16 @@
    "changed_between_versions": false,
    "results": [
     {
+     "version": "11.0.1",
+     "source": "conda-forge",
+     "max": 32768,
+     "past_it": {
+      "kind": "error",
+      "what_happens": "HTTP 431."
+     },
+     "measured_on": "2026-12-24"
+    },
+    {
      "version": "11.0.0",
      "source": "conda-forge",
      "max": 32768,
@@ -8456,7 +8486,7 @@
    ],
    "search_words": "total header size limit 431 request header fields too large",
    "url": "https://navjotsingh-ca.github.io/real-limits/kestrel/#headers-total",
-   "summary": "ASP.NET Core (Kestrel) 11.0.0: all request headers together: 32,768 bytes (32 KB). Past that: HTTP 431."
+   "summary": "ASP.NET Core (Kestrel) 11.0.1: all request headers together: 32,768 bytes (32 KB). Past that: HTTP 431."
   },
   {
    "id": "kestrel.header-count",
@@ -8467,7 +8497,7 @@
    "title": "Number of request headers",
    "counts": "Header lines in one request, Host included.",
    "unit": "headers",
-   "version": "11.0.0",
+   "version": "11.0.1",
    "max": 100,
    "silent": false,
    "what_happens": "HTTP 431.",
@@ -8481,6 +8511,16 @@
    "changed_between_versions": false,
    "results": [
     {
+     "version": "11.0.1",
+     "source": "conda-forge",
+     "max": 100,
+     "past_it": {
+      "kind": "error",
+      "what_happens": "HTTP 431."
+     },
+     "measured_on": "2026-12-24"
+    },
+    {
      "version": "11.0.0",
      "source": "conda-forge",
      "max": 100,
@@ -8493,7 +8533,7 @@
    ],
    "search_words": "max number of headers too many headers",
    "url": "https://navjotsingh-ca.github.io/real-limits/kestrel/#header-count",
-   "summary": "ASP.NET Core (Kestrel) 11.0.0: number of request headers: 100 headers. Past that: HTTP 431."
+   "summary": "ASP.NET Core (Kestrel) 11.0.1: number of request headers: 100 headers. Past that: HTTP 431."
   },
   {
    "id": "kestrel.body-size",
@@ -8504,7 +8544,7 @@
    "title": "Largest request body",
    "counts": "Bytes in one POST body.",
    "unit": "bytes",
-   "version": "11.0.0",
+   "version": "11.0.1",
    "max": 30000000,
    "silent": false,
    "what_happens": "HTTP 413.",
@@ -8518,6 +8558,16 @@
    "changed_between_versions": false,
    "results": [
     {
+     "version": "11.0.1",
+     "source": "conda-forge",
+     "max": 30000000,
+     "past_it": {
+      "kind": "error",
+      "what_happens": "HTTP 413."
+     },
+     "measured_on": "2026-12-24"
+    },
+    {
      "version": "11.0.0",
      "source": "conda-forge",
      "max": 30000000,
@@ -8530,7 +8580,7 @@
    ],
    "search_words": "max upload size body too large 413 payload too large file upload content-length too long Request body too large BadHttpRequestException",
    "url": "https://navjotsingh-ca.github.io/real-limits/kestrel/#body-size",
-   "summary": "ASP.NET Core (Kestrel) 11.0.0: largest request body: 30,000,000 bytes (about 28.6 MB). Past that: HTTP 413."
+   "summary": "ASP.NET Core (Kestrel) 11.0.1: largest request body: 30,000,000 bytes (about 28.6 MB). Past that: HTTP 413."
   },
   {
    "id": "kestrel.keepalive-idle",
@@ -8541,13 +8591,23 @@
    "title": "Idle time before a connection is closed",
    "counts": "Seconds an open connection may sit unused after a request.",
    "unit": "seconds",
-   "version": "11.0.0",
+   "version": "11.0.1",
    "max": 132,
    "silent": false,
    "what_happens": "The connection is closed.",
    "setting": "KeepAliveTimeout (130 s)",
    "changed_between_versions": false,
    "results": [
+    {
+     "version": "11.0.1",
+     "source": "conda-forge",
+     "max": 132,
+     "past_it": {
+      "kind": "disconnect",
+      "what_happens": "The connection is closed."
+     },
+     "measured_on": "2026-12-24"
+    },
     {
      "version": "11.0.0",
      "source": "conda-forge",
@@ -8561,7 +8621,7 @@
    ],
    "search_words": "keep-alive timeout idle connection reset 502",
    "url": "https://navjotsingh-ca.github.io/real-limits/kestrel/#keepalive-idle",
-   "summary": "ASP.NET Core (Kestrel) 11.0.0: idle time before a connection is closed: about 132 seconds. Past that: The connection is closed."
+   "summary": "ASP.NET Core (Kestrel) 11.0.1: idle time before a connection is closed: about 132 seconds. Past that: The connection is closed."
   },
   {
    "id": "kestrel.slow-request-headers",
@@ -8572,13 +8632,23 @@
    "title": "Time allowed to finish sending headers",
    "counts": "Seconds from connecting until the server gives up on headers that never finish.",
    "unit": "seconds",
-   "version": "11.0.0",
+   "version": "11.0.1",
    "max": 32,
    "silent": false,
    "what_happens": "HTTP/1.1 408 Request Timeout.",
    "setting": "RequestHeadersTimeout (30 s)",
    "changed_between_versions": false,
    "results": [
+    {
+     "version": "11.0.1",
+     "source": "conda-forge",
+     "max": 32,
+     "past_it": {
+      "kind": "timeout",
+      "what_happens": "HTTP/1.1 408 Request Timeout."
+     },
+     "measured_on": "2026-12-24"
+    },
     {
      "version": "11.0.0",
      "source": "conda-forge",
@@ -8592,7 +8662,7 @@
    ],
    "search_words": "slowloris header timeout 408 request timeout",
    "url": "https://navjotsingh-ca.github.io/real-limits/kestrel/#slow-request-headers",
-   "summary": "ASP.NET Core (Kestrel) 11.0.0: time allowed to finish sending headers: about 32 seconds. Past that: HTTP/1.1 408 Request Timeout."
+   "summary": "ASP.NET Core (Kestrel) 11.0.1: time allowed to finish sending headers: about 32 seconds. Past that: HTTP/1.1 408 Request Timeout."
   },
   {
    "id": "kestrel.requests-per-connection",
@@ -8603,12 +8673,19 @@
    "title": "Requests per connection",
    "counts": "Requests one connection gets before the server closes it.",
    "unit": "requests",
-   "version": "11.0.0",
+   "version": "11.0.1",
    "max": null,
    "silent": false,
    "tested_to": 5000,
    "changed_between_versions": false,
    "results": [
+    {
+     "version": "11.0.1",
+     "source": "conda-forge",
+     "max": null,
+     "tested_to": 5000,
+     "measured_on": "2026-12-24"
+    },
     {
      "version": "11.0.0",
      "source": "conda-forge",
@@ -8619,7 +8696,7 @@
    ],
    "search_words": "keepalive_requests max keep alive requests",
    "url": "https://navjotsingh-ca.github.io/real-limits/kestrel/#requests-per-connection",
-   "summary": "ASP.NET Core (Kestrel) 11.0.0: no limit found for \"requests per connection\", tested up to 5,000 requests."
+   "summary": "ASP.NET Core (Kestrel) 11.0.1: no limit found for \"requests per connection\", tested up to 5,000 requests."
   },
   {
    "id": "kestrel.form-fields",
@@ -8630,7 +8707,7 @@
    "title": "Form fields",
    "counts": "Fields in one form.",
    "unit": "fields",
-   "version": "11.0.0",
+   "version": "11.0.1",
    "max": 1024,
    "silent": false,
    "what_happens": "HTTP 500.",
@@ -8644,6 +8721,16 @@
    "changed_between_versions": false,
    "results": [
     {
+     "version": "11.0.1",
+     "source": "conda-forge",
+     "max": 1024,
+     "past_it": {
+      "kind": "error",
+      "what_happens": "HTTP 500."
+     },
+     "measured_on": "2026-12-24"
+    },
+    {
      "version": "11.0.0",
      "source": "conda-forge",
      "max": 1024,
@@ -8656,7 +8743,7 @@
    ],
    "search_words": "too many form fields missing Form value count limit 1024 exceeded InvalidDataException",
    "url": "https://navjotsingh-ca.github.io/real-limits/kestrel/#form-fields",
-   "summary": "ASP.NET Core (Kestrel) 11.0.0: form fields: 1,024 fields. Past that: HTTP 500."
+   "summary": "ASP.NET Core (Kestrel) 11.0.1: form fields: 1,024 fields. Past that: HTTP 500."
   },
   {
    "id": "kestrel.form-value-size",
@@ -8667,7 +8754,7 @@
    "title": "Largest form value",
    "counts": "Bytes in one value of a urlencoded form.",
    "unit": "bytes",
-   "version": "11.0.0",
+   "version": "11.0.1",
    "max": 4194304,
    "silent": false,
    "what_happens": "HTTP 500.",
@@ -8681,6 +8768,16 @@
    "changed_between_versions": false,
    "results": [
     {
+     "version": "11.0.1",
+     "source": "conda-forge",
+     "max": 4194304,
+     "past_it": {
+      "kind": "error",
+      "what_happens": "HTTP 500."
+     },
+     "measured_on": "2026-12-24"
+    },
+    {
      "version": "11.0.0",
      "source": "conda-forge",
      "max": 4194304,
@@ -8693,7 +8790,7 @@
    ],
    "search_words": "form value length limit",
    "url": "https://navjotsingh-ca.github.io/real-limits/kestrel/#form-value-size",
-   "summary": "ASP.NET Core (Kestrel) 11.0.0: largest form value: 4,194,304 bytes (4 MB). Past that: HTTP 500."
+   "summary": "ASP.NET Core (Kestrel) 11.0.1: largest form value: 4,194,304 bytes (4 MB). Past that: HTTP 500."
   },
   {
    "id": "kestrel.form-field-name-length",
@@ -8704,7 +8801,7 @@
    "title": "Longest form field name",
    "counts": "Characters in one field name.",
    "unit": "characters",
-   "version": "11.0.0",
+   "version": "11.0.1",
    "max": 2048,
    "silent": false,
    "what_happens": "HTTP 500.",
@@ -8718,6 +8815,16 @@
    "changed_between_versions": false,
    "results": [
     {
+     "version": "11.0.1",
+     "source": "conda-forge",
+     "max": 2048,
+     "past_it": {
+      "kind": "error",
+      "what_happens": "HTTP 500."
+     },
+     "measured_on": "2026-12-24"
+    },
+    {
      "version": "11.0.0",
      "source": "conda-forge",
      "max": 2048,
@@ -8730,7 +8837,7 @@
    ],
    "search_words": "form key length limit",
    "url": "https://navjotsingh-ca.github.io/real-limits/kestrel/#form-field-name-length",
-   "summary": "ASP.NET Core (Kestrel) 11.0.0: longest form field name: 2,048 characters. Past that: HTTP 500."
+   "summary": "ASP.NET Core (Kestrel) 11.0.1: longest form field name: 2,048 characters. Past that: HTTP 500."
   },
   {
    "id": "kestrel.json-nesting",
@@ -8741,7 +8848,7 @@
    "title": "JSON nesting",
    "counts": "Arrays inside each other, with one number in the innermost.",
    "unit": "levels",
-   "version": "11.0.0",
+   "version": "11.0.1",
    "max": 64,
    "silent": false,
    "what_happens": "HTTP 400.",
@@ -8755,6 +8862,16 @@
    "changed_between_versions": false,
    "results": [
     {
+     "version": "11.0.1",
+     "source": "conda-forge",
+     "max": 64,
+     "past_it": {
+      "kind": "error",
+      "what_happens": "HTTP 400."
+     },
+     "measured_on": "2026-12-24"
+    },
+    {
      "version": "11.0.0",
      "source": "conda-forge",
      "max": 64,
@@ -8767,7 +8884,7 @@
    ],
    "search_words": "json too deep nesting depth possible object cycle was detected maximum allowed depth",
    "url": "https://navjotsingh-ca.github.io/real-limits/kestrel/#json-nesting",
-   "summary": "ASP.NET Core (Kestrel) 11.0.0: JSON nesting: 64 levels. Past that: HTTP 400."
+   "summary": "ASP.NET Core (Kestrel) 11.0.1: JSON nesting: 64 levels. Past that: HTTP 400."
   },
   {
    "id": "puma.url-length",
@@ -14673,7 +14790,7 @@
    "title": "Largest JSON body",
    "counts": "Bytes in the whole JSON body.",
    "unit": "bytes",
-   "version": "12.7.4",
+   "version": "12.7.6",
    "max": 102400,
    "silent": false,
    "what_happens": "HTTP 413 {\"statusCode\":413,\"message\":\"request entity too large\"}.",
@@ -14687,6 +14804,16 @@
    "changed_between_versions": false,
    "results": [
     {
+     "version": "12.7.6",
+     "source": "npm",
+     "max": 102400,
+     "past_it": {
+      "kind": "error",
+      "what_happens": "HTTP 413 {\"statusCode\":413,\"message\":\"request entity too large\"}."
+     },
+     "measured_on": "2026-12-24"
+    },
+    {
      "version": "12.7.4",
      "source": "npm",
      "max": 102400,
@@ -14699,7 +14826,7 @@
    ],
    "search_words": "payload too large 413 request entity too large json limit",
    "url": "https://navjotsingh-ca.github.io/real-limits/nestjs/#json-body-size",
-   "summary": "NestJS 12.7.4: largest JSON body: 102,400 bytes (100 KB). Past that: HTTP 413 {\"statusCode\":413,\"message\":\"request entity too large\"}."
+   "summary": "NestJS 12.7.6: largest JSON body: 102,400 bytes (100 KB). Past that: HTTP 413 {\"statusCode\":413,\"message\":\"request entity too large\"}."
   },
   {
    "id": "nestjs.urlencoded-body-size",
@@ -14710,7 +14837,7 @@
    "title": "Largest form body (urlencoded)",
    "counts": "Bytes in the whole form body.",
    "unit": "bytes",
-   "version": "12.7.4",
+   "version": "12.7.6",
    "max": 102400,
    "silent": false,
    "what_happens": "HTTP 413 {\"statusCode\":413,\"message\":\"request entity too large\"}.",
@@ -14724,6 +14851,16 @@
    "changed_between_versions": false,
    "results": [
     {
+     "version": "12.7.6",
+     "source": "npm",
+     "max": 102400,
+     "past_it": {
+      "kind": "error",
+      "what_happens": "HTTP 413 {\"statusCode\":413,\"message\":\"request entity too large\"}."
+     },
+     "measured_on": "2026-12-24"
+    },
+    {
      "version": "12.7.4",
      "source": "npm",
      "max": 102400,
@@ -14736,7 +14873,7 @@
    ],
    "search_words": "form post too large 413 urlencoded limit",
    "url": "https://navjotsingh-ca.github.io/real-limits/nestjs/#urlencoded-body-size",
-   "summary": "NestJS 12.7.4: largest form body (urlencoded): 102,400 bytes (100 KB). Past that: HTTP 413 {\"statusCode\":413,\"message\":\"request entity too large\"}."
+   "summary": "NestJS 12.7.6: largest form body (urlencoded): 102,400 bytes (100 KB). Past that: HTTP 413 {\"statusCode\":413,\"message\":\"request entity too large\"}."
   },
   {
    "id": "nestjs.urlencoded-fields",
@@ -14747,7 +14884,7 @@
    "title": "Form fields",
    "counts": "Fields in one urlencoded form.",
    "unit": "fields",
-   "version": "12.7.4",
+   "version": "12.7.6",
    "max": 1000,
    "silent": false,
    "what_happens": "HTTP 413 {\"statusCode\":413,\"message\":\"too many parameters\"}.",
@@ -14761,6 +14898,16 @@
    "changed_between_versions": false,
    "results": [
     {
+     "version": "12.7.6",
+     "source": "npm",
+     "max": 1000,
+     "past_it": {
+      "kind": "error",
+      "what_happens": "HTTP 413 {\"statusCode\":413,\"message\":\"too many parameters\"}."
+     },
+     "measured_on": "2026-12-24"
+    },
+    {
      "version": "12.7.4",
      "source": "npm",
      "max": 1000,
@@ -14773,7 +14920,7 @@
    ],
    "search_words": "too many parameters parameterLimit",
    "url": "https://navjotsingh-ca.github.io/real-limits/nestjs/#urlencoded-fields",
-   "summary": "NestJS 12.7.4: form fields: 1,000 fields. Past that: HTTP 413 {\"statusCode\":413,\"message\":\"too many parameters\"}."
+   "summary": "NestJS 12.7.6: form fields: 1,000 fields. Past that: HTTP 413 {\"statusCode\":413,\"message\":\"too many parameters\"}."
   },
   {
    "id": "hono.json-body-size",
@@ -14784,13 +14931,20 @@
    "title": "Largest JSON body",
    "counts": "Bytes in the whole JSON body.",
    "unit": "bytes",
-   "version": "5.0.4",
+   "version": "5.0.5",
    "max": null,
    "silent": false,
    "tested_to": 134217728,
    "note": "There is no limit until you add the bodyLimit middleware, so anyone can send a huge body.",
    "changed_between_versions": false,
    "results": [
+    {
+     "version": "5.0.5",
+     "source": "npm",
+     "max": null,
+     "tested_to": 134217728,
+     "measured_on": "2026-12-24"
+    },
     {
      "version": "5.0.4",
      "source": "npm",
@@ -14801,7 +14955,7 @@
    ],
    "search_words": "payload too large 413 request entity too large json limit",
    "url": "https://navjotsingh-ca.github.io/real-limits/hono/#json-body-size",
-   "summary": "Hono 5.0.4: no limit found for \"largest JSON body\", tested up to 134,217,728 bytes."
+   "summary": "Hono 5.0.5: no limit found for \"largest JSON body\", tested up to 134,217,728 bytes."
   },
   {
    "id": "hono.form-text-field-size",
@@ -14812,13 +14966,20 @@
    "title": "Largest text field in a multipart form",
    "counts": "Bytes in one non-file field.",
    "unit": "bytes",
-   "version": "5.0.4",
+   "version": "5.0.5",
    "max": null,
    "silent": false,
    "tested_to": 134217728,
    "note": "There is no limit until you add the bodyLimit middleware.",
    "changed_between_versions": false,
    "results": [
+    {
+     "version": "5.0.5",
+     "source": "npm",
+     "max": null,
+     "tested_to": 134217728,
+     "measured_on": "2026-12-24"
+    },
     {
      "version": "5.0.4",
      "source": "npm",
@@ -14829,7 +14990,7 @@
    ],
    "search_words": "form field too large textarea base64 413",
    "url": "https://navjotsingh-ca.github.io/real-limits/hono/#form-text-field-size",
-   "summary": "Hono 5.0.4: no limit found for \"largest text field in a multipart form\", tested up to 134,217,728 bytes."
+   "summary": "Hono 5.0.5: no limit found for \"largest text field in a multipart form\", tested up to 134,217,728 bytes."
   },
   {
    "id": "axum.url-length",
@@ -25459,7 +25620,7 @@
    "title": "Largest response header",
    "counts": "Characters in one header of the answer.",
    "unit": "characters",
-   "version": "1.22.0",
+   "version": "1.23.0",
    "max": 16361,
    "silent": false,
    "what_happens": "Parse Error: Header overflow (HPE_HEADER_OVERFLOW).",
@@ -25471,6 +25632,16 @@
    },
    "changed_between_versions": false,
    "results": [
+    {
+     "version": "1.23.0",
+     "source": "npm",
+     "max": 16361,
+     "past_it": {
+      "kind": "error",
+      "what_happens": "Parse Error: Header overflow (HPE_HEADER_OVERFLOW)."
+     },
+     "measured_on": "2026-12-24"
+    },
     {
      "version": "1.22.0",
      "source": "npm",
@@ -25484,7 +25655,7 @@
    ],
    "search_words": "upstream sent too big header 502 bad gateway set-cookie large response header overflow",
    "url": "https://navjotsingh-ca.github.io/real-limits/axios/#response-header-size",
-   "summary": "axios 1.22.0: largest response header: 16,361 characters (about 16 KB). Past that: Parse Error: Header overflow (HPE_HEADER_OVERFLOW)."
+   "summary": "axios 1.23.0: largest response header: 16,361 characters (about 16 KB). Past that: Parse Error: Header overflow (HPE_HEADER_OVERFLOW)."
   },
   {
    "id": "axios.response-header-count",
@@ -25495,12 +25666,22 @@
    "title": "Number of response headers",
    "counts": "Header lines in one answer.",
    "unit": "headers",
-   "version": "1.22.0",
+   "version": "1.23.0",
    "max": 1000,
    "silent": true,
    "what_happens": "No error. Headers were dropped.",
    "changed_between_versions": false,
    "results": [
+    {
+     "version": "1.23.0",
+     "source": "npm",
+     "max": 1000,
+     "past_it": {
+      "kind": "silent",
+      "what_happens": "No error. Headers were dropped."
+     },
+     "measured_on": "2026-12-24"
+    },
     {
      "version": "1.22.0",
      "source": "npm",
@@ -25514,7 +25695,7 @@
    ],
    "search_words": "too many response headers",
    "url": "https://navjotsingh-ca.github.io/real-limits/axios/#response-header-count",
-   "summary": "axios 1.22.0: number of response headers: 1,000 headers. Past that: No error. Headers were dropped."
+   "summary": "axios 1.23.0: number of response headers: 1,000 headers. Past that: No error. Headers were dropped."
   },
   {
    "id": "axios.redirects",
@@ -25525,7 +25706,7 @@
    "title": "Redirects followed",
    "counts": "Redirects in a row that still end in a normal answer.",
    "unit": "redirects",
-   "version": "1.22.0",
+   "version": "1.23.0",
    "max": 21,
    "silent": false,
    "what_happens": "Maximum number of redirects exceeded (ERR_FR_TOO_MANY_REDIRECTS).",
@@ -25539,6 +25720,16 @@
    "changed_between_versions": false,
    "results": [
     {
+     "version": "1.23.0",
+     "source": "npm",
+     "max": 21,
+     "past_it": {
+      "kind": "error",
+      "what_happens": "Maximum number of redirects exceeded (ERR_FR_TOO_MANY_REDIRECTS)."
+     },
+     "measured_on": "2026-12-24"
+    },
+    {
      "version": "1.22.0",
      "source": "npm",
      "max": 21,
@@ -25551,7 +25742,7 @@
    ],
    "search_words": "too many redirects max redirects",
    "url": "https://navjotsingh-ca.github.io/real-limits/axios/#redirects",
-   "summary": "axios 1.22.0: redirects followed: 21 redirects. Past that: Maximum number of redirects exceeded (ERR_FR_TOO_MANY_REDIRECTS)."
+   "summary": "axios 1.23.0: redirects followed: 21 redirects. Past that: Maximum number of redirects exceeded (ERR_FR_TOO_MANY_REDIRECTS)."
   },
   {
    "id": "axios.wait-for-response",
@@ -25562,13 +25753,20 @@
    "title": "Wait for a response",
    "counts": "Seconds the client waits for a server that accepted the request but has not answered.",
    "unit": "seconds",
-   "version": "1.22.0",
+   "version": "1.23.0",
    "max": null,
    "silent": false,
    "tested_to": 400,
    "setting": "timeout (none)",
    "changed_between_versions": false,
    "results": [
+    {
+     "version": "1.23.0",
+     "source": "npm",
+     "max": null,
+     "tested_to": 400,
+     "measured_on": "2026-12-24"
+    },
     {
      "version": "1.22.0",
      "source": "npm",
@@ -25579,7 +25777,7 @@
    ],
    "search_words": "default timeout request hangs forever operation timed out",
    "url": "https://navjotsingh-ca.github.io/real-limits/axios/#wait-for-response",
-   "summary": "axios 1.22.0: no limit found for \"wait for a response\", tested up to 400 seconds."
+   "summary": "axios 1.23.0: no limit found for \"wait for a response\", tested up to 400 seconds."
   },
   {
    "id": "got.response-header-size",
@@ -28158,13 +28356,23 @@
    "title": "All command line arguments",
    "counts": "Bytes in many 1,000 byte arguments, with an empty environment and the usual 8 MB stack limit.",
    "unit": "bytes",
-   "version": "kernel 6.18.44",
+   "version": "kernel 7.0.0",
    "max": 2078413,
    "silent": false,
    "what_happens": "Argument list too long.",
    "note": "2 MB in total, but every argument also costs 8 bytes for its pointer. A quarter of the stack limit (ulimit -s) decides, so it can differ.",
    "changed_between_versions": false,
    "results": [
+    {
+     "version": "kernel 7.0.0",
+     "source": "test machine",
+     "max": 2078413,
+     "past_it": {
+      "kind": "error",
+      "what_happens": "Argument list too long."
+     },
+     "measured_on": "2026-12-24"
+    },
     {
      "version": "kernel 6.18.44",
      "source": "test machine",
@@ -28178,7 +28386,7 @@
    ],
    "search_words": "argument list too long arg_max 2097152 rm mv glob E2BIG Argument list too long spawn",
    "url": "https://navjotsingh-ca.github.io/real-limits/linux/#all-arguments-bytes",
-   "summary": "Linux (kernel 6.18.44): all command line arguments: 2,078,413 bytes (about 2 MB). Past that: Argument list too long."
+   "summary": "Linux (kernel 7.0.0): all command line arguments: 2,078,413 bytes (about 2 MB). Past that: Argument list too long."
   },
   {
    "id": "linux.unix-socket-path-bytes",

@@ -1,6 +1,6 @@
 # Linux: default limits, tested
 
-> Measured 2026-12-23 by running the program until it broke. Plain system calls on an ext4 disk.
+> Measured 2026-12-24 by running the program until it broke. Plain system calls on an ext4 disk.
 > All data: https://navjotsingh-ca.github.io/real-limits/limits.json
 
 ## Longest file name
@@ -37,10 +37,11 @@ Past that: Argument list too long.
 
 ## All command line arguments
 
-**2,078,413 bytes** in version kernel 6.18.44. (about 2 MB)
+**2,078,413 bytes** in version kernel 7.0.0. (about 2 MB)
 Past that: Argument list too long.
 
 - Counted: Bytes in many 1,000 byte arguments, with an empty environment and the usual 8 MB stack limit.
+- Versions: kernel 7.0.0 (test machine): 2,078,413; kernel 6.18.44 (test machine): 2,078,413
 - Note: 2 MB in total, but every argument also costs 8 bytes for its pointer. A quarter of the stack limit (ulimit -s) decides, so it can differ.
 
 ## Unix socket path

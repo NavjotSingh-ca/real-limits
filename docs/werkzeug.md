@@ -1,6 +1,6 @@
 # Werkzeug dev server: default limits, tested
 
-> Measured 2026-12-23 by running the program until it broke. run_simple(), the server behind flask run. Meant for development.
+> Measured 2026-12-24 by running the program until it broke. run_simple(), the server behind flask run. Meant for development.
 > All data: https://navjotsingh-ca.github.io/real-limits/limits.json
 
 ## Longest URL

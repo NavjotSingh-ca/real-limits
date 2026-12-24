@@ -1,6 +1,6 @@
 # Real Limits
 
-> The limits software really has by default, found by running it until it breaks. 1062 measurements of 777 limits in 112 programs, each with the exact number, what happens one step past it, and often a tested fix. Data is CC0: use it freely.
+> The limits software really has by default, found by running it until it breaks. 1084 measurements of 777 limits in 112 programs, each with the exact number, what happens one step past it, and often a tested fix. Data is CC0: use it freely.
 
 Use this when code fails near a size, count or time limit, or before you pick a maximum for a header, URL, body, name, field or timeout. Numbers are defaults for the version named. A setting, a hosting platform or another version can change them.
 

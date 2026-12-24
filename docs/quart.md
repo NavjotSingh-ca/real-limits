@@ -1,6 +1,6 @@
 # Quart: default limits, tested
 
-> Measured 2026-12-23 by running the program until it broke. Served by Uvicorn.
+> Measured 2026-12-24 by running the program until it broke. Served by Uvicorn.
 > All data: https://navjotsingh-ca.github.io/real-limits/limits.json
 
 ## Largest JSON body

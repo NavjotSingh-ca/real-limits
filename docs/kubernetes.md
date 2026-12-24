@@ -1,6 +1,6 @@
 # Kubernetes: default limits, tested
 
-> Measured 2026-12-23 by running the program until it broke. The API server with etcd, default flags. No cluster behind it: these limits are checked when an object is saved. Your provider may set others.
+> Measured 2026-12-24 by running the program until it broke. The API server with etcd, default flags. No cluster behind it: these limits are checked when an object is saved. Your provider may set others.
 > All data: https://navjotsingh-ca.github.io/real-limits/limits.json
 
 ## ConfigMap size

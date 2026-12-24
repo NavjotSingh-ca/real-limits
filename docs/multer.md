@@ -1,6 +1,6 @@
 # Multer: default limits, tested
 
-> Measured 2026-12-23 by running the program until it broke. multer() with memory storage and no limits option.
+> Measured 2026-12-24 by running the program until it broke. multer() with memory storage and no limits option.
 > All data: https://navjotsingh-ca.github.io/real-limits/limits.json
 
 ## Largest text field

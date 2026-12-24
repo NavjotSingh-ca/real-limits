@@ -5,9 +5,9 @@
   "website": "https://navjotsingh-ca.github.io/real-limits",
   "source": "https://github.com/NavjotSingh-ca/real-limits",
   "license": "CC0-1.0 (data), MIT (code)",
-  "measured_on": "2026-12-23",
+  "measured_on": "2026-12-24",
   "limits": 777,
-  "measurements": 1062,
+  "measurements": 1084,
   "programs": 112,
   "how_to_read": "max is the largest value that worked in the version named. The next larger whole value failed; what_happens says how. max null means nothing failed up to tested_to. silent true means there was no error although data was lost or changed. If there is still a trace, such as a line in a log or a value your code can ask for, the field warning says where. fix was tested: it made tested_with work. fix.care says where it goes and what it costs."
  },
@@ -32,7 +32,7 @@
    "title": "Largest response header",
    "counts": "Characters in one header of the answer.",
    "unit": "characters",
-   "version": "1.22.0",
+   "version": "1.23.0",
    "max": 16361,
    "silent": false,
    "what_happens": "Parse Error: Header overflow (HPE_HEADER_OVERFLOW).",
@@ -44,6 +44,16 @@
    },
    "changed_between_versions": false,
    "results": [
+    {
+     "version": "1.23.0",
+     "source": "npm",
+     "max": 16361,
+     "past_it": {
+      "kind": "error",
+      "what_happens": "Parse Error: Header overflow (HPE_HEADER_OVERFLOW)."
+     },
+     "measured_on": "2026-12-24"
+    },
     {
      "version": "1.22.0",
      "source": "npm",
@@ -57,7 +67,7 @@
    ],
    "search_words": "upstream sent too big header 502 bad gateway set-cookie large response header overflow",
    "url": "https://navjotsingh-ca.github.io/real-limits/axios/#response-header-size",
-   "summary": "axios 1.22.0: largest response header: 16,361 characters (about 16 KB). Past that: Parse Error: Header overflow (HPE_HEADER_OVERFLOW)."
+   "summary": "axios 1.23.0: largest response header: 16,361 characters (about 16 KB). Past that: Parse Error: Header overflow (HPE_HEADER_OVERFLOW)."
   },
   {
    "id": "axios.response-header-count",
@@ -68,12 +78,22 @@
    "title": "Number of response headers",
    "counts": "Header lines in one answer.",
    "unit": "headers",
-   "version": "1.22.0",
+   "version": "1.23.0",
    "max": 1000,
    "silent": true,
    "what_happens": "No error. Headers were dropped.",
    "changed_between_versions": false,
    "results": [
+    {
+     "version": "1.23.0",
+     "source": "npm",
+     "max": 1000,
+     "past_it": {
+      "kind": "silent",
+      "what_happens": "No error. Headers were dropped."
+     },
+     "measured_on": "2026-12-24"
+    },
     {
      "version": "1.22.0",
      "source": "npm",
@@ -87,7 +107,7 @@
    ],
    "search_words": "too many response headers",
    "url": "https://navjotsingh-ca.github.io/real-limits/axios/#response-header-count",
-   "summary": "axios 1.22.0: number of response headers: 1,000 headers. Past that: No error. Headers were dropped."
+   "summary": "axios 1.23.0: number of response headers: 1,000 headers. Past that: No error. Headers were dropped."
   },
   {
    "id": "axios.redirects",
@@ -98,7 +118,7 @@
    "title": "Redirects followed",
    "counts": "Redirects in a row that still end in a normal answer.",
    "unit": "redirects",
-   "version": "1.22.0",
+   "version": "1.23.0",
    "max": 21,
    "silent": false,
    "what_happens": "Maximum number of redirects exceeded (ERR_FR_TOO_MANY_REDIRECTS).",
@@ -112,6 +132,16 @@
    "changed_between_versions": false,
    "results": [
     {
+     "version": "1.23.0",
+     "source": "npm",
+     "max": 21,
+     "past_it": {
+      "kind": "error",
+      "what_happens": "Maximum number of redirects exceeded (ERR_FR_TOO_MANY_REDIRECTS)."
+     },
+     "measured_on": "2026-12-24"
+    },
+    {
      "version": "1.22.0",
      "source": "npm",
      "max": 21,
@@ -124,7 +154,7 @@
    ],
    "search_words": "too many redirects max redirects",
    "url": "https://navjotsingh-ca.github.io/real-limits/axios/#redirects",
-   "summary": "axios 1.22.0: redirects followed: 21 redirects. Past that: Maximum number of redirects exceeded (ERR_FR_TOO_MANY_REDIRECTS)."
+   "summary": "axios 1.23.0: redirects followed: 21 redirects. Past that: Maximum number of redirects exceeded (ERR_FR_TOO_MANY_REDIRECTS)."
   },
   {
    "id": "axios.wait-for-response",
@@ -135,13 +165,20 @@
    "title": "Wait for a response",
    "counts": "Seconds the client waits for a server that accepted the request but has not answered.",
    "unit": "seconds",
-   "version": "1.22.0",
+   "version": "1.23.0",
    "max": null,
    "silent": false,
    "tested_to": 400,
    "setting": "timeout (none)",
    "changed_between_versions": false,
    "results": [
+    {
+     "version": "1.23.0",
+     "source": "npm",
+     "max": null,
+     "tested_to": 400,
+     "measured_on": "2026-12-24"
+    },
     {
      "version": "1.22.0",
      "source": "npm",
@@ -152,7 +189,7 @@
    ],
    "search_words": "default timeout request hangs forever operation timed out",
    "url": "https://navjotsingh-ca.github.io/real-limits/axios/#wait-for-response",
-   "summary": "axios 1.22.0: no limit found for \"wait for a response\", tested up to 400 seconds."
+   "summary": "axios 1.23.0: no limit found for \"wait for a response\", tested up to 400 seconds."
   }
  ]
 }

@@ -1293,6 +1293,19 @@
    "measured_on": "2026-12-21"
   },
   {
+   "id": "kestrel.body-size",
+   "version": "11.0.1",
+   "source": "conda-forge",
+   "max": 30000000,
+   "over": {
+    "kind": "error",
+    "detail": "HTTP 413"
+   },
+   "calls": 52,
+   "seconds": 0.3,
+   "measured_on": "2026-12-24"
+  },
+  {
    "id": "kestrel.header-count",
    "version": "11.0.0",
    "source": "conda-forge",
@@ -1304,6 +1317,19 @@
    "calls": 19,
    "seconds": 0.0,
    "measured_on": "2026-12-21"
+  },
+  {
+   "id": "kestrel.header-count",
+   "version": "11.0.1",
+   "source": "conda-forge",
+   "max": 100,
+   "over": {
+    "kind": "error",
+    "detail": "HTTP 431"
+   },
+   "calls": 19,
+   "seconds": 0.0,
+   "measured_on": "2026-12-24"
   },
   {
    "id": "kestrel.header-size",
@@ -1319,6 +1345,19 @@
    "measured_on": "2026-12-21"
   },
   {
+   "id": "kestrel.header-size",
+   "version": "11.0.1",
+   "source": "conda-forge",
+   "max": 32741,
+   "over": {
+    "kind": "error",
+    "detail": "HTTP 431"
+   },
+   "calls": 36,
+   "seconds": 0.0,
+   "measured_on": "2026-12-24"
+  },
+  {
    "id": "kestrel.headers-total",
    "version": "11.0.0",
    "source": "conda-forge",
@@ -1332,6 +1371,19 @@
    "measured_on": "2026-12-21"
   },
   {
+   "id": "kestrel.headers-total",
+   "version": "11.0.1",
+   "source": "conda-forge",
+   "max": 32768,
+   "over": {
+    "kind": "error",
+    "detail": "HTTP 431"
+   },
+   "calls": 30,
+   "seconds": 0.0,
+   "measured_on": "2026-12-24"
+  },
+  {
    "id": "kestrel.keepalive-idle",
    "version": "11.0.0",
    "source": "conda-forge",
@@ -1343,12 +1395,31 @@
    "measured_on": "2026-12-21"
   },
   {
+   "id": "kestrel.keepalive-idle",
+   "version": "11.0.1",
+   "source": "conda-forge",
+   "max": 131.9,
+   "over": {
+    "kind": "disconnect",
+    "detail": "connection closed with no answer"
+   },
+   "measured_on": "2026-12-24"
+  },
+  {
    "id": "kestrel.requests-per-connection",
    "version": "11.0.0",
    "source": "conda-forge",
    "max": null,
    "tested_to": 5000,
    "measured_on": "2026-12-21"
+  },
+  {
+   "id": "kestrel.requests-per-connection",
+   "version": "11.0.1",
+   "source": "conda-forge",
+   "max": null,
+   "tested_to": 5000,
+   "measured_on": "2026-12-24"
   },
   {
    "id": "kestrel.slow-request-headers",
@@ -1362,6 +1433,17 @@
    "measured_on": "2026-12-21"
   },
   {
+   "id": "kestrel.slow-request-headers",
+   "version": "11.0.1",
+   "source": "conda-forge",
+   "max": 31.9,
+   "over": {
+    "kind": "timeout",
+    "detail": "HTTP/1.1 408 Request Timeout"
+   },
+   "measured_on": "2026-12-24"
+  },
+  {
    "id": "kestrel.url-length",
    "version": "11.0.0",
    "source": "conda-forge",
@@ -1373,6 +1455,19 @@
    "calls": 32,
    "seconds": 0.1,
    "measured_on": "2026-12-21"
+  },
+  {
+   "id": "kestrel.url-length",
+   "version": "11.0.1",
+   "source": "conda-forge",
+   "max": 8177,
+   "over": {
+    "kind": "error",
+    "detail": "HTTP 414"
+   },
+   "calls": 32,
+   "seconds": 0.0,
+   "measured_on": "2026-12-24"
   },
   {
    "id": "node.body-size",

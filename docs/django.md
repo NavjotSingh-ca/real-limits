@@ -1,6 +1,6 @@
 # Django: default limits, tested
 
-> Measured 2026-12-23 by running the program until it broke. Served by Waitress. No upload settings changed.
+> Measured 2026-12-24 by running the program until it broke. Served by Waitress. No upload settings changed.
 > All data: https://navjotsingh-ca.github.io/real-limits/limits.json
 
 ## Largest request body, without files

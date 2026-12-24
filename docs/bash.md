@@ -1,6 +1,6 @@
 # Bash: default limits, tested
 
-> Measured 2026-12-23 by running the program until it broke. bash -c 'exit N'.
+> Measured 2026-12-24 by running the program until it broke. bash -c 'exit N'.
 > All data: https://navjotsingh-ca.github.io/real-limits/limits.json
 
 ## Exit code

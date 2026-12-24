@@ -1,7 +1,7 @@
 # Real Limits: every limit in one line
 
 > max is the largest value that worked in the version named. The next larger whole value failed; what_happens says how. max null means nothing failed up to tested_to. silent true means there was no error although data was lost or changed. If there is still a trace, such as a line in a log or a value your code can ask for, the field warning says where. fix was tested: it made tested_with work. fix.care says where it goes and what it costs.
-> Measured 2026-12-23. Details and fixes: https://navjotsingh-ca.github.io/real-limits/<program>.md
+> Measured 2026-12-24. Details and fixes: https://navjotsingh-ca.github.io/real-limits/<program>.md
 
 ## nginx
 
@@ -293,18 +293,18 @@ Setup: The http module with default settings.
 
 Setup: Serving a small app directly, with default settings.
 
-- ASP.NET Core (Kestrel) 11.0.0: longest URL: 8,177 characters. Past that: HTTP 414. Setting: MaxRequestLineSize (8192). Tested fix: `builder.WebHost.ConfigureKestrel(o => o.Limits.MaxRequestLineSize = 65536);` (In Program.cs. Every request may now use up to this much memory, so raise it only as far as you need.)
-- ASP.NET Core (Kestrel) 11.0.0: largest single request header: 32,741 characters (about 32 KB). Past that: HTTP 431. Setting: MaxRequestHeadersTotalSize (32768). Tested fix: `builder.WebHost.ConfigureKestrel(o => o.Limits.MaxRequestHeadersTotalSize = 1 << 20);` (In Program.cs. Every request may now use up to this much memory, so raise it only as far as you need.)
-- ASP.NET Core (Kestrel) 11.0.0: all request headers together: 32,768 bytes (32 KB). Past that: HTTP 431. Setting: MaxRequestHeadersTotalSize (32768). Tested fix: `builder.WebHost.ConfigureKestrel(o => o.Limits.MaxRequestHeadersTotalSize = 1 << 20);` (In Program.cs. Every request may now use up to this much memory, so raise it only as far as you need.)
-- ASP.NET Core (Kestrel) 11.0.0: number of request headers: 100 headers. Past that: HTTP 431. Setting: MaxRequestHeaderCount (100). Tested fix: `builder.WebHost.ConfigureKestrel(o => o.Limits.MaxRequestHeaderCount = 1000);` (In Program.cs. More parts mean more work per request, which can be used to keep a server busy. Raise it only as far as you need.)
-- ASP.NET Core (Kestrel) 11.0.0: largest request body: 30,000,000 bytes (about 28.6 MB). Past that: HTTP 413. Setting: MaxRequestBodySize (30000000). Tested fix: `builder.WebHost.ConfigureKestrel(o => o.Limits.MaxRequestBodySize = 1L << 30);` (In Program.cs. It counts for every route. The whole body is read into memory, so anyone who can send a request can fill it. Use it only on the routes that need it, if you can.)
-- ASP.NET Core (Kestrel) 11.0.0: idle time before a connection is closed: about 132 seconds. Past that: The connection is closed. Setting: KeepAliveTimeout (130 s).
-- ASP.NET Core (Kestrel) 11.0.0: time allowed to finish sending headers: about 32 seconds. Past that: HTTP/1.1 408 Request Timeout. Setting: RequestHeadersTimeout (30 s).
-- ASP.NET Core (Kestrel) 11.0.0: no limit found for "requests per connection", tested up to 5,000 requests.
-- ASP.NET Core (Kestrel) 11.0.0: form fields: 1,024 fields. Past that: HTTP 500. Setting: FormOptions.ValueCountLimit (1024). Tested fix: `builder.Services.Configure<FormOptions>(o => o.ValueCountLimit = 10000);` (In Program.cs. More parts mean more work per request, which can be used to keep a server busy. Raise it only as far as you need.)
-- ASP.NET Core (Kestrel) 11.0.0: largest form value: 4,194,304 bytes (4 MB). Past that: HTTP 500. Setting: FormOptions.ValueLengthLimit (4194304). Tested fix: `builder.Services.Configure<FormOptions>(o => o.ValueLengthLimit = 100 << 20);` (In Program.cs. The whole request still has its own limit of 30,000,000 bytes.)
-- ASP.NET Core (Kestrel) 11.0.0: longest form field name: 2,048 characters. Past that: HTTP 500. Setting: FormOptions.KeyLengthLimit (2048). Tested fix: `builder.Services.Configure<FormOptions>(o => o.KeyLengthLimit = 65536);` (In Program.cs. More parts mean more work per request, which can be used to keep a server busy. Raise it only as far as you need.)
-- ASP.NET Core (Kestrel) 11.0.0: JSON nesting: 64 levels. Past that: HTTP 400. Setting: JsonSerializerOptions.MaxDepth (64). Tested fix: `builder.Services.ConfigureHttpJsonOptions(o => o.SerializerOptions.MaxDepth = 500);` (In Program.cs. This is for minimal APIs. Controllers need AddControllers().AddJsonOptions() instead. Deeper data needs more of the stack. Stay low for data that comes from outside.)
+- ASP.NET Core (Kestrel) 11.0.1: longest URL: 8,177 characters. Past that: HTTP 414. Setting: MaxRequestLineSize (8192). Tested fix: `builder.WebHost.ConfigureKestrel(o => o.Limits.MaxRequestLineSize = 65536);` (In Program.cs. Every request may now use up to this much memory, so raise it only as far as you need.)
+- ASP.NET Core (Kestrel) 11.0.1: largest single request header: 32,741 characters (about 32 KB). Past that: HTTP 431. Setting: MaxRequestHeadersTotalSize (32768). Tested fix: `builder.WebHost.ConfigureKestrel(o => o.Limits.MaxRequestHeadersTotalSize = 1 << 20);` (In Program.cs. Every request may now use up to this much memory, so raise it only as far as you need.)
+- ASP.NET Core (Kestrel) 11.0.1: all request headers together: 32,768 bytes (32 KB). Past that: HTTP 431. Setting: MaxRequestHeadersTotalSize (32768). Tested fix: `builder.WebHost.ConfigureKestrel(o => o.Limits.MaxRequestHeadersTotalSize = 1 << 20);` (In Program.cs. Every request may now use up to this much memory, so raise it only as far as you need.)
+- ASP.NET Core (Kestrel) 11.0.1: number of request headers: 100 headers. Past that: HTTP 431. Setting: MaxRequestHeaderCount (100). Tested fix: `builder.WebHost.ConfigureKestrel(o => o.Limits.MaxRequestHeaderCount = 1000);` (In Program.cs. More parts mean more work per request, which can be used to keep a server busy. Raise it only as far as you need.)
+- ASP.NET Core (Kestrel) 11.0.1: largest request body: 30,000,000 bytes (about 28.6 MB). Past that: HTTP 413. Setting: MaxRequestBodySize (30000000). Tested fix: `builder.WebHost.ConfigureKestrel(o => o.Limits.MaxRequestBodySize = 1L << 30);` (In Program.cs. It counts for every route. The whole body is read into memory, so anyone who can send a request can fill it. Use it only on the routes that need it, if you can.)
+- ASP.NET Core (Kestrel) 11.0.1: idle time before a connection is closed: about 132 seconds. Past that: The connection is closed. Setting: KeepAliveTimeout (130 s).
+- ASP.NET Core (Kestrel) 11.0.1: time allowed to finish sending headers: about 32 seconds. Past that: HTTP/1.1 408 Request Timeout. Setting: RequestHeadersTimeout (30 s).
+- ASP.NET Core (Kestrel) 11.0.1: no limit found for "requests per connection", tested up to 5,000 requests.
+- ASP.NET Core (Kestrel) 11.0.1: form fields: 1,024 fields. Past that: HTTP 500. Setting: FormOptions.ValueCountLimit (1024). Tested fix: `builder.Services.Configure<FormOptions>(o => o.ValueCountLimit = 10000);` (In Program.cs. More parts mean more work per request, which can be used to keep a server busy. Raise it only as far as you need.)
+- ASP.NET Core (Kestrel) 11.0.1: largest form value: 4,194,304 bytes (4 MB). Past that: HTTP 500. Setting: FormOptions.ValueLengthLimit (4194304). Tested fix: `builder.Services.Configure<FormOptions>(o => o.ValueLengthLimit = 100 << 20);` (In Program.cs. The whole request still has its own limit of 30,000,000 bytes.)
+- ASP.NET Core (Kestrel) 11.0.1: longest form field name: 2,048 characters. Past that: HTTP 500. Setting: FormOptions.KeyLengthLimit (2048). Tested fix: `builder.Services.Configure<FormOptions>(o => o.KeyLengthLimit = 65536);` (In Program.cs. More parts mean more work per request, which can be used to keep a server busy. Raise it only as far as you need.)
+- ASP.NET Core (Kestrel) 11.0.1: JSON nesting: 64 levels. Past that: HTTP 400. Setting: JsonSerializerOptions.MaxDepth (64). Tested fix: `builder.Services.ConfigureHttpJsonOptions(o => o.SerializerOptions.MaxDepth = 500);` (In Program.cs. This is for minimal APIs. Controllers need AddControllers().AddJsonOptions() instead. Deeper data needs more of the stack. Stay low for data that comes from outside.)
 
 ## Puma
 
@@ -661,16 +661,16 @@ Setup: Default server, WebSocket transport.
 
 Setup: A controller on the default Express platform. No body options.
 
-- NestJS 12.7.4: largest JSON body: 102,400 bytes (100 KB). Past that: HTTP 413 {"statusCode":413,"message":"request entity too large"}. Setting: limit ('100kb'), from Express. Tested fix: `const app = await NestFactory.create<NestExpressApplication>(AppModule); app.useBodyParser('json', { limit: '10mb' });` (The whole body is read into memory, so anyone who can send a request can fill it. Use it only on the routes that need it, if you can.)
-- NestJS 12.7.4: largest form body (urlencoded): 102,400 bytes (100 KB). Past that: HTTP 413 {"statusCode":413,"message":"request entity too large"}. Setting: limit ('100kb'), from Express. Tested fix: `const app = await NestFactory.create<NestExpressApplication>(AppModule); app.useBodyParser('urlencoded', { limit: '10mb', extended: true });` (The whole body is read into memory, so anyone who can send a request can fill it. Use it only on the routes that need it, if you can.)
-- NestJS 12.7.4: form fields: 1,000 fields. Past that: HTTP 413 {"statusCode":413,"message":"too many parameters"}. Setting: parameterLimit (1000), from Express. Tested fix: `const app = await NestFactory.create<NestExpressApplication>(AppModule); app.useBodyParser('urlencoded', { extended: true, parameterLimit: 10000 });` (More parts mean more work per request, which can be used to keep a server busy. Raise it only as far as you need.)
+- NestJS 12.7.6: largest JSON body: 102,400 bytes (100 KB). Past that: HTTP 413 {"statusCode":413,"message":"request entity too large"}. Setting: limit ('100kb'), from Express. Tested fix: `const app = await NestFactory.create<NestExpressApplication>(AppModule); app.useBodyParser('json', { limit: '10mb' });` (The whole body is read into memory, so anyone who can send a request can fill it. Use it only on the routes that need it, if you can.)
+- NestJS 12.7.6: largest form body (urlencoded): 102,400 bytes (100 KB). Past that: HTTP 413 {"statusCode":413,"message":"request entity too large"}. Setting: limit ('100kb'), from Express. Tested fix: `const app = await NestFactory.create<NestExpressApplication>(AppModule); app.useBodyParser('urlencoded', { limit: '10mb', extended: true });` (The whole body is read into memory, so anyone who can send a request can fill it. Use it only on the routes that need it, if you can.)
+- NestJS 12.7.6: form fields: 1,000 fields. Past that: HTTP 413 {"statusCode":413,"message":"too many parameters"}. Setting: parameterLimit (1000), from Express. Tested fix: `const app = await NestFactory.create<NestExpressApplication>(AppModule); app.useBodyParser('urlencoded', { extended: true, parameterLimit: 10000 });` (More parts mean more work per request, which can be used to keep a server busy. Raise it only as far as you need.)
 
 ## Hono
 
 Setup: Served by @hono/node-server. No body limit middleware.
 
-- Hono 5.0.4: no limit found for "largest JSON body", tested up to 134,217,728 bytes. Note: There is no limit until you add the bodyLimit middleware, so anyone can send a huge body.
-- Hono 5.0.4: no limit found for "largest text field in a multipart form", tested up to 134,217,728 bytes. Note: There is no limit until you add the bodyLimit middleware.
+- Hono 5.0.5: no limit found for "largest JSON body", tested up to 134,217,728 bytes. Note: There is no limit until you add the bodyLimit middleware, so anyone can send a huge body.
+- Hono 5.0.5: no limit found for "largest text field in a multipart form", tested up to 134,217,728 bytes. Note: There is no limit until you add the bodyLimit middleware.
 
 ## Axum (Rust)
 
@@ -1155,10 +1155,10 @@ Setup: urllib.request.urlopen(url).
 
 Setup: axios.get(url) in Node.js.
 
-- axios 1.22.0: largest response header: 16,361 characters (about 16 KB). Past that: Parse Error: Header overflow (HPE_HEADER_OVERFLOW). Tested fix: `node --max-http-header-size=65536 app.js` (On the command that starts your app, or in NODE_OPTIONS. Every request may now use up to this much memory, so raise it only as far as you need.)
-- axios 1.22.0: number of response headers: 1,000 headers. Past that: No error. Headers were dropped.
-- axios 1.22.0: redirects followed: 21 redirects. Past that: Maximum number of redirects exceeded (ERR_FR_TOO_MANY_REDIRECTS). Setting: maxRedirects. Tested fix: `axios.get(url, { maxRedirects: 50 })` (A redirect loop now goes round this many times before it stops.)
-- axios 1.22.0: no limit found for "wait for a response", tested up to 400 seconds. Setting: timeout (none).
+- axios 1.23.0: largest response header: 16,361 characters (about 16 KB). Past that: Parse Error: Header overflow (HPE_HEADER_OVERFLOW). Tested fix: `node --max-http-header-size=65536 app.js` (On the command that starts your app, or in NODE_OPTIONS. Every request may now use up to this much memory, so raise it only as far as you need.)
+- axios 1.23.0: number of response headers: 1,000 headers. Past that: No error. Headers were dropped.
+- axios 1.23.0: redirects followed: 21 redirects. Past that: Maximum number of redirects exceeded (ERR_FR_TOO_MANY_REDIRECTS). Setting: maxRedirects. Tested fix: `axios.get(url, { maxRedirects: 50 })` (A redirect loop now goes round this many times before it stops.)
+- axios 1.23.0: no limit found for "wait for a response", tested up to 400 seconds. Setting: timeout (none).
 
 ## got
 
@@ -1276,7 +1276,7 @@ Setup: Plain system calls on an ext4 disk.
 - Linux (kernel 7.0.0): longest path: 4,095 bytes. Past that: File name too long.
 - Linux (kernel 7.0.0): symlinks in a row: 40 links. Past that: Too many levels of symbolic links.
 - Linux (kernel 7.0.0): one command line argument: 131,071 bytes (128 KB). Past that: Argument list too long.
-- Linux (kernel 6.18.44): all command line arguments: 2,078,413 bytes (about 2 MB). Past that: Argument list too long. Note: 2 MB in total, but every argument also costs 8 bytes for its pointer. A quarter of the stack limit (ulimit -s) decides, so it can differ.
+- Linux (kernel 7.0.0): all command line arguments: 2,078,413 bytes (about 2 MB). Past that: Argument list too long. Note: 2 MB in total, but every argument also costs 8 bytes for its pointer. A quarter of the stack limit (ulimit -s) decides, so it can differ.
 - Linux (kernel 7.0.0): unix socket path: 107 bytes. Past that: AF_UNIX path too long.
 - Linux (kernel 7.0.0): pipe buffer: 65,536 bytes (64 KB). Past that: the writer waits until someone reads. Note: This is why a program can hang when you start it, wait for it to finish, and only then read its output.
 - Linux (kernel 7.0.0): line typed or pasted into a terminal: 4,095 characters. Past that: No error. The program receives only 4095 characters. Note: Long tokens pasted into a prompt lose their end. Use a file or a pipe instead.
