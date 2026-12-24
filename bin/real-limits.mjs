@@ -296,7 +296,7 @@ function serve() {
   const one = async (m) => {
     if (m === null || typeof m !== "object" || typeof m.method !== "string") { if (m?.id === undefined || m?.method !== undefined || !("result" in m || "error" in m)) send({ id: m?.id ?? null, error: { code: -32600, message: "Invalid request" } }); return; }
     if (m.id === undefined) return; // a notification
-    try { send({ id: m.id, result: await answer(m.method, m.params) }); }
+    try { send({ id: m.id, result: await answer(m.method, m.params ?? {}) }); }
     catch (error) { send({ id: m.id, error: { code: error.code ?? -32603, message: error.message, ...(error.data ? { data: error.data } : {}) } }); }
   };
   createInterface({ input: process.stdin }).on("line", (raw) => {

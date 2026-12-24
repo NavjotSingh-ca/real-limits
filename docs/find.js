@@ -28,7 +28,7 @@ function names(question) {
 
 const has = (r, w) => r.set.has(w) || (w.length > 2 && r.list.some((x) => x.startsWith(w)));
 const counter = (rows) => { const known = new Map(); return (w) => known.get(w) ?? (known.set(w, rows.reduce((sum, r) => sum + has(r, w), 0)), known.get(w)); };
-const dull = (w) => STOP.has(w) || STOP.has(w + "s") || /^(\d{1,2}|\d*\.?\d*[kmg]b)$/.test(w); // "5 MB" says how much, not what
+const dull = (w) => STOP.has(w) || STOP.has(w + "s") || /^([a-z]|\d{1,2}|\d*\.?\d*[kmg]b)$/.test(w); // "5 MB" says how much, not what
 
 /** The words of a question that say something: { all, ask } */
 function split(question, count) {

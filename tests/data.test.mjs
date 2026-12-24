@@ -19,6 +19,8 @@ test("every limit is complete", () => {
       if (r.max === null) assert.ok(r.tested_to > 0 && !r.past_it, l.id);
       else assert.ok(Number.isInteger(r.max) && r.max >= 0 && r.past_it.what_happens.length > 3, `${l.id} ${r.version}`);
     }
+    if (l.fix) assert.ok(l.fix.care.length > 20, `the fix for ${l.id} does not say what it costs`);
+    if (l.warning) assert.ok(l.silent && l.what_happens.endsWith(l.warning), l.id);
     if (l.fix && l.max !== null) assert.ok(l.fix.tested_with > l.max, `the fix for ${l.id} was not tested past the limit`);
   }
   assert.equal(ids.size, data.meta.limits);

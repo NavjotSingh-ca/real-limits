@@ -35,6 +35,16 @@ test("mistakes get an answer that helps", () => {
   assert.equal(e.error.code, -32700);
 });
 
+test("broken input does not stop the server", () => {
+  const got = talk({ id: 1, method: "initialize", params: null }, "{bad", "null", "[]", "5", { id: 2 }, call(3, "nope", {}), call(4, "search_limits", { query: 5 }), call(5, "search_limits", null), call(6, "list_program_limits", { program: "ngnix" }), call(7, "check_stack", { programs: ["nginx"], what: "constructor" }), { id: 8, method: "ping" });
+  const by = (id) => got.find((m) => m.id === id);
+  assert.ok(by(1).result.serverInfo);
+  assert.equal(by(3).error.code, -32602);
+  for (const id of [4, 5, 6, 7]) assert.ok(by(id).result.isError, String(id));
+  assert.match(by(6).result.content[0].text, /Did you mean: nginx/);
+  assert.deepEqual(by(8).result, {});
+});
+
 test("check_stack finds the weakest part", () => {
   const [r] = talk(call(1, "check_stack", { programs: ["chrome", "nginx", "node 20", "express"], what: "body", value: 500000 }));
   assert.match(r.result.content[0].text, /^500,000 is too much for: Express \(102,400\)\./);
