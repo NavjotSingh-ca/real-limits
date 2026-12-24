@@ -5,13 +5,15 @@ on:
 permissions:
   contents: read
   issues: write
-concurrency: report-${{ github.event.issue.number }}
+concurrency: { group: "report-${{ github.event.issue.number }}", cancel-in-progress: true }
 jobs:
   answer:
     if: startsWith(github.event.issue.title, '[report]')
     runs-on: ubuntu-24.04
+    timeout-minutes: 5
     steps:
       - uses: actions/checkout@v5
+        with: { persist-credentials: false }
       - uses: actions/setup-node@v5
         with: { node-version: 24 }
       # The script reads the issue from a file. Its text is never put into a command.

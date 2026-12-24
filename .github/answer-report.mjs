@@ -18,8 +18,9 @@ const MARK = "<!-- answer to a report -->";
 /** The answer to one report. others: how many other open reports give the same limit, version and value. */
 export function answer(limits, body, others = 0) {
   const given = read(body), c = compare(limits, given), known = c.limit;
-  const version = /^[\w.+~:-]{1,40}$/.test(given.version ?? "") ? given.version : "this version";
-  const text = c.text.replaceAll(String(given.version ?? "\u0000"), version);
+  // Only what looks like a version is repeated: "1.28.0", not a name, a link or a sentence.
+  const fine = /^v?\d[\w.+~-]{0,39}$/.test(given.version ?? "") && !/\.[a-z]{2,}$/i.test(given.version);
+  const text = compare(limits, { ...given, version: fine ? given.version : "of the report" }).text;
   return {
     label: LABEL[c.verdict],
     text: [MARK, `**${known ? `${known.program_name}: ${known.title}` : "Not in the list"}**`, "", text, ...(others ? ["", `${others} other open ${others === 1 ? "report gives" : "reports give"} the same number.`] : []), "", NEXT[c.verdict], ...(known ? ["", `[See the published number](${known.url})`] : []), "", "<sub>This answer was written automatically. A report never changes the published data by itself.</sub>"].join("\n"),

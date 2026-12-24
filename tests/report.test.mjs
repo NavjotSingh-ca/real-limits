@@ -43,6 +43,12 @@ test("the automatic answer repeats nothing unchecked", () => {
   assert.equal(label, "report: other version");
   assert.doesNotMatch(text, /@everyone|<img|bad\.example/);
   assert.match(text, /2 other open reports/);
+  for (const version of ["www.bad.example", "1.bad.example", "see http://bad.example", ""]) {
+    const said = answer(limits, write({ limit: "nginx.header-size", version, value: "8182" }).body).text;
+    assert.doesNotMatch(said, /bad|undefined/, version);
+    assert.match(said, /Version of the report was not tested here/);
+  }
+  assert.match(answer(limits, write({ limit: "nginx.header-size", version: "v1.99.0-alpine3", value: "8182" }).body).text, /Version v1\.99\.0-alpine3 was not tested/);
   assert.doesNotMatch(answer(limits, write({ limit: "@everyone", version: "1", value: "1" }).body).text, /@everyone/);
 });
 

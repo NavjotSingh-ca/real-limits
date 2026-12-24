@@ -24,6 +24,8 @@ Then:
 1. Add the limit to `L` in `site/catalog.py`: its title, exactly what is counted, the unit, and words people would search for.
 2. Run `python3 site/build.py && npm test`.
 
+**The monthly run.** On the 3rd of every month, [`measure.yml`](.github/workflows/measure.yml) measures everything with the newest versions. It writes to one branch (`measured/latest`) and one issue, and replaces both the next month. The published numbers name their version and stay right, so nothing has to be done. To add the new versions, follow the steps in the issue. GitHub switches monthly runs off after 60 days without any activity in the repository; "Enable workflow" on [its page](https://github.com/NavjotSingh-ca/real-limits/actions/workflows/measure.yml) switches it on again.
+
 Rules that keep the numbers worth trusting:
 
 - Test the default setup. If a program cannot run without a setting, say so in its description.
