@@ -1,6 +1,6 @@
 # Granian: default limits, tested
 
-> Measured 2026-12-22 by running the program until it broke. --interface asgi.
+> Measured 2026-12-23 by running the program until it broke. --interface asgi.
 > All data: https://navjotsingh-ca.github.io/real-limits/limits.json
 
 ## Longest URL
@@ -24,6 +24,7 @@ Past that: HTTP 431.
 Past that: HTTP 431.
 
 - Counted: Bytes in all header lines, names and line endings included, sent as lines of up to 4,000 bytes.
+- Note: This is the limit on the number of headers at work, reached with lines of 4,000 bytes. With longer lines more bytes fit, with shorter ones fewer.
 
 ## Number of request headers
 

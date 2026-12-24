@@ -5,11 +5,11 @@
   "website": "https://navjotsingh-ca.github.io/real-limits",
   "source": "https://github.com/NavjotSingh-ca/real-limits",
   "license": "CC0-1.0 (data), MIT (code)",
-  "measured_on": "2026-12-22",
+  "measured_on": "2026-12-23",
   "limits": 777,
   "measurements": 1062,
   "programs": 112,
-  "how_to_read": "max is the largest value that worked in the version named. The next larger whole value failed; what_happens says how. max null means nothing failed up to tested_to. silent true means there was no error although data was lost or changed. If a warning is still printed or logged somewhere, the field warning says where. fix was tested: it made tested_with work."
+  "how_to_read": "max is the largest value that worked in the version named. The next larger whole value failed; what_happens says how. max null means nothing failed up to tested_to. silent true means there was no error although data was lost or changed. If there is still a trace, such as a line in a log or a value your code can ask for, the field warning says where. fix was tested: it made tested_with work. fix.care says where it goes and what it costs."
  },
  "program": {
   "id": "chromium",
@@ -39,6 +39,7 @@
    "max": 4096,
    "silent": true,
    "what_happens": "No error. The cookie was not saved.",
+   "note": "Counted in bytes: an accented letter takes 2, an emoji 4.",
    "changed_between_versions": false,
    "results": [
     {
@@ -119,7 +120,7 @@
    "max": 180,
    "silent": true,
    "what_happens": "No error. Only 150 of 181 cookies were kept.",
-   "note": "Cookie number 181 makes the browser throw away the oldest ones until 150 are left. A login cookie can be among them.",
+   "note": "Cookie number 181 makes the browser throw away the ones that were not used for the longest time, until 150 are left. A login cookie can be among them.",
    "changed_between_versions": false,
    "results": [
     {
@@ -208,7 +209,7 @@
    "group": "browser",
    "limit": "localstorage-characters",
    "title": "localStorage size",
-   "counts": "Characters in all keys and values of one site together.",
+   "counts": "Characters in all keys and values of one origin (scheme, host and port) together.",
    "unit": "characters",
    "version": "161.0.8219.4",
    "max": 5242880,
@@ -334,7 +335,7 @@
    "version": "161.0.8219.4",
    "max": 2097152,
    "silent": false,
-   "what_happens": "The page does not open (net::ERR_ABORTED)",
+   "what_happens": "The page does not open (net::ERR_ABORTED).",
    "changed_between_versions": false,
    "results": [
     {
@@ -343,7 +344,7 @@
      "max": 2097152,
      "past_it": {
       "kind": "error",
-      "what_happens": "The page does not open (net::ERR_ABORTED)"
+      "what_happens": "The page does not open (net::ERR_ABORTED)."
      },
      "measured_on": "2026-12-22"
     },
@@ -353,7 +354,7 @@
      "max": 2097152,
      "past_it": {
       "kind": "error",
-      "what_happens": "The page does not open (net::ERR_ABORTED)"
+      "what_happens": "The page does not open (net::ERR_ABORTED)."
      },
      "measured_on": "2026-12-21"
     }
@@ -374,7 +375,7 @@
    ],
    "search_words": "max url length browser address bar",
    "url": "https://navjotsingh-ca.github.io/real-limits/chromium/#page-url-length",
-   "summary": "Chromium 161.0.8219.4: longest page address: 2,097,152 characters (2 MB). Past that: The page does not open (net::ERR_ABORTED)"
+   "summary": "Chromium 161.0.8219.4: longest page address: 2,097,152 characters (2 MB). Past that: The page does not open (net::ERR_ABORTED)."
   },
   {
    "id": "chromium.fetch-request-header-size",
@@ -624,7 +625,7 @@
    "version": "161.0.8219.4",
    "max": 6,
    "silent": false,
-   "what_happens": "No error. Further requests wait in a queue.",
+   "what_happens": "Further requests wait in a queue.",
    "changed_between_versions": false,
    "results": [
     {
@@ -633,7 +634,7 @@
      "max": 6,
      "past_it": {
       "kind": "timeout",
-      "what_happens": "No error. Further requests wait in a queue."
+      "what_happens": "Further requests wait in a queue."
      },
      "measured_on": "2026-12-22"
     },
@@ -643,14 +644,14 @@
      "max": 6,
      "past_it": {
       "kind": "timeout",
-      "what_happens": "No error. Further requests wait in a queue."
+      "what_happens": "Further requests wait in a queue."
      },
      "measured_on": "2026-12-21"
     }
    ],
    "search_words": "max concurrent connections per host 6 requests pending queue",
    "url": "https://navjotsingh-ca.github.io/real-limits/chromium/#connections-per-host",
-   "summary": "Chromium 161.0.8219.4: requests at the same time to one host (HTTP/1.1): 6 requests. Past that: No error. Further requests wait in a queue."
+   "summary": "Chromium 161.0.8219.4: requests at the same time to one host (HTTP/1.1): 6 requests. Past that: Further requests wait in a queue."
   },
   {
    "id": "chromium.websockets-per-host",
@@ -784,9 +785,9 @@
    "version": "161.0.8219.4",
    "max": 200,
    "silent": true,
-   "what_happens": "No error. No error in the script: the call does nothing. Only the browser console shows a warning.",
+   "what_happens": "No error. The call does nothing. Only the browser console shows a warning.",
    "warning": "Only the browser console shows a warning.",
-   "note": "Further calls do nothing until some time has passed. Only a console warning says so.",
+   "note": "Further calls work again after some time.",
    "changed_between_versions": false,
    "results": [
     {
@@ -795,7 +796,7 @@
      "max": 200,
      "past_it": {
       "kind": "silent",
-      "what_happens": "No error. No error in the script: the call does nothing."
+      "what_happens": "No error. The call does nothing."
      },
      "measured_on": "2026-12-22"
     },
@@ -805,14 +806,14 @@
      "max": 200,
      "past_it": {
       "kind": "silent",
-      "what_happens": "No error. No error in the script: the call does nothing."
+      "what_happens": "No error. The call does nothing."
      },
      "measured_on": "2026-12-21"
     }
    ],
    "search_words": "throttling navigation pushstate replaceState too many calls",
    "url": "https://navjotsingh-ca.github.io/real-limits/chromium/#pushstate-calls-in-a-burst",
-   "summary": "Chromium 161.0.8219.4: history.pushState() calls in a burst: 200 calls. Past that: No error. No error in the script: the call does nothing. Only the browser console shows a warning."
+   "summary": "Chromium 161.0.8219.4: history.pushState() calls in a burst: 200 calls. Past that: No error. The call does nothing. Only the browser console shows a warning."
   },
   {
    "id": "chromium.html-nesting-depth",

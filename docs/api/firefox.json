@@ -5,11 +5,11 @@
   "website": "https://navjotsingh-ca.github.io/real-limits",
   "source": "https://github.com/NavjotSingh-ca/real-limits",
   "license": "CC0-1.0 (data), MIT (code)",
-  "measured_on": "2026-12-22",
+  "measured_on": "2026-12-23",
   "limits": 777,
   "measurements": 1062,
   "programs": 112,
-  "how_to_read": "max is the largest value that worked in the version named. The next larger whole value failed; what_happens says how. max null means nothing failed up to tested_to. silent true means there was no error although data was lost or changed. If a warning is still printed or logged somewhere, the field warning says where. fix was tested: it made tested_with work."
+  "how_to_read": "max is the largest value that worked in the version named. The next larger whole value failed; what_happens says how. max null means nothing failed up to tested_to. silent true means there was no error although data was lost or changed. If there is still a trace, such as a line in a log or a value your code can ask for, the field warning says where. fix was tested: it made tested_with work. fix.care says where it goes and what it costs."
  },
  "program": {
   "id": "firefox",
@@ -97,7 +97,7 @@
    "silent": true,
    "what_happens": "No error. Only 150 of 181 cookies were kept.",
    "setting": "network.cookie.maxPerHost (180)",
-   "note": "Cookie number 181 makes the browser throw away the oldest ones until 150 are left. A login cookie can be among them.",
+   "note": "Cookie number 181 makes the browser throw away the ones that were not used for the longest time, until 150 are left. A login cookie can be among them.",
    "changed_between_versions": false,
    "results": [
     {
@@ -152,7 +152,7 @@
    "group": "browser",
    "limit": "localstorage-characters",
    "title": "localStorage size",
-   "counts": "Characters in all keys and values of one site together.",
+   "counts": "Characters in all keys and values of one origin (scheme, host and port) together.",
    "unit": "characters",
    "version": "162.0",
    "max": 5242880,
@@ -379,7 +379,7 @@
    "version": "162.0",
    "max": 20,
    "silent": false,
-   "what_happens": "The browser shows an error page (redirectLoop)",
+   "what_happens": "The browser shows an error page (redirectLoop).",
    "changed_between_versions": false,
    "results": [
     {
@@ -388,14 +388,14 @@
      "max": 20,
      "past_it": {
       "kind": "error",
-      "what_happens": "The browser shows an error page (redirectLoop)"
+      "what_happens": "The browser shows an error page (redirectLoop)."
      },
      "measured_on": "2026-12-21"
     }
    ],
    "search_words": "err_too_many_redirects redirect loop",
    "url": "https://navjotsingh-ca.github.io/real-limits/firefox/#page-redirects",
-   "summary": "Firefox 162.0: redirects followed when opening a page: 20 redirects. Past that: The browser shows an error page (redirectLoop)"
+   "summary": "Firefox 162.0: redirects followed when opening a page: 20 redirects. Past that: The browser shows an error page (redirectLoop)."
   },
   {
    "id": "firefox.send-beacon-size",
@@ -467,7 +467,7 @@
    "version": "162.0",
    "max": 6,
    "silent": false,
-   "what_happens": "No error. Further requests wait in a queue.",
+   "what_happens": "Further requests wait in a queue.",
    "changed_between_versions": false,
    "results": [
     {
@@ -476,14 +476,14 @@
      "max": 6,
      "past_it": {
       "kind": "timeout",
-      "what_happens": "No error. Further requests wait in a queue."
+      "what_happens": "Further requests wait in a queue."
      },
      "measured_on": "2026-12-21"
     }
    ],
    "search_words": "max concurrent connections per host 6 requests pending queue",
    "url": "https://navjotsingh-ca.github.io/real-limits/firefox/#connections-per-host",
-   "summary": "Firefox 162.0: requests at the same time to one host (HTTP/1.1): 6 requests. Past that: No error. Further requests wait in a queue."
+   "summary": "Firefox 162.0: requests at the same time to one host (HTTP/1.1): 6 requests. Past that: Further requests wait in a queue."
   },
   {
    "id": "firefox.websockets-per-host",

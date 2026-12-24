@@ -171,7 +171,7 @@ def languages():
         if wanted(limit_id.split(".")[0]):
             check(limit_id, how, n, program(cmd, source, suffix, "fix-" + limit_id.replace(".", "-")), lang)
     py = [conda("py315", "python")]
-    code("python.int-text-digits", "sys.set_int_max_str_digits(0)  # 0 means no limit", "python", 50000, py, "import sys\nn = int(sys.argv[1])\nsys.set_int_max_str_digits(0)\nint('9' * n)\nprint('OK')", ".py")
+    code("python.int-text-digits", "sys.set_int_max_str_digits(100000)", "python", 50000, py, "import sys\nn = int(sys.argv[1])\nsys.set_int_max_str_digits(100000)\nint('9' * n)\nprint('OK')", ".py")
     code("python.csv-field-size", "csv.field_size_limit(10 * 1024 * 1024)", "python", 5 << 20, py, "import sys, csv\nn = int(sys.argv[1])\ncsv.field_size_limit(10 * 1024 * 1024)\nnext(csv.reader(['a' * n]))\nprint('OK')", ".py")
     code("python.recursion-depth", "sys.setrecursionlimit(10000)", "python", 5000, py, "import sys\nn = int(sys.argv[1])\nsys.setrecursionlimit(10000)\ndef f(n): return 0 if n == 1 else f(n - 1)\nf(n)\nprint('OK')", ".py")
     node = [conda("node26", "node")]
@@ -289,11 +289,18 @@ def data_stores():
 
         def hashed(n):
             with psycopg.connect(dsn, autocommit=True) as c:
-                c.execute("drop table if exists t; create table t (token text); create unique index on t (sha256(token::bytea))")
-                c.execute("insert into t values (%s)", (db.noise(n),))
+                c.execute("drop table if exists t; create table t (token text); alter table t add exclude using hash (token with =)")
+                # Backslashes as well, and the same text twice must still be refused.
+                for text in (db.noise(n), "C:\\temp", "\\x41", "A"):
+                    c.execute("insert into t values (%s)", (text,))
+                    try:
+                        c.execute("insert into t values (%s)", (text,))
+                        return False
+                    except psycopg.errors.ExclusionViolation:
+                        pass
             return True
         check("postgresql.connections", "max_connections = 300  # postgresql.conf, needs a restart", 250, conns, "ini")
-        check("postgresql.indexed-text-length", "CREATE UNIQUE INDEX ON t (sha256(token::bytea));", 100000, hashed, "sql")
+        check("postgresql.indexed-text-length", "ALTER TABLE t ADD EXCLUDE USING hash (token WITH =);", 100000, hashed, "sql")
         db.stop_all()
     if wanted("memcached"):
         p = db.port()
@@ -427,7 +434,7 @@ def newer():
         databases.stop_all()
     if wanted("postfix"):
         import mail
-        check("postfix.message-size", "message_size_limit = 52428800  # main.cf", 30 << 20, mail.message(mail.start("message_size_limit = 52428800")), "ini")
+        check("postfix.message-size", "message_size_limit = 50000000  # main.cf", 30 << 20, mail.message(mail.start("message_size_limit = 50000000")), "ini")
         databases.stop_all()
 
 

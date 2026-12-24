@@ -665,7 +665,7 @@
   "tested_with": 20971520
  },
  "postfix.message-size": {
-  "how": "message_size_limit = 52428800  # main.cf",
+  "how": "message_size_limit = 50000000  # main.cf",
   "lang": "ini",
   "tested_with": 31457280
  },
@@ -675,7 +675,7 @@
   "tested_with": 250
  },
  "postgresql.indexed-text-length": {
-  "how": "CREATE UNIQUE INDEX ON t (sha256(token::bytea));",
+  "how": "ALTER TABLE t ADD EXCLUDE USING hash (token WITH =);",
   "lang": "sql",
   "tested_with": 100000
  },
@@ -685,7 +685,7 @@
   "tested_with": 5242880
  },
  "python.int-text-digits": {
-  "how": "sys.set_int_max_str_digits(0)  # 0 means no limit",
+  "how": "sys.set_int_max_str_digits(100000)",
   "lang": "python",
   "tested_with": 50000
  },

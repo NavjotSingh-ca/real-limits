@@ -23,7 +23,7 @@
 </head>
 <body>
 <a class="skip" href="#main">Skip to the content</a>
-<header class="top small"><nav class="bar"><a href="../">Real Limits</a></nav><h1>Wget limits</h1><p>wget -t 1. Tested version 1.21.4 on <time datetime="2026-12-22">22 December 2026</time>.</p></header><main id="main" class="program"><ul class="toc"><li><a href="#response-header-size">Largest response header</a> <span>65,488 characters</span></li><li><a href="#response-header-count">Number of response headers</a> <span>5,551 headers</span></li><li><a href="#redirects">Redirects followed</a> <span>20 redirects</span></li><li><a href="#wait-for-response">Wait for a response</a> <span>none found</span></li></ul><article id="response-header-size"><h2><a href="#response-header-size">Largest response header</a></h2>
+<header class="top small"><nav class="bar"><a href="../">Real Limits</a></nav><h1>Wget limits</h1><p>wget -t 1. Tested version 1.21.4 on <time datetime="2026-12-21">21 December 2026</time>.</p></header><main id="main" class="program"><ul class="toc"><li><a href="#response-header-size">Largest response header</a> <span>65,488 characters</span></li><li><a href="#response-header-count">Number of response headers</a> <span>5,551 headers</span></li><li><a href="#redirects">Redirects followed</a> <span>20 redirects</span></li><li><a href="#wait-for-response">Wait for a response</a> <span>none found</span></li></ul><article id="response-header-size"><h2><a href="#response-header-size">Largest response header</a></h2>
 <div class="plate loud"><div class="ok"><strong>65,488</strong><span>characters, about 64 KB</span></div><div class="over"><b>At 65,489</b><span>HTTP request sent, awaiting response... Read error (Cannot allocate memory) in headers.</span></div></div>
 <p>Characters in one header of the answer.</p>
 <details><summary>Versions tested</summary><div class="scroll"><table><tr><th>Version</th><th class="n">Limit</th><th>Installed from</th></tr><tr><td>1.21.4</td><td class="n">65,488</td><td>Ubuntu 24.04 package (1.21.4-1ubuntu4.6)</td></tr></table></div></details>
@@ -36,7 +36,7 @@
 </article><article id="redirects"><h2><a href="#redirects">Redirects followed</a></h2>
 <div class="plate loud"><div class="ok"><strong>20</strong><span>redirects</span></div><div class="over"><b>At 21</b><span>20 redirections exceeded.</span></div></div>
 <p>Redirects in a row that still end in a normal answer.</p>
-<div class="fix"><h3>Fix</h3><pre><code>wget --max-redirect=100 https://example.com</code></pre><p>We ran this, and 80 redirects worked.</p></div>
+<div class="fix"><h3>Fix</h3><pre><code>wget --max-redirect=100 https://example.com</code></pre><p>We ran this, and 80 redirects worked. A redirect loop now goes round this many times before it stops.</p></div>
 <p>Setting: <code>--max-redirect (20)</code></p>
 <details><summary>Versions tested</summary><div class="scroll"><table><tr><th>Version</th><th class="n">Limit</th><th>Installed from</th></tr><tr><td>1.21.4</td><td class="n">20</td><td>Ubuntu 24.04 package (1.21.4-1ubuntu4.6)</td></tr></table></div></details>
 <p class="differ"><a href="https://github.com/NavjotSingh-ca/real-limits/issues/new?template=report.yml&amp;title=%5Breport%5D+wget.redirects&amp;limit=wget.redirects">Saw a different number?</a></p>

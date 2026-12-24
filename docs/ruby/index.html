@@ -23,10 +23,10 @@
 </head>
 <body>
 <a class="skip" href="#main">Skip to the content</a>
-<header class="top small"><nav class="bar"><a href="../">Real Limits</a></nav><h1>Ruby limits</h1><p>No flags. Tested version 4.0.10 on <time datetime="2026-12-22">22 December 2026</time>.</p></header><main id="main" class="program"><ul class="toc"><li><a href="#json-nesting">JSON nesting</a> <span>100 levels</span></li><li><a href="#recursion-depth">Recursion depth</a> <span>10,920 calls</span></li><li><a href="#json-generate-nesting">JSON.generate nesting</a> <span>100 levels</span></li></ul><article id="json-nesting"><h2><a href="#json-nesting">JSON nesting</a></h2>
+<header class="top small"><nav class="bar"><a href="../">Real Limits</a></nav><h1>Ruby limits</h1><p>No flags. Tested version 4.0.10 on <time datetime="2026-12-21">21 December 2026</time>.</p></header><main id="main" class="program"><ul class="toc"><li><a href="#json-nesting">JSON nesting</a> <span>100 levels</span></li><li><a href="#recursion-depth">Recursion depth</a> <span>10,920 calls</span></li><li><a href="#json-generate-nesting">JSON.generate nesting</a> <span>100 levels</span></li></ul><article id="json-nesting"><h2><a href="#json-nesting">JSON nesting</a></h2>
 <div class="plate loud"><div class="ok"><strong>100</strong><span>levels</span></div><div class="over"><b>At 101</b><span>JSON::NestingError: nesting of 101 is too deep.</span></div></div>
 <p>Arrays inside each other, with one number in the innermost.</p>
-<div class="fix"><h3>Fix</h3><pre><code>JSON.parse(text, max_nesting: 1000)  # false means no limit</code></pre><p>We ran this, and 500 levels worked.</p></div>
+<div class="fix"><h3>Fix</h3><pre><code>JSON.parse(text, max_nesting: 1000)  # false means no limit</code></pre><p>We ran this, and 500 levels worked. Deeper data needs more of the stack. Stay low for data that comes from outside.</p></div>
 <p>Setting: <code>max_nesting (100)</code></p>
 <p class="differ"><a href="https://github.com/NavjotSingh-ca/real-limits/issues/new?template=report.yml&amp;title=%5Breport%5D+ruby.json-nesting&amp;limit=ruby.json-nesting">Saw a different number?</a></p>
 </article><article id="recursion-depth"><h2><a href="#recursion-depth">Recursion depth</a></h2>
@@ -36,7 +36,7 @@
 </article><article id="json-generate-nesting"><h2><a href="#json-generate-nesting">JSON.generate nesting</a></h2>
 <div class="plate loud"><div class="ok"><strong>100</strong><span>levels</span></div><div class="over"><b>At 101</b><span>JSON::NestingError: nesting of 100 is too deep. Did you try to serialize objects with circular references?</span></div></div>
 <p>Arrays inside each other, with one number in the innermost.</p>
-<div class="fix"><h3>Fix</h3><pre><code>JSON.generate(data, max_nesting: 1000)  # false means no limit</code></pre><p>We ran this, and 500 levels worked.</p></div>
+<div class="fix"><h3>Fix</h3><pre><code>JSON.generate(data, max_nesting: 1000)  # false means no limit</code></pre><p>We ran this, and 500 levels worked. Deeper data needs more of the stack. Stay low for data that comes from outside.</p></div>
 <p>Setting: <code>max_nesting (100)</code></p>
 <p class="differ"><a href="https://github.com/NavjotSingh-ca/real-limits/issues/new?template=report.yml&amp;title=%5Breport%5D+ruby.json-generate-nesting&amp;limit=ruby.json-generate-nesting">Saw a different number?</a></p>
 </article><p class="raw">Same data for programs: <a href="../api/ruby.json">JSON</a>, <a href="../ruby.md">Markdown</a></p></main>

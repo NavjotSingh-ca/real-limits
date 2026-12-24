@@ -1,6 +1,6 @@
 # nginx: default limits, tested
 
-> Measured 2026-12-22 by running the program until it broke. Run as a reverse proxy in front of a small app, with no limits set in its configuration.
+> Measured 2026-12-23 by running the program until it broke. Run as a reverse proxy in front of a small app, with no limits set in its configuration.
 > All data: https://navjotsingh-ca.github.io/real-limits/limits.json
 
 ## Longest URL
@@ -19,6 +19,8 @@ Fix, tested with 60,000:
 large_client_header_buffers 8 256k;
 ```
 
+Before you use it: In nginx.conf, inside http { }. When several sites share an address, nginx can use the value of the default one. Every request may now use up to this much memory, so raise it only as far as you need.
+
 ## Largest single request header
 
 **8,182 characters** in version 1.31.11.
@@ -35,6 +37,8 @@ Fix, tested with 60,000:
 large_client_header_buffers 8 256k;
 ```
 
+Before you use it: In nginx.conf, inside http { }. When several sites share an address, nginx can use the value of the default one. Every request may now use up to this much memory, so raise it only as far as you need.
+
 ## All request headers together
 
 **32,207 bytes** in version 1.31.11. (about 31.5 KB)
@@ -50,6 +54,8 @@ Fix, tested with 200,000:
 ```nginx
 large_client_header_buffers 8 256k;
 ```
+
+Before you use it: In nginx.conf, inside http { }. When several sites share an address, nginx can use the value of the default one. Every request may now use up to this much memory, so raise it only as far as you need.
 
 ## Number of request headers
 
@@ -74,15 +80,17 @@ Fix, tested with 52,428,800:
 client_max_body_size 100m;  # 0 means no limit
 ```
 
+Before you use it: In http { }, server { } or one location { }. Large bodies are written to disk while they arrive, so they can fill it.
+
 ## Largest response header
 
 **4,015 characters** in version 1.31.11.
-Past that: HTTP 200, but the page arrived empty or damaged (0 bytes) **This one is silent.**
+Past that: HTTP 502 Bad Gateway.
 
 - Counted: Characters in one header of the answer.
 - Setting: proxy_buffer_size (4k or 8k, one memory page)
 - Versions: 1.31.11 (conda-forge): 4,015; 1.24.0 (Ubuntu 24.04 package): 4,015
-- Note: At exactly one character over, nginx answers 200 OK but the page arrives empty. From the next character on it answers 502. The exact number depends on what other headers the app sends: all of them share one 4,096 byte buffer here. On systems with larger memory pages the default is 8k.
+- Note: Exactly one character over, 4,016, is a special case: nginx answers 200 OK and the page arrives empty. From the next character on it answers 502. The exact number depends on what other headers the app sends: all of them share one 4,096 byte buffer here. On systems with larger memory pages the default is 8k.
 
 Fix, tested with 60,000:
 
@@ -91,6 +99,8 @@ proxy_buffer_size 256k;
 proxy_buffers 8 256k;
 proxy_busy_buffers_size 512k;
 ```
+
+Before you use it: In http { }, server { } or one location { }. Every request may now use up to 2 MB of memory.
 
 ## Number of response headers
 
@@ -133,6 +143,8 @@ Fix, tested with 3,000:
 ```nginx
 keepalive_requests 100000;
 ```
+
+Before you use it: In http { } or server { }. nginx frees some memory only when a connection closes, so keep a limit.
 
 ## Wait for a slow app
 

@@ -23,13 +23,13 @@
 </head>
 <body>
 <a class="skip" href="#main">Skip to the content</a>
-<header class="top small"><nav class="bar"><a href="../">Real Limits</a></nav><h1>bcrypt (Python) limits</h1><p>hashpw() and checkpw(). Tested version 5.1.0 on <time datetime="2026-12-22">22 December 2026</time>.</p></header><main id="main" class="program"><ul class="toc"><li><a href="#password-bytes">Password bytes that count</a> <span>72 bytes</span></li></ul><article id="password-bytes"><h2><a href="#password-bytes">Password bytes that count</a></h2>
-<div class="plate loud"><div class="ok"><strong>72</strong><span>bytes</span></div><div class="over"><b>At 73</b><span>ValueError: password cannot be longer than 72 bytes, truncate manually if necessary (e.g. my_password[:72])</span></div></div>
+<header class="top small"><nav class="bar"><a href="../">Real Limits</a></nav><h1>bcrypt (Python) limits</h1><p>hashpw() and checkpw(). Tested version 5.1.0 on <time datetime="2026-12-21">21 December 2026</time>.</p></header><main id="main" class="program"><ul class="toc"><li><a href="#password-bytes">Password bytes that count</a> <span>72 bytes</span></li></ul><article id="password-bytes"><h2><a href="#password-bytes">Password bytes that count</a></h2>
+<div class="plate loud"><div class="ok"><strong>72</strong><span>bytes</span></div><div class="over"><b>At 73</b><span>ValueError: password cannot be longer than 72 bytes, truncate manually if necessary (e.g. my_password[:72]).</span></div></div>
 <p>Bytes of the password that are actually checked.</p>
 <p class="note">Version 5 raises an error. Older versions ignored the rest silently.</p>
 <div class="fix"><h3>Fix</h3><pre><code>import base64, hashlib
 ready = base64.b64encode(hashlib.sha256(password).digest())
-bcrypt.hashpw(ready, bcrypt.gensalt())  # and the same before checkpw()</code></pre><p>We ran this, and 200 bytes worked.</p></div>
+bcrypt.hashpw(ready, bcrypt.gensalt())  # and the same before checkpw()</code></pre><p>We ran this, and 200 bytes worked. Passwords that are already saved were hashed without this step, so keep checking those the old way. For something new, Argon2id has no such limit.</p></div>
 <p class="differ"><a href="https://github.com/NavjotSingh-ca/real-limits/issues/new?template=report.yml&amp;title=%5Breport%5D+bcrypt-pypi.password-bytes&amp;limit=bcrypt-pypi.password-bytes">Saw a different number?</a></p>
 </article><p class="raw">Same data for programs: <a href="../api/bcrypt-pypi.json">JSON</a>, <a href="../bcrypt-pypi.md">Markdown</a></p></main>
 <footer>

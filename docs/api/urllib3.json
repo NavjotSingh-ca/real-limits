@@ -5,11 +5,11 @@
   "website": "https://navjotsingh-ca.github.io/real-limits",
   "source": "https://github.com/NavjotSingh-ca/real-limits",
   "license": "CC0-1.0 (data), MIT (code)",
-  "measured_on": "2026-12-22",
+  "measured_on": "2026-12-23",
   "limits": 777,
   "measurements": 1062,
   "programs": 112,
-  "how_to_read": "max is the largest value that worked in the version named. The next larger whole value failed; what_happens says how. max null means nothing failed up to tested_to. silent true means there was no error although data was lost or changed. If a warning is still printed or logged somewhere, the field warning says where. fix was tested: it made tested_with work."
+  "how_to_read": "max is the largest value that worked in the version named. The next larger whole value failed; what_happens says how. max null means nothing failed up to tested_to. silent true means there was no error although data was lost or changed. If there is still a trace, such as a line in a log or a value your code can ask for, the field warning says where. fix was tested: it made tested_with work. fix.care says where it goes and what it costs."
  },
  "program": {
   "id": "urllib3",
@@ -34,7 +34,7 @@
    "version": "2.8.1",
    "max": 65527,
    "silent": false,
-   "what_happens": "MaxRetryError: HTTPConnectionPool(host='localhost'): Max retries exceeded with url: /… (Caused by ProtocolError('Connection aborted.', LineTooLong('got more than 65536 bytes when reading header line')))",
+   "what_happens": "MaxRetryError: HTTPConnectionPool(host='localhost'): Max retries exceeded with url: /… (Caused by ProtocolError('Connection aborted.', LineTooLong('got more than 65536 bytes when reading header line'))).",
    "changed_between_versions": false,
    "results": [
     {
@@ -43,14 +43,14 @@
      "max": 65527,
      "past_it": {
       "kind": "error",
-      "what_happens": "MaxRetryError: HTTPConnectionPool(host='localhost'): Max retries exceeded with url: /… (Caused by ProtocolError('Connection aborted.', LineTooLong('got more than 65536 bytes when reading header line')))"
+      "what_happens": "MaxRetryError: HTTPConnectionPool(host='localhost'): Max retries exceeded with url: /… (Caused by ProtocolError('Connection aborted.', LineTooLong('got more than 65536 bytes when reading header line')))."
      },
      "measured_on": "2026-12-21"
     }
    ],
    "search_words": "upstream sent too big header 502 bad gateway set-cookie large response header overflow",
    "url": "https://navjotsingh-ca.github.io/real-limits/urllib3/#response-header-size",
-   "summary": "urllib3 2.8.1: largest response header: 65,527 characters (about 64 KB). Past that: MaxRetryError: HTTPConnectionPool(host='localhost'): Max retries exceeded with url: /… (Caused by ProtocolError('Connection aborted.', LineTooLong('got more than 65536 bytes when reading header line')))"
+   "summary": "urllib3 2.8.1: largest response header: 65,527 characters (about 64 KB). Past that: MaxRetryError: HTTPConnectionPool(host='localhost'): Max retries exceeded with url: /… (Caused by ProtocolError('Connection aborted.', LineTooLong('got more than 65536 bytes when reading header line')))."
   },
   {
    "id": "urllib3.response-header-count",
@@ -64,7 +64,7 @@
    "version": "2.8.1",
    "max": 99,
    "silent": false,
-   "what_happens": "MaxRetryError: HTTPConnectionPool(host='localhost'): Max retries exceeded with url: /… (Caused by ProtocolError('Connection aborted.', HTTPException('got more than 100 headers')))",
+   "what_happens": "MaxRetryError: HTTPConnectionPool(host='localhost'): Max retries exceeded with url: /… (Caused by ProtocolError('Connection aborted.', HTTPException('got more than 100 headers'))).",
    "changed_between_versions": false,
    "results": [
     {
@@ -73,14 +73,14 @@
      "max": 99,
      "past_it": {
       "kind": "error",
-      "what_happens": "MaxRetryError: HTTPConnectionPool(host='localhost'): Max retries exceeded with url: /… (Caused by ProtocolError('Connection aborted.', HTTPException('got more than 100 headers')))"
+      "what_happens": "MaxRetryError: HTTPConnectionPool(host='localhost'): Max retries exceeded with url: /… (Caused by ProtocolError('Connection aborted.', HTTPException('got more than 100 headers')))."
      },
      "measured_on": "2026-12-21"
     }
    ],
    "search_words": "too many response headers",
    "url": "https://navjotsingh-ca.github.io/real-limits/urllib3/#response-header-count",
-   "summary": "urllib3 2.8.1: number of response headers: 99 headers. Past that: MaxRetryError: HTTPConnectionPool(host='localhost'): Max retries exceeded with url: /… (Caused by ProtocolError('Connection aborted.', HTTPException('got more than 100 headers')))"
+   "summary": "urllib3 2.8.1: number of response headers: 99 headers. Past that: MaxRetryError: HTTPConnectionPool(host='localhost'): Max retries exceeded with url: /… (Caused by ProtocolError('Connection aborted.', HTTPException('got more than 100 headers')))."
   },
   {
    "id": "urllib3.redirects",
@@ -94,12 +94,13 @@
    "version": "2.8.1",
    "max": 3,
    "silent": false,
-   "what_happens": "MaxRetryError: HTTPConnectionPool(host='localhost'): Max retries exceeded with url: http://localhost/… (Caused by ResponseError('too many redirects'))",
+   "what_happens": "MaxRetryError: HTTPConnectionPool(host='localhost'): Max retries exceeded with url: http://localhost/… (Caused by ResponseError('too many redirects')).",
    "setting": "retries (3)",
    "fix": {
     "code": "urllib3.request('GET', url, retries=urllib3.Retry(redirect=50, total=50))",
     "language": "python",
-    "tested_with": 40
+    "tested_with": 40,
+    "care": "A redirect loop now goes round this many times before it stops."
    },
    "changed_between_versions": false,
    "results": [
@@ -109,14 +110,14 @@
      "max": 3,
      "past_it": {
       "kind": "error",
-      "what_happens": "MaxRetryError: HTTPConnectionPool(host='localhost'): Max retries exceeded with url: http://localhost/… (Caused by ResponseError('too many redirects'))"
+      "what_happens": "MaxRetryError: HTTPConnectionPool(host='localhost'): Max retries exceeded with url: http://localhost/… (Caused by ResponseError('too many redirects'))."
      },
      "measured_on": "2026-12-21"
     }
    ],
    "search_words": "too many redirects max redirects",
    "url": "https://navjotsingh-ca.github.io/real-limits/urllib3/#redirects",
-   "summary": "urllib3 2.8.1: redirects followed: 3 redirects. Past that: MaxRetryError: HTTPConnectionPool(host='localhost'): Max retries exceeded with url: http://localhost/… (Caused by ResponseError('too many redirects'))"
+   "summary": "urllib3 2.8.1: redirects followed: 3 redirects. Past that: MaxRetryError: HTTPConnectionPool(host='localhost'): Max retries exceeded with url: http://localhost/… (Caused by ResponseError('too many redirects'))."
   },
   {
    "id": "urllib3.wait-for-response",
@@ -130,9 +131,9 @@
    "version": "2.8.1",
    "max": 3,
    "silent": false,
-   "what_happens": "MaxRetryError: HTTPConnectionPool(host='localhost'): Max retries exceeded with url: /… (Caused by ReadTimeoutError(\"HTTPConnectionPool(host='localhost'): Read timed out. (read timeout=3)\"))",
-   "setting": "timeout",
-   "note": "Seconds per try. It tries 4 times, so a plain call gives up after about 12 seconds.",
+   "what_happens": "MaxRetryError: HTTPConnectionPool(host='localhost'): Max retries exceeded with url: /… (Caused by ReadTimeoutError(\"HTTPConnectionPool(host='localhost'): Read timed out. (read timeout=3)\")).",
+   "setting": "timeout (3 seconds in urllib3.request(), none in PoolManager)",
+   "note": "Only for the shortcut urllib3.request(). A PoolManager, which most code uses, has no timeout and waits forever. These are seconds per try: it tries 4 times, so a plain call gives up after about 12 seconds.",
    "changed_between_versions": false,
    "results": [
     {
@@ -141,14 +142,14 @@
      "max": 3,
      "past_it": {
       "kind": "timeout",
-      "what_happens": "MaxRetryError: HTTPConnectionPool(host='localhost'): Max retries exceeded with url: /… (Caused by ReadTimeoutError(\"HTTPConnectionPool(host='localhost'): Read timed out. (read timeout=3)\"))"
+      "what_happens": "MaxRetryError: HTTPConnectionPool(host='localhost'): Max retries exceeded with url: /… (Caused by ReadTimeoutError(\"HTTPConnectionPool(host='localhost'): Read timed out. (read timeout=3)\"))."
      },
      "measured_on": "2026-12-21"
     }
    ],
    "search_words": "default timeout request hangs forever",
    "url": "https://navjotsingh-ca.github.io/real-limits/urllib3/#wait-for-response",
-   "summary": "urllib3 2.8.1: wait for a response: about 3 seconds. Past that: MaxRetryError: HTTPConnectionPool(host='localhost'): Max retries exceeded with url: /… (Caused by ReadTimeoutError(\"HTTPConnectionPool(host='localhost'): Read timed out. (read timeout=3)\"))"
+   "summary": "urllib3 2.8.1: wait for a response: about 3 seconds. Past that: MaxRetryError: HTTPConnectionPool(host='localhost'): Max retries exceeded with url: /… (Caused by ReadTimeoutError(\"HTTPConnectionPool(host='localhost'): Read timed out. (read timeout=3)\"))."
   }
  ]
 }

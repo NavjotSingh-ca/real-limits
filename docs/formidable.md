@@ -1,6 +1,6 @@
 # Formidable: default limits, tested
 
-> Measured 2026-12-22 by running the program until it broke. formidable({}).
+> Measured 2026-12-23 by running the program until it broke. formidable({}).
 > All data: https://navjotsingh-ca.github.io/real-limits/limits.json
 
 ## Largest file
@@ -17,6 +17,8 @@ Fix, tested with 262,144,000:
 formidable({ maxFileSize: 500 * 1024 * 1024, maxTotalFileSize: 500 * 1024 * 1024 })
 ```
 
+Before you use it: Files are written to disk while they arrive, so large ones can fill it.
+
 ## All text fields together
 
 **20,971,520 bytes** in version 3.5.4. (20 MB)
@@ -31,6 +33,8 @@ Fix, tested with 31,457,280:
 formidable({ maxFieldsSize: 50 * 1024 * 1024 })
 ```
 
+Before you use it: The whole body is read into memory, so anyone who can send a request can fill it. Use it only on the routes that need it, if you can.
+
 ## Form fields
 
 **1,000 fields** in version 3.5.4.
@@ -44,3 +48,5 @@ Fix, tested with 5,000:
 ```js
 formidable({ maxFields: 10000 })
 ```
+
+Before you use it: More parts mean more work per request, which can be used to keep a server busy. Raise it only as far as you need.

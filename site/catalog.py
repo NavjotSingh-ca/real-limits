@@ -7,7 +7,7 @@ DIRECT = "Serving a small app directly, with default settings."
 P = {
     # Web servers and proxies
     "nginx": ("nginx", "web", PROXY), "apache": ("Apache httpd", "web", PROXY + " Your distribution's own config files may set more limits."),
-    "haproxy": ("HAProxy", "web", "Run as a reverse proxy. HAProxy needs timeouts in its config, so its three time limits are the 60 seconds set for this test, not defaults."),
+    "haproxy": ("HAProxy", "web", PROXY),
     "caddy": ("Caddy", "web", PROXY), "traefik": ("Traefik", "web", PROXY), "lighttpd": ("lighttpd", "web", PROXY), "varnish": ("Varnish", "web", PROXY + " Caching was off."),
     "squid": ("Squid", "web", "Run as a reverse proxy (accelerator) with caching off."), "h2o": ("H2O", "web", PROXY), "trafficserver": ("Apache Traffic Server", "web", PROXY + " Caching was off."),
     # App servers
@@ -24,7 +24,7 @@ P = {
     "koa-bodyparser": ("koa-bodyparser", "framework", "bodyParser() with no options."), "hapi": ("hapi", "framework", "A route with no payload options."), "multer": ("Multer", "framework", "multer() with memory storage and no limits option."),
     "busboy": ("Busboy", "framework", "busboy() with only headers."), "formidable": ("Formidable", "framework", "formidable({})."), "nextjs": ("Next.js", "framework", "A production build served with next start."),
     "flask": ("Flask", "framework", "Served by Waitress. No config set."), "django": ("Django", "framework", "Served by Waitress. No upload settings changed."), "fastapi": ("FastAPI / Starlette", "framework", "Served by Uvicorn. request.form() with no arguments."),
-    "bottle": ("Bottle", "framework", "Served by Waitress."), "quart": ("Quart", "framework", "Served by Uvicorn."), "php": ("PHP", "framework", "php -n, so PHP's own defaults with no php.ini. A php.ini from your system may differ."),
+    "bottle": ("Bottle", "framework", "Served by Waitress."), "quart": ("Quart", "framework", "Served by Uvicorn."), "php": ("PHP", "framework", "php -n, so PHP's own defaults with no php.ini, through its built-in server. A php.ini from your system may differ."),
     "qs": ("qs (query string parser)", "framework", "qs.parse() with no options. Express uses it for extended forms."), "semver": ("semver (npm)", "framework", "semver.valid()."),
     "ws": ("ws (WebSocket library)", "framework", "WebSocketServer with no limits set."), "socket.io": ("Socket.IO", "framework", "Default server, WebSocket transport."),
     "nestjs": ("NestJS", "framework", "A controller on the default Express platform. No body options."), "hono": ("Hono", "framework", "Served by @hono/node-server. No body limit middleware."),
@@ -103,7 +103,7 @@ L = {
     # browsers
     "cookie-size": ("Largest cookie", "Characters in the name and value together, without the = sign.", "characters", "cookie size limit 4096 4kb cookie not saved"), "cookie-path-length": ("Longest cookie attribute", "Characters in the Path attribute.", "characters", "cookie attribute limit 1024"),
     "cookies-per-site": ("Cookies per site", "Cookies one site can keep at the same time.", "cookies", "max cookies per domain cookies disappear logged out"), "cookie-lifetime-days": ("Longest cookie lifetime", "Days set with Max-Age.", "days", "cookie expires max-age 400 days"),
-    "localstorage-characters": ("localStorage size", "Characters in all keys and values of one site together.", "characters", "localstorage quota exceeded 5mb 10mb limit"), "sessionstorage-characters": ("sessionStorage size", "Characters in all keys and values together.", "characters", "sessionstorage quota exceeded"),
+    "localstorage-characters": ("localStorage size", "Characters in all keys and values of one origin (scheme, host and port) together.", "characters", "localstorage quota exceeded 5mb 10mb limit"), "sessionstorage-characters": ("sessionStorage size", "Characters in all keys and values together.", "characters", "sessionstorage quota exceeded"),
     "fetch-url-length": ("Longest URL in fetch()", "Characters in the whole URL, https:// and host included.", "characters", "max url length browser fetch failed"), "page-url-length": ("Longest page address", "Characters in the whole URL when opening a page.", "characters", "max url length browser address bar"),
     "fetch-request-header-size": ("Largest request header in fetch()", "Characters in one header's value.", "characters", "browser max request header"), "fetch-response-header-size": ("Largest response header a page can receive", "Characters in one header's value.", "characters", "err_response_headers_too_big"),
     "fetch-redirects": ("Redirects followed by fetch()", "Redirects in a row that still end in an answer.", "redirects", "too many redirects fetch"), "page-redirects": ("Redirects followed when opening a page", "Redirects in a row that still end in a page.", "redirects", "err_too_many_redirects redirect loop"),
@@ -203,9 +203,9 @@ OVERRIDE = {  # the same word means something else for these programs
 S = {
     "nginx": {"url-length": "large_client_header_buffers (4 8k)", "header-size": "large_client_header_buffers (4 8k)", "headers-total": "large_client_header_buffers (4 8k)", "body-size": "client_max_body_size (1m)", "response-header-size": "proxy_buffer_size (4k or 8k, one memory page)", "response-header-count": "proxy_buffer_size (4k or 8k)",
               "keepalive-idle": "keepalive_timeout (75s)", "slow-request-headers": "client_header_timeout (60s)", "requests-per-connection": "keepalive_requests (1000)", "app-response-wait": "proxy_read_timeout (60s)"},
-    "apache": {"url-length": "LimitRequestLine (8190)", "header-size": "LimitRequestFieldSize (8190)", "header-count": "LimitRequestFields (100)", "headers-total": "LimitRequestFields and LimitRequestFieldSize", "response-header-size": "responsefieldsize on ProxyPass (8192)", "keepalive-idle": "KeepAliveTimeout (5)", "slow-request-headers": "Timeout (60), or mod_reqtimeout if loaded", "requests-per-connection": "MaxKeepAliveRequests (100)", "app-response-wait": "ProxyTimeout, which follows Timeout (60)"},
-    "haproxy": {"url-length": "tune.bufsize (16384) minus tune.maxrewrite (1024)", "header-size": "tune.bufsize (16384)", "headers-total": "tune.bufsize (16384)", "header-count": "tune.http.maxhdr (101)", "response-header-size": "tune.bufsize (16384)", "response-header-count": "tune.http.maxhdr (101)", "keepalive-idle": "timeout client", "slow-request-headers": "timeout client", "app-response-wait": "timeout server"},
-    "caddy": {"url-length": "max_header_size", "header-size": "max_header_size", "headers-total": "max_header_size", "keepalive-idle": "idle timeout (5m)", "slow-request-headers": "read_header timeout (1m)"}, "traefik": {"url-length": "http.maxHeaderBytes (1048576)", "header-size": "http.maxHeaderBytes (1048576)", "headers-total": "http.maxHeaderBytes (1048576)", "keepalive-idle": "respondingTimeouts.idleTimeout (180s)", "slow-request-headers": "respondingTimeouts.readTimeout (60s)"},
+    "apache": {"url-length": "LimitRequestLine (8190)", "header-size": "LimitRequestFieldSize (8190)", "header-count": "LimitRequestFields (100)", "headers-total": "LimitRequestFields and LimitRequestFieldSize", "response-header-size": "responsefieldsize on ProxyPass (8192)", "keepalive-idle": "KeepAliveTimeout (5)", "slow-request-headers": "Timeout (60), or RequestReadTimeout if mod_reqtimeout is loaded", "requests-per-connection": "MaxKeepAliveRequests (100)", "app-response-wait": "ProxyTimeout, which follows Timeout (60)"},
+    "haproxy": {"url-length": "tune.bufsize (16384) minus tune.maxrewrite (1024)", "header-size": "tune.bufsize (16384)", "headers-total": "tune.bufsize (16384)", "header-count": "tune.http.maxhdr (101)", "response-header-size": "tune.bufsize (16384)", "response-header-count": "tune.http.maxhdr (101)", "keepalive-idle": "timeout client (none)", "slow-request-headers": "timeout client (none)", "app-response-wait": "timeout server (none)"},
+    "caddy": {"url-length": "max_header_size (16 KB)", "header-size": "max_header_size (16 KB)", "headers-total": "max_header_size (16 KB)", "keepalive-idle": "idle timeout (5m)", "slow-request-headers": "read_header timeout (1m)"}, "traefik": {"url-length": "http.maxHeaderBytes (1048576)", "header-size": "http.maxHeaderBytes (1048576)", "headers-total": "http.maxHeaderBytes (1048576)", "keepalive-idle": "respondingTimeouts.idleTimeout (180s)", "slow-request-headers": "respondingTimeouts.readTimeout (60s)"},
     "lighttpd": {"url-length": "server.max-request-field-size (8192)", "header-size": "server.max-request-field-size (8192)", "headers-total": "server.max-request-field-size (8192)", "header-count": "server.max-request-field-size (8192)", "keepalive-idle": "server.max-keep-alive-idle (5)", "requests-per-connection": "server.max-keep-alive-requests (1000)", "slow-request-headers": "server.max-read-idle (60)"},
     "varnish": {"url-length": "http_req_size (32k)", "header-size": "http_req_hdr_len (8k)", "headers-total": "http_req_size (32k)", "header-count": "http_max_hdr (64, some are used internally)", "response-header-size": "http_resp_hdr_len (8k)", "response-header-count": "http_max_hdr (64)", "keepalive-idle": "timeout_idle (5s)", "slow-request-headers": "timeout_idle (5s)", "app-response-wait": "first_byte_timeout (60s)"},
     "squid": {"headers-total": "request_header_max_size (64 KB)", "response-header-size": "reply_header_max_size (64 KB)", "keepalive-idle": "client_idle_pconn_timeout (2 minutes)", "slow-request-headers": "request_start_timeout (5 minutes)"}, "h2o": {"body-size": "limit-request-body (1 GB)", "keepalive-idle": "http1-request-timeout (10s)", "slow-request-headers": "http1-request-timeout (10s)", "app-response-wait": "proxy.timeout.io (30s)"},
@@ -233,10 +233,10 @@ S = {
     "rabbitmq": {"message-size": "max_message_size", "channels-per-connection": "channel_max"}, "nats": {"message-size": "max_payload (1MB)", "subject-length": "max_control_line (4KB)"}, "etcd": {"value-size": "--max-request-bytes (1572864)", "operations-per-transaction": "--max-txn-ops (128)"},
     "python": {"int-text-digits": "sys.set_int_max_str_digits() (4300)", "csv-field-size": "csv.field_size_limit() (131072)", "recursion-depth": "sys.setrecursionlimit() (1000)"}, "ruby": {"json-nesting": "max_nesting (100)", "json-generate-nesting": "max_nesting (100)"},
     "curl": {"redirects": "--max-redirs (50)"}, "wget": {"redirects": "--max-redirect (20)", "wait-for-response": "--timeout (900)"}, "axios": {"redirects": "maxRedirects", "wait-for-response": "timeout (none)"}, "got": {"redirects": "maxRedirects (10)", "wait-for-response": "timeout (none)"}, "node-fetch": {"redirects": "follow (20)"}, "superagent": {"redirects": ".redirects() (5)"}, "requests": {"redirects": "Session.max_redirects (30)", "wait-for-response": "timeout (none)"}, "httpx": {"redirects": "max_redirects (20)", "wait-for-response": "timeout (5 seconds)"},
-    "urllib3": {"redirects": "retries (3)", "wait-for-response": "timeout"}, "aiohttp-client": {"redirects": "max_redirects (10)", "wait-for-response": "ClientTimeout(total=300)"}, "go-http-get": {"wait-for-response": "Client.Timeout (none)"}, "php-file-get-contents": {"redirects": "max_redirects (20)", "wait-for-response": "default_socket_timeout (60)"}, "node-fetch-builtin": {"wait-for-response": "undici's headersTimeout (300 s)", "response-header-size": "--max-http-header-size (16384)"}, "node-http-get": {"response-header-size": "maxHeaderSize (16384)"},
+    "urllib3": {"redirects": "retries (3)", "wait-for-response": "timeout (3 seconds in urllib3.request(), none in PoolManager)"}, "aiohttp-client": {"redirects": "max_redirects (10)", "wait-for-response": "ClientTimeout(total=300)"}, "go-http-get": {"wait-for-response": "Client.Timeout (none)"}, "php-file-get-contents": {"redirects": "max_redirects (20)", "wait-for-response": "default_socket_timeout (60)"}, "node-fetch-builtin": {"wait-for-response": "undici's headersTimeout (300 s)", "response-header-size": "--max-http-header-size (16384)"}, "node-http-get": {"response-header-size": "maxHeaderSize (16384)"},
     "nestjs": {"json-body-size": "limit ('100kb'), from Express", "urlencoded-body-size": "limit ('100kb'), from Express", "urlencoded-fields": "parameterLimit (1000), from Express"},
     "axum": {k: "DefaultBodyLimit (2 MB)" for k in ("body-size", "json-body-size", "text-body-size", "urlencoded-body-size", "file-size")},
-    "actix": {"json-body-size": "JsonConfig::limit (2 MB)", "text-body-size": "PayloadConfig::limit (256 KB)", "body-size": "PayloadConfig::limit (256 KB)", "urlencoded-body-size": "FormConfig::limit"},
+    "actix": {"json-body-size": "JsonConfig::limit (2 MB)", "text-body-size": "PayloadConfig::limit (256 KB)", "body-size": "PayloadConfig::limit (256 KB)", "urlencoded-body-size": "FormConfig::limit (32 KB)"},
     "rocket": {"json-body-size": "limits.json (1 MiB)", "text-body-size": "limits.string (8 KiB)", "body-size": "limits.bytes (8 KiB)", "urlencoded-body-size": "limits.form (32 KiB)"},
     "kubernetes": {"node-port": "--service-node-port-range (30000-32767)", "custom-resource-size": "etcd's --max-request-bytes (1.5 MB)"},
     "opensearch": {"result-window": "index.max_result_window (10000)", "fields-per-index": "index.mapping.total_fields.limit (1000)", "field-nesting": "index.mapping.depth.limit (20)", "nested-fields-per-index": "index.mapping.nested_fields.limit (50)", "nested-objects-per-document": "index.mapping.nested_objects.limit (10000)", "terms-per-query": "index.max_terms_count (65536)",
@@ -249,7 +249,7 @@ S = {
 # ---- things worth knowing that the number alone does not say ---------------------------------------------
 
 NOTES = {
-    "nginx.response-header-size": "At exactly one character over, nginx answers 200 OK but the page arrives empty. From the next character on it answers 502. The exact number depends on what other headers the app sends: all of them share one 4,096 byte buffer here. On systems with larger memory pages the default is 8k.",
+    "nginx.response-header-size": "Exactly one character over, 4,016, is a special case: nginx answers 200 OK and the page arrives empty. From the next character on it answers 502. The exact number depends on what other headers the app sends: all of them share one 4,096 byte buffer here. On systems with larger memory pages the default is 8k.",
     "nginx.header-size": "A cookie must also fit in the answer that sets it, and there nginx stops much earlier: see the largest response header.",
     "nginx.headers-total": "Four buffers of 8 KB. Each header must fit in one buffer, so the total you reach depends on how well your headers fill them.",
     "apache.requests-per-connection": "MaxKeepAliveRequests counts the requests after the first one, so 100 means 101.", "lighttpd.requests-per-connection": "The setting counts the requests after the first one, so 1000 means 1,001.",
@@ -267,19 +267,19 @@ NOTES = {
     "jetty.url-length": "Up to 4 characters more can work when the request arrives in small pieces.",
     "trafficserver.header-count": "Past this the request hangs with no answer, and the exact number moves between runs.",
     "granian.header-size": "The exact edge moves with how the data arrives. The number given is the lowest one seen.",
-    "tomcat.form-body-size": "getParameter() returns null as if the field was never sent.", "tomcat.form-fields": "Extra fields vanish. Check request.getAttribute(\"org.apache.catalina.parameter_parse_failed\").",
-    "go.form-body-size": "FormValue() ignores the error. Call r.ParseForm() yourself and check what it returns.",
+    "tomcat.form-body-size": "getParameter() returns null as if the field was never sent, and nothing is logged. Your code can ask: request.getAttribute(\"org.apache.catalina.parameter_parse_failed\") is then true.", "tomcat.form-fields": "The server.xml that comes with Tomcat 10.1 sets 1,000 instead. Extra fields vanish. Your code can ask: request.getAttribute(\"org.apache.catalina.parameter_parse_failed\") is then true.",
+    "go.form-body-size": "FormValue() ignores the error. Call r.ParseForm() yourself first and check what it returns.",
     "express.urlencoded-fields": "This one also answers 413, even though the body is small.",
-    "php.upload-file-size": "$_FILES['f']['error'] is 1 and the size is 0. Nothing else tells you.", "php.post-body-size": "Changed: PHP 8.3 carries on with an empty $_POST. PHP 8.6's built-in server answers 413.", "php.files-per-request": "The extra files are missing from $_FILES and your code is not told. PHP itself prints a startup warning: at the top of the page if display_errors is on, as it is without a php.ini, and otherwise only in the log.",
+    "php.upload-file-size": "Always check $_FILES['f']['error'] before you use an upload: 0 means it arrived whole.", "php.post-body-size": "Checked with PHP 8.6's CGI program too, which reads php.ini and forms like PHP-FPM does. Only the built-in test server (php -S) of PHP 8.6 answers 413 instead.", "php.files-per-request": "The extra files are missing from $_FILES and your code is not told. PHP itself prints a startup warning: at the top of the page if display_errors is on, as it is without a php.ini, and otherwise only in the log.",
     "qs.array-items": "The 21st item turns the whole array into an object with keys \"0\", \"1\", \"2\"…, so .map() and .length break.",
     "flask.json-body-size": "Flask has no limit until you set MAX_CONTENT_LENGTH, so anyone can send you a huge body.", "fastapi.json-body-size": "There is no limit, so anyone can send a huge body. Set one in the proxy in front.",
     "nextjs.route-handler-body-size": "Route handlers have no limit of their own here. A hosting platform may add one.",
-    "chromium.cookies-per-site": "Cookie number 181 makes the browser throw away the oldest ones until 150 are left. A login cookie can be among them.", "firefox.cookies-per-site": "Cookie number 181 makes the browser throw away the oldest ones until 150 are left. A login cookie can be among them.",
-    "chromium.localstorage-characters": "Counted in characters, not bytes. That is 5 MB of English text by one count and 10 MB in memory by another, which is why guides disagree.", "firefox.localstorage-characters": "Counted in characters, not bytes.",
-    "chromium.page-redirects": "One fewer than fetch(), which follows 20.", "chromium.pushstate-calls-in-a-burst": "Further calls do nothing until some time has passed. Only a console warning says so.",
+    "chromium.cookies-per-site": "Cookie number 181 makes the browser throw away the ones that were not used for the longest time, until 150 are left. A login cookie can be among them.", "firefox.cookies-per-site": "Cookie number 181 makes the browser throw away the ones that were not used for the longest time, until 150 are left. A login cookie can be among them.",
+    "chromium.cookie-size": "Counted in bytes: an accented letter takes 2, an emoji 4.", "chromium.localstorage-characters": "Counted in characters, not bytes. That is 5 MB of English text by one count and 10 MB in memory by another, which is why guides disagree.", "firefox.localstorage-characters": "Counted in characters, not bytes.",
+    "chromium.page-redirects": "One fewer than fetch(), which follows 20.", "chromium.pushstate-calls-in-a-burst": "Further calls work again after some time.",
     "firefox.send-beacon-size": "Chromium stops at 65,536, so keep beacons under that.",
     "postgresql.identifier-length": "PostgreSQL prints a NOTICE and cuts the name. Two long names that start the same then clash.", "postgresql.connections": "The last 3 of the 100 slots are kept for superusers.", "postgresql.indexed-text-length": "Text that repeats a lot compresses, so it can be longer. Tokens and hashes do not.",
-    "postgresql.search-word-length": "Changed: 2,046 in version 16.15. A later update, 16.16, made it 2,047 like the others.", "postgresql.varchar-declared": "Plain text or varchar without a number holds up to about 1 GB.",
+    "postgresql.search-word-length": "Changed: 2,046 in version 16.15. A later update, 16.16, made it 2,047 like the others.", "postgresql.varchar-declared": "The error \"value too long for type character varying(255)\" is not about this limit. It means that the column was made with varchar(255): change it with ALTER TABLE … ALTER COLUMN … TYPE text. Plain text or varchar without a number holds up to about 1 GB.",
     "mysql.group-concat-length": "The result is cut in the middle, with only a warning. MariaDB's default is 1,000 times higher.", "mysql.columns-per-table": "InnoDB's own limit. The 4,096 in many guides is for other engines.", "mysql.varchar-latin1-declared": "65,535 bytes per row, minus 2 for the length and 1 for NULL.", "mysql.column-alias-length": "The alias is cut in the middle, and the only warning is about something else.",
     "mariadb.indexed-varchar-utf8mb4": "MariaDB quietly uses a hash index for long unique keys. A normal (not unique) index still stops at 3,072 bytes.", "mariadb.connections": "A normal user is refused after 151 connections.",
     "sqlite.query-parameters": "This is Ubuntu's and conda-forge's build. SQLite's own default is 32,766 since version 3.32 and was 999 before. Phones and bundled copies often use those.", "sqlite.expression-depth": "Changed: 1,000 in version 3.45.1.", "sqlite.function-arguments": "Changed: 127 in version 3.45.1.",
@@ -290,10 +290,10 @@ NOTES = {
     "python.json-nesting": "Changed: about 995 in Python 3.10 and 9,997 in 3.12, which had fixed limits. Python 3.15 stops when the stack is really full, so it depends on the machine.", "python.source-nested-loops": "Changed: 20 in Python 3.10 and 3.12.",
     "java.array-literal-ints": "A method may be 64 KB of bytecode, and each number costs a few bytes. Bigger numbers mean fewer items.", "java.enum-constants": "The same 64 KB method limit. Longer names or constructor arguments mean fewer constants.",
     "node.settimeout-delay-ms": "2,147,483,647 ms is about 24.8 days. One more and it runs straight away.", "chromium.settimeout-delay-ms": "2,147,483,647 ms is about 24.8 days. One more and it runs straight away.", "firefox.settimeout-delay-ms": "2,147,483,647 ms is about 24.8 days. One more and it runs straight away.",
-    "node.json-whole-number": "9,007,199,254,740,993 is read as …992. IDs from databases, Discord or X can be bigger than this, so send them as text.",
+    "node.json-whole-number": "9,007,199,254,740,993 is read as …992, so when you see …992 you can't know which one was sent. Number.isSafeInteger() therefore stops one earlier, at 9,007,199,254,740,991. IDs from databases, Discord or X can be bigger than this, so send them as text.",
     "curl.url-length": "curl 8.5.0, the version in Ubuntu 24.04, sends only the first 128 KB of a longer request and then waits forever. Checked separately with a second server.", "curl.response-header-count": "curl 8.5.0 had no limit we could find.",
     "node-fetch-builtin.response-header-size": "The error only says \"fetch failed\". The real reason is in error.cause.", "java-httpclient.redirects": "Instead of an error, you get the redirect itself as the answer. Check the status code.",
-    "urllib3.wait-for-response": "Seconds per try. It tries 4 times, so a plain call gives up after about 12 seconds.", "requests.wait-for-response": "requests has no default timeout. Always pass one: requests.get(url, timeout=10).",
+    "urllib3.wait-for-response": "Only for the shortcut urllib3.request(). A PoolManager, which most code uses, has no timeout and waits forever. These are seconds per try: it tries 4 times, so a plain call gives up after about 12 seconds.", "requests.wait-for-response": "requests has no default timeout. Always pass one: requests.get(url, timeout=10).",
     "linux.all-arguments-bytes": "2 MB in total, but every argument also costs 8 bytes for its pointer. A quarter of the stack limit (ulimit -s) decides, so it can differ.", "linux.shebang-line-characters": "The rest of the line is cut off without an error. If the cut falls inside the interpreter's path, the script does not start.",
     "linux.terminal-line-characters": "Long tokens pasted into a prompt lose their end. Use a file or a pipe instead.", "linux.pipe-buffer-bytes": "This is why a program can hang when you start it, wait for it to finish, and only then read its output.",
     "bash.exit-code": "exit 256 becomes 0, which means success.", "dash.exit-code": "exit 256 becomes 0, which means success.", "zsh.exit-code": "exit 256 becomes 0, which means success.",
@@ -301,7 +301,15 @@ NOTES = {
     "etcd.value-size": "It moves by one byte between starts of the server.",
     "minio.multipart-part-number": "The same number Amazon documents for S3.",
 }
+_LINES = "This is the limit on the number of headers at work, reached with lines of 4,000 bytes. With longer lines more bytes fit, with shorter ones fewer."
+NOTES.update({k + ".headers-total": _LINES for k in ("apache", "h2o", "python-http.server", "gunicorn", "gunicorn-gthread", "granian", "werkzeug", "aiohttp", "axum", "rocket")})
 NOTES.update({
+    "haproxy.keepalive-idle": "HAProxy has no time limit of its own, and warns about that when it starts. Always set one. The haproxy.cfg that Ubuntu and Debian install sets 50 seconds.",
+    "haproxy.slow-request-headers": "HAProxy has no time limit of its own, and warns about that when it starts. Always set one. The haproxy.cfg that Ubuntu and Debian install sets 50 seconds.",
+    "haproxy.app-response-wait": "HAProxy has no time limit of its own, and warns about that when it starts. Always set one. The haproxy.cfg that Ubuntu and Debian install sets 50 seconds.",
+    "apache.slow-request-headers": "Ubuntu and Debian load mod_reqtimeout, which gives up after 20 to 40 seconds instead.", "apache.app-response-wait": "The apache2.conf that Ubuntu and Debian install sets Timeout 300, so there it is 300 seconds.",
+    "php.memory-one-string-bytes": "On the command line, Ubuntu and Debian set no limit at all.",
+    "busboy.field-value-size": "Multer, which is built on Busboy, answers with an error instead.",
     "firefox.element-height-px": "It is not the same each time Firefox starts. To be safe, stay under 17,800,000.",
     "kubernetes.configmap-size": "kubectl apply gives up much earlier, at about 262,000 bytes. See the limit for kubectl apply.", "kubernetes.kubectl-apply-size": "kubectl apply keeps a copy of the whole object in an annotation, and all annotations together may hold 262,144 bytes. Server-side apply does not need the copy. Large custom resource definitions fail for the same reason.",
     "kubernetes.cronjob-name-length": "Shorter than other names, because Kubernetes adds 11 characters for each job it starts.", "kubernetes.service-name-length": "Service names become part of a domain name, and one part of a domain name can have 63 characters.",
@@ -315,8 +323,9 @@ for lib in ("bcrypt-npm.password-bytes", "bcryptjs-npm.password-bytes", "php.pas
     NOTES[lib] = "Two passwords that share their first 72 bytes both log in. This matters if you add a long pepper in front, or use long passphrases. Emoji and accented letters take 2 to 4 bytes each."
 
 # ---- what other places say --------------------------------------------------------------------------------
-# Read on 2026-12-21. "verdict" is about the versions tested here.
+# "verdict" is about the versions tested here.
 
+CLAIMS_READ = "2026-12-21"
 CLAIMS = {
     "chromium.page-url-length": [("Baeldung", "https://www.baeldung.com/cs/max-url-length", "2,048 characters", "too low"), ("TechDepot", "https://techdepot.blog/maximum-url-length-guide", "32,767 characters", "too low")],
     "firefox.page-url-length": [("Codemia", "https://codemia.io/knowledge-hub/path/What-is-the-maximum-length-of-a-URL-in-different-browsers", "65,536 characters", "too low"), ("BloggersPassion", "https://bloggerspassion.com/maximum-url-limit-seo/", "65,536 characters", "too low")],
@@ -372,6 +381,16 @@ LOG = {
 # ---- clearer words, where the message came from the test's own client or held leftovers of the test ----------------
 
 AFTER = {
+    "nginx.response-header-size": "HTTP 502 Bad Gateway",
+    "puma.url-length": "HTTP 400: HTTP element REQUEST_PATH is longer than the (8192) allowed length (Puma::HttpParserError)", "puma.header-size": "HTTP 400: HTTP element FIELD_VALUE is longer than the 80 * 1024 allowed length (Puma::HttpParserError)",
+    "hapi.json-body-size": "HTTP 413 Payload content length greater than maximum allowed: 1048576", "fastify.route-parameter-length": "HTTP 414 FST_ERR_MAX_PARAM_LENGTH",
+    "php.upload-file-size": "No error. The file is gone, and $_FILES has size 0",
+    "php.post-body-size": "No error. $_POST and $_FILES arrive empty and your page runs as usual",
+    "php.memory-one-string-bytes": "Fatal error: Allowed memory size of 134217728 bytes exhausted",
+    "go.scanner-line-bytes": "No error. Scan() returns false, as it does at the end of the input",
+    "superagent.redirects": "The HTTP 302 answer itself arrives as an error with the message Found",
+    "chromium.connections-per-host": "Further requests wait in a queue", "firefox.connections-per-host": "Further requests wait in a queue",
+    "chromium.pushstate-calls-in-a-burst": "No error. The call does nothing",
     "rabbitmq.queue-name-length": "It cannot be sent, because AMQP keeps the length in one byte. The client library raises an error.",
     "rabbitmq.max-priority": "PRECONDITION_FAILED - invalid arg 'x-max-priority' for queue: {max_value_exceeded,256}",
     "mosquitto.client-id-length": "It cannot be sent, because MQTT keeps the length in two bytes. The client library raises an error.",
@@ -387,18 +406,97 @@ AFTER = {
     "openssl.common-name-characters": "error:06800097:asn1 encoding routines:ASN1_mbstring_ncopy:string too long: maxsize=64",
 }
 
-# Limits with no error where the program still prints or records a warning. Checked on 2026-12-23 by going over each
-# limit again and reading stderr, the server log and SHOW WARNINGS (Node 22, Bun, Deno, PHP 8.3, PostgreSQL 16,
-# MySQL 8.0, Chrome 158). MariaDB's comes from the first run. The logs of Tomcat were not read.
+# Limits that count as an error or as silent for another reason than the one seen in the test.
+KIND = {
+    "nginx.response-header-size": "error",  # only exactly one character over is silent, see its note
+    "php.post-body-size": "silent",  # the test uses php -S, which answers 413 since 8.6. php-cgi 8.6.1 does not
+}
+
+# Limits with no error where there is still a trace: a warning somewhere, or a value the code can ask for. Checked on
+# 2026-12-23 by going over each limit again and reading stderr, the server log and SHOW WARNINGS (Node 22, Bun, Deno,
+# PHP 8.3 and 8.6, PostgreSQL 16, MySQL 8.0, MariaDB 10.11, Tomcat 10.1, Chrome 158).
 _TIMER = "It prints a TimeoutOverflowWarning."
 _PHP = "PHP only writes a warning to its error log."
 _NOTICE = "PostgreSQL only sends a NOTICE."
 _ASK = "There is only a warning, which you see if you ask with SHOW WARNINGS."
+_JSON = "Only json_last_error_msg() has the reason."
 WARNS = {
     "node.settimeout-delay-ms": _TIMER, "bun.settimeout-delay-ms": _TIMER, "deno.settimeout-delay-ms": _TIMER,
-    "php.form-fields": _PHP, "php.files-per-request": _PHP, "php.form-array-nesting": _PHP,
+    "php.form-fields": _PHP, "php.files-per-request": _PHP, "php.form-array-nesting": _PHP, "php.post-body-size": _PHP,
+    "php.upload-file-size": "Only $_FILES['f']['error'] says so: it is 1.", "php.json-decode-depth": _JSON, "php.json-encode-depth": _JSON,
     "postgresql.identifier-length": _NOTICE, "postgresql.database-name-length": _NOTICE, "postgresql.application-name-length": _NOTICE,
     "mysql.group-concat-length": _ASK, "mariadb.group-concat-length": _ASK,
     "mysql.column-alias-length": "MySQL 8.0 only warns about something else: \u201cLeading spaces are removed from name\u201d.",
     "chromium.pushstate-calls-in-a-burst": "Only the browser console shows a warning.",
+    "tomcat.form-fields": "Tomcat writes one line to its log the first time, and nothing after that.",
+    "tomcat.form-body-size": "Nothing is logged. Only a request attribute tells, see the note.",
+    "go.form-body-size": "Only r.ParseForm() returns the reason: http: POST too large.", "go.scanner-line-bytes": "Only s.Err() has the reason: bufio.Scanner: token too long.",
+    "busboy.field-value-size": "Only info.valueTruncated says so.",
+    "minio.list-objects-page": "IsTruncated is true in the answer.",
 }
+
+# ---- what to know before you use a fix -------------------------------------------------------------------------
+# Where the setting goes, and what raising it costs. First by limit, then by program, then by kind of limit.
+
+_MEMORY = "Every request may now use up to this much memory, so raise it only as far as you need."
+_BODY = "The whole body is read into memory, so anyone who can send a request can fill it. Use it only on the routes that need it, if you can."
+_MESSAGE = "Each message is held in memory as a whole, so many large ones at once can fill it."
+_MANY = "More parts mean more work per request, which can be used to keep a server busy. Raise it only as far as you need."
+_DEEP = "Deeper data needs more of the stack. Stay low for data that comes from outside."
+_LOOP = "A redirect loop now goes round this many times before it stops."
+_SEARCH = "One request can now use much more memory on every node."
+_FIELDS = "Every field costs memory on every node. Often it is better to turn off dynamic mapping."
+_HASH = "Passwords that are already saved were hashed without this step, so keep checking those the old way. For something new, Argon2id has no such limit."
+WHERE = {
+    "nginx": "In nginx.conf, inside http { }. When several sites share an address, nginx can use the value of the default one.",
+    "apache": "In httpd.conf or apache2.conf. With several virtual hosts, the value of the first one can count for all.",
+    "haproxy": "In the global section you already have in haproxy.cfg. Memory use per connection grows with it, and HAProxy's manual says to lower maxconn by the same factor.",
+    "caddy": "At the very top of the Caddyfile.", "traefik": "In the static configuration (traefik.yml), not with the routes.", "lighttpd": "In lighttpd.conf.", "squid": "In squid.conf.", "h2o": "In h2o.conf.",
+    "varnish": "Add the -p options to the command that starts varnishd. Every request takes this workspace, so Varnish needs much more memory.",
+    "node": "On the command that starts your app, or in NODE_OPTIONS.", "tomcat": "Add the attribute to the Connector you already have in conf/server.xml.", "kestrel": "In Program.cs.", "php": "PHP-FPM needs a restart afterwards.",
+    "fastapi": "This works when you call request.form() yourself. With Form() and File() parameters, use FastAPI(form_limits={...}), which the version tested here has.",
+    "opensearch": "",
+}
+CARE = {
+    "nginx.body-size": "In http { }, server { } or one location { }. Large bodies are written to disk while they arrive, so they can fill it.",
+    "nginx.response-header-size": "In http { }, server { } or one location { }. Every request may now use up to 2 MB of memory.",
+    "nginx.requests-per-connection": "In http { } or server { }. nginx frees some memory only when a connection closes, so keep a limit.",
+    "apache.response-header-size": "On the ProxyPass line you already have. " + _MEMORY, "apache.requests-per-connection": "In httpd.conf or apache2.conf. KeepAliveTimeout still closes connections that are not used.",
+    "node.settimeout-delay-ms": "The timer is lost when the program restarts. For waits of weeks, save the date and check it once in a while.",
+    "node.exec-output-bytes": "All output is held in memory. For very much of it, use spawn() and read it piece by piece.", "node.json-whole-number": "The side that sends the JSON has to put the number in quotes. JSON.parse() alone has already rounded it.",
+    "go.scanner-line-bytes": "One line may now take up to 10 MB of memory.",
+    "kestrel.body-size": "In Program.cs. It counts for every route. " + _BODY, "kestrel.form-value-size": "In Program.cs. The whole request still has its own limit of 30,000,000 bytes.", "kestrel.json-nesting": "In Program.cs. This is for minimal APIs. Controllers need AddControllers().AddJsonOptions() instead. " + _DEEP,
+    "h2o.body-size": "In h2o.conf. This is 100 GB, so check that your disk and your app can take what people send.",
+    "gunicorn.url-length": "Gunicorn allows at most 8,190 here, or no limit at all. Use 0 only behind a proxy that has a limit of its own.",
+    "multer.field-value-size": _BODY, "busboy.field-value-size": _BODY, "formidable.file-size": "Files are written to disk while they arrive, so large ones can fill it.",
+    "php.form-fields": "PHP-FPM needs a restart afterwards. " + _MANY, "php.files-per-request": "PHP-FPM needs a restart afterwards. All files together still have to fit in post_max_size.",
+    "php.upload-file-size": "PHP-FPM needs a restart afterwards. The web server in front has its own limit, 1 MB in nginx.", "php.post-body-size": "PHP-FPM needs a restart afterwards. The web server in front has its own limit, 1 MB in nginx.", "php.form-array-nesting": "PHP-FPM needs a restart afterwards. " + _DEEP,
+    "php.json-decode-depth": _DEEP, "php.json-encode-depth": _DEEP, "php.memory-one-string-bytes": "Every PHP process may now use this much. With 50 of them that can be 25 GB.",
+    "php.password-hash-bytes": _HASH, "bcrypt-npm.password-bytes": _HASH, "bcryptjs-npm.password-bytes": _HASH, "bcrypt-pypi.password-bytes": _HASH,
+    "qs.array-items": _MANY, "qs.array-index": "One short address can now make an array of 1,000 items. Raise it only as far as you need.", "qs.parameters": _MANY, "qs.object-depth": _DEEP,
+    "postgresql.indexed-text-length": "It works like UNIQUE for text of any length, and also speeds up WHERE token = …. Two things it can't do: ON CONFLICT DO UPDATE, and foreign keys.",
+    "postgresql.connections": "Each connection costs memory, also when nothing happens on it. With many short ones, a pooler such as PgBouncer helps more.", "mysql.connections": "In my.cnf, which MySQL reads when it starts. Each connection costs memory. A pool of connections in the app often helps more.",
+    "mysql.group-concat-length": "It counts for this connection only.", "mysql.query-size": "In my.cnf. The program that sends the query has a limit of its own: 16 MB in the mysql command, 24 MB in mysqldump.",
+    "memcached.value-size": "All items together still have only the memory from -m, 64 MB by default, so raise that too.", "memcached.ttl-seconds": "The clocks of both computers must be right.",
+    "rabbitmq.channels-per-connection": "Every channel costs memory. Often a few channels that stay open are enough.",
+    "etcd.value-size": "etcd is made for small values, and large ones slow down the whole cluster. The official Go client has its own limit of 2 MB.", "etcd.operations-per-transaction": "Large transactions hold up everybody else on the cluster.",
+    "kubernetes.kubectl-apply-size": "If kubectl apply was used on the object before, it can report a conflict about who owns a field. Read it before you add --force-conflicts.",
+    "opensearch.fields-per-index": _FIELDS, "opensearch.field-nesting": _DEEP, "opensearch.nested-fields-per-index": _FIELDS,
+    "postfix.message-size": "Then run: postfix reload. Stay under mailbox_size_limit, which is 51,200,000 by default. Above it, Postfix stops delivering to mailboxes on the same computer.",
+    "node-http-get.response-header-size": _MEMORY, "aiohttp-client.response-header-size": _MEMORY,
+    "python.int-text-digits": "The limit is there because turning very long numbers into an int takes very long, and that can be used to block a server. 0 would switch it off.",
+    "python.csv-field-size": "One field may now take up to 10 MB of memory. It counts for the whole program.", "python.recursion-depth": "It can crash Python instead of raising an error when the real stack runs out, most of all before version 3.12. A loop is safer.",
+    "ruby.json-nesting": _DEEP, "ruby.json-generate-nesting": _DEEP, "mawk.sprintf-characters": "Scripts that call awk then use gawk too.",
+}
+KINDS = {
+    "url-length": _MEMORY, "header-size": _MEMORY, "headers-total": _MEMORY, "header-count": _MANY, "response-header-size": "On the command that starts your app, or in NODE_OPTIONS. " + _MEMORY, "metadata-size": _MEMORY, "redirects": _LOOP, "route-parameter-length": "Long parameters are slow if the route uses a regular expression.",
+    **{k: _BODY for k in ("body-size", "json-body-size", "urlencoded-body-size", "text-body-size", "raw-body-size", "form-body-size", "form-text-field-size", "field-total-size", "file-size")},
+    **{k: _MANY for k in ("urlencoded-fields", "form-fields", "form-files", "form-parts", "fields", "form-field-name-length")},
+    **{k: _MESSAGE for k in ("message-size", "request-message-size", "answer-message-size")},
+    **{k: _SEARCH for k in ("regex-length", "nested-objects-per-document", "result-window", "terms-per-query", "bool-clauses", "inner-hits-window", "aggregation-buckets")},
+}
+
+
+def care(program, key):
+    """What to know before you use the fix for a limit."""
+    return CARE.get(f"{program}.{key}") or f"{WHERE.get(program, '')} {KINDS[key]}".strip()

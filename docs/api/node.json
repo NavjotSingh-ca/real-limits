@@ -5,11 +5,11 @@
   "website": "https://navjotsingh-ca.github.io/real-limits",
   "source": "https://github.com/NavjotSingh-ca/real-limits",
   "license": "CC0-1.0 (data), MIT (code)",
-  "measured_on": "2026-12-22",
+  "measured_on": "2026-12-23",
   "limits": 777,
   "measurements": 1062,
   "programs": 112,
-  "how_to_read": "max is the largest value that worked in the version named. The next larger whole value failed; what_happens says how. max null means nothing failed up to tested_to. silent true means there was no error although data was lost or changed. If a warning is still printed or logged somewhere, the field warning says where. fix was tested: it made tested_with work."
+  "how_to_read": "max is the largest value that worked in the version named. The next larger whole value failed; what_happens says how. max null means nothing failed up to tested_to. silent true means there was no error although data was lost or changed. If there is still a trace, such as a line in a log or a value your code can ask for, the field warning says where. fix was tested: it made tested_with work. fix.care says where it goes and what it costs."
  },
  "program": {
   "id": "node",
@@ -42,7 +42,8 @@
    "fix": {
     "code": "node --max-http-header-size=65536 server.js",
     "language": "sh",
-    "tested_with": 50000
+    "tested_with": 50000,
+    "care": "On the command that starts your app, or in NODE_OPTIONS. Every request may now use up to this much memory, so raise it only as far as you need."
    },
    "changed_between_versions": false,
    "results": [
@@ -108,7 +109,8 @@
    "fix": {
     "code": "node --max-http-header-size=65536 server.js",
     "language": "sh",
-    "tested_with": 50000
+    "tested_with": 50000,
+    "care": "On the command that starts your app, or in NODE_OPTIONS. Every request may now use up to this much memory, so raise it only as far as you need."
    },
    "changed_between_versions": false,
    "results": [
@@ -174,7 +176,8 @@
    "fix": {
     "code": "node --max-http-header-size=65536 server.js",
     "language": "sh",
-    "tested_with": 50000
+    "tested_with": 50000,
+    "care": "On the command that starts your app, or in NODE_OPTIONS. Every request may now use up to this much memory, so raise it only as far as you need."
    },
    "changed_between_versions": false,
    "results": [
@@ -525,7 +528,8 @@
    "fix": {
     "code": "const wait = (ms) => ms > 2147483647\n  ? new Promise((r) => setTimeout(r, 2147483647)).then(() => wait(ms - 2147483647))\n  : new Promise((r) => setTimeout(r, ms));",
     "language": "js",
-    "tested_with": 3000000000
+    "tested_with": 3000000000,
+    "care": "The timer is lost when the program restarts. For waits of weeks, save the date and check it once in a while."
    },
    "note": "2,147,483,647 ms is about 24.8 days. One more and it runs straight away.",
    "changed_between_versions": false,
@@ -990,7 +994,8 @@
    "fix": {
     "code": "exec(command, { maxBuffer: 50 * 1024 * 1024 }, callback);",
     "language": "js",
-    "tested_with": 10485760
+    "tested_with": 10485760,
+    "care": "All output is held in memory. For very much of it, use spawn() and read it piece by piece."
    },
    "changed_between_versions": false,
    "results": [
@@ -1063,9 +1068,10 @@
    "fix": {
     "code": "const id = '9007199254740995000';  // send big IDs as strings, or read them with BigInt",
     "language": "js",
-    "tested_with": 9007199254740995000
+    "tested_with": 9007199254740995000,
+    "care": "The side that sends the JSON has to put the number in quotes. JSON.parse() alone has already rounded it."
    },
-   "note": "9,007,199,254,740,993 is read as …992. IDs from databases, Discord or X can be bigger than this, so send them as text.",
+   "note": "9,007,199,254,740,993 is read as …992, so when you see …992 you can't know which one was sent. Number.isSafeInteger() therefore stops one earlier, at 9,007,199,254,740,991. IDs from databases, Discord or X can be bigger than this, so send them as text.",
    "changed_between_versions": false,
    "results": [
     {

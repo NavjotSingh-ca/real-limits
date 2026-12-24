@@ -1,6 +1,6 @@
 # mawk (awk on Debian and Ubuntu): default limits, tested
 
-> Measured 2026-12-22 by running the program until it broke. No options.
+> Measured 2026-12-23 by running the program until it broke. No options.
 > All data: https://navjotsingh-ca.github.io/real-limits/limits.json
 
 ## sprintf() result
@@ -15,3 +15,5 @@ Fix, tested with 1,000,000:
 ```sh
 sudo apt install gawk  # gawk has no such limit
 ```
+
+Before you use it: Scripts that call awk then use gawk too.

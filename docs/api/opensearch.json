@@ -5,11 +5,11 @@
   "website": "https://navjotsingh-ca.github.io/real-limits",
   "source": "https://github.com/NavjotSingh-ca/real-limits",
   "license": "CC0-1.0 (data), MIT (code)",
-  "measured_on": "2026-12-22",
+  "measured_on": "2026-12-23",
   "limits": 777,
   "measurements": 1062,
   "programs": 112,
-  "how_to_read": "max is the largest value that worked in the version named. The next larger whole value failed; what_happens says how. max null means nothing failed up to tested_to. silent true means there was no error although data was lost or changed. If a warning is still printed or logged somewhere, the field warning says where. fix was tested: it made tested_with work."
+  "how_to_read": "max is the largest value that worked in the version named. The next larger whole value failed; what_happens says how. max null means nothing failed up to tested_to. silent true means there was no error although data was lost or changed. If there is still a trace, such as a line in a log or a value your code can ask for, the field warning says where. fix was tested: it made tested_with work. fix.care says where it goes and what it costs."
  },
  "program": {
   "id": "opensearch",
@@ -72,7 +72,8 @@
    "fix": {
     "code": "PUT /my-index/_settings\n{ \"index.max_regex_length\": 5000 }",
     "language": "json",
-    "tested_with": 4000
+    "tested_with": 4000,
+    "care": "One request can now use much more memory on every node."
    },
    "changed_between_versions": false,
    "results": [
@@ -103,7 +104,7 @@
    "version": "3.10.1",
    "max": 255,
    "silent": false,
-   "what_happens": "invalid_index_name_exception: Invalid index name [aaa…], index name is too long, (256 > 255)",
+   "what_happens": "invalid_index_name_exception: Invalid index name [aaa…], index name is too long, (256 > 255).",
    "changed_between_versions": false,
    "results": [
     {
@@ -112,14 +113,14 @@
      "max": 255,
      "past_it": {
       "kind": "error",
-      "what_happens": "invalid_index_name_exception: Invalid index name [aaa…], index name is too long, (256 > 255)"
+      "what_happens": "invalid_index_name_exception: Invalid index name [aaa…], index name is too long, (256 > 255)."
      },
      "measured_on": "2026-12-21"
     }
    ],
    "search_words": "index name is too long 255 invalid_index_name_exception",
    "url": "https://navjotsingh-ca.github.io/real-limits/opensearch/#index-name-length",
-   "summary": "OpenSearch 3.10.1: longest index name: 255 bytes. Past that: invalid_index_name_exception: Invalid index name [aaa…], index name is too long, (256 > 255)"
+   "summary": "OpenSearch 3.10.1: longest index name: 255 bytes. Past that: invalid_index_name_exception: Invalid index name [aaa…], index name is too long, (256 > 255)."
   },
   {
    "id": "opensearch.fields-per-index",
@@ -138,7 +139,8 @@
    "fix": {
     "code": "PUT /my-index/_settings\n{ \"index.mapping.total_fields.limit\": 5000 }",
     "language": "json",
-    "tested_with": 4000
+    "tested_with": 4000,
+    "care": "Every field costs memory on every node. Often it is better to turn off dynamic mapping."
    },
    "changed_between_versions": false,
    "results": [
@@ -174,7 +176,8 @@
    "fix": {
     "code": "PUT /my-index/_settings\n{ \"index.mapping.depth.limit\": 50 }",
     "language": "json",
-    "tested_with": 40
+    "tested_with": 40,
+    "care": "Deeper data needs more of the stack. Stay low for data that comes from outside."
    },
    "changed_between_versions": false,
    "results": [
@@ -210,7 +213,8 @@
    "fix": {
     "code": "PUT /my-index/_settings\n{ \"index.mapping.nested_fields.limit\": 200 }",
     "language": "json",
-    "tested_with": 150
+    "tested_with": 150,
+    "care": "Every field costs memory on every node. Often it is better to turn off dynamic mapping."
    },
    "changed_between_versions": false,
    "results": [
@@ -246,7 +250,8 @@
    "fix": {
     "code": "PUT /my-index/_settings\n{ \"index.mapping.nested_objects.limit\": 50000 }",
     "language": "json",
-    "tested_with": 30000
+    "tested_with": 30000,
+    "care": "One request can now use much more memory on every node."
    },
    "changed_between_versions": false,
    "results": [
@@ -375,7 +380,8 @@
    "fix": {
     "code": "PUT /my-index/_settings\n{ \"index.max_result_window\": 50000 }",
     "language": "json",
-    "tested_with": 40000
+    "tested_with": 40000,
+    "care": "One request can now use much more memory on every node."
    },
    "note": "To read further, use search_after or a scroll instead of a higher limit: every page keeps all results before it in memory.",
    "changed_between_versions": false,
@@ -412,7 +418,8 @@
    "fix": {
     "code": "PUT /my-index/_settings\n{ \"index.max_terms_count\": 200000 }",
     "language": "json",
-    "tested_with": 150000
+    "tested_with": 150000,
+    "care": "One request can now use much more memory on every node."
    },
    "changed_between_versions": false,
    "results": [
@@ -448,7 +455,8 @@
    "fix": {
     "code": "PUT /_cluster/settings\n{ \"persistent\": { \"indices.query.bool.max_clause_count\": 5000 } }",
     "language": "json",
-    "tested_with": 4000
+    "tested_with": 4000,
+    "care": "One request can now use much more memory on every node."
    },
    "changed_between_versions": false,
    "results": [
@@ -484,7 +492,8 @@
    "fix": {
     "code": "PUT /my-index/_settings\n{ \"index.max_inner_result_window\": 1000 }",
     "language": "json",
-    "tested_with": 800
+    "tested_with": 800,
+    "care": "One request can now use much more memory on every node."
    },
    "changed_between_versions": false,
    "results": [
@@ -520,7 +529,8 @@
    "fix": {
     "code": "PUT /_cluster/settings\n{ \"persistent\": { \"search.max_buckets\": 200000 } }",
     "language": "json",
-    "tested_with": 150000
+    "tested_with": 150000,
+    "care": "One request can now use much more memory on every node."
    },
    "changed_between_versions": false,
    "results": [

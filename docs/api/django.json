@@ -5,11 +5,11 @@
   "website": "https://navjotsingh-ca.github.io/real-limits",
   "source": "https://github.com/NavjotSingh-ca/real-limits",
   "license": "CC0-1.0 (data), MIT (code)",
-  "measured_on": "2026-12-22",
+  "measured_on": "2026-12-23",
   "limits": 777,
   "measurements": 1062,
   "programs": 112,
-  "how_to_read": "max is the largest value that worked in the version named. The next larger whole value failed; what_happens says how. max null means nothing failed up to tested_to. silent true means there was no error although data was lost or changed. If a warning is still printed or logged somewhere, the field warning says where. fix was tested: it made tested_with work."
+  "how_to_read": "max is the largest value that worked in the version named. The next larger whole value failed; what_happens says how. max null means nothing failed up to tested_to. silent true means there was no error although data was lost or changed. If there is still a trace, such as a line in a log or a value your code can ask for, the field warning says where. fix was tested: it made tested_with work. fix.care says where it goes and what it costs."
  },
  "program": {
   "id": "django",
@@ -34,12 +34,13 @@
    "version": "6.1.4",
    "max": 2621440,
    "silent": false,
-   "what_happens": "HTTP 400 Bad Request (400)",
+   "what_happens": "HTTP 400 Bad Request (400).",
    "setting": "DATA_UPLOAD_MAX_MEMORY_SIZE (2621440)",
    "fix": {
     "code": "DATA_UPLOAD_MAX_MEMORY_SIZE = 10 * 1024 * 1024  # settings.py",
     "language": "python",
-    "tested_with": 5242880
+    "tested_with": 5242880,
+    "care": "The whole body is read into memory, so anyone who can send a request can fill it. Use it only on the routes that need it, if you can."
    },
    "changed_between_versions": false,
    "results": [
@@ -49,14 +50,14 @@
      "max": 2621440,
      "past_it": {
       "kind": "error",
-      "what_happens": "HTTP 400 Bad Request (400)"
+      "what_happens": "HTTP 400 Bad Request (400)."
      },
      "measured_on": "2026-12-21"
     }
    ],
    "search_words": "requestdatatoobig data_upload_max_memory_size 400 bad request RequestDataTooBig Request body exceeded settings.DATA_UPLOAD_MAX_MEMORY_SIZE",
    "url": "https://navjotsingh-ca.github.io/real-limits/django/#body-size",
-   "summary": "Django 6.1.4: largest request body, without files: 2,621,440 bytes (about 2.5 MB). Past that: HTTP 400 Bad Request (400)"
+   "summary": "Django 6.1.4: largest request body, without files: 2,621,440 bytes (about 2.5 MB). Past that: HTTP 400 Bad Request (400)."
   },
   {
    "id": "django.form-fields",
@@ -70,12 +71,13 @@
    "version": "6.1.4",
    "max": 1000,
    "silent": false,
-   "what_happens": "HTTP 400 Bad Request (400)",
+   "what_happens": "HTTP 400 Bad Request (400).",
    "setting": "DATA_UPLOAD_MAX_NUMBER_FIELDS (1000)",
    "fix": {
     "code": "DATA_UPLOAD_MAX_NUMBER_FIELDS = 10000  # settings.py",
     "language": "python",
-    "tested_with": 5000
+    "tested_with": 5000,
+    "care": "More parts mean more work per request, which can be used to keep a server busy. Raise it only as far as you need."
    },
    "changed_between_versions": false,
    "results": [
@@ -85,14 +87,14 @@
      "max": 1000,
      "past_it": {
       "kind": "error",
-      "what_happens": "HTTP 400 Bad Request (400)"
+      "what_happens": "HTTP 400 Bad Request (400)."
      },
      "measured_on": "2026-12-21"
     }
    ],
    "search_words": "too many form fields max_input_vars TooManyFieldsSent number of GET/POST parameters exceeded settings.DATA_UPLOAD_MAX_NUMBER_FIELDS admin",
    "url": "https://navjotsingh-ca.github.io/real-limits/django/#form-fields",
-   "summary": "Django 6.1.4: form fields: 1,000 fields. Past that: HTTP 400 Bad Request (400)"
+   "summary": "Django 6.1.4: form fields: 1,000 fields. Past that: HTTP 400 Bad Request (400)."
   },
   {
    "id": "django.form-files",
@@ -106,12 +108,13 @@
    "version": "6.1.4",
    "max": 100,
    "silent": false,
-   "what_happens": "HTTP 400 Bad Request (400)",
+   "what_happens": "HTTP 400 Bad Request (400).",
    "setting": "DATA_UPLOAD_MAX_NUMBER_FILES (100)",
    "fix": {
     "code": "DATA_UPLOAD_MAX_NUMBER_FILES = 1000  # settings.py",
     "language": "python",
-    "tested_with": 500
+    "tested_with": 500,
+    "care": "More parts mean more work per request, which can be used to keep a server busy. Raise it only as far as you need."
    },
    "changed_between_versions": false,
    "results": [
@@ -121,14 +124,14 @@
      "max": 100,
      "past_it": {
       "kind": "error",
-      "what_happens": "HTTP 400 Bad Request (400)"
+      "what_happens": "HTTP 400 Bad Request (400)."
      },
      "measured_on": "2026-12-21"
     }
    ],
    "search_words": "too many files upload multiple files TooManyFilesSent",
    "url": "https://navjotsingh-ca.github.io/real-limits/django/#form-files",
-   "summary": "Django 6.1.4: files per upload: 100 files. Past that: HTTP 400 Bad Request (400)"
+   "summary": "Django 6.1.4: files per upload: 100 files. Past that: HTTP 400 Bad Request (400)."
   }
  ]
 }

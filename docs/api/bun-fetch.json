@@ -5,11 +5,11 @@
   "website": "https://navjotsingh-ca.github.io/real-limits",
   "source": "https://github.com/NavjotSingh-ca/real-limits",
   "license": "CC0-1.0 (data), MIT (code)",
-  "measured_on": "2026-12-22",
+  "measured_on": "2026-12-23",
   "limits": 777,
   "measurements": 1062,
   "programs": 112,
-  "how_to_read": "max is the largest value that worked in the version named. The next larger whole value failed; what_happens says how. max null means nothing failed up to tested_to. silent true means there was no error although data was lost or changed. If a warning is still printed or logged somewhere, the field warning says where. fix was tested: it made tested_with work."
+  "how_to_read": "max is the largest value that worked in the version named. The next larger whole value failed; what_happens says how. max null means nothing failed up to tested_to. silent true means there was no error although data was lost or changed. If there is still a trace, such as a line in a log or a value your code can ask for, the field warning says where. fix was tested: it made tested_with work. fix.care says where it goes and what it costs."
  },
  "program": {
   "id": "bun-fetch",
@@ -35,7 +35,7 @@
    "version": "1.4.5",
    "max": 1244515,
    "silent": false,
-   "what_happens": "ResponseHeadersTooLarge fetching \"http://localhost/…\". For more information, pass `verbose: true` in the second argument to fetch() (ResponseHeadersTooLarge)",
+   "what_happens": "ResponseHeadersTooLarge fetching \"http://localhost/…\". For more information, pass `verbose: true` in the second argument to fetch() (ResponseHeadersTooLarge).",
    "note": "Measured twice: 1,244,515 and 1,271,649. The lower one is shown.",
    "changed_between_versions": false,
    "results": [
@@ -45,7 +45,7 @@
      "max": 1244515,
      "past_it": {
       "kind": "error",
-      "what_happens": "ResponseHeadersTooLarge fetching \"http://localhost/…\". For more information, pass `verbose: true` in the second argument to fetch() (ResponseHeadersTooLarge)"
+      "what_happens": "ResponseHeadersTooLarge fetching \"http://localhost/…\". For more information, pass `verbose: true` in the second argument to fetch() (ResponseHeadersTooLarge)."
      },
      "other_run": 1271649,
      "edge_moves": true,
@@ -54,7 +54,7 @@
    ],
    "search_words": "upstream sent too big header 502 bad gateway set-cookie large response header overflow",
    "url": "https://navjotsingh-ca.github.io/real-limits/bun-fetch/#response-header-size",
-   "summary": "fetch() in Bun 1.4.5: largest response header: 1,244,515 characters (about 1.2 MB). Past that: ResponseHeadersTooLarge fetching \"http://localhost/…\". For more information, pass `verbose: true` in the second argument to fetch() (ResponseHeadersTooLarge)"
+   "summary": "fetch() in Bun 1.4.5: largest response header: 1,244,515 characters (about 1.2 MB). Past that: ResponseHeadersTooLarge fetching \"http://localhost/…\". For more information, pass `verbose: true` in the second argument to fetch() (ResponseHeadersTooLarge)."
   },
   {
    "id": "bun-fetch.response-header-count",
@@ -68,7 +68,7 @@
    "version": "1.4.5",
    "max": 256,
    "silent": false,
-   "what_happens": "Malformed_HTTP_Response fetching \"http://localhost/…\". For more information, pass `verbose: true` in the second argument to fetch() (Malformed_HTTP_Response)",
+   "what_happens": "Malformed_HTTP_Response fetching \"http://localhost/…\". For more information, pass `verbose: true` in the second argument to fetch() (Malformed_HTTP_Response).",
    "changed_between_versions": false,
    "results": [
     {
@@ -77,14 +77,14 @@
      "max": 256,
      "past_it": {
       "kind": "error",
-      "what_happens": "Malformed_HTTP_Response fetching \"http://localhost/…\". For more information, pass `verbose: true` in the second argument to fetch() (Malformed_HTTP_Response)"
+      "what_happens": "Malformed_HTTP_Response fetching \"http://localhost/…\". For more information, pass `verbose: true` in the second argument to fetch() (Malformed_HTTP_Response)."
      },
      "measured_on": "2026-12-21"
     }
    ],
    "search_words": "too many response headers",
    "url": "https://navjotsingh-ca.github.io/real-limits/bun-fetch/#response-header-count",
-   "summary": "fetch() in Bun 1.4.5: number of response headers: 256 headers. Past that: Malformed_HTTP_Response fetching \"http://localhost/…\". For more information, pass `verbose: true` in the second argument to fetch() (Malformed_HTTP_Response)"
+   "summary": "fetch() in Bun 1.4.5: number of response headers: 256 headers. Past that: Malformed_HTTP_Response fetching \"http://localhost/…\". For more information, pass `verbose: true` in the second argument to fetch() (Malformed_HTTP_Response)."
   },
   {
    "id": "bun-fetch.redirects",
@@ -98,7 +98,7 @@
    "version": "1.4.5",
    "max": 126,
    "silent": false,
-   "what_happens": "TooManyRedirects: The response redirected too many times. For more information, pass `verbose: true` in the second argument to fetch() (TooManyRedirects)",
+   "what_happens": "TooManyRedirects: The response redirected too many times. For more information, pass `verbose: true` in the second argument to fetch() (TooManyRedirects).",
    "changed_between_versions": false,
    "results": [
     {
@@ -107,14 +107,14 @@
      "max": 126,
      "past_it": {
       "kind": "error",
-      "what_happens": "TooManyRedirects: The response redirected too many times. For more information, pass `verbose: true` in the second argument to fetch() (TooManyRedirects)"
+      "what_happens": "TooManyRedirects: The response redirected too many times. For more information, pass `verbose: true` in the second argument to fetch() (TooManyRedirects)."
      },
      "measured_on": "2026-12-21"
     }
    ],
    "search_words": "too many redirects max redirects",
    "url": "https://navjotsingh-ca.github.io/real-limits/bun-fetch/#redirects",
-   "summary": "fetch() in Bun 1.4.5: redirects followed: 126 redirects. Past that: TooManyRedirects: The response redirected too many times. For more information, pass `verbose: true` in the second argument to fetch() (TooManyRedirects)"
+   "summary": "fetch() in Bun 1.4.5: redirects followed: 126 redirects. Past that: TooManyRedirects: The response redirected too many times. For more information, pass `verbose: true` in the second argument to fetch() (TooManyRedirects)."
   },
   {
    "id": "bun-fetch.wait-for-response",
@@ -128,7 +128,7 @@
    "version": "1.4.5",
    "max": 360,
    "silent": false,
-   "what_happens": "The operation timed out. (23)",
+   "what_happens": "The operation timed out. (23).",
    "changed_between_versions": false,
    "results": [
     {
@@ -137,14 +137,14 @@
      "max": 360,
      "past_it": {
       "kind": "timeout",
-      "what_happens": "The operation timed out. (23)"
+      "what_happens": "The operation timed out. (23)."
      },
      "measured_on": "2026-12-21"
     }
    ],
    "search_words": "default timeout request hangs forever",
    "url": "https://navjotsingh-ca.github.io/real-limits/bun-fetch/#wait-for-response",
-   "summary": "fetch() in Bun 1.4.5: wait for a response: about 360 seconds. Past that: The operation timed out. (23)"
+   "summary": "fetch() in Bun 1.4.5: wait for a response: about 360 seconds. Past that: The operation timed out. (23)."
   }
  ]
 }

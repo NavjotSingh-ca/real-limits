@@ -1,6 +1,6 @@
 # ASP.NET Core (Kestrel): default limits, tested
 
-> Measured 2026-12-22 by running the program until it broke. Serving a small app directly, with default settings.
+> Measured 2026-12-23 by running the program until it broke. Serving a small app directly, with default settings.
 > All data: https://navjotsingh-ca.github.io/real-limits/limits.json
 
 ## Longest URL
@@ -18,6 +18,8 @@ builder.WebHost.ConfigureKestrel(o =>
     o.Limits.MaxRequestLineSize = 65536);
 ```
 
+Before you use it: In Program.cs. Every request may now use up to this much memory, so raise it only as far as you need.
+
 ## Largest single request header
 
 **32,741 characters** in version 11.0.0. (about 32 KB)
@@ -32,6 +34,8 @@ Fix, tested with 500,000:
 builder.WebHost.ConfigureKestrel(o =>
     o.Limits.MaxRequestHeadersTotalSize = 1 << 20);
 ```
+
+Before you use it: In Program.cs. Every request may now use up to this much memory, so raise it only as far as you need.
 
 ## All request headers together
 
@@ -48,6 +52,8 @@ builder.WebHost.ConfigureKestrel(o =>
     o.Limits.MaxRequestHeadersTotalSize = 1 << 20);
 ```
 
+Before you use it: In Program.cs. Every request may now use up to this much memory, so raise it only as far as you need.
+
 ## Number of request headers
 
 **100 headers** in version 11.0.0.
@@ -63,6 +69,8 @@ builder.WebHost.ConfigureKestrel(o =>
     o.Limits.MaxRequestHeaderCount = 1000);
 ```
 
+Before you use it: In Program.cs. More parts mean more work per request, which can be used to keep a server busy. Raise it only as far as you need.
+
 ## Largest request body
 
 **30,000,000 bytes** in version 11.0.0. (about 28.6 MB)
@@ -77,6 +85,8 @@ Fix, tested with 104,857,600:
 builder.WebHost.ConfigureKestrel(o =>
     o.Limits.MaxRequestBodySize = 1L << 30);
 ```
+
+Before you use it: In Program.cs. It counts for every route. The whole body is read into memory, so anyone who can send a request can fill it. Use it only on the routes that need it, if you can.
 
 ## Idle time before a connection is closed
 
@@ -115,6 +125,8 @@ builder.Services.Configure<FormOptions>(o =>
     o.ValueCountLimit = 10000);
 ```
 
+Before you use it: In Program.cs. More parts mean more work per request, which can be used to keep a server busy. Raise it only as far as you need.
+
 ## Largest form value
 
 **4,194,304 bytes** in version 11.0.0. (4 MB)
@@ -129,6 +141,8 @@ Fix, tested with 20,971,520:
 builder.Services.Configure<FormOptions>(o =>
     o.ValueLengthLimit = 100 << 20);
 ```
+
+Before you use it: In Program.cs. The whole request still has its own limit of 30,000,000 bytes.
 
 ## Longest form field name
 
@@ -145,6 +159,8 @@ builder.Services.Configure<FormOptions>(o =>
     o.KeyLengthLimit = 65536);
 ```
 
+Before you use it: In Program.cs. More parts mean more work per request, which can be used to keep a server busy. Raise it only as far as you need.
+
 ## JSON nesting
 
 **64 levels** in version 11.0.0.
@@ -159,3 +175,5 @@ Fix, tested with 200:
 builder.Services.ConfigureHttpJsonOptions(o =>
     o.SerializerOptions.MaxDepth = 500);
 ```
+
+Before you use it: In Program.cs. This is for minimal APIs. Controllers need AddControllers().AddJsonOptions() instead. Deeper data needs more of the stack. Stay low for data that comes from outside.

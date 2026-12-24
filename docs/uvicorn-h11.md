@@ -1,6 +1,6 @@
 # Uvicorn (h11 parser): default limits, tested
 
-> Measured 2026-12-22 by running the program until it broke. --http h11. This is what you get when you install plain uvicorn without [standard].
+> Measured 2026-12-23 by running the program until it broke. --http h11. This is what you get when you install plain uvicorn without [standard].
 > All data: https://navjotsingh-ca.github.io/real-limits/limits.json
 
 ## Longest URL
@@ -18,6 +18,8 @@ Fix, tested with 500,000:
 uvicorn --h11-max-incomplete-event-size 1048576 app:app
 ```
 
+Before you use it: Every request may now use up to this much memory, so raise it only as far as you need.
+
 ## Largest single request header
 
 **16,955 characters** in version 0.58.0. (about 16.6 KB)
@@ -33,6 +35,8 @@ Fix, tested with 500,000:
 uvicorn --h11-max-incomplete-event-size 1048576 app:app
 ```
 
+Before you use it: Every request may now use up to this much memory, so raise it only as far as you need.
+
 ## All request headers together
 
 **16,982 bytes** in version 0.58.0. (about 16.6 KB)
@@ -47,6 +51,8 @@ Fix, tested with 500,000:
 ```sh
 uvicorn --h11-max-incomplete-event-size 1048576 app:app
 ```
+
+Before you use it: Every request may now use up to this much memory, so raise it only as far as you need.
 
 ## Number of request headers
 

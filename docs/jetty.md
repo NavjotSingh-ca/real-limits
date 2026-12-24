@@ -1,12 +1,12 @@
 # Jetty: default limits, tested
 
-> Measured 2026-12-22 by running the program until it broke. The http module with default settings.
+> Measured 2026-12-23 by running the program until it broke. The http module with default settings.
 > All data: https://navjotsingh-ca.github.io/real-limits/limits.json
 
 ## Longest URL
 
 **8,170 characters** in version 9.4.53.
-Past that: HTTP 431 Bad Message 431 reason: Request Header Fields Too Large.
+Past that: HTTP 431 Request Header Fields Too Large.
 
 - Counted: Characters after the host name: path and query together, in one GET request.
 - Setting: jetty.httpConfig.requestHeaderSize (8192)
@@ -15,7 +15,7 @@ Past that: HTTP 431 Bad Message 431 reason: Request Header Fields Too Large.
 ## Largest single request header
 
 **8,163 characters** in version 9.4.53.
-Past that: HTTP 431 Bad Message 431 reason: Request Header Fields Too Large.
+Past that: HTTP 431 Request Header Fields Too Large.
 
 - Counted: Characters in one header's value (a cookie or token, for example). The whole request had only the usual few headers besides this.
 - Setting: jetty.httpConfig.requestHeaderSize (8192)
@@ -23,7 +23,7 @@ Past that: HTTP 431 Bad Message 431 reason: Request Header Fields Too Large.
 ## All request headers together
 
 **8,190 bytes** in version 9.4.53.
-Past that: HTTP 431 Bad Message 431 reason: Request Header Fields Too Large.
+Past that: HTTP 431 Request Header Fields Too Large.
 
 - Counted: Bytes in all header lines, names and line endings included, sent as lines of up to 4,000 bytes.
 - Setting: jetty.httpConfig.requestHeaderSize (8192)
@@ -31,7 +31,7 @@ Past that: HTTP 431 Bad Message 431 reason: Request Header Fields Too Large.
 ## Number of request headers
 
 **754 headers** in version 9.4.53.
-Past that: HTTP 431 Bad Message 431 reason: Request Header Fields Too Large.
+Past that: HTTP 431 Request Header Fields Too Large.
 
 - Counted: Header lines in one request, Host included.
 
@@ -66,7 +66,7 @@ Past that: The connection is closed.
 ## Form fields
 
 **1,000 fields** in version 9.4.53.
-Past that: HTTP 400 Error 400 Unable to parse form content.
+Past that: HTTP 400 Unable to parse form content.
 
 - Counted: Fields in one form.
 - Setting: maxFormKeys (1000)
@@ -74,7 +74,7 @@ Past that: HTTP 400 Error 400 Unable to parse form content.
 ## Largest form body (urlencoded)
 
 **200,000 bytes** in version 9.4.53. (about 195.3 KB)
-Past that: HTTP 400 Error 400 Unable to parse form content.
+Past that: HTTP 400 Unable to parse form content.
 
 - Counted: Bytes in the whole form body.
 - Setting: maxFormContentSize (200000)

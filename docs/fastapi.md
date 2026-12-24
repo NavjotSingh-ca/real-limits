@@ -1,6 +1,6 @@
 # FastAPI / Starlette: default limits, tested
 
-> Measured 2026-12-22 by running the program until it broke. Served by Uvicorn. request.form() with no arguments.
+> Measured 2026-12-23 by running the program until it broke. Served by Uvicorn. request.form() with no arguments.
 > All data: https://navjotsingh-ca.github.io/real-limits/limits.json
 
 ## Largest JSON body
@@ -24,6 +24,8 @@ Fix, tested with 5,000:
 form = await request.form(max_fields=10000)
 ```
 
+Before you use it: This works when you call request.form() yourself. With Form() and File() parameters, use FastAPI(form_limits={...}), which the version tested here has. More parts mean more work per request, which can be used to keep a server busy. Raise it only as far as you need.
+
 ## Files per upload
 
 **1,000 files** in version 0.168.4.
@@ -38,6 +40,8 @@ Fix, tested with 3,000:
 form = await request.form(max_files=10000)
 ```
 
+Before you use it: This works when you call request.form() yourself. With Form() and File() parameters, use FastAPI(form_limits={...}), which the version tested here has. More parts mean more work per request, which can be used to keep a server busy. Raise it only as far as you need.
+
 ## Largest text field in a multipart form
 
 **1,048,576 bytes** in version 0.168.4. (1 MB)
@@ -51,3 +55,5 @@ Fix, tested with 5,242,880:
 ```python
 form = await request.form(max_part_size=10 * 1024 * 1024)
 ```
+
+Before you use it: This works when you call request.form() yourself. With Form() and File() parameters, use FastAPI(form_limits={...}), which the version tested here has. The whole body is read into memory, so anyone who can send a request can fill it. Use it only on the routes that need it, if you can.

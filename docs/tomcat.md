@@ -1,12 +1,12 @@
 # Tomcat: default limits, tested
 
-> Measured 2026-12-22 by running the program until it broke. One plain HTTP connector with no attributes set.
+> Measured 2026-12-23 by running the program until it broke. One plain HTTP connector with no attributes set.
 > All data: https://navjotsingh-ca.github.io/real-limits/limits.json
 
 ## Longest URL
 
 **8,158 characters** in version 10.1.63.
-Past that: HTTP 400 HTTP Status 400 – Bad Request.
+Past that: HTTP 400 Bad Request.
 
 - Counted: Characters after the host name: path and query together, in one GET request.
 - Setting: maxHttpRequestHeaderSize (8192)
@@ -18,10 +18,12 @@ Fix, tested with 50,000:
            maxHttpRequestHeaderSize="65536" />
 ```
 
+Before you use it: Add the attribute to the Connector you already have in conf/server.xml. Every request may now use up to this much memory, so raise it only as far as you need.
+
 ## Largest single request header
 
 **8,147 characters** in version 10.1.63.
-Past that: HTTP 400 HTTP Status 400 – Bad Request.
+Past that: HTTP 400 Bad Request.
 
 - Counted: Characters in one header's value (a cookie or token, for example). The whole request had only the usual few headers besides this.
 - Setting: maxHttpRequestHeaderSize (8192)
@@ -33,10 +35,12 @@ Fix, tested with 50,000:
            maxHttpRequestHeaderSize="65536" />
 ```
 
+Before you use it: Add the attribute to the Connector you already have in conf/server.xml. Every request may now use up to this much memory, so raise it only as far as you need.
+
 ## All request headers together
 
 **8,174 bytes** in version 10.1.63.
-Past that: HTTP 400 HTTP Status 400 – Bad Request.
+Past that: HTTP 400 Bad Request.
 
 - Counted: Bytes in all header lines, names and line endings included, sent as lines of up to 4,000 bytes.
 - Setting: maxHttpRequestHeaderSize (8192)
@@ -48,10 +52,12 @@ Fix, tested with 50,000:
            maxHttpRequestHeaderSize="65536" />
 ```
 
+Before you use it: Add the attribute to the Connector you already have in conf/server.xml. Every request may now use up to this much memory, so raise it only as far as you need.
+
 ## Number of request headers
 
 **100 headers** in version 10.1.63.
-Past that: HTTP 400 HTTP Status 400 – Bad Request.
+Past that: HTTP 400 Bad Request.
 
 - Counted: Header lines in one request, Host included.
 - Setting: maxHeaderCount (100)
@@ -91,11 +97,11 @@ Past that: The connection is closed after the answer.
 ## Form fields
 
 **10,000 fields** in version 10.1.63.
-Past that: No error. The app saw 10000 of 10001. **This one is silent.**
+Past that: No error. The app saw 10000 of 10001. Tomcat writes one line to its log the first time, and nothing after that. **This one is silent.**
 
 - Counted: Fields in one form.
 - Setting: maxParameterCount (10000 in this version)
-- Note: Extra fields vanish. Check request.getAttribute("org.apache.catalina.parameter_parse_failed").
+- Note: The server.xml that comes with Tomcat 10.1 sets 1,000 instead. Extra fields vanish. Your code can ask: request.getAttribute("org.apache.catalina.parameter_parse_failed") is then true.
 
 Fix, tested with 20,000:
 
@@ -104,14 +110,16 @@ Fix, tested with 20,000:
            maxParameterCount="50000" />
 ```
 
+Before you use it: Add the attribute to the Connector you already have in conf/server.xml. More parts mean more work per request, which can be used to keep a server busy. Raise it only as far as you need.
+
 ## Largest form body (urlencoded)
 
 **2,097,152 bytes** in version 10.1.63. (2 MB)
-Past that: No error. getParameter() returns nothing. **This one is silent.**
+Past that: No error. getParameter() returns nothing. Nothing is logged. Only a request attribute tells, see the note. **This one is silent.**
 
 - Counted: Bytes in the whole form body.
 - Setting: maxPostSize (2097152)
-- Note: getParameter() returns null as if the field was never sent.
+- Note: getParameter() returns null as if the field was never sent, and nothing is logged. Your code can ask: request.getAttribute("org.apache.catalina.parameter_parse_failed") is then true.
 
 Fix, tested with 5,242,880:
 
@@ -119,3 +127,5 @@ Fix, tested with 5,242,880:
 <Connector port="8080" protocol="HTTP/1.1"
            maxPostSize="10485760" />
 ```
+
+Before you use it: Add the attribute to the Connector you already have in conf/server.xml. The whole body is read into memory, so anyone who can send a request can fill it. Use it only on the routes that need it, if you can.

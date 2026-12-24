@@ -5,11 +5,11 @@
   "website": "https://navjotsingh-ca.github.io/real-limits",
   "source": "https://github.com/NavjotSingh-ca/real-limits",
   "license": "CC0-1.0 (data), MIT (code)",
-  "measured_on": "2026-12-22",
+  "measured_on": "2026-12-23",
   "limits": 777,
   "measurements": 1062,
   "programs": 112,
-  "how_to_read": "max is the largest value that worked in the version named. The next larger whole value failed; what_happens says how. max null means nothing failed up to tested_to. silent true means there was no error although data was lost or changed. If a warning is still printed or logged somewhere, the field warning says where. fix was tested: it made tested_with work."
+  "how_to_read": "max is the largest value that worked in the version named. The next larger whole value failed; what_happens says how. max null means nothing failed up to tested_to. silent true means there was no error although data was lost or changed. If there is still a trace, such as a line in a log or a value your code can ask for, the field warning says where. fix was tested: it made tested_with work. fix.care says where it goes and what it costs."
  },
  "program": {
   "id": "mysql",
@@ -202,7 +202,8 @@
    "fix": {
     "code": "[mysqld]\nmax_connections = 500",
     "language": "ini",
-    "tested_with": 400
+    "tested_with": 400,
+    "care": "In my.cnf, which MySQL reads when it starts. Each connection costs memory. A pool of connections in the app often helps more."
    },
    "changed_between_versions": false,
    "results": [
@@ -542,13 +543,14 @@
    "version": "9.7.4",
    "max": 1024,
    "silent": true,
-   "what_happens": "No error. The result was cut (Row 1 was cut by GROUP_CONCAT()) There is only a warning, which you see if you ask with SHOW WARNINGS.",
+   "what_happens": "No error. The result was cut (Row 1 was cut by GROUP_CONCAT()). There is only a warning, which you see if you ask with SHOW WARNINGS.",
    "warning": "There is only a warning, which you see if you ask with SHOW WARNINGS.",
    "setting": "group_concat_max_len (1024)",
    "fix": {
     "code": "SET SESSION group_concat_max_len = 1000000;",
     "language": "sql",
-    "tested_with": 500000
+    "tested_with": 500000,
+    "care": "It counts for this connection only."
    },
    "note": "The result is cut in the middle, with only a warning. MariaDB's default is 1,000 times higher.",
    "changed_between_versions": false,
@@ -559,7 +561,7 @@
      "max": 1024,
      "past_it": {
       "kind": "silent",
-      "what_happens": "No error. The result was cut (Row 1 was cut by GROUP_CONCAT())"
+      "what_happens": "No error. The result was cut (Row 1 was cut by GROUP_CONCAT())."
      },
      "measured_on": "2026-12-21"
     },
@@ -570,14 +572,14 @@
      "package": "8.0.46-0ubuntu0.24.04.6",
      "past_it": {
       "kind": "silent",
-      "what_happens": "No error. The result was cut (Row 1 was cut by GROUP_CONCAT())"
+      "what_happens": "No error. The result was cut (Row 1 was cut by GROUP_CONCAT())."
      },
      "measured_on": "2026-12-21"
     }
    ],
    "search_words": "group_concat truncated 1024 cut off",
    "url": "https://navjotsingh-ca.github.io/real-limits/mysql/#group-concat-length",
-   "summary": "MySQL 9.7.4: GROUP_CONCAT() result: 1,024 bytes. Past that: No error. The result was cut (Row 1 was cut by GROUP_CONCAT()) There is only a warning, which you see if you ask with SHOW WARNINGS."
+   "summary": "MySQL 9.7.4: GROUP_CONCAT() result: 1,024 bytes. Past that: No error. The result was cut (Row 1 was cut by GROUP_CONCAT()). There is only a warning, which you see if you ask with SHOW WARNINGS."
   },
   {
    "id": "mysql.query-size",
@@ -596,7 +598,8 @@
    "fix": {
     "code": "[mysqld]\nmax_allowed_packet = 256M",
     "language": "ini",
-    "tested_with": 104857600
+    "tested_with": 104857600,
+    "care": "In my.cnf. The program that sends the query has a limit of its own: 16 MB in the mysql command, 24 MB in mysqldump."
    },
    "changed_between_versions": false,
    "results": [
@@ -638,7 +641,7 @@
    "version": "9.7.4",
    "max": 1024,
    "silent": false,
-   "what_happens": "The maximum supported character limit for the field, 'x', has been exceeded (max = 1024)",
+   "what_happens": "The maximum supported character limit for the field, 'x', has been exceeded (max = 1024).",
    "changed_between_versions": false,
    "results": [
     {
@@ -647,7 +650,7 @@
      "max": 1024,
      "past_it": {
       "kind": "error",
-      "what_happens": "The maximum supported character limit for the field, 'x', has been exceeded (max = 1024)"
+      "what_happens": "The maximum supported character limit for the field, 'x', has been exceeded (max = 1024)."
      },
      "measured_on": "2026-12-21"
     },
@@ -658,14 +661,14 @@
      "package": "8.0.46-0ubuntu0.24.04.6",
      "past_it": {
       "kind": "error",
-      "what_happens": "Comment for field 'x' is too long (max = 1024)"
+      "what_happens": "Comment for field 'x' is too long (max = 1024)."
      },
      "measured_on": "2026-12-21"
     }
    ],
    "search_words": "comment too long",
    "url": "https://navjotsingh-ca.github.io/real-limits/mysql/#column-comment-length",
-   "summary": "MySQL 9.7.4: column comment: 1,024 characters. Past that: The maximum supported character limit for the field, 'x', has been exceeded (max = 1024)"
+   "summary": "MySQL 9.7.4: column comment: 1,024 characters. Past that: The maximum supported character limit for the field, 'x', has been exceeded (max = 1024)."
   },
   {
    "id": "mysql.table-comment-length",
@@ -679,7 +682,7 @@
    "version": "9.7.4",
    "max": 2048,
    "silent": false,
-   "what_happens": "Comment for table 't' is too long (max = 2048)",
+   "what_happens": "Comment for table 't' is too long (max = 2048).",
    "changed_between_versions": false,
    "results": [
     {
@@ -688,7 +691,7 @@
      "max": 2048,
      "past_it": {
       "kind": "error",
-      "what_happens": "Comment for table 't' is too long (max = 2048)"
+      "what_happens": "Comment for table 't' is too long (max = 2048)."
      },
      "measured_on": "2026-12-21"
     },
@@ -699,14 +702,14 @@
      "package": "8.0.46-0ubuntu0.24.04.6",
      "past_it": {
       "kind": "error",
-      "what_happens": "Comment for table 't' is too long (max = 2048)"
+      "what_happens": "Comment for table 't' is too long (max = 2048)."
      },
      "measured_on": "2026-12-21"
     }
    ],
    "search_words": "comment for table too long",
    "url": "https://navjotsingh-ca.github.io/real-limits/mysql/#table-comment-length",
-   "summary": "MySQL 9.7.4: table comment: 2,048 characters. Past that: Comment for table 't' is too long (max = 2048)"
+   "summary": "MySQL 9.7.4: table comment: 2,048 characters. Past that: Comment for table 't' is too long (max = 2048)."
   },
   {
    "id": "mysql.user-name-length",
@@ -720,7 +723,7 @@
    "version": "9.7.4",
    "max": 32,
    "silent": false,
-   "what_happens": "String 'aaa…' is too long for user name (should be no longer than 32)",
+   "what_happens": "String 'aaa…' is too long for user name (should be no longer than 32).",
    "changed_between_versions": false,
    "results": [
     {
@@ -729,7 +732,7 @@
      "max": 32,
      "past_it": {
       "kind": "error",
-      "what_happens": "String 'aaa…' is too long for user name (should be no longer than 32)"
+      "what_happens": "String 'aaa…' is too long for user name (should be no longer than 32)."
      },
      "measured_on": "2026-12-21"
     },
@@ -740,14 +743,14 @@
      "package": "8.0.46-0ubuntu0.24.04.6",
      "past_it": {
       "kind": "error",
-      "what_happens": "String 'aaa…' is too long for user name (should be no longer than 32)"
+      "what_happens": "String 'aaa…' is too long for user name (should be no longer than 32)."
      },
      "measured_on": "2026-12-21"
     }
    ],
    "search_words": "user name too long",
    "url": "https://navjotsingh-ca.github.io/real-limits/mysql/#user-name-length",
-   "summary": "MySQL 9.7.4: user name: 32 characters. Past that: String 'aaa…' is too long for user name (should be no longer than 32)"
+   "summary": "MySQL 9.7.4: user name: 32 characters. Past that: String 'aaa…' is too long for user name (should be no longer than 32)."
   },
   {
    "id": "mysql.enum-members",

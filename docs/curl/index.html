@@ -23,7 +23,7 @@
 </head>
 <body>
 <a class="skip" href="#main">Skip to the content</a>
-<header class="top small"><nav class="bar"><a href="../">Real Limits</a></nav><h1>curl limits</h1><p>curl -sSL, no config file. Tested versions 8.24.0, 8.5.0 on <time datetime="2026-12-22">22 December 2026</time>.</p></header><main id="main" class="program"><ul class="toc"><li><a href="#url-length">Longest URL</a> <span>1,048,519 characters</span></li><li><a href="#response-header-size">Largest response header</a> <span>102,390 characters</span></li><li><a href="#response-header-count">Number of response headers</a> <span>5,000 headers</span></li><li><a href="#redirects">Redirects followed</a> <span>50 redirects</span></li><li><a href="#wait-for-response">Wait for a response</a> <span>none found</span></li></ul><article id="url-length"><h2><a href="#url-length">Longest URL</a></h2>
+<header class="top small"><nav class="bar"><a href="../">Real Limits</a></nav><h1>curl limits</h1><p>curl -sSL, no config file. Tested versions 8.24.0, 8.5.0 on <time datetime="2026-12-21">21 December 2026</time>.</p></header><main id="main" class="program"><ul class="toc"><li><a href="#url-length">Longest URL</a> <span>1,048,519 characters</span></li><li><a href="#response-header-size">Largest response header</a> <span>102,390 characters</span></li><li><a href="#response-header-count">Number of response headers</a> <span>5,000 headers</span></li><li><a href="#redirects">Redirects followed</a> <span>50 redirects</span></li><li><a href="#wait-for-response">Wait for a response</a> <span>none found</span></li></ul><article id="url-length"><h2><a href="#url-length">Longest URL</a></h2>
 <div class="plate loud"><div class="ok"><strong>1,048,519</strong><span>characters, about 1023.9 KB</span></div><div class="over"><b>At 1,048,520</b><span>curl: (100) HTTP request too large.</span></div></div>
 <p>Characters in the whole URL, read from a config file.</p>
 <p class="note">curl 8.5.0, the version in Ubuntu 24.04, sends only the first 128 KB of a longer request and then waits forever. Checked separately with a second server.</p>
@@ -43,7 +43,7 @@
 </article><article id="redirects"><h2><a href="#redirects">Redirects followed</a></h2>
 <div class="plate loud"><div class="ok"><strong>50</strong><span>redirects</span></div><div class="over"><b>At 51</b><span>curl: (47) Maximum (50) redirects followed.</span></div></div>
 <p>Redirects in a row that still end in a normal answer.</p>
-<div class="fix"><h3>Fix</h3><pre><code>curl -L --max-redirs 100 https://example.com</code></pre><p>We ran this, and 80 redirects worked.</p></div>
+<div class="fix"><h3>Fix</h3><pre><code>curl -L --max-redirs 100 https://example.com</code></pre><p>We ran this, and 80 redirects worked. A redirect loop now goes round this many times before it stops.</p></div>
 <p>Setting: <code>--max-redirs (50)</code></p>
 <details><summary>Versions tested</summary><div class="scroll"><table><tr><th>Version</th><th class="n">Limit</th><th>Installed from</th></tr><tr><td>8.24.0</td><td class="n">50</td><td>conda-forge</td></tr><tr><td>8.5.0</td><td class="n">50</td><td>Ubuntu 24.04 package (8.5.0-2ubuntu10.16)</td></tr></table></div></details>
 <p class="differ"><a href="https://github.com/NavjotSingh-ca/real-limits/issues/new?template=report.yml&amp;title=%5Breport%5D+curl.redirects&amp;limit=curl.redirects">Saw a different number?</a></p>

@@ -1,6 +1,6 @@
 # MinIO (S3 API): default limits, tested
 
-> Measured 2026-12-22 by running the program until it broke. One node, default settings. MinIO follows Amazon S3's documented limits, but this is not a test of Amazon S3.
+> Measured 2026-12-23 by running the program until it broke. One node, default settings. MinIO follows Amazon S3's documented limits, but this is not a test of Amazon S3.
 > All data: https://navjotsingh-ca.github.io/real-limits/limits.json
 
 ## Longest object key
@@ -70,6 +70,6 @@ Past that: AuthorizationQueryParametersError: X-Amz-Expires must be less than a 
 ## Objects in one listing page
 
 **1,000 objects** in version 2025-10-15.
-Past that: No error. The page has only 1000. **This one is silent.**
+Past that: No error. The page has only 1000. IsTruncated is true in the answer. **This one is silent.**
 
 - Counted: Objects returned by one ListObjectsV2 call.

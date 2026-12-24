@@ -1,6 +1,6 @@
 # Node.js: default limits, tested
 
-> Measured 2026-12-22 by running the program until it broke. Built-in http server and runtime, no flags.
+> Measured 2026-12-23 by running the program until it broke. Built-in http server and runtime, no flags.
 > All data: https://navjotsingh-ca.github.io/real-limits/limits.json
 
 ## Longest URL
@@ -18,6 +18,8 @@ Fix, tested with 50,000:
 node --max-http-header-size=65536 server.js
 ```
 
+Before you use it: On the command that starts your app, or in NODE_OPTIONS. Every request may now use up to this much memory, so raise it only as far as you need.
+
 ## Largest single request header
 
 **16,363 characters** in version 26.15.1. (about 16 KB)
@@ -33,6 +35,8 @@ Fix, tested with 50,000:
 node --max-http-header-size=65536 server.js
 ```
 
+Before you use it: On the command that starts your app, or in NODE_OPTIONS. Every request may now use up to this much memory, so raise it only as far as you need.
+
 ## All request headers together
 
 **16,406 bytes** in version 26.15.1. (about 16 KB)
@@ -47,6 +51,8 @@ Fix, tested with 50,000:
 ```sh
 node --max-http-header-size=65536 server.js
 ```
+
+Before you use it: On the command that starts your app, or in NODE_OPTIONS. Every request may now use up to this much memory, so raise it only as far as you need.
 
 ## Number of request headers
 
@@ -107,6 +113,8 @@ const wait = (ms) => ms > 2147483647
   ? new Promise((r) => setTimeout(r, 2147483647)).then(() => wait(ms - 2147483647))
   : new Promise((r) => setTimeout(r, ms));
 ```
+
+Before you use it: The timer is lost when the program restarts. For waits of weeks, save the date and check it once in a while.
 
 ## Longest string
 
@@ -179,6 +187,8 @@ Fix, tested with 10,485,760:
 exec(command, { maxBuffer: 50 * 1024 * 1024 }, callback);
 ```
 
+Before you use it: All output is held in memory. For very much of it, use spawn() and read it piece by piece.
+
 ## Largest whole number in JSON
 
 **9,007,199,254,740,992** in version 26.15.1.
@@ -186,10 +196,12 @@ Past that: No error. 9007199254740993 becomes 9007199254740992. **This one is si
 
 - Counted: Every whole number up to this one is read exactly.
 - Versions: 26.15.1 (conda-forge): 9,007,199,254,740,992; 18.20.5 (conda-forge): 9,007,199,254,740,992
-- Note: 9,007,199,254,740,993 is read as …992. IDs from databases, Discord or X can be bigger than this, so send them as text.
+- Note: 9,007,199,254,740,993 is read as …992, so when you see …992 you can't know which one was sent. Number.isSafeInteger() therefore stops one earlier, at 9,007,199,254,740,991. IDs from databases, Discord or X can be bigger than this, so send them as text.
 
 Fix, tested with 9,007,199,254,740,995,000:
 
 ```js
 const id = '9007199254740995000';  // send big IDs as strings, or read them with BigInt
 ```
+
+Before you use it: The side that sends the JSON has to put the number in quotes. JSON.parse() alone has already rounded it.

@@ -183,7 +183,7 @@
     },
     "warning": {
      "type": "string",
-     "description": "Only when silent is true and a warning is still printed or logged somewhere: where"
+     "description": "Only when silent is true and there is still a trace, such as a line in a log or a value your code can ask for: where"
     },
     "what_happens": {
      "type": "string",
@@ -199,7 +199,8 @@
      "required": [
       "code",
       "language",
-      "tested_with"
+      "tested_with",
+      "care"
      ],
      "additionalProperties": false,
      "properties": {
@@ -211,6 +212,10 @@
       },
       "tested_with": {
        "type": "integer"
+      },
+      "care": {
+       "type": "string",
+       "description": "Where the setting goes, and what it costs to raise this limit"
       }
      }
     },

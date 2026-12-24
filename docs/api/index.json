@@ -5,11 +5,11 @@
   "website": "https://navjotsingh-ca.github.io/real-limits",
   "source": "https://github.com/NavjotSingh-ca/real-limits",
   "license": "CC0-1.0 (data), MIT (code)",
-  "measured_on": "2026-12-22",
+  "measured_on": "2026-12-23",
   "limits": 777,
   "measurements": 1062,
   "programs": 112,
-  "how_to_read": "max is the largest value that worked in the version named. The next larger whole value failed; what_happens says how. max null means nothing failed up to tested_to. silent true means there was no error although data was lost or changed. If a warning is still printed or logged somewhere, the field warning says where. fix was tested: it made tested_with work."
+  "how_to_read": "max is the largest value that worked in the version named. The next larger whole value failed; what_happens says how. max null means nothing failed up to tested_to. silent true means there was no error although data was lost or changed. If there is still a trace, such as a line in a log or a value your code can ask for, the field warning says where. fix was tested: it made tested_with work. fix.care says where it goes and what it costs."
  },
  "programs": [
   {
@@ -40,7 +40,7 @@
    "name": "HAProxy",
    "group": "web",
    "also_called": [],
-   "setup": "Run as a reverse proxy. HAProxy needs timeouts in its config, so its three time limits are the 60 seconds set for this test, not defaults.",
+   "setup": "Run as a reverse proxy in front of a small app, with no limits set in its configuration.",
    "url": "https://navjotsingh-ca.github.io/real-limits/haproxy/",
    "api": "https://navjotsingh-ca.github.io/real-limits/api/haproxy.json",
    "limits": 11
@@ -547,7 +547,7 @@
    "name": "PHP",
    "group": "framework",
    "also_called": [],
-   "setup": "php -n, so PHP's own defaults with no php.ini. A php.ini from your system may differ.",
+   "setup": "php -n, so PHP's own defaults with no php.ini, through its built-in server. A php.ini from your system may differ.",
    "url": "https://navjotsingh-ca.github.io/real-limits/php/",
    "api": "https://navjotsingh-ca.github.io/real-limits/api/php.json",
    "limits": 9

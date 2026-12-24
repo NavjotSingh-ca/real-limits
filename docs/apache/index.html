@@ -23,30 +23,31 @@
 </head>
 <body>
 <a class="skip" href="#main">Skip to the content</a>
-<header class="top small"><nav class="bar"><a href="../">Real Limits</a></nav><h1>Apache httpd limits</h1><p>Run as a reverse proxy in front of a small app, with no limits set in its configuration. Your distribution&#x27;s own config files may set more limits. Tested version 2.4.58 on <time datetime="2026-12-22">22 December 2026</time>.</p></header><main id="main" class="program"><ul class="toc"><li><a href="#url-length">Longest URL</a> <span>8,178 characters</span></li><li><a href="#header-size">Largest single request header</a> <span>8,183 characters</span></li><li><a href="#headers-total">All request headers together</a> <span>396,017 bytes</span></li><li><a href="#header-count">Number of request headers</a> <span>100 headers</span></li><li><a href="#body-size">Largest request body</a> <span>none found</span></li><li><a href="#response-header-size">Largest response header</a> <span>8,184 characters</span></li><li><a href="#response-header-count">Number of response headers</a> <span>none found</span></li><li><a href="#keepalive-idle">Idle time before a connection is closed</a> <span>5 seconds</span></li><li><a href="#slow-request-headers">Time allowed to finish sending headers</a> <span>60 seconds</span></li><li><a href="#requests-per-connection">Requests per connection</a> <span>101 requests</span></li><li><a href="#app-response-wait">Wait for a slow app</a> <span>60 seconds</span></li></ul><article id="url-length"><h2><a href="#url-length">Longest URL</a></h2>
+<header class="top small"><nav class="bar"><a href="../">Real Limits</a></nav><h1>Apache httpd limits</h1><p>Run as a reverse proxy in front of a small app, with no limits set in its configuration. Your distribution&#x27;s own config files may set more limits. Tested version 2.4.58 on <time datetime="2026-12-21">21 December 2026</time>.</p></header><main id="main" class="program"><ul class="toc"><li><a href="#url-length">Longest URL</a> <span>8,178 characters</span></li><li><a href="#header-size">Largest single request header</a> <span>8,183 characters</span></li><li><a href="#headers-total">All request headers together</a> <span>396,017 bytes</span></li><li><a href="#header-count">Number of request headers</a> <span>100 headers</span></li><li><a href="#body-size">Largest request body</a> <span>none found</span></li><li><a href="#response-header-size">Largest response header</a> <span>8,184 characters</span></li><li><a href="#response-header-count">Number of response headers</a> <span>none found</span></li><li><a href="#keepalive-idle">Idle time before a connection is closed</a> <span>5 seconds</span></li><li><a href="#slow-request-headers">Time allowed to finish sending headers</a> <span>60 seconds</span></li><li><a href="#requests-per-connection">Requests per connection</a> <span>101 requests</span></li><li><a href="#app-response-wait">Wait for a slow app</a> <span>60 seconds</span></li></ul><article id="url-length"><h2><a href="#url-length">Longest URL</a></h2>
 <div class="plate loud"><div class="ok"><strong>8,178</strong><span>characters</span></div><div class="over"><b>At 8,179</b><span>HTTP 414 Request-URI Too Long.</span></div></div>
 <p>Characters after the host name: path and query together, in one GET request.</p>
-<div class="fix"><h3>Fix</h3><pre><code>LimitRequestLine 262144</code></pre><p>We ran this, and 60,000 characters worked.</p></div>
+<div class="fix"><h3>Fix</h3><pre><code>LimitRequestLine 262144</code></pre><p>We ran this, and 60,000 characters worked. In httpd.conf or apache2.conf. With several virtual hosts, the value of the first one can count for all. Every request may now use up to this much memory, so raise it only as far as you need.</p></div>
 <p>Setting: <code>LimitRequestLine (8190)</code></p>
 <details><summary>Versions tested</summary><div class="scroll"><table><tr><th>Version</th><th class="n">Limit</th><th>Installed from</th></tr><tr><td>2.4.58</td><td class="n">8,178</td><td>Ubuntu 24.04 package (2.4.58-1ubuntu8.21)</td></tr></table></div></details>
 <p class="differ"><a href="https://github.com/NavjotSingh-ca/real-limits/issues/new?template=report.yml&amp;title=%5Breport%5D+apache.url-length&amp;limit=apache.url-length">Saw a different number?</a></p>
 </article><article id="header-size"><h2><a href="#header-size">Largest single request header</a></h2>
 <div class="plate loud"><div class="ok"><strong>8,183</strong><span>characters</span></div><div class="over"><b>At 8,184</b><span>HTTP 400 Bad Request.</span></div></div>
 <p>Characters in one header&#x27;s value (a cookie or token, for example). The whole request had only the usual few headers besides this.</p>
-<div class="fix"><h3>Fix</h3><pre><code>LimitRequestFieldSize 262144</code></pre><p>We ran this, and 60,000 characters worked.</p></div>
+<div class="fix"><h3>Fix</h3><pre><code>LimitRequestFieldSize 262144</code></pre><p>We ran this, and 60,000 characters worked. In httpd.conf or apache2.conf. With several virtual hosts, the value of the first one can count for all. Every request may now use up to this much memory, so raise it only as far as you need.</p></div>
 <p>Setting: <code>LimitRequestFieldSize (8190)</code></p>
 <details><summary>Versions tested</summary><div class="scroll"><table><tr><th>Version</th><th class="n">Limit</th><th>Installed from</th></tr><tr><td>2.4.58</td><td class="n">8,183</td><td>Ubuntu 24.04 package (2.4.58-1ubuntu8.21)</td></tr></table></div></details>
 <p class="differ"><a href="https://github.com/NavjotSingh-ca/real-limits/issues/new?template=report.yml&amp;title=%5Breport%5D+apache.header-size&amp;limit=apache.header-size">Saw a different number?</a></p>
 </article><article id="headers-total"><h2><a href="#headers-total">All request headers together</a></h2>
 <div class="plate loud"><div class="ok"><strong>396,017</strong><span>bytes, about 386.7 KB</span></div><div class="over"><b>At 396,018</b><span>HTTP 400 Bad Request.</span></div></div>
 <p>Bytes in all header lines, names and line endings included, sent as lines of up to 4,000 bytes.</p>
+<p class="note">This is the limit on the number of headers at work, reached with lines of 4,000 bytes. With longer lines more bytes fit, with shorter ones fewer.</p>
 <p>Setting: <code>LimitRequestFields and LimitRequestFieldSize</code></p>
 <details><summary>Versions tested</summary><div class="scroll"><table><tr><th>Version</th><th class="n">Limit</th><th>Installed from</th></tr><tr><td>2.4.58</td><td class="n">396,017</td><td>Ubuntu 24.04 package (2.4.58-1ubuntu8.21)</td></tr></table></div></details>
 <p class="differ"><a href="https://github.com/NavjotSingh-ca/real-limits/issues/new?template=report.yml&amp;title=%5Breport%5D+apache.headers-total&amp;limit=apache.headers-total">Saw a different number?</a></p>
 </article><article id="header-count"><h2><a href="#header-count">Number of request headers</a></h2>
 <div class="plate loud"><div class="ok"><strong>100</strong><span>headers</span></div><div class="over"><b>At 101</b><span>HTTP 400 Bad Request.</span></div></div>
 <p>Header lines in one request, Host included.</p>
-<div class="fix"><h3>Fix</h3><pre><code>LimitRequestFields 10000</code></pre><p>We ran this, and 2,000 headers worked.</p></div>
+<div class="fix"><h3>Fix</h3><pre><code>LimitRequestFields 10000</code></pre><p>We ran this, and 2,000 headers worked. In httpd.conf or apache2.conf. With several virtual hosts, the value of the first one can count for all. More parts mean more work per request, which can be used to keep a server busy. Raise it only as far as you need.</p></div>
 <p>Setting: <code>LimitRequestFields (100)</code></p>
 <details><summary>Versions tested</summary><div class="scroll"><table><tr><th>Version</th><th class="n">Limit</th><th>Installed from</th></tr><tr><td>2.4.58</td><td class="n">100</td><td>Ubuntu 24.04 package (2.4.58-1ubuntu8.21)</td></tr></table></div></details>
 <p class="differ"><a href="https://github.com/NavjotSingh-ca/real-limits/issues/new?template=report.yml&amp;title=%5Breport%5D+apache.header-count&amp;limit=apache.header-count">Saw a different number?</a></p>
@@ -59,7 +60,7 @@
 </article><article id="response-header-size"><h2><a href="#response-header-size">Largest response header</a></h2>
 <div class="plate loud"><div class="ok"><strong>8,184</strong><span>characters</span></div><div class="over"><b>At 8,185</b><span>HTTP 502 Bad Gateway.</span></div></div>
 <p>Characters in one header of the answer.</p>
-<div class="fix"><h3>Fix</h3><pre><code>ProxyPass &quot;/&quot; &quot;http://127.0.0.1:3000/&quot; responsefieldsize=262144</code></pre><p>We ran this, and 60,000 characters worked.</p></div>
+<div class="fix"><h3>Fix</h3><pre><code>ProxyPass &quot;/&quot; &quot;http://127.0.0.1:3000/&quot; responsefieldsize=262144</code></pre><p>We ran this, and 60,000 characters worked. On the ProxyPass line you already have. Every request may now use up to this much memory, so raise it only as far as you need.</p></div>
 <p>Setting: <code>responsefieldsize on ProxyPass (8192)</code></p>
 <details><summary>Versions tested</summary><div class="scroll"><table><tr><th>Version</th><th class="n">Limit</th><th>Installed from</th></tr><tr><td>2.4.58</td><td class="n">8,184</td><td>Ubuntu 24.04 package (2.4.58-1ubuntu8.21)</td></tr></table></div></details>
 <p class="differ"><a href="https://github.com/NavjotSingh-ca/real-limits/issues/new?template=report.yml&amp;title=%5Breport%5D+apache.response-header-size&amp;limit=apache.response-header-size">Saw a different number?</a></p>
@@ -77,20 +78,22 @@
 </article><article id="slow-request-headers"><h2><a href="#slow-request-headers">Time allowed to finish sending headers</a></h2>
 <div class="plate loud"><div class="ok"><strong>60</strong><span>seconds</span></div><div class="over"><b>After that</b><span>HTTP/1.1 408 Request Timeout.</span></div></div>
 <p>Seconds from connecting until the server gives up on headers that never finish.</p>
-<p>Setting: <code>Timeout (60), or mod_reqtimeout if loaded</code></p>
+<p class="note">Ubuntu and Debian load mod_reqtimeout, which gives up after 20 to 40 seconds instead.</p>
+<p>Setting: <code>Timeout (60), or RequestReadTimeout if mod_reqtimeout is loaded</code></p>
 <details><summary>Versions tested</summary><div class="scroll"><table><tr><th>Version</th><th class="n">Limit</th><th>Installed from</th></tr><tr><td>2.4.58</td><td class="n">60</td><td>Ubuntu 24.04 package (2.4.58-1ubuntu8.21)</td></tr></table></div></details>
 <p class="differ"><a href="https://github.com/NavjotSingh-ca/real-limits/issues/new?template=report.yml&amp;title=%5Breport%5D+apache.slow-request-headers&amp;limit=apache.slow-request-headers">Saw a different number?</a></p>
 </article><article id="requests-per-connection"><h2><a href="#requests-per-connection">Requests per connection</a></h2>
 <div class="plate loud"><div class="ok"><strong>101</strong><span>requests</span></div><div class="over"><b>At 102</b><span>The connection is closed after the answer.</span></div></div>
 <p>Requests one connection gets before the server closes it.</p>
 <p class="note">MaxKeepAliveRequests counts the requests after the first one, so 100 means 101.</p>
-<div class="fix"><h3>Fix</h3><pre><code>MaxKeepAliveRequests 0  # 0 means no limit</code></pre><p>We ran this, and 3,000 requests worked.</p></div>
+<div class="fix"><h3>Fix</h3><pre><code>MaxKeepAliveRequests 0  # 0 means no limit</code></pre><p>We ran this, and 3,000 requests worked. In httpd.conf or apache2.conf. KeepAliveTimeout still closes connections that are not used.</p></div>
 <p>Setting: <code>MaxKeepAliveRequests (100)</code></p>
 <details><summary>Versions tested</summary><div class="scroll"><table><tr><th>Version</th><th class="n">Limit</th><th>Installed from</th></tr><tr><td>2.4.58</td><td class="n">101</td><td>Ubuntu 24.04 package (2.4.58-1ubuntu8.21)</td></tr></table></div></details>
 <p class="differ"><a href="https://github.com/NavjotSingh-ca/real-limits/issues/new?template=report.yml&amp;title=%5Breport%5D+apache.requests-per-connection&amp;limit=apache.requests-per-connection">Saw a different number?</a></p>
 </article><article id="app-response-wait"><h2><a href="#app-response-wait">Wait for a slow app</a></h2>
 <div class="plate loud"><div class="ok"><strong>60</strong><span>seconds</span></div><div class="over"><b>After that</b><span>HTTP 502.</span></div></div>
 <p>Seconds the proxy waits for the app behind it to start answering.</p>
+<p class="note">The apache2.conf that Ubuntu and Debian install sets Timeout 300, so there it is 300 seconds.</p>
 <p>Setting: <code>ProxyTimeout, which follows Timeout (60)</code></p>
 <details><summary>Versions tested</summary><div class="scroll"><table><tr><th>Version</th><th class="n">Limit</th><th>Installed from</th></tr><tr><td>2.4.58</td><td class="n">60</td><td>Ubuntu 24.04 package (2.4.58-1ubuntu8.21)</td></tr></table></div></details>
 <p class="differ"><a href="https://github.com/NavjotSingh-ca/real-limits/issues/new?template=report.yml&amp;title=%5Breport%5D+apache.app-response-wait&amp;limit=apache.app-response-wait">Saw a different number?</a></p>

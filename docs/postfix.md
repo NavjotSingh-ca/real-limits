@@ -1,6 +1,6 @@
 # Postfix: default limits, tested
 
-> Measured 2026-12-22 by running the program until it broke. Postfix's own defaults, not those of a distribution's main.cf. Every message was thrown away after it was accepted.
+> Measured 2026-12-23 by running the program until it broke. Postfix's own defaults, not those of a distribution's main.cf. Every message was thrown away after it was accepted.
 > All data: https://navjotsingh-ca.github.io/real-limits/limits.json
 
 ## Largest email
@@ -15,8 +15,10 @@ Past that: 552 5.3.4 Error: message file too big.
 Fix, tested with 31,457,280:
 
 ```ini
-message_size_limit = 52428800  # main.cf
+message_size_limit = 50000000  # main.cf
 ```
+
+Before you use it: Then run: postfix reload. Stay under mailbox_size_limit, which is 51,200,000 by default. Above it, Postfix stops delivering to mailboxes on the same computer.
 
 ## Connections at the same time
 

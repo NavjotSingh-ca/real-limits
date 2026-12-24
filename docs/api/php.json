@@ -5,18 +5,18 @@
   "website": "https://navjotsingh-ca.github.io/real-limits",
   "source": "https://github.com/NavjotSingh-ca/real-limits",
   "license": "CC0-1.0 (data), MIT (code)",
-  "measured_on": "2026-12-22",
+  "measured_on": "2026-12-23",
   "limits": 777,
   "measurements": 1062,
   "programs": 112,
-  "how_to_read": "max is the largest value that worked in the version named. The next larger whole value failed; what_happens says how. max null means nothing failed up to tested_to. silent true means there was no error although data was lost or changed. If a warning is still printed or logged somewhere, the field warning says where. fix was tested: it made tested_with work."
+  "how_to_read": "max is the largest value that worked in the version named. The next larger whole value failed; what_happens says how. max null means nothing failed up to tested_to. silent true means there was no error although data was lost or changed. If there is still a trace, such as a line in a log or a value your code can ask for, the field warning says where. fix was tested: it made tested_with work. fix.care says where it goes and what it costs."
  },
  "program": {
   "id": "php",
   "name": "PHP",
   "group": "framework",
   "also_called": [],
-  "setup": "php -n, so PHP's own defaults with no php.ini. A php.ini from your system may differ.",
+  "setup": "php -n, so PHP's own defaults with no php.ini, through its built-in server. A php.ini from your system may differ.",
   "url": "https://navjotsingh-ca.github.io/real-limits/php/"
  },
  "limits": [
@@ -38,7 +38,8 @@
    "fix": {
     "code": "max_input_vars = 10000  ; php.ini",
     "language": "ini",
-    "tested_with": 5000
+    "tested_with": 5000,
+    "care": "PHP-FPM needs a restart afterwards. More parts mean more work per request, which can be used to keep a server busy. Raise it only as far as you need."
    },
    "note": "The setting is 1,000, but the check comes after adding a field, so 1,001 get in. The extra ones are missing from $_POST and your code is not told. PHP itself prints a startup warning: at the top of the page if display_errors is on, as it is without a php.ini, and otherwise only in the log.",
    "changed_between_versions": false,
@@ -81,14 +82,16 @@
    "version": "8.6.1",
    "max": 2097152,
    "silent": true,
-   "what_happens": "No error. $_FILES has size 0 and error code 1.",
+   "what_happens": "No error. The file is gone, and $_FILES has size 0. Only $_FILES['f']['error'] says so: it is 1.",
+   "warning": "Only $_FILES['f']['error'] says so: it is 1.",
    "setting": "upload_max_filesize (2M)",
    "fix": {
     "code": "upload_max_filesize = 32M  ; php.ini\npost_max_size = 64M  ; must be at least as big",
     "language": "ini",
-    "tested_with": 20971520
+    "tested_with": 20971520,
+    "care": "PHP-FPM needs a restart afterwards. The web server in front has its own limit, 1 MB in nginx."
    },
-   "note": "$_FILES['f']['error'] is 1 and the size is 0. Nothing else tells you.",
+   "note": "Always check $_FILES['f']['error'] before you use an upload: 0 means it arrived whole.",
    "changed_between_versions": false,
    "results": [
     {
@@ -97,7 +100,7 @@
      "max": 2097152,
      "past_it": {
       "kind": "silent",
-      "what_happens": "No error. $_FILES has size 0 and error code 1."
+      "what_happens": "No error. The file is gone, and $_FILES has size 0."
      },
      "measured_on": "2026-12-21"
     },
@@ -108,14 +111,14 @@
      "package": "8.3.6-0ubuntu0.24.04.15",
      "past_it": {
       "kind": "silent",
-      "what_happens": "No error. $_FILES has size 0 and error code 1."
+      "what_happens": "No error. The file is gone, and $_FILES has size 0."
      },
      "measured_on": "2026-12-21"
     }
    ],
    "search_words": "upload_max_filesize exceeds UPLOAD_ERR_INI_SIZE exceeds the upload_max_filesize directive in php.ini",
    "url": "https://navjotsingh-ca.github.io/real-limits/php/#upload-file-size",
-   "summary": "PHP 8.6.1: largest uploaded file: 2,097,152 bytes (2 MB). Past that: No error. $_FILES has size 0 and error code 1."
+   "summary": "PHP 8.6.1: largest uploaded file: 2,097,152 bytes (2 MB). Past that: No error. The file is gone, and $_FILES has size 0. Only $_FILES['f']['error'] says so: it is 1."
   },
   {
    "id": "php.post-body-size",
@@ -128,15 +131,17 @@
    "unit": "bytes",
    "version": "8.6.1",
    "max": 8388608,
-   "silent": false,
-   "what_happens": "HTTP 413 Request Entity Too Large.",
+   "silent": true,
+   "what_happens": "No error. $_POST and $_FILES arrive empty and your page runs as usual. PHP only writes a warning to its error log.",
+   "warning": "PHP only writes a warning to its error log.",
    "setting": "post_max_size (8M)",
    "fix": {
     "code": "post_max_size = 64M  ; php.ini",
     "language": "ini",
-    "tested_with": 20971520
+    "tested_with": 20971520,
+    "care": "PHP-FPM needs a restart afterwards. The web server in front has its own limit, 1 MB in nginx."
    },
-   "note": "Changed: PHP 8.3 carries on with an empty $_POST. PHP 8.6's built-in server answers 413.",
+   "note": "Checked with PHP 8.6's CGI program too, which reads php.ini and forms like PHP-FPM does. Only the built-in test server (php -S) of PHP 8.6 answers 413 instead.",
    "changed_between_versions": false,
    "results": [
     {
@@ -144,8 +149,8 @@
      "source": "conda-forge",
      "max": 8388608,
      "past_it": {
-      "kind": "error",
-      "what_happens": "HTTP 413 Request Entity Too Large."
+      "kind": "silent",
+      "what_happens": "No error. $_POST and $_FILES arrive empty and your page runs as usual."
      },
      "measured_on": "2026-12-21"
     },
@@ -156,14 +161,14 @@
      "package": "8.3.6-0ubuntu0.24.04.15",
      "past_it": {
       "kind": "silent",
-      "what_happens": "No error. $_POST arrives empty."
+      "what_happens": "No error. $_POST and $_FILES arrive empty and your page runs as usual."
      },
      "measured_on": "2026-12-21"
     }
    ],
    "search_words": "post_max_size empty $_POST POST Content-Length exceeds the limit of 8388608 bytes",
    "url": "https://navjotsingh-ca.github.io/real-limits/php/#post-body-size",
-   "summary": "PHP 8.6.1: largest POST body: 8,388,608 bytes (8 MB). Past that: HTTP 413 Request Entity Too Large."
+   "summary": "PHP 8.6.1: largest POST body: 8,388,608 bytes (8 MB). Past that: No error. $_POST and $_FILES arrive empty and your page runs as usual. PHP only writes a warning to its error log."
   },
   {
    "id": "php.files-per-request",
@@ -183,7 +188,8 @@
    "fix": {
     "code": "max_file_uploads = 200  ; php.ini",
     "language": "ini",
-    "tested_with": 100
+    "tested_with": 100,
+    "care": "PHP-FPM needs a restart afterwards. All files together still have to fit in post_max_size."
    },
    "note": "The extra files are missing from $_FILES and your code is not told. PHP itself prints a startup warning: at the top of the page if display_errors is on, as it is without a php.ini, and otherwise only in the log.",
    "changed_between_versions": false,
@@ -232,7 +238,8 @@
    "fix": {
     "code": "max_input_nesting_level = 200  ; php.ini",
     "language": "ini",
-    "tested_with": 100
+    "tested_with": 100,
+    "care": "PHP-FPM needs a restart afterwards. Deeper data needs more of the stack. Stay low for data that comes from outside."
    },
    "changed_between_versions": false,
    "results": [
@@ -274,12 +281,14 @@
    "version": "8.6.1",
    "max": 511,
    "silent": true,
-   "what_happens": "No error. json_decode() returns null (Maximum stack depth exceeded near location 1:512)",
+   "what_happens": "No error. json_decode() returns null (Maximum stack depth exceeded near location 1:512). Only json_last_error_msg() has the reason.",
+   "warning": "Only json_last_error_msg() has the reason.",
    "setting": "the depth argument (512)",
    "fix": {
     "code": "json_decode($text, true, 5000);",
     "language": "php",
-    "tested_with": 2000
+    "tested_with": 2000,
+    "care": "Deeper data needs more of the stack. Stay low for data that comes from outside."
    },
    "changed_between_versions": false,
    "results": [
@@ -289,7 +298,7 @@
      "max": 511,
      "past_it": {
       "kind": "silent",
-      "what_happens": "No error. json_decode() returns null (Maximum stack depth exceeded near location 1:512)"
+      "what_happens": "No error. json_decode() returns null (Maximum stack depth exceeded near location 1:512)."
      },
      "measured_on": "2026-12-21"
     },
@@ -300,14 +309,14 @@
      "package": "8.3.6-0ubuntu0.24.04.15",
      "past_it": {
       "kind": "silent",
-      "what_happens": "No error. json_decode() returns null (Maximum stack depth exceeded)"
+      "what_happens": "No error. json_decode() returns null (Maximum stack depth exceeded)."
      },
      "measured_on": "2026-12-21"
     }
    ],
    "search_words": "json_decode returns null maximum stack depth exceeded 512",
    "url": "https://navjotsingh-ca.github.io/real-limits/php/#json-decode-depth",
-   "summary": "PHP 8.6.1: json_decode() nesting: 511 levels. Past that: No error. json_decode() returns null (Maximum stack depth exceeded near location 1:512)"
+   "summary": "PHP 8.6.1: json_decode() nesting: 511 levels. Past that: No error. json_decode() returns null (Maximum stack depth exceeded near location 1:512). Only json_last_error_msg() has the reason."
   },
   {
    "id": "php.json-encode-depth",
@@ -321,12 +330,14 @@
    "version": "8.6.1",
    "max": 512,
    "silent": true,
-   "what_happens": "No error. json_encode() returns false (Maximum stack depth exceeded)",
+   "what_happens": "No error. json_encode() returns false (Maximum stack depth exceeded). Only json_last_error_msg() has the reason.",
+   "warning": "Only json_last_error_msg() has the reason.",
    "setting": "the depth argument (512)",
    "fix": {
     "code": "json_encode($data, 0, 5000);",
     "language": "php",
-    "tested_with": 2000
+    "tested_with": 2000,
+    "care": "Deeper data needs more of the stack. Stay low for data that comes from outside."
    },
    "changed_between_versions": false,
    "results": [
@@ -336,7 +347,7 @@
      "max": 512,
      "past_it": {
       "kind": "silent",
-      "what_happens": "No error. json_encode() returns false (Maximum stack depth exceeded)"
+      "what_happens": "No error. json_encode() returns false (Maximum stack depth exceeded)."
      },
      "measured_on": "2026-12-21"
     },
@@ -347,14 +358,14 @@
      "package": "8.3.6-0ubuntu0.24.04.15",
      "past_it": {
       "kind": "silent",
-      "what_happens": "No error. json_encode() returns false (Maximum stack depth exceeded)"
+      "what_happens": "No error. json_encode() returns false (Maximum stack depth exceeded)."
      },
      "measured_on": "2026-12-21"
     }
    ],
    "search_words": "json_encode returns false maximum stack depth exceeded",
    "url": "https://navjotsingh-ca.github.io/real-limits/php/#json-encode-depth",
-   "summary": "PHP 8.6.1: json_encode() nesting: 512 levels. Past that: No error. json_encode() returns false (Maximum stack depth exceeded)"
+   "summary": "PHP 8.6.1: json_encode() nesting: 512 levels. Past that: No error. json_encode() returns false (Maximum stack depth exceeded). Only json_last_error_msg() has the reason."
   },
   {
    "id": "php.memory-one-string-bytes",
@@ -368,13 +379,15 @@
    "version": "8.6.1",
    "max": 132120544,
    "silent": false,
-   "what_happens": "Fatal error: Allowed memory size of 134217728 bytes exhausted (tried to allocate 132124672 bytes) in …/rt/php8.6.1-memory-one-string-bytes.php on line 3.",
+   "what_happens": "Fatal error: Allowed memory size of 134217728 bytes exhausted.",
    "setting": "memory_limit (128M)",
    "fix": {
     "code": "memory_limit = 512M  ; php.ini",
     "language": "ini",
-    "tested_with": 314572800
+    "tested_with": 314572800,
+    "care": "Every PHP process may now use this much. With 50 of them that can be 25 GB."
    },
+   "note": "On the command line, Ubuntu and Debian set no limit at all.",
    "changed_between_versions": false,
    "results": [
     {
@@ -383,7 +396,7 @@
      "max": 132120544,
      "past_it": {
       "kind": "error",
-      "what_happens": "Fatal error: Allowed memory size of 134217728 bytes exhausted (tried to allocate 132124672 bytes) in …/rt/php8.6.1-memory-one-string-bytes.php on line 3."
+      "what_happens": "Fatal error: Allowed memory size of 134217728 bytes exhausted."
      },
      "measured_on": "2026-12-21"
     },
@@ -394,14 +407,14 @@
      "package": "8.3.6-0ubuntu0.24.04.15",
      "past_it": {
       "kind": "error",
-      "what_happens": "Fatal error: Allowed memory size of 134217728 bytes exhausted (tried to allocate 132124672 bytes) in …/rt/php8.3.6-memory-one-string-bytes.php on line 3."
+      "what_happens": "Fatal error: Allowed memory size of 134217728 bytes exhausted."
      },
      "measured_on": "2026-12-21"
     }
    ],
    "search_words": "allowed memory size of 134217728 bytes exhausted",
    "url": "https://navjotsingh-ca.github.io/real-limits/php/#memory-one-string-bytes",
-   "summary": "PHP 8.6.1: largest string before memory runs out: 132,120,544 bytes (126 MB). Past that: Fatal error: Allowed memory size of 134217728 bytes exhausted (tried to allocate 132124672 bytes) in …/rt/php8.6.1-memory-one-string-bytes.php on line 3."
+   "summary": "PHP 8.6.1: largest string before memory runs out: 132,120,544 bytes (126 MB). Past that: Fatal error: Allowed memory size of 134217728 bytes exhausted."
   },
   {
    "id": "php.password-hash-bytes",
@@ -419,7 +432,8 @@
    "fix": {
     "code": "password_hash(base64_encode(hash('sha256', $password, true)), PASSWORD_BCRYPT);  // and the same for password_verify()",
     "language": "php",
-    "tested_with": 200
+    "tested_with": 200,
+    "care": "Passwords that are already saved were hashed without this step, so keep checking those the old way. For something new, Argon2id has no such limit."
    },
    "note": "Two passwords that share their first 72 bytes both log in. This matters if you add a long pepper in front, or use long passphrases. Emoji and accented letters take 2 to 4 bytes each.",
    "changed_between_versions": false,

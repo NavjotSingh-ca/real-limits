@@ -5,11 +5,11 @@
   "website": "https://navjotsingh-ca.github.io/real-limits",
   "source": "https://github.com/NavjotSingh-ca/real-limits",
   "license": "CC0-1.0 (data), MIT (code)",
-  "measured_on": "2026-12-22",
+  "measured_on": "2026-12-23",
   "limits": 777,
   "measurements": 1062,
   "programs": 112,
-  "how_to_read": "max is the largest value that worked in the version named. The next larger whole value failed; what_happens says how. max null means nothing failed up to tested_to. silent true means there was no error although data was lost or changed. If a warning is still printed or logged somewhere, the field warning says where. fix was tested: it made tested_with work."
+  "how_to_read": "max is the largest value that worked in the version named. The next larger whole value failed; what_happens says how. max null means nothing failed up to tested_to. silent true means there was no error although data was lost or changed. If there is still a trace, such as a line in a log or a value your code can ask for, the field warning says where. fix was tested: it made tested_with work. fix.care says where it goes and what it costs."
  },
  "program": {
   "id": "python",
@@ -131,9 +131,10 @@
    "what_happens": "ValueError: Exceeds the limit (4300 digits) for integer string conversion: value has 4301 digits; use sys.set_int_max_str_digits() to increase the limit.",
    "setting": "sys.set_int_max_str_digits() (4300)",
    "fix": {
-    "code": "sys.set_int_max_str_digits(0)  # 0 means no limit",
+    "code": "sys.set_int_max_str_digits(100000)",
     "language": "python",
-    "tested_with": 50000
+    "tested_with": 50000,
+    "care": "The limit is there because turning very long numbers into an int takes very long, and that can be used to block a server. 0 would switch it off."
    },
    "changed_between_versions": false,
    "results": [
@@ -185,12 +186,13 @@
    "version": "3.15.3",
    "max": 131072,
    "silent": false,
-   "what_happens": "Error: field larger than field limit (131072)",
+   "what_happens": "Error: field larger than field limit (131072).",
    "setting": "csv.field_size_limit() (131072)",
    "fix": {
     "code": "csv.field_size_limit(10 * 1024 * 1024)",
     "language": "python",
-    "tested_with": 5242880
+    "tested_with": 5242880,
+    "care": "One field may now take up to 10 MB of memory. It counts for the whole program."
    },
    "changed_between_versions": false,
    "results": [
@@ -200,7 +202,7 @@
      "max": 131072,
      "past_it": {
       "kind": "error",
-      "what_happens": "Error: field larger than field limit (131072)"
+      "what_happens": "Error: field larger than field limit (131072)."
      },
      "measured_on": "2026-12-21"
     },
@@ -211,7 +213,7 @@
      "package": "3.12.3-1ubuntu0.18",
      "past_it": {
       "kind": "error",
-      "what_happens": "Error: field larger than field limit (131072)"
+      "what_happens": "Error: field larger than field limit (131072)."
      },
      "measured_on": "2026-12-21"
     },
@@ -221,14 +223,14 @@
      "max": 131072,
      "past_it": {
       "kind": "error",
-      "what_happens": "Error: field larger than field limit (131072)"
+      "what_happens": "Error: field larger than field limit (131072)."
      },
      "measured_on": "2026-12-21"
     }
    ],
    "search_words": "field larger than field limit 131072 _csv.Error field larger than field limit",
    "url": "https://navjotsingh-ca.github.io/real-limits/python/#csv-field-size",
-   "summary": "Python 3.15.3: largest CSV field: 131,072 characters (128 KB). Past that: Error: field larger than field limit (131072)"
+   "summary": "Python 3.15.3: largest CSV field: 131,072 characters (128 KB). Past that: Error: field larger than field limit (131072)."
   },
   {
    "id": "python.source-nested-brackets",
@@ -452,7 +454,8 @@
    "fix": {
     "code": "sys.setrecursionlimit(10000)",
     "language": "python",
-    "tested_with": 5000
+    "tested_with": 5000,
+    "care": "It can crash Python instead of raising an error when the real stack runs out, most of all before version 3.12. A loop is safer."
    },
    "changed_between_versions": true,
    "results": [

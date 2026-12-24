@@ -5,11 +5,11 @@
   "website": "https://navjotsingh-ca.github.io/real-limits",
   "source": "https://github.com/NavjotSingh-ca/real-limits",
   "license": "CC0-1.0 (data), MIT (code)",
-  "measured_on": "2026-12-22",
+  "measured_on": "2026-12-23",
   "limits": 777,
   "measurements": 1062,
   "programs": 112,
-  "how_to_read": "max is the largest value that worked in the version named. The next larger whole value failed; what_happens says how. max null means nothing failed up to tested_to. silent true means there was no error although data was lost or changed. If a warning is still printed or logged somewhere, the field warning says where. fix was tested: it made tested_with work."
+  "how_to_read": "max is the largest value that worked in the version named. The next larger whole value failed; what_happens says how. max null means nothing failed up to tested_to. silent true means there was no error although data was lost or changed. If there is still a trace, such as a line in a log or a value your code can ask for, the field warning says where. fix was tested: it made tested_with work. fix.care says where it goes and what it costs."
  },
  "program": {
   "id": "bcrypt-pypi",
@@ -36,11 +36,12 @@
    "version": "5.1.0",
    "max": 72,
    "silent": false,
-   "what_happens": "ValueError: password cannot be longer than 72 bytes, truncate manually if necessary (e.g. my_password[:72])",
+   "what_happens": "ValueError: password cannot be longer than 72 bytes, truncate manually if necessary (e.g. my_password[:72]).",
    "fix": {
     "code": "import base64, hashlib\nready = base64.b64encode(hashlib.sha256(password).digest())\nbcrypt.hashpw(ready, bcrypt.gensalt())  # and the same before checkpw()",
     "language": "python",
-    "tested_with": 200
+    "tested_with": 200,
+    "care": "Passwords that are already saved were hashed without this step, so keep checking those the old way. For something new, Argon2id has no such limit."
    },
    "note": "Version 5 raises an error. Older versions ignored the rest silently.",
    "changed_between_versions": false,
@@ -51,14 +52,14 @@
      "max": 72,
      "past_it": {
       "kind": "error",
-      "what_happens": "ValueError: password cannot be longer than 72 bytes, truncate manually if necessary (e.g. my_password[:72])"
+      "what_happens": "ValueError: password cannot be longer than 72 bytes, truncate manually if necessary (e.g. my_password[:72])."
      },
      "measured_on": "2026-12-21"
     }
    ],
    "search_words": "bcrypt 72 bytes truncation long password",
    "url": "https://navjotsingh-ca.github.io/real-limits/bcrypt-pypi/#password-bytes",
-   "summary": "bcrypt (Python) 5.1.0: password bytes that count: 72 bytes. Past that: ValueError: password cannot be longer than 72 bytes, truncate manually if necessary (e.g. my_password[:72])"
+   "summary": "bcrypt (Python) 5.1.0: password bytes that count: 72 bytes. Past that: ValueError: password cannot be longer than 72 bytes, truncate manually if necessary (e.g. my_password[:72])."
   }
  ]
 }

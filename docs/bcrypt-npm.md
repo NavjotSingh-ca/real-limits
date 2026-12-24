@@ -1,6 +1,6 @@
 # bcrypt (npm): default limits, tested
 
-> Measured 2026-12-22 by running the program until it broke. compareSync() against a hash of a longer password.
+> Measured 2026-12-23 by running the program until it broke. compareSync() against a hash of a longer password.
 > All data: https://navjotsingh-ca.github.io/real-limits/limits.json
 
 ## Password bytes that count
@@ -17,3 +17,5 @@ Fix, tested with 200:
 import { createHash } from 'node:crypto';
 bcrypt.hash(createHash('sha256').update(password).digest('base64'), 12)  // and the same for compare()
 ```
+
+Before you use it: Passwords that are already saved were hashed without this step, so keep checking those the old way. For something new, Argon2id has no such limit.

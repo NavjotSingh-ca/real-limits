@@ -1,6 +1,6 @@
 # RabbitMQ: default limits, tested
 
-> Measured 2026-12-22 by running the program until it broke. No config file, one node, classic queues.
+> Measured 2026-12-23 by running the program until it broke. No config file, one node, classic queues.
 > All data: https://navjotsingh-ca.github.io/real-limits/limits.json
 
 ## Largest message
@@ -21,6 +21,8 @@ Fix, tested with 52,428,800:
 max_message_size = 134217728  # rabbitmq.conf
 ```
 
+Before you use it: Each message is held in memory as a whole, so many large ones at once can fill it.
+
 ## Longest queue name
 
 **255 bytes** in version 4.4.2.
@@ -32,7 +34,7 @@ Past that: It cannot be sent, because AMQP keeps the length in one byte. The cli
 ## Highest x-max-priority
 
 **255** in version 4.4.2.
-Past that: PRECONDITION_FAILED - invalid arg 'x-max-priority' for queue: {max_value_exceeded,256}
+Past that: PRECONDITION_FAILED - invalid arg 'x-max-priority' for queue: {max_value_exceeded,256}.
 
 - Counted: The value of x-max-priority.
 - Versions: 4.4.2 (conda-forge): 255; 3.12.1 (Ubuntu 24.04 package): 255
@@ -40,7 +42,7 @@ Past that: PRECONDITION_FAILED - invalid arg 'x-max-priority' for queue: {max_va
 ## Channels per connection
 
 **256 channels** in version 4.4.2.
-Past that: NoFreeChannels: The connection has run out of free channels (host='localhost')
+Past that: NoFreeChannels: The connection has run out of free channels (host='localhost').
 
 - Counted: Channels open at once on one connection.
 - Setting: channel_max
@@ -52,3 +54,5 @@ Fix, tested with 1,000:
 ```ini
 channel_max = 2047  # rabbitmq.conf
 ```
+
+Before you use it: Every channel costs memory. Often a few channels that stay open are enough.

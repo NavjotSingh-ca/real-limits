@@ -1,12 +1,12 @@
 # Puma: default limits, tested
 
-> Measured 2026-12-22 by running the program until it broke. Serving a small app directly, with default settings.
+> Measured 2026-12-23 by running the program until it broke. Serving a small app directly, with default settings.
 > All data: https://navjotsingh-ca.github.io/real-limits/limits.json
 
 ## Longest URL
 
 **8,192 characters** in version 6.4.2.
-Past that: HTTP 400 Puma caught this error: HTTP element REQUEST_PATH is longer than the (8192) allowed length (was 8193) (Puma::HttpParserE.
+Past that: HTTP 400: HTTP element REQUEST_PATH is longer than the (8192) allowed length (Puma::HttpParserError).
 
 - Counted: Characters after the host name: path and query together, in one GET request.
 - Note: This is for a long path. A long query after the ? has its own limit of 10,240 characters.
@@ -14,7 +14,7 @@ Past that: HTTP 400 Puma caught this error: HTTP element REQUEST_PATH is longer 
 ## Largest single request header
 
 **81,920 characters** in version 6.4.2. (80 KB)
-Past that: HTTP 400 Puma caught this error: HTTP element FIELD_VALUE is longer than the 80 * 1024 allowed length (was 81921) (Puma::HttpPars.
+Past that: HTTP 400: HTTP element FIELD_VALUE is longer than the 80 * 1024 allowed length (Puma::HttpParserError).
 
 - Counted: Characters in one header's value (a cookie or token, for example). The whole request had only the usual few headers besides this.
 

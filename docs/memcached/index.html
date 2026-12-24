@@ -23,10 +23,10 @@
 </head>
 <body>
 <a class="skip" href="#main">Skip to the content</a>
-<header class="top small"><nav class="bar"><a href="../">Real Limits</a></nav><h1>Memcached limits</h1><p>No options. Tested version 1.6.24 on <time datetime="2026-12-22">22 December 2026</time>.</p></header><main id="main" class="program"><ul class="toc"><li><a href="#value-size">Largest value</a> <span>1,048,516 bytes</span></li><li><a href="#key-length">Longest key</a> <span>250 bytes</span></li><li><a href="#ttl-seconds">Longest expiry time in seconds</a> <span>2,592,000 seconds</span></li></ul><article id="value-size"><h2><a href="#value-size">Largest value</a></h2>
+<header class="top small"><nav class="bar"><a href="../">Real Limits</a></nav><h1>Memcached limits</h1><p>No options. Tested version 1.6.24 on <time datetime="2026-12-21">21 December 2026</time>.</p></header><main id="main" class="program"><ul class="toc"><li><a href="#value-size">Largest value</a> <span>1,048,516 bytes</span></li><li><a href="#key-length">Longest key</a> <span>250 bytes</span></li><li><a href="#ttl-seconds">Longest expiry time in seconds</a> <span>2,592,000 seconds</span></li></ul><article id="value-size"><h2><a href="#value-size">Largest value</a></h2>
 <div class="plate loud"><div class="ok"><strong>1,048,516</strong><span>bytes, about 1023.9 KB</span></div><div class="over"><b>At 1,048,517</b><span>SERVER_ERROR object too large for cache.</span></div></div>
 <p>Bytes in one value, with a 1 letter key.</p>
-<div class="fix"><h3>Fix</h3><pre><code>memcached -I 8m</code></pre><p>We ran this, and 5,242,880 bytes worked.</p></div>
+<div class="fix"><h3>Fix</h3><pre><code>memcached -I 8m</code></pre><p>We ran this, and 5,242,880 bytes worked. All items together still have only the memory from -m, 64 MB by default, so raise that too.</p></div>
 <p>Setting: <code>-I (1m)</code></p>
 <details><summary>Versions tested</summary><div class="scroll"><table><tr><th>Version</th><th class="n">Limit</th><th>Installed from</th></tr><tr><td>1.6.24</td><td class="n">1,048,516</td><td>Ubuntu 24.04 package (1.6.24-1ubuntu0.3)</td></tr></table></div></details>
 <p class="differ"><a href="https://github.com/NavjotSingh-ca/real-limits/issues/new?template=report.yml&amp;title=%5Breport%5D+memcached.value-size&amp;limit=memcached.value-size">Saw a different number?</a></p>
@@ -39,7 +39,7 @@
 <div class="plate silent"><div class="ok"><strong>2,592,000</strong><span>seconds, 30 days</span></div><div class="over"><b>At 2,592,001: no error</b><span>Answers STORED, but the item is already gone when you read it.</span></div></div>
 <p>Seconds given as the expiry. Larger numbers are read as a calendar date.</p>
 <p class="note">2,592,000 is 30 days. One second more is read as a date in January 1970, so the item expires at once. Memcached still answers STORED.</p>
-<div class="fix"><h3>Fix</h3><pre><code>expires = int(time.time()) + 60 * 86400  # past 30 days, send a date instead of a number of seconds</code></pre><p>We ran this, and 5,184,000 seconds worked.</p></div>
+<div class="fix"><h3>Fix</h3><pre><code>expires = int(time.time()) + 60 * 86400  # past 30 days, send a date instead of a number of seconds</code></pre><p>We ran this, and 5,184,000 seconds worked. The clocks of both computers must be right.</p></div>
 <details><summary>Versions tested</summary><div class="scroll"><table><tr><th>Version</th><th class="n">Limit</th><th>Installed from</th></tr><tr><td>1.6.24</td><td class="n">2,592,000</td><td>Ubuntu 24.04 package (1.6.24-1ubuntu0.3)</td></tr></table></div></details>
 <p class="differ"><a href="https://github.com/NavjotSingh-ca/real-limits/issues/new?template=report.yml&amp;title=%5Breport%5D+memcached.ttl-seconds&amp;limit=memcached.ttl-seconds">Saw a different number?</a></p>
 </article><p class="raw">Same data for programs: <a href="../api/memcached.json">JSON</a>, <a href="../memcached.md">Markdown</a></p></main>

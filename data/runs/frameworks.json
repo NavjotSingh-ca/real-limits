@@ -1,5 +1,5 @@
 {
- "machine": "Linux 6.18.44-fc-v3140 x86_64",
+ "machine": "Linux 6.18.44-fc-v5705 x86_64",
  "results": [
   {
    "id": "actix.json-body-size",
@@ -935,12 +935,12 @@
    "source": "npm",
    "max": 256,
    "over": {
-    "kind": "silent",
-    "detail": "no error: valid() returns null"
+    "kind": "error",
+    "detail": "valid() returns null"
    },
    "calls": 21,
-   "seconds": 1.9,
-   "measured_on": "2026-12-21"
+   "seconds": 7.1,
+   "measured_on": "2026-12-23"
   },
   {
    "id": "socket.io.message-size",

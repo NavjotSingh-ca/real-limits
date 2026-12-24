@@ -5,11 +5,11 @@
   "website": "https://navjotsingh-ca.github.io/real-limits",
   "source": "https://github.com/NavjotSingh-ca/real-limits",
   "license": "CC0-1.0 (data), MIT (code)",
-  "measured_on": "2026-12-22",
+  "measured_on": "2026-12-23",
   "limits": 777,
   "measurements": 1062,
   "programs": 112,
-  "how_to_read": "max is the largest value that worked in the version named. The next larger whole value failed; what_happens says how. max null means nothing failed up to tested_to. silent true means there was no error although data was lost or changed. If a warning is still printed or logged somewhere, the field warning says where. fix was tested: it made tested_with work."
+  "how_to_read": "max is the largest value that worked in the version named. The next larger whole value failed; what_happens says how. max null means nothing failed up to tested_to. silent true means there was no error although data was lost or changed. If there is still a trace, such as a line in a log or a value your code can ask for, the field warning says where. fix was tested: it made tested_with work. fix.care says where it goes and what it costs."
  },
  "program": {
   "id": "trafficserver",
@@ -35,7 +35,7 @@
    "version": "9.2.3",
    "max": 65520,
    "silent": false,
-   "what_happens": "HTTP 400 Bad Request Bad Request Description: Could not process this request.",
+   "what_happens": "HTTP 400 Bad Request: Could not process this request.",
    "changed_between_versions": false,
    "results": [
     {
@@ -45,14 +45,14 @@
      "package": "9.2.3+ds-1+deb12u1ubuntu0.1",
      "past_it": {
       "kind": "error",
-      "what_happens": "HTTP 400 Bad Request Bad Request Description: Could not process this request."
+      "what_happens": "HTTP 400 Bad Request: Could not process this request."
      },
      "measured_on": "2026-12-21"
     }
    ],
    "search_words": "max url length uri too long 414 request line query string",
    "url": "https://navjotsingh-ca.github.io/real-limits/trafficserver/#url-length",
-   "summary": "Apache Traffic Server 9.2.3: longest URL: 65,520 characters (about 64 KB). Past that: HTTP 400 Bad Request Bad Request Description: Could not process this request."
+   "summary": "Apache Traffic Server 9.2.3: longest URL: 65,520 characters (about 64 KB). Past that: HTTP 400 Bad Request: Could not process this request."
   },
   {
    "id": "trafficserver.header-size",
@@ -66,7 +66,7 @@
    "version": "9.2.3",
    "max": 131027,
    "silent": false,
-   "what_happens": "HTTP 400 Bad Request Bad Request Description: Could not process this request.",
+   "what_happens": "HTTP 400 Bad Request: Could not process this request.",
    "setting": "proxy.config.http.request_header_max_size (131072)",
    "changed_between_versions": false,
    "results": [
@@ -77,14 +77,14 @@
      "package": "9.2.3+ds-1+deb12u1ubuntu0.1",
      "past_it": {
       "kind": "error",
-      "what_happens": "HTTP 400 Bad Request Bad Request Description: Could not process this request."
+      "what_happens": "HTTP 400 Bad Request: Could not process this request."
      },
      "measured_on": "2026-12-21"
     }
    ],
    "search_words": "max header size cookie too large 431 400 bad request authorization jwt token",
    "url": "https://navjotsingh-ca.github.io/real-limits/trafficserver/#header-size",
-   "summary": "Apache Traffic Server 9.2.3: largest single request header: 131,027 characters (about 128 KB). Past that: HTTP 400 Bad Request Bad Request Description: Could not process this request."
+   "summary": "Apache Traffic Server 9.2.3: largest single request header: 131,027 characters (about 128 KB). Past that: HTTP 400 Bad Request: Could not process this request."
   },
   {
    "id": "trafficserver.headers-total",
@@ -98,7 +98,7 @@
    "version": "9.2.3",
    "max": 131054,
    "silent": false,
-   "what_happens": "HTTP 400 Bad Request Bad Request Description: Could not process this request.",
+   "what_happens": "HTTP 400 Bad Request: Could not process this request.",
    "setting": "proxy.config.http.request_header_max_size (131072)",
    "changed_between_versions": false,
    "results": [
@@ -109,14 +109,14 @@
      "package": "9.2.3+ds-1+deb12u1ubuntu0.1",
      "past_it": {
       "kind": "error",
-      "what_happens": "HTTP 400 Bad Request Bad Request Description: Could not process this request."
+      "what_happens": "HTTP 400 Bad Request: Could not process this request."
      },
      "measured_on": "2026-12-21"
     }
    ],
    "search_words": "total header size limit 431 request header fields too large",
    "url": "https://navjotsingh-ca.github.io/real-limits/trafficserver/#headers-total",
-   "summary": "Apache Traffic Server 9.2.3: all request headers together: 131,054 bytes (about 128 KB). Past that: HTTP 400 Bad Request Bad Request Description: Could not process this request."
+   "summary": "Apache Traffic Server 9.2.3: all request headers together: 131,054 bytes (about 128 KB). Past that: HTTP 400 Bad Request: Could not process this request."
   },
   {
    "id": "trafficserver.header-count",
@@ -192,7 +192,7 @@
    "version": "9.2.3",
    "max": 130992,
    "silent": false,
-   "what_happens": "HTTP 502 Web Server Error Web Server Error Description: The host requested did not return the document correctly.",
+   "what_happens": "HTTP 502 Web Server Error: The host requested did not return the document correctly.",
    "changed_between_versions": false,
    "results": [
     {
@@ -202,14 +202,14 @@
      "package": "9.2.3+ds-1+deb12u1ubuntu0.1",
      "past_it": {
       "kind": "error",
-      "what_happens": "HTTP 502 Web Server Error Web Server Error Description: The host requested did not return the document correctly."
+      "what_happens": "HTTP 502 Web Server Error: The host requested did not return the document correctly."
      },
      "measured_on": "2026-12-21"
     }
    ],
    "search_words": "upstream sent too big header 502 bad gateway set-cookie large response header overflow",
    "url": "https://navjotsingh-ca.github.io/real-limits/trafficserver/#response-header-size",
-   "summary": "Apache Traffic Server 9.2.3: largest response header: 130,992 characters (about 127.9 KB). Past that: HTTP 502 Web Server Error Web Server Error Description: The host requested did not return the document correctly."
+   "summary": "Apache Traffic Server 9.2.3: largest response header: 130,992 characters (about 127.9 KB). Past that: HTTP 502 Web Server Error: The host requested did not return the document correctly."
   },
   {
    "id": "trafficserver.response-header-count",

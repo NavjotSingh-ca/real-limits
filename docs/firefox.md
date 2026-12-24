@@ -1,6 +1,6 @@
 # Firefox: default limits, tested
 
-> Measured 2026-12-22 by running the program until it broke. Headless, fresh profile.
+> Measured 2026-12-23 by running the program until it broke. Headless, fresh profile.
 > All data: https://navjotsingh-ca.github.io/real-limits/limits.json
 
 ## Largest cookie
@@ -24,7 +24,7 @@ Past that: No error. Only 150 of 181 cookies were kept. **This one is silent.**
 
 - Counted: Cookies one site can keep at the same time.
 - Setting: network.cookie.maxPerHost (180)
-- Note: Cookie number 181 makes the browser throw away the oldest ones until 150 are left. A login cookie can be among them.
+- Note: Cookie number 181 makes the browser throw away the ones that were not used for the longest time, until 150 are left. A login cookie can be among them.
 
 ## Longest cookie lifetime
 
@@ -38,7 +38,7 @@ Past that: No error. It was shortened to 400 days. **This one is silent.**
 **5,242,880 characters** in version 162.0. (5 MB)
 Past that: QuotaExceededError: The quota has been exceeded.
 
-- Counted: Characters in all keys and values of one site together.
+- Counted: Characters in all keys and values of one origin (scheme, host and port) together.
 - Note: Counted in characters, not bytes.
 
 ## sessionStorage size
@@ -87,7 +87,7 @@ Past that: TypeError: NetworkError when attempting to fetch resource.
 ## Redirects followed when opening a page
 
 **20 redirects** in version 162.0.
-Past that: The browser shows an error page (redirectLoop)
+Past that: The browser shows an error page (redirectLoop).
 
 - Counted: Redirects in a row that still end in a page.
 
@@ -108,7 +108,7 @@ Past that: TypeError: NetworkError when attempting to fetch resource.
 ## Requests at the same time to one host (HTTP/1.1)
 
 **6 requests** in version 162.0.
-Past that: No error. Further requests wait in a queue.
+Past that: Further requests wait in a queue.
 
 - Counted: Requests in progress at once.
 

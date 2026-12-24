@@ -1,6 +1,6 @@
 # aiohttp (client): default limits, tested
 
-> Measured 2026-12-22 by running the program until it broke. A plain ClientSession.
+> Measured 2026-12-23 by running the program until it broke. A plain ClientSession.
 > All data: https://navjotsingh-ca.github.io/real-limits/limits.json
 
 ## Largest response header
@@ -15,6 +15,8 @@ Fix, tested with 50,000:
 ```python
 aiohttp.ClientSession(max_field_size=65536, max_line_size=65536)
 ```
+
+Before you use it: Every request may now use up to this much memory, so raise it only as far as you need.
 
 ## Number of response headers
 
@@ -37,10 +39,12 @@ Fix, tested with 40:
 session.get(url, max_redirects=50)
 ```
 
+Before you use it: A redirect loop now goes round this many times before it stops.
+
 ## Wait for a response
 
 **301 seconds** in version 3.14.5.
-Past that: TimeoutError:.
+Past that: TimeoutError.
 
 - Counted: Seconds the client waits for a server that accepted the request but has not answered.
 - Setting: ClientTimeout(total=300)

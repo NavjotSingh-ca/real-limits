@@ -5,11 +5,11 @@
   "website": "https://navjotsingh-ca.github.io/real-limits",
   "source": "https://github.com/NavjotSingh-ca/real-limits",
   "license": "CC0-1.0 (data), MIT (code)",
-  "measured_on": "2026-12-22",
+  "measured_on": "2026-12-23",
   "limits": 777,
   "measurements": 1062,
   "programs": 112,
-  "how_to_read": "max is the largest value that worked in the version named. The next larger whole value failed; what_happens says how. max null means nothing failed up to tested_to. silent true means there was no error although data was lost or changed. If a warning is still printed or logged somewhere, the field warning says where. fix was tested: it made tested_with work."
+  "how_to_read": "max is the largest value that worked in the version named. The next larger whole value failed; what_happens says how. max null means nothing failed up to tested_to. silent true means there was no error although data was lost or changed. If there is still a trace, such as a line in a log or a value your code can ask for, the field warning says where. fix was tested: it made tested_with work. fix.care says where it goes and what it costs."
  },
  "program": {
   "id": "puma",
@@ -35,7 +35,7 @@
    "version": "6.4.2",
    "max": 8192,
    "silent": false,
-   "what_happens": "HTTP 400 Puma caught this error: HTTP element REQUEST_PATH is longer than the (8192) allowed length (was 8193) (Puma::HttpParserE.",
+   "what_happens": "HTTP 400: HTTP element REQUEST_PATH is longer than the (8192) allowed length (Puma::HttpParserError).",
    "note": "This is for a long path. A long query after the ? has its own limit of 10,240 characters.",
    "changed_between_versions": false,
    "results": [
@@ -46,14 +46,14 @@
      "package": "6.4.2-4ubuntu4.4",
      "past_it": {
       "kind": "error",
-      "what_happens": "HTTP 400 Puma caught this error: HTTP element REQUEST_PATH is longer than the (8192) allowed length (was 8193) (Puma::HttpParserE."
+      "what_happens": "HTTP 400: HTTP element REQUEST_PATH is longer than the (8192) allowed length (Puma::HttpParserError)."
      },
      "measured_on": "2026-12-21"
     }
    ],
    "search_words": "max url length uri too long 414 request line query string",
    "url": "https://navjotsingh-ca.github.io/real-limits/puma/#url-length",
-   "summary": "Puma 6.4.2: longest URL: 8,192 characters. Past that: HTTP 400 Puma caught this error: HTTP element REQUEST_PATH is longer than the (8192) allowed length (was 8193) (Puma::HttpParserE."
+   "summary": "Puma 6.4.2: longest URL: 8,192 characters. Past that: HTTP 400: HTTP element REQUEST_PATH is longer than the (8192) allowed length (Puma::HttpParserError)."
   },
   {
    "id": "puma.header-size",
@@ -67,7 +67,7 @@
    "version": "6.4.2",
    "max": 81920,
    "silent": false,
-   "what_happens": "HTTP 400 Puma caught this error: HTTP element FIELD_VALUE is longer than the 80 * 1024 allowed length (was 81921) (Puma::HttpPars.",
+   "what_happens": "HTTP 400: HTTP element FIELD_VALUE is longer than the 80 * 1024 allowed length (Puma::HttpParserError).",
    "changed_between_versions": false,
    "results": [
     {
@@ -77,7 +77,7 @@
      "package": "6.4.2-4ubuntu4.4",
      "past_it": {
       "kind": "error",
-      "what_happens": "HTTP 400 Puma caught this error: HTTP element FIELD_VALUE is longer than the 80 * 1024 allowed length (was 81921) (Puma::HttpPars.",
+      "what_happens": "HTTP 400: HTTP element FIELD_VALUE is longer than the 80 * 1024 allowed length (Puma::HttpParserError).",
       "further_on": "The connection is dropped with no answer."
      },
      "measured_on": "2026-12-21"
@@ -85,7 +85,7 @@
    ],
    "search_words": "max header size cookie too large 431 400 bad request authorization jwt token",
    "url": "https://navjotsingh-ca.github.io/real-limits/puma/#header-size",
-   "summary": "Puma 6.4.2: largest single request header: 81,920 characters (80 KB). Past that: HTTP 400 Puma caught this error: HTTP element FIELD_VALUE is longer than the 80 * 1024 allowed length (was 81921) (Puma::HttpPars."
+   "summary": "Puma 6.4.2: largest single request header: 81,920 characters (80 KB). Past that: HTTP 400: HTTP element FIELD_VALUE is longer than the 80 * 1024 allowed length (Puma::HttpParserError)."
   },
   {
    "id": "puma.headers-total",

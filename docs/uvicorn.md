@@ -1,6 +1,6 @@
 # Uvicorn: default limits, tested
 
-> Measured 2026-12-22 by running the program until it broke. Installed as uvicorn[standard], which uses httptools.
+> Measured 2026-12-23 by running the program until it broke. Installed as uvicorn[standard], which uses httptools.
 > All data: https://navjotsingh-ca.github.io/real-limits/limits.json
 
 ## Longest URL

@@ -1,6 +1,6 @@
 # file_get_contents in PHP: default limits, tested
 
-> Measured 2026-12-22 by running the program until it broke. php -n, so no php.ini.
+> Measured 2026-12-23 by running the program until it broke. php -n, so no php.ini.
 > All data: https://navjotsingh-ca.github.io/real-limits/limits.json
 
 ## Largest response header
@@ -32,6 +32,8 @@ Fix, tested with 80:
 $context = stream_context_create(['http' => ['max_redirects' => 100]]);
 file_get_contents($url, false, $context);
 ```
+
+Before you use it: A redirect loop now goes round this many times before it stops.
 
 ## Wait for a response
 

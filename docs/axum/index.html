@@ -23,7 +23,7 @@
 </head>
 <body>
 <a class="skip" href="#main">Skip to the content</a>
-<header class="top small"><nav class="bar"><a href="../">Real Limits</a></nav><h1>Axum (Rust) limits</h1><p>axum::serve() with the usual extractors: Json, String, Form, Bytes and Multipart. Tested version 0.8.9 on <time datetime="2026-12-22">22 December 2026</time>.</p></header><main id="main" class="program"><ul class="toc"><li><a href="#url-length">Longest URL</a> <span>65,534 characters</span></li><li><a href="#header-size">Largest single request header</a> <span>417,955 characters</span></li><li><a href="#headers-total">All request headers together</a> <span>396,017 bytes</span></li><li><a href="#header-count">Number of request headers</a> <span>100 headers</span></li><li><a href="#body-size">Largest request body</a> <span>2,097,152 bytes</span></li><li><a href="#keepalive-idle">Idle time before a connection is closed</a> <span>none found</span></li><li><a href="#slow-request-headers">Time allowed to finish sending headers</a> <span>none found</span></li><li><a href="#requests-per-connection">Requests per connection</a> <span>none found</span></li><li><a href="#json-body-size">Largest JSON body</a> <span>2,097,152 bytes</span></li><li><a href="#urlencoded-body-size">Largest form body (urlencoded)</a> <span>2,097,152 bytes</span></li><li><a href="#text-body-size">Largest text body</a> <span>2,097,152 bytes</span></li><li><a href="#file-size">Largest file</a> <span>2,097,026 bytes</span></li></ul><article id="url-length"><h2><a href="#url-length">Longest URL</a></h2>
+<header class="top small"><nav class="bar"><a href="../">Real Limits</a></nav><h1>Axum (Rust) limits</h1><p>axum::serve() with the usual extractors: Json, String, Form, Bytes and Multipart. Tested version 0.8.9 on <time datetime="2026-12-21">21 December 2026</time>.</p></header><main id="main" class="program"><ul class="toc"><li><a href="#url-length">Longest URL</a> <span>65,534 characters</span></li><li><a href="#header-size">Largest single request header</a> <span>417,955 characters</span></li><li><a href="#headers-total">All request headers together</a> <span>396,017 bytes</span></li><li><a href="#header-count">Number of request headers</a> <span>100 headers</span></li><li><a href="#body-size">Largest request body</a> <span>2,097,152 bytes</span></li><li><a href="#keepalive-idle">Idle time before a connection is closed</a> <span>none found</span></li><li><a href="#slow-request-headers">Time allowed to finish sending headers</a> <span>none found</span></li><li><a href="#requests-per-connection">Requests per connection</a> <span>none found</span></li><li><a href="#json-body-size">Largest JSON body</a> <span>2,097,152 bytes</span></li><li><a href="#urlencoded-body-size">Largest form body (urlencoded)</a> <span>2,097,152 bytes</span></li><li><a href="#text-body-size">Largest text body</a> <span>2,097,152 bytes</span></li><li><a href="#file-size">Largest file</a> <span>2,097,026 bytes</span></li></ul><article id="url-length"><h2><a href="#url-length">Longest URL</a></h2>
 <div class="plate loud"><div class="ok"><strong>65,534</strong><span>characters, 64 KB</span></div><div class="over"><b>At 65,535</b><span>HTTP 414.</span></div></div>
 <p>Characters after the host name: path and query together, in one GET request.</p>
 <p class="differ"><a href="https://github.com/NavjotSingh-ca/real-limits/issues/new?template=report.yml&amp;title=%5Breport%5D+axum.url-length&amp;limit=axum.url-length">Saw a different number?</a></p>
@@ -35,6 +35,7 @@
 </article><article id="headers-total"><h2><a href="#headers-total">All request headers together</a></h2>
 <div class="plate loud"><div class="ok"><strong>396,017</strong><span>bytes, about 386.7 KB</span></div><div class="over"><b>At 396,018</b><span>HTTP 431.</span></div></div>
 <p>Bytes in all header lines, names and line endings included, sent as lines of up to 4,000 bytes.</p>
+<p class="note">This is the limit on the number of headers at work, reached with lines of 4,000 bytes. With longer lines more bytes fit, with shorter ones fewer.</p>
 <p class="differ"><a href="https://github.com/NavjotSingh-ca/real-limits/issues/new?template=report.yml&amp;title=%5Breport%5D+axum.headers-total&amp;limit=axum.headers-total">Saw a different number?</a></p>
 </article><article id="header-count"><h2><a href="#header-count">Number of request headers</a></h2>
 <div class="plate loud"><div class="ok"><strong>100</strong><span>headers</span></div><div class="over"><b>At 101</b><span>HTTP 431.</span></div></div>
@@ -43,7 +44,7 @@
 </article><article id="body-size"><h2><a href="#body-size">Largest request body</a></h2>
 <div class="plate loud"><div class="ok"><strong>2,097,152</strong><span>bytes, 2 MB</span></div><div class="over"><b>At 2,097,153</b><span>HTTP 413 Failed to buffer the request body: length limit exceeded.</span></div></div>
 <p>Bytes in one POST body.</p>
-<div class="fix"><h3>Fix</h3><pre><code>let app = app.layer(axum::extract::DefaultBodyLimit::max(10 * 1024 * 1024));</code></pre><p>We ran this, and 5,242,880 bytes worked.</p></div>
+<div class="fix"><h3>Fix</h3><pre><code>let app = app.layer(axum::extract::DefaultBodyLimit::max(10 * 1024 * 1024));</code></pre><p>We ran this, and 5,242,880 bytes worked. The whole body is read into memory, so anyone who can send a request can fill it. Use it only on the routes that need it, if you can.</p></div>
 <p>Setting: <code>DefaultBodyLimit (2 MB)</code></p>
 <p class="differ"><a href="https://github.com/NavjotSingh-ca/real-limits/issues/new?template=report.yml&amp;title=%5Breport%5D+axum.body-size&amp;limit=axum.body-size">Saw a different number?</a></p>
 </article><article id="keepalive-idle"><h2><a href="#keepalive-idle">Idle time before a connection is closed</a></h2>
@@ -61,26 +62,26 @@
 </article><article id="json-body-size"><h2><a href="#json-body-size">Largest JSON body</a></h2>
 <div class="plate loud"><div class="ok"><strong>2,097,152</strong><span>bytes, 2 MB</span></div><div class="over"><b>At 2,097,153</b><span>HTTP 413 Failed to buffer the request body: length limit exceeded.</span></div></div>
 <p>Bytes in the whole JSON body.</p>
-<div class="fix"><h3>Fix</h3><pre><code>let app = app.layer(axum::extract::DefaultBodyLimit::max(10 * 1024 * 1024));</code></pre><p>We ran this, and 5,242,880 bytes worked.</p></div>
+<div class="fix"><h3>Fix</h3><pre><code>let app = app.layer(axum::extract::DefaultBodyLimit::max(10 * 1024 * 1024));</code></pre><p>We ran this, and 5,242,880 bytes worked. The whole body is read into memory, so anyone who can send a request can fill it. Use it only on the routes that need it, if you can.</p></div>
 <p>Setting: <code>DefaultBodyLimit (2 MB)</code></p>
 <p class="differ"><a href="https://github.com/NavjotSingh-ca/real-limits/issues/new?template=report.yml&amp;title=%5Breport%5D+axum.json-body-size&amp;limit=axum.json-body-size">Saw a different number?</a></p>
 </article><article id="urlencoded-body-size"><h2><a href="#urlencoded-body-size">Largest form body (urlencoded)</a></h2>
 <div class="plate loud"><div class="ok"><strong>2,097,152</strong><span>bytes, 2 MB</span></div><div class="over"><b>At 2,097,153</b><span>HTTP 413 Failed to buffer the request body: length limit exceeded.</span></div></div>
 <p>Bytes in the whole form body.</p>
-<div class="fix"><h3>Fix</h3><pre><code>let app = app.layer(axum::extract::DefaultBodyLimit::max(10 * 1024 * 1024));</code></pre><p>We ran this, and 5,242,880 bytes worked.</p></div>
+<div class="fix"><h3>Fix</h3><pre><code>let app = app.layer(axum::extract::DefaultBodyLimit::max(10 * 1024 * 1024));</code></pre><p>We ran this, and 5,242,880 bytes worked. The whole body is read into memory, so anyone who can send a request can fill it. Use it only on the routes that need it, if you can.</p></div>
 <p>Setting: <code>DefaultBodyLimit (2 MB)</code></p>
 <p class="differ"><a href="https://github.com/NavjotSingh-ca/real-limits/issues/new?template=report.yml&amp;title=%5Breport%5D+axum.urlencoded-body-size&amp;limit=axum.urlencoded-body-size">Saw a different number?</a></p>
 </article><article id="text-body-size"><h2><a href="#text-body-size">Largest text body</a></h2>
 <div class="plate loud"><div class="ok"><strong>2,097,152</strong><span>bytes, 2 MB</span></div><div class="over"><b>At 2,097,153</b><span>HTTP 413 Failed to buffer the request body: length limit exceeded.</span></div></div>
 <p>Bytes in the whole body.</p>
-<div class="fix"><h3>Fix</h3><pre><code>let app = app.layer(axum::extract::DefaultBodyLimit::max(10 * 1024 * 1024));</code></pre><p>We ran this, and 5,242,880 bytes worked.</p></div>
+<div class="fix"><h3>Fix</h3><pre><code>let app = app.layer(axum::extract::DefaultBodyLimit::max(10 * 1024 * 1024));</code></pre><p>We ran this, and 5,242,880 bytes worked. The whole body is read into memory, so anyone who can send a request can fill it. Use it only on the routes that need it, if you can.</p></div>
 <p>Setting: <code>DefaultBodyLimit (2 MB)</code></p>
 <p class="differ"><a href="https://github.com/NavjotSingh-ca/real-limits/issues/new?template=report.yml&amp;title=%5Breport%5D+axum.text-body-size&amp;limit=axum.text-body-size">Saw a different number?</a></p>
 </article><article id="file-size"><h2><a href="#file-size">Largest file</a></h2>
 <div class="plate loud"><div class="ok"><strong>2,097,026</strong><span>bytes, 2 MB</span></div><div class="over"><b>At 2,097,027</b><span>HTTP 413 Request payload is too large.</span></div></div>
 <p>Bytes in one uploaded file.</p>
 <p class="note">The whole form may have 2 MB, so the file has a little less.</p>
-<div class="fix"><h3>Fix</h3><pre><code>let app = app.layer(axum::extract::DefaultBodyLimit::max(10 * 1024 * 1024));</code></pre><p>We ran this, and 5,242,880 bytes worked.</p></div>
+<div class="fix"><h3>Fix</h3><pre><code>let app = app.layer(axum::extract::DefaultBodyLimit::max(10 * 1024 * 1024));</code></pre><p>We ran this, and 5,242,880 bytes worked. The whole body is read into memory, so anyone who can send a request can fill it. Use it only on the routes that need it, if you can.</p></div>
 <p>Setting: <code>DefaultBodyLimit (2 MB)</code></p>
 <p class="differ"><a href="https://github.com/NavjotSingh-ca/real-limits/issues/new?template=report.yml&amp;title=%5Breport%5D+axum.file-size&amp;limit=axum.file-size">Saw a different number?</a></p>
 </article><p class="raw">Same data for programs: <a href="../api/axum.json">JSON</a>, <a href="../axum.md">Markdown</a></p></main>

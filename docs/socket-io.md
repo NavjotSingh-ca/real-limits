@@ -1,6 +1,6 @@
 # Socket.IO: default limits, tested
 
-> Measured 2026-12-22 by running the program until it broke. Default server, WebSocket transport.
+> Measured 2026-12-23 by running the program until it broke. Default server, WebSocket transport.
 > All data: https://navjotsingh-ca.github.io/real-limits/limits.json
 
 ## Largest message the server accepts
@@ -16,3 +16,5 @@ Fix, tested with 5,000,000:
 ```js
 const io = new Server(server, { maxHttpBufferSize: 1e8 });
 ```
+
+Before you use it: Each message is held in memory as a whole, so many large ones at once can fill it.

@@ -1,6 +1,6 @@
 # Axum (Rust): default limits, tested
 
-> Measured 2026-12-22 by running the program until it broke. axum::serve() with the usual extractors: Json, String, Form, Bytes and Multipart.
+> Measured 2026-12-23 by running the program until it broke. axum::serve() with the usual extractors: Json, String, Form, Bytes and Multipart.
 > All data: https://navjotsingh-ca.github.io/real-limits/limits.json
 
 ## Longest URL
@@ -24,6 +24,7 @@ Past that: HTTP 431.
 Past that: HTTP 431.
 
 - Counted: Bytes in all header lines, names and line endings included, sent as lines of up to 4,000 bytes.
+- Note: This is the limit on the number of headers at work, reached with lines of 4,000 bytes. With longer lines more bytes fit, with shorter ones fewer.
 
 ## Number of request headers
 
@@ -45,6 +46,8 @@ Fix, tested with 5,242,880:
 ```rust
 let app = app.layer(axum::extract::DefaultBodyLimit::max(10 * 1024 * 1024));
 ```
+
+Before you use it: The whole body is read into memory, so anyone who can send a request can fill it. Use it only on the routes that need it, if you can.
 
 ## Idle time before a connection is closed
 
@@ -78,6 +81,8 @@ Fix, tested with 5,242,880:
 let app = app.layer(axum::extract::DefaultBodyLimit::max(10 * 1024 * 1024));
 ```
 
+Before you use it: The whole body is read into memory, so anyone who can send a request can fill it. Use it only on the routes that need it, if you can.
+
 ## Largest form body (urlencoded)
 
 **2,097,152 bytes** in version 0.8.9. (2 MB)
@@ -91,6 +96,8 @@ Fix, tested with 5,242,880:
 ```rust
 let app = app.layer(axum::extract::DefaultBodyLimit::max(10 * 1024 * 1024));
 ```
+
+Before you use it: The whole body is read into memory, so anyone who can send a request can fill it. Use it only on the routes that need it, if you can.
 
 ## Largest text body
 
@@ -106,6 +113,8 @@ Fix, tested with 5,242,880:
 let app = app.layer(axum::extract::DefaultBodyLimit::max(10 * 1024 * 1024));
 ```
 
+Before you use it: The whole body is read into memory, so anyone who can send a request can fill it. Use it only on the routes that need it, if you can.
+
 ## Largest file
 
 **2,097,026 bytes** in version 0.8.9. (2 MB)
@@ -120,3 +129,5 @@ Fix, tested with 5,242,880:
 ```rust
 let app = app.layer(axum::extract::DefaultBodyLimit::max(10 * 1024 * 1024));
 ```
+
+Before you use it: The whole body is read into memory, so anyone who can send a request can fill it. Use it only on the routes that need it, if you can.

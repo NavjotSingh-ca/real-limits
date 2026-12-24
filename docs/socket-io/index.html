@@ -23,10 +23,10 @@
 </head>
 <body>
 <a class="skip" href="#main">Skip to the content</a>
-<header class="top small"><nav class="bar"><a href="../">Real Limits</a></nav><h1>Socket.IO limits</h1><p>Default server, WebSocket transport. Tested version 4.8.4 on <time datetime="2026-12-22">22 December 2026</time>.</p></header><main id="main" class="program"><ul class="toc"><li><a href="#message-size">Largest message the server accepts</a> <span>999,990 characters</span></li></ul><article id="message-size"><h2><a href="#message-size">Largest message the server accepts</a></h2>
+<header class="top small"><nav class="bar"><a href="../">Real Limits</a></nav><h1>Socket.IO limits</h1><p>Default server, WebSocket transport. Tested version 4.8.4 on <time datetime="2026-12-21">21 December 2026</time>.</p></header><main id="main" class="program"><ul class="toc"><li><a href="#message-size">Largest message the server accepts</a> <span>999,990 characters</span></li></ul><article id="message-size"><h2><a href="#message-size">Largest message the server accepts</a></h2>
 <div class="plate loud"><div class="ok"><strong>999,990</strong><span>characters, about 976.6 KB</span></div><div class="over"><b>At 999,991</b><span>disconnected: transport close.</span></div></div>
 <p>Characters of text in one event with a 1 letter name.</p>
-<div class="fix"><h3>Fix</h3><pre><code>const io = new Server(server, { maxHttpBufferSize: 1e8 });</code></pre><p>We ran this, and 5,000,000 characters worked.</p></div>
+<div class="fix"><h3>Fix</h3><pre><code>const io = new Server(server, { maxHttpBufferSize: 1e8 });</code></pre><p>We ran this, and 5,000,000 characters worked. Each message is held in memory as a whole, so many large ones at once can fill it.</p></div>
 <p>Setting: <code>maxHttpBufferSize (1e6)</code></p>
 <p class="differ"><a href="https://github.com/NavjotSingh-ca/real-limits/issues/new?template=report.yml&amp;title=%5Breport%5D+socket.io.message-size&amp;limit=socket.io.message-size">Saw a different number?</a></p>
 </article><p class="raw">Same data for programs: <a href="../api/socket-io.json">JSON</a>, <a href="../socket-io.md">Markdown</a></p></main>

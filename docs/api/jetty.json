@@ -5,11 +5,11 @@
   "website": "https://navjotsingh-ca.github.io/real-limits",
   "source": "https://github.com/NavjotSingh-ca/real-limits",
   "license": "CC0-1.0 (data), MIT (code)",
-  "measured_on": "2026-12-22",
+  "measured_on": "2026-12-23",
   "limits": 777,
   "measurements": 1062,
   "programs": 112,
-  "how_to_read": "max is the largest value that worked in the version named. The next larger whole value failed; what_happens says how. max null means nothing failed up to tested_to. silent true means there was no error although data was lost or changed. If a warning is still printed or logged somewhere, the field warning says where. fix was tested: it made tested_with work."
+  "how_to_read": "max is the largest value that worked in the version named. The next larger whole value failed; what_happens says how. max null means nothing failed up to tested_to. silent true means there was no error although data was lost or changed. If there is still a trace, such as a line in a log or a value your code can ask for, the field warning says where. fix was tested: it made tested_with work. fix.care says where it goes and what it costs."
  },
  "program": {
   "id": "jetty",
@@ -34,7 +34,7 @@
    "version": "9.4.53",
    "max": 8170,
    "silent": false,
-   "what_happens": "HTTP 431 Bad Message 431 reason: Request Header Fields Too Large.",
+   "what_happens": "HTTP 431 Request Header Fields Too Large.",
    "setting": "jetty.httpConfig.requestHeaderSize (8192)",
    "note": "Up to 4 characters more can work when the request arrives in small pieces.",
    "changed_between_versions": false,
@@ -46,7 +46,7 @@
      "package": "9.4.53-1",
      "past_it": {
       "kind": "error",
-      "what_happens": "HTTP 431 Bad Message 431 reason: Request Header Fields Too Large."
+      "what_happens": "HTTP 431 Request Header Fields Too Large."
      },
      "max_when_sent_in_one_go": 8174,
      "measured_on": "2026-12-21"
@@ -54,7 +54,7 @@
    ],
    "search_words": "max url length uri too long 414 request line query string",
    "url": "https://navjotsingh-ca.github.io/real-limits/jetty/#url-length",
-   "summary": "Jetty 9.4.53: longest URL: 8,170 characters. Past that: HTTP 431 Bad Message 431 reason: Request Header Fields Too Large."
+   "summary": "Jetty 9.4.53: longest URL: 8,170 characters. Past that: HTTP 431 Request Header Fields Too Large."
   },
   {
    "id": "jetty.header-size",
@@ -68,7 +68,7 @@
    "version": "9.4.53",
    "max": 8163,
    "silent": false,
-   "what_happens": "HTTP 431 Bad Message 431 reason: Request Header Fields Too Large.",
+   "what_happens": "HTTP 431 Request Header Fields Too Large.",
    "setting": "jetty.httpConfig.requestHeaderSize (8192)",
    "changed_between_versions": false,
    "results": [
@@ -79,14 +79,14 @@
      "package": "9.4.53-1",
      "past_it": {
       "kind": "error",
-      "what_happens": "HTTP 431 Bad Message 431 reason: Request Header Fields Too Large."
+      "what_happens": "HTTP 431 Request Header Fields Too Large."
      },
      "measured_on": "2026-12-21"
     }
    ],
    "search_words": "max header size cookie too large 431 400 bad request authorization jwt token",
    "url": "https://navjotsingh-ca.github.io/real-limits/jetty/#header-size",
-   "summary": "Jetty 9.4.53: largest single request header: 8,163 characters. Past that: HTTP 431 Bad Message 431 reason: Request Header Fields Too Large."
+   "summary": "Jetty 9.4.53: largest single request header: 8,163 characters. Past that: HTTP 431 Request Header Fields Too Large."
   },
   {
    "id": "jetty.headers-total",
@@ -100,7 +100,7 @@
    "version": "9.4.53",
    "max": 8190,
    "silent": false,
-   "what_happens": "HTTP 431 Bad Message 431 reason: Request Header Fields Too Large.",
+   "what_happens": "HTTP 431 Request Header Fields Too Large.",
    "setting": "jetty.httpConfig.requestHeaderSize (8192)",
    "changed_between_versions": false,
    "results": [
@@ -111,14 +111,14 @@
      "package": "9.4.53-1",
      "past_it": {
       "kind": "error",
-      "what_happens": "HTTP 431 Bad Message 431 reason: Request Header Fields Too Large."
+      "what_happens": "HTTP 431 Request Header Fields Too Large."
      },
      "measured_on": "2026-12-21"
     }
    ],
    "search_words": "total header size limit 431 request header fields too large",
    "url": "https://navjotsingh-ca.github.io/real-limits/jetty/#headers-total",
-   "summary": "Jetty 9.4.53: all request headers together: 8,190 bytes. Past that: HTTP 431 Bad Message 431 reason: Request Header Fields Too Large."
+   "summary": "Jetty 9.4.53: all request headers together: 8,190 bytes. Past that: HTTP 431 Request Header Fields Too Large."
   },
   {
    "id": "jetty.header-count",
@@ -132,7 +132,7 @@
    "version": "9.4.53",
    "max": 754,
    "silent": false,
-   "what_happens": "HTTP 431 Bad Message 431 reason: Request Header Fields Too Large.",
+   "what_happens": "HTTP 431 Request Header Fields Too Large.",
    "changed_between_versions": false,
    "results": [
     {
@@ -142,14 +142,14 @@
      "package": "9.4.53-1",
      "past_it": {
       "kind": "error",
-      "what_happens": "HTTP 431 Bad Message 431 reason: Request Header Fields Too Large."
+      "what_happens": "HTTP 431 Request Header Fields Too Large."
      },
      "measured_on": "2026-12-21"
     }
    ],
    "search_words": "max number of headers too many headers",
    "url": "https://navjotsingh-ca.github.io/real-limits/jetty/#header-count",
-   "summary": "Jetty 9.4.53: number of request headers: 754 headers. Past that: HTTP 431 Bad Message 431 reason: Request Header Fields Too Large."
+   "summary": "Jetty 9.4.53: number of request headers: 754 headers. Past that: HTTP 431 Request Header Fields Too Large."
   },
   {
    "id": "jetty.body-size",
@@ -283,7 +283,7 @@
    "version": "9.4.53",
    "max": 1000,
    "silent": false,
-   "what_happens": "HTTP 400 Error 400 Unable to parse form content.",
+   "what_happens": "HTTP 400 Unable to parse form content.",
    "setting": "maxFormKeys (1000)",
    "changed_between_versions": false,
    "results": [
@@ -294,14 +294,14 @@
      "package": "9.4.53-1",
      "past_it": {
       "kind": "error",
-      "what_happens": "HTTP 400 Error 400 Unable to parse form content."
+      "what_happens": "HTTP 400 Unable to parse form content."
      },
      "measured_on": "2026-12-21"
     }
    ],
    "search_words": "too many form fields max_input_vars",
    "url": "https://navjotsingh-ca.github.io/real-limits/jetty/#form-fields",
-   "summary": "Jetty 9.4.53: form fields: 1,000 fields. Past that: HTTP 400 Error 400 Unable to parse form content."
+   "summary": "Jetty 9.4.53: form fields: 1,000 fields. Past that: HTTP 400 Unable to parse form content."
   },
   {
    "id": "jetty.form-body-size",
@@ -315,7 +315,7 @@
    "version": "9.4.53",
    "max": 200000,
    "silent": false,
-   "what_happens": "HTTP 400 Error 400 Unable to parse form content.",
+   "what_happens": "HTTP 400 Unable to parse form content.",
    "setting": "maxFormContentSize (200000)",
    "changed_between_versions": false,
    "results": [
@@ -326,14 +326,14 @@
      "package": "9.4.53-1",
      "past_it": {
       "kind": "error",
-      "what_happens": "HTTP 400 Error 400 Unable to parse form content."
+      "what_happens": "HTTP 400 Unable to parse form content."
      },
      "measured_on": "2026-12-21"
     }
    ],
    "search_words": "form post too large empty parameters",
    "url": "https://navjotsingh-ca.github.io/real-limits/jetty/#form-body-size",
-   "summary": "Jetty 9.4.53: largest form body (urlencoded): 200,000 bytes (about 195.3 KB). Past that: HTTP 400 Error 400 Unable to parse form content."
+   "summary": "Jetty 9.4.53: largest form body (urlencoded): 200,000 bytes (about 195.3 KB). Past that: HTTP 400 Unable to parse form content."
   }
  ]
 }

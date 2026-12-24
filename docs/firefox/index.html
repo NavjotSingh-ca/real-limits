@@ -34,7 +34,7 @@
 </article><article id="cookies-per-site"><h2><a href="#cookies-per-site">Cookies per site</a></h2>
 <div class="plate silent"><div class="ok"><strong>180</strong><span>cookies</span></div><div class="over"><b>At 181: no error</b><span>Only 150 of 181 cookies were kept.</span></div></div>
 <p>Cookies one site can keep at the same time.</p>
-<p class="note">Cookie number 181 makes the browser throw away the oldest ones until 150 are left. A login cookie can be among them.</p>
+<p class="note">Cookie number 181 makes the browser throw away the ones that were not used for the longest time, until 150 are left. A login cookie can be among them.</p>
 <p>Setting: <code>network.cookie.maxPerHost (180)</code></p>
 <p class="differ"><a href="https://github.com/NavjotSingh-ca/real-limits/issues/new?template=report.yml&amp;title=%5Breport%5D+firefox.cookies-per-site&amp;limit=firefox.cookies-per-site">Saw a different number?</a></p>
 </article><article id="cookie-lifetime-days"><h2><a href="#cookie-lifetime-days">Longest cookie lifetime</a></h2>
@@ -43,7 +43,7 @@
 <p class="differ"><a href="https://github.com/NavjotSingh-ca/real-limits/issues/new?template=report.yml&amp;title=%5Breport%5D+firefox.cookie-lifetime-days&amp;limit=firefox.cookie-lifetime-days">Saw a different number?</a></p>
 </article><article id="localstorage-characters"><h2><a href="#localstorage-characters">localStorage size</a></h2>
 <div class="plate loud"><div class="ok"><strong>5,242,880</strong><span>characters, 5 MB</span></div><div class="over"><b>At 5,242,881</b><span>QuotaExceededError: The quota has been exceeded.</span></div></div>
-<p>Characters in all keys and values of one site together.</p>
+<p>Characters in all keys and values of one origin (scheme, host and port) together.</p>
 <p class="note">Counted in characters, not bytes.</p>
 <p class="differ"><a href="https://github.com/NavjotSingh-ca/real-limits/issues/new?template=report.yml&amp;title=%5Breport%5D+firefox.localstorage-characters&amp;limit=firefox.localstorage-characters">Saw a different number?</a></p>
 </article><article id="sessionstorage-characters"><h2><a href="#sessionstorage-characters">sessionStorage size</a></h2>
@@ -72,7 +72,7 @@
 <p>Redirects in a row that still end in an answer.</p>
 <p class="differ"><a href="https://github.com/NavjotSingh-ca/real-limits/issues/new?template=report.yml&amp;title=%5Breport%5D+firefox.fetch-redirects&amp;limit=firefox.fetch-redirects">Saw a different number?</a></p>
 </article><article id="page-redirects"><h2><a href="#page-redirects">Redirects followed when opening a page</a></h2>
-<div class="plate loud"><div class="ok"><strong>20</strong><span>redirects</span></div><div class="over"><b>At 21</b><span>The browser shows an error page (redirectLoop)</span></div></div>
+<div class="plate loud"><div class="ok"><strong>20</strong><span>redirects</span></div><div class="over"><b>At 21</b><span>The browser shows an error page (redirectLoop).</span></div></div>
 <p>Redirects in a row that still end in a page.</p>
 <p class="differ"><a href="https://github.com/NavjotSingh-ca/real-limits/issues/new?template=report.yml&amp;title=%5Breport%5D+firefox.page-redirects&amp;limit=firefox.page-redirects">Saw a different number?</a></p>
 </article><article id="send-beacon-size"><h2><a href="#send-beacon-size">navigator.sendBeacon() size</a></h2>
@@ -85,7 +85,7 @@
 <p>Bytes in the body.</p>
 <p class="differ"><a href="https://github.com/NavjotSingh-ca/real-limits/issues/new?template=report.yml&amp;title=%5Breport%5D+firefox.fetch-keepalive-body-size&amp;limit=firefox.fetch-keepalive-body-size">Saw a different number?</a></p>
 </article><article id="connections-per-host"><h2><a href="#connections-per-host">Requests at the same time to one host (HTTP/1.1)</a></h2>
-<div class="plate loud"><div class="ok"><strong>6</strong><span>requests</span></div><div class="over"><b>At 7</b><span>No error. Further requests wait in a queue.</span></div></div>
+<div class="plate loud"><div class="ok"><strong>6</strong><span>requests</span></div><div class="over"><b>At 7</b><span>Further requests wait in a queue.</span></div></div>
 <p>Requests in progress at once.</p>
 <p class="differ"><a href="https://github.com/NavjotSingh-ca/real-limits/issues/new?template=report.yml&amp;title=%5Breport%5D+firefox.connections-per-host&amp;limit=firefox.connections-per-host">Saw a different number?</a></p>
 </article><article id="websockets-per-host"><h2><a href="#websockets-per-host">Open WebSockets to one host</a></h2>

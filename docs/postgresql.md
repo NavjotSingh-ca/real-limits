@@ -1,6 +1,6 @@
 # PostgreSQL: default limits, tested
 
-> Measured 2026-12-22 by running the program until it broke. A fresh database made by initdb, no settings changed.
+> Measured 2026-12-23 by running the program until it broke. A fresh database made by initdb, no settings changed.
 > All data: https://navjotsingh-ca.github.io/real-limits/limits.json
 
 ## Longest table or column name
@@ -52,7 +52,7 @@ Past that: length for type varchar cannot exceed 10485760.
 
 - Counted: The n in varchar(n).
 - Versions: 19.0 (conda-forge): 10,485,760; 18.7 (conda-forge): 10,485,760; 16.16 (Ubuntu 24.04 package): 10,485,760; 16.15 (Ubuntu 24.04 package): 10,485,760
-- Note: Plain text or varchar without a number holds up to about 1 GB.
+- Note: The error "value too long for type character varying(255)" is not about this limit. It means that the column was made with varchar(255): change it with ALTER TABLE … ALTER COLUMN … TYPE text. Plain text or varchar without a number holds up to about 1 GB.
 
 ## Longest text in a unique index
 
@@ -66,8 +66,10 @@ Past that: index row size 2712 exceeds btree version 4 maximum 2704 for index "l
 Fix, tested with 100,000:
 
 ```sql
-CREATE UNIQUE INDEX ON t (sha256(token::bytea));
+ALTER TABLE t ADD EXCLUDE USING hash (token WITH =);
 ```
+
+Before you use it: It works like UNIQUE for text of any length, and also speeds up WHERE token = …. Two things it can't do: ON CONFLICT DO UPDATE, and foreign keys.
 
 ## Largest text value
 
@@ -145,7 +147,7 @@ Past that: stack depth limit exceeded HINT: Increase the configuration parameter
 ## Longest word in full text search
 
 **2,047 bytes** in version 19.0.
-Past that: word is too long (2048 bytes, max 2047 bytes)
+Past that: word is too long (2048 bytes, max 2047 bytes).
 
 - Counted: Bytes in one word.
 - Versions: 19.0 (conda-forge): 2,047; 18.7 (conda-forge): 2,047; 16.16 (Ubuntu 24.04 package): 2,047; 16.15 (Ubuntu 24.04 package): 2,046
@@ -182,3 +184,5 @@ Fix, tested with 250:
 ```ini
 max_connections = 300  # postgresql.conf, needs a restart
 ```
+
+Before you use it: Each connection costs memory, also when nothing happens on it. With many short ones, a pooler such as PgBouncer helps more.

@@ -1,6 +1,6 @@
 # koa-bodyparser: default limits, tested
 
-> Measured 2026-12-22 by running the program until it broke. bodyParser() with no options.
+> Measured 2026-12-23 by running the program until it broke. bodyParser() with no options.
 > All data: https://navjotsingh-ca.github.io/real-limits/limits.json
 
 ## Largest JSON body
@@ -17,6 +17,8 @@ Fix, tested with 5,242,880:
 app.use(bodyParser({ jsonLimit: '10mb' }));
 ```
 
+Before you use it: The whole body is read into memory, so anyone who can send a request can fill it. Use it only on the routes that need it, if you can.
+
 ## Largest form body (urlencoded)
 
 **57,344 bytes** in version 4.4.1. (56 KB)
@@ -30,3 +32,5 @@ Fix, tested with 5,242,880:
 ```js
 app.use(bodyParser({ formLimit: '10mb' }));
 ```
+
+Before you use it: The whole body is read into memory, so anyone who can send a request can fill it. Use it only on the routes that need it, if you can.

@@ -5,11 +5,11 @@
   "website": "https://navjotsingh-ca.github.io/real-limits",
   "source": "https://github.com/NavjotSingh-ca/real-limits",
   "license": "CC0-1.0 (data), MIT (code)",
-  "measured_on": "2026-12-22",
+  "measured_on": "2026-12-23",
   "limits": 777,
   "measurements": 1062,
   "programs": 112,
-  "how_to_read": "max is the largest value that worked in the version named. The next larger whole value failed; what_happens says how. max null means nothing failed up to tested_to. silent true means there was no error although data was lost or changed. If a warning is still printed or logged somewhere, the field warning says where. fix was tested: it made tested_with work."
+  "how_to_read": "max is the largest value that worked in the version named. The next larger whole value failed; what_happens says how. max null means nothing failed up to tested_to. silent true means there was no error although data was lost or changed. If there is still a trace, such as a line in a log or a value your code can ask for, the field warning says where. fix was tested: it made tested_with work. fix.care says where it goes and what it costs."
  },
  "program": {
   "id": "node-http-get",
@@ -35,12 +35,13 @@
    "version": "24.24.0",
    "max": 16361,
    "silent": false,
-   "what_happens": "Parse Error: Header overflow (HPE_HEADER_OVERFLOW)",
+   "what_happens": "Parse Error: Header overflow (HPE_HEADER_OVERFLOW).",
    "setting": "maxHeaderSize (16384)",
    "fix": {
     "code": "http.get(url, { maxHeaderSize: 65536 }, callback);",
     "language": "js",
-    "tested_with": 50000
+    "tested_with": 50000,
+    "care": "Every request may now use up to this much memory, so raise it only as far as you need."
    },
    "changed_between_versions": false,
    "results": [
@@ -50,14 +51,14 @@
      "max": 16361,
      "past_it": {
       "kind": "error",
-      "what_happens": "Parse Error: Header overflow (HPE_HEADER_OVERFLOW)"
+      "what_happens": "Parse Error: Header overflow (HPE_HEADER_OVERFLOW)."
      },
      "measured_on": "2026-12-21"
     }
    ],
    "search_words": "upstream sent too big header 502 bad gateway set-cookie large response header overflow",
    "url": "https://navjotsingh-ca.github.io/real-limits/node-http-get/#response-header-size",
-   "summary": "http.get in Node.js 24.24.0: largest response header: 16,361 characters (about 16 KB). Past that: Parse Error: Header overflow (HPE_HEADER_OVERFLOW)"
+   "summary": "http.get in Node.js 24.24.0: largest response header: 16,361 characters (about 16 KB). Past that: Parse Error: Header overflow (HPE_HEADER_OVERFLOW)."
   },
   {
    "id": "node-http-get.response-header-count",

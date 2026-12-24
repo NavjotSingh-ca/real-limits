@@ -1,6 +1,6 @@
 # Kubernetes: default limits, tested
 
-> Measured 2026-12-22 by running the program until it broke. The API server with etcd, default flags. No cluster behind it: these limits are checked when an object is saved. Your provider may set others.
+> Measured 2026-12-23 by running the program until it broke. The API server with etcd, default flags. No cluster behind it: these limits are checked when an object is saved. Your provider may set others.
 > All data: https://navjotsingh-ca.github.io/real-limits/limits.json
 
 ## ConfigMap size
@@ -38,6 +38,8 @@ Fix, tested with 900,000:
 ```shell
 kubectl apply --server-side -f file.yaml
 ```
+
+Before you use it: If kubectl apply was used on the object before, it can report a conflict about who owns a field. Read it before you add --force-conflicts.
 
 ## Longest label value
 

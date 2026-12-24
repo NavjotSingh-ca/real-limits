@@ -1,6 +1,6 @@
 # MariaDB: default limits, tested
 
-> Measured 2026-12-22 by running the program until it broke. Fresh install with --no-defaults, InnoDB, default SQL mode.
+> Measured 2026-12-23 by running the program until it broke. Fresh install with --no-defaults, InnoDB, default SQL mode.
 > All data: https://navjotsingh-ca.github.io/real-limits/limits.json
 
 ## Longest table or column name
@@ -13,7 +13,7 @@ Past that: Incorrect table name 'aaa…'.
 ## Columns in a table
 
 **1,017 columns** in version 10.11.14.
-Past that: Can't create table `lim`.`t` (errno: 185 "Too many columns")
+Past that: Can't create table `lim`.`t` (errno: 185 "Too many columns").
 
 - Counted: INT columns in one CREATE TABLE.
 
@@ -92,7 +92,7 @@ Past that: Too many tables; MariaDB can only use 61 tables in a join.
 ## GROUP_CONCAT() result
 
 **1,048,576 bytes** in version 10.11.14. (1 MB)
-Past that: No error. The result was cut (Row 1 was cut by GROUP_CONCAT()) There is only a warning, which you see if you ask with SHOW WARNINGS. **This one is silent.**
+Past that: No error. The result was cut (Row 1 was cut by GROUP_CONCAT()). There is only a warning, which you see if you ask with SHOW WARNINGS. **This one is silent.**
 
 - Counted: Bytes in the result.
 - Setting: group_concat_max_len (1M)
@@ -108,21 +108,21 @@ Past that: Got a packet bigger than 'max_allowed_packet' bytes.
 ## Column comment
 
 **1,024 characters** in version 10.11.14.
-Past that: Comment for field 'x' is too long (max = 1024)
+Past that: Comment for field 'x' is too long (max = 1024).
 
 - Counted: Characters.
 
 ## Table comment
 
 **2,048 characters** in version 10.11.14.
-Past that: Comment for table 't' is too long (max = 2048)
+Past that: Comment for table 't' is too long (max = 2048).
 
 - Counted: Characters.
 
 ## User name
 
 **128 characters** in version 10.11.14.
-Past that: String 'aaa…...' is too long for user name (should be no longer than 128)
+Past that: String 'aaa…...' is too long for user name (should be no longer than 128).
 
 - Counted: Characters.
 

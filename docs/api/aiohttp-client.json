@@ -5,11 +5,11 @@
   "website": "https://navjotsingh-ca.github.io/real-limits",
   "source": "https://github.com/NavjotSingh-ca/real-limits",
   "license": "CC0-1.0 (data), MIT (code)",
-  "measured_on": "2026-12-22",
+  "measured_on": "2026-12-23",
   "limits": 777,
   "measurements": 1062,
   "programs": 112,
-  "how_to_read": "max is the largest value that worked in the version named. The next larger whole value failed; what_happens says how. max null means nothing failed up to tested_to. silent true means there was no error although data was lost or changed. If a warning is still printed or logged somewhere, the field warning says where. fix was tested: it made tested_with work."
+  "how_to_read": "max is the largest value that worked in the version named. The next larger whole value failed; what_happens says how. max null means nothing failed up to tested_to. silent true means there was no error although data was lost or changed. If there is still a trace, such as a line in a log or a value your code can ask for, the field warning says where. fix was tested: it made tested_with work. fix.care says where it goes and what it costs."
  },
  "program": {
   "id": "aiohttp-client",
@@ -39,7 +39,8 @@
    "fix": {
     "code": "aiohttp.ClientSession(max_field_size=65536, max_line_size=65536)",
     "language": "python",
-    "tested_with": 50000
+    "tested_with": 50000,
+    "care": "Every request may now use up to this much memory, so raise it only as far as you need."
    },
    "changed_between_versions": false,
    "results": [
@@ -105,7 +106,8 @@
    "fix": {
     "code": "session.get(url, max_redirects=50)",
     "language": "python",
-    "tested_with": 40
+    "tested_with": 40,
+    "care": "A redirect loop now goes round this many times before it stops."
    },
    "changed_between_versions": false,
    "results": [
@@ -136,7 +138,7 @@
    "version": "3.14.5",
    "max": 301,
    "silent": false,
-   "what_happens": "TimeoutError:.",
+   "what_happens": "TimeoutError.",
    "setting": "ClientTimeout(total=300)",
    "changed_between_versions": false,
    "results": [
@@ -146,14 +148,14 @@
      "max": 301,
      "past_it": {
       "kind": "timeout",
-      "what_happens": "TimeoutError:."
+      "what_happens": "TimeoutError."
      },
      "measured_on": "2026-12-21"
     }
    ],
    "search_words": "default timeout request hangs forever",
    "url": "https://navjotsingh-ca.github.io/real-limits/aiohttp-client/#wait-for-response",
-   "summary": "aiohttp (client) 3.14.5: wait for a response: about 301 seconds. Past that: TimeoutError:."
+   "summary": "aiohttp (client) 3.14.5: wait for a response: about 301 seconds. Past that: TimeoutError."
   }
  ]
 }

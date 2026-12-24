@@ -1,6 +1,6 @@
 # H2O: default limits, tested
 
-> Measured 2026-12-22 by running the program until it broke. Run as a reverse proxy in front of a small app, with no limits set in its configuration.
+> Measured 2026-12-23 by running the program until it broke. Run as a reverse proxy in front of a small app, with no limits set in its configuration.
 > All data: https://navjotsingh-ca.github.io/real-limits/limits.json
 
 ## Longest URL
@@ -23,6 +23,7 @@ Past that: HTTP 400 Bad Request.
 Past that: HTTP 400 Bad Request.
 
 - Counted: Bytes in all header lines, names and line endings included, sent as lines of up to 4,000 bytes.
+- Note: This is the limit on the number of headers at work, reached with lines of 4,000 bytes. With longer lines more bytes fit, with shorter ones fewer.
 
 ## Number of request headers
 
@@ -44,6 +45,8 @@ Fix, tested with 1,178,599,424:
 ```yaml
 limit-request-body: 107374182400
 ```
+
+Before you use it: In h2o.conf. This is 100 GB, so check that your disk and your app can take what people send.
 
 ## Largest response header
 

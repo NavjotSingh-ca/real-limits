@@ -23,10 +23,10 @@
 </head>
 <body>
 <a class="skip" href="#main">Skip to the content</a>
-<header class="top small"><nav class="bar"><a href="../">Real Limits</a></nav><h1>aiohttp (client) limits</h1><p>A plain ClientSession. Tested version 3.14.5 on <time datetime="2026-12-22">22 December 2026</time>.</p></header><main id="main" class="program"><ul class="toc"><li><a href="#response-header-size">Largest response header</a> <span>8,185 characters</span></li><li><a href="#response-header-count">Number of response headers</a> <span>128 headers</span></li><li><a href="#redirects">Redirects followed</a> <span>9 redirects</span></li><li><a href="#wait-for-response">Wait for a response</a> <span>301 seconds</span></li></ul><article id="response-header-size"><h2><a href="#response-header-size">Largest response header</a></h2>
+<header class="top small"><nav class="bar"><a href="../">Real Limits</a></nav><h1>aiohttp (client) limits</h1><p>A plain ClientSession. Tested version 3.14.5 on <time datetime="2026-12-21">21 December 2026</time>.</p></header><main id="main" class="program"><ul class="toc"><li><a href="#response-header-size">Largest response header</a> <span>8,185 characters</span></li><li><a href="#response-header-count">Number of response headers</a> <span>128 headers</span></li><li><a href="#redirects">Redirects followed</a> <span>9 redirects</span></li><li><a href="#wait-for-response">Wait for a response</a> <span>301 seconds</span></li></ul><article id="response-header-size"><h2><a href="#response-header-size">Largest response header</a></h2>
 <div class="plate loud"><div class="ok"><strong>8,185</strong><span>characters</span></div><div class="over"><b>At 8,186</b><span>ClientResponseError: 400, message=&quot;Got more than 8190 bytes when reading: b&#x27;aaa…...&#x27;.&quot;, url=&#x27;http://localhost/…&#x27;.</span></div></div>
 <p>Characters in one header of the answer.</p>
-<div class="fix"><h3>Fix</h3><pre><code>aiohttp.ClientSession(max_field_size=65536, max_line_size=65536)</code></pre><p>We ran this, and 50,000 characters worked.</p></div>
+<div class="fix"><h3>Fix</h3><pre><code>aiohttp.ClientSession(max_field_size=65536, max_line_size=65536)</code></pre><p>We ran this, and 50,000 characters worked. Every request may now use up to this much memory, so raise it only as far as you need.</p></div>
 <p class="differ"><a href="https://github.com/NavjotSingh-ca/real-limits/issues/new?template=report.yml&amp;title=%5Breport%5D+aiohttp-client.response-header-size&amp;limit=aiohttp-client.response-header-size">Saw a different number?</a></p>
 </article><article id="response-header-count"><h2><a href="#response-header-count">Number of response headers</a></h2>
 <div class="plate loud"><div class="ok"><strong>128</strong><span>headers</span></div><div class="over"><b>At 129</b><span>ClientResponseError: 400, message=&#x27;Too many headers received&#x27;, url=&#x27;http://localhost/…&#x27;.</span></div></div>
@@ -35,11 +35,11 @@
 </article><article id="redirects"><h2><a href="#redirects">Redirects followed</a></h2>
 <div class="plate loud"><div class="ok"><strong>9</strong><span>redirects</span></div><div class="over"><b>At 10</b><span>TooManyRedirects: 0, message=&#x27;&#x27;, url=&#x27;http://localhost/…&#x27;.</span></div></div>
 <p>Redirects in a row that still end in a normal answer.</p>
-<div class="fix"><h3>Fix</h3><pre><code>session.get(url, max_redirects=50)</code></pre><p>We ran this, and 40 redirects worked.</p></div>
+<div class="fix"><h3>Fix</h3><pre><code>session.get(url, max_redirects=50)</code></pre><p>We ran this, and 40 redirects worked. A redirect loop now goes round this many times before it stops.</p></div>
 <p>Setting: <code>max_redirects (10)</code></p>
 <p class="differ"><a href="https://github.com/NavjotSingh-ca/real-limits/issues/new?template=report.yml&amp;title=%5Breport%5D+aiohttp-client.redirects&amp;limit=aiohttp-client.redirects">Saw a different number?</a></p>
 </article><article id="wait-for-response"><h2><a href="#wait-for-response">Wait for a response</a></h2>
-<div class="plate loud"><div class="ok"><strong>301</strong><span>seconds</span></div><div class="over"><b>After that</b><span>TimeoutError:.</span></div></div>
+<div class="plate loud"><div class="ok"><strong>301</strong><span>seconds</span></div><div class="over"><b>After that</b><span>TimeoutError.</span></div></div>
 <p>Seconds the client waits for a server that accepted the request but has not answered.</p>
 <p>Setting: <code>ClientTimeout(total=300)</code></p>
 <p class="differ"><a href="https://github.com/NavjotSingh-ca/real-limits/issues/new?template=report.yml&amp;title=%5Breport%5D+aiohttp-client.wait-for-response&amp;limit=aiohttp-client.wait-for-response">Saw a different number?</a></p>

@@ -1,6 +1,6 @@
 # Python: default limits, tested
 
-> Measured 2026-12-22 by running the program until it broke. CPython, no flags.
+> Measured 2026-12-23 by running the program until it broke. CPython, no flags.
 > All data: https://navjotsingh-ca.github.io/real-limits/limits.json
 
 ## Function arguments
@@ -31,13 +31,15 @@ Past that: ValueError: Exceeds the limit (4300 digits) for integer string conver
 Fix, tested with 50,000:
 
 ```python
-sys.set_int_max_str_digits(0)  # 0 means no limit
+sys.set_int_max_str_digits(100000)
 ```
+
+Before you use it: The limit is there because turning very long numbers into an int takes very long, and that can be used to block a server. 0 would switch it off.
 
 ## Largest CSV field
 
 **131,072 characters** in version 3.15.3. (128 KB)
-Past that: Error: field larger than field limit (131072)
+Past that: Error: field larger than field limit (131072).
 
 - Counted: Characters in one field.
 - Setting: csv.field_size_limit() (131072)
@@ -48,6 +50,8 @@ Fix, tested with 5,242,880:
 ```python
 csv.field_size_limit(10 * 1024 * 1024)
 ```
+
+Before you use it: One field may now take up to 10 MB of memory. It counts for the whole program.
 
 ## Nested brackets in source code
 
@@ -96,3 +100,5 @@ Fix, tested with 5,000:
 ```python
 sys.setrecursionlimit(10000)
 ```
+
+Before you use it: It can crash Python instead of raising an error when the real stack runs out, most of all before version 3.12. A loop is safer.

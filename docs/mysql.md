@@ -1,6 +1,6 @@
 # MySQL: default limits, tested
 
-> Measured 2026-12-22 by running the program until it broke. Fresh install with --no-defaults, InnoDB, default SQL mode.
+> Measured 2026-12-23 by running the program until it broke. Fresh install with --no-defaults, InnoDB, default SQL mode.
 > All data: https://navjotsingh-ca.github.io/real-limits/limits.json
 
 ## Longest table or column name
@@ -51,6 +51,8 @@ Fix, tested with 400:
 [mysqld]
 max_connections = 500
 ```
+
+Before you use it: In my.cnf, which MySQL reads when it starts. Each connection costs memory. A pool of connections in the app often helps more.
 
 ## Longest column alias
 
@@ -114,7 +116,7 @@ Past that: Too many tables; MySQL can only use 61 tables in a join.
 ## GROUP_CONCAT() result
 
 **1,024 bytes** in version 9.7.4.
-Past that: No error. The result was cut (Row 1 was cut by GROUP_CONCAT()) There is only a warning, which you see if you ask with SHOW WARNINGS. **This one is silent.**
+Past that: No error. The result was cut (Row 1 was cut by GROUP_CONCAT()). There is only a warning, which you see if you ask with SHOW WARNINGS. **This one is silent.**
 
 - Counted: Bytes in the result.
 - Setting: group_concat_max_len (1024)
@@ -126,6 +128,8 @@ Fix, tested with 500,000:
 ```sql
 SET SESSION group_concat_max_len = 1000000;
 ```
+
+Before you use it: It counts for this connection only.
 
 ## Largest SQL statement
 
@@ -143,10 +147,12 @@ Fix, tested with 104,857,600:
 max_allowed_packet = 256M
 ```
 
+Before you use it: In my.cnf. The program that sends the query has a limit of its own: 16 MB in the mysql command, 24 MB in mysqldump.
+
 ## Column comment
 
 **1,024 characters** in version 9.7.4.
-Past that: The maximum supported character limit for the field, 'x', has been exceeded (max = 1024)
+Past that: The maximum supported character limit for the field, 'x', has been exceeded (max = 1024).
 
 - Counted: Characters.
 - Versions: 9.7.4 (conda-forge): 1,024; 8.0.46 (Ubuntu 24.04 package): 1,024
@@ -154,7 +160,7 @@ Past that: The maximum supported character limit for the field, 'x', has been ex
 ## Table comment
 
 **2,048 characters** in version 9.7.4.
-Past that: Comment for table 't' is too long (max = 2048)
+Past that: Comment for table 't' is too long (max = 2048).
 
 - Counted: Characters.
 - Versions: 9.7.4 (conda-forge): 2,048; 8.0.46 (Ubuntu 24.04 package): 2,048
@@ -162,7 +168,7 @@ Past that: Comment for table 't' is too long (max = 2048)
 ## User name
 
 **32 characters** in version 9.7.4.
-Past that: String 'aaa…' is too long for user name (should be no longer than 32)
+Past that: String 'aaa…' is too long for user name (should be no longer than 32).
 
 - Counted: Characters.
 - Versions: 9.7.4 (conda-forge): 32; 8.0.46 (Ubuntu 24.04 package): 32

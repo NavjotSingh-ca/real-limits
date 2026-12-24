@@ -1,6 +1,6 @@
 # Ruby: default limits, tested
 
-> Measured 2026-12-22 by running the program until it broke. No flags.
+> Measured 2026-12-23 by running the program until it broke. No flags.
 > All data: https://navjotsingh-ca.github.io/real-limits/limits.json
 
 ## JSON nesting
@@ -16,6 +16,8 @@ Fix, tested with 500:
 ```ruby
 JSON.parse(text, max_nesting: 1000)  # false means no limit
 ```
+
+Before you use it: Deeper data needs more of the stack. Stay low for data that comes from outside.
 
 ## Recursion depth
 
@@ -37,3 +39,5 @@ Fix, tested with 500:
 ```ruby
 JSON.generate(data, max_nesting: 1000)  # false means no limit
 ```
+
+Before you use it: Deeper data needs more of the stack. Stay low for data that comes from outside.

@@ -1,6 +1,6 @@
 # Apache httpd: default limits, tested
 
-> Measured 2026-12-22 by running the program until it broke. Run as a reverse proxy in front of a small app, with no limits set in its configuration. Your distribution's own config files may set more limits.
+> Measured 2026-12-23 by running the program until it broke. Run as a reverse proxy in front of a small app, with no limits set in its configuration. Your distribution's own config files may set more limits.
 > All data: https://navjotsingh-ca.github.io/real-limits/limits.json
 
 ## Longest URL
@@ -17,6 +17,8 @@ Fix, tested with 60,000:
 LimitRequestLine 262144
 ```
 
+Before you use it: In httpd.conf or apache2.conf. With several virtual hosts, the value of the first one can count for all. Every request may now use up to this much memory, so raise it only as far as you need.
+
 ## Largest single request header
 
 **8,183 characters** in version 2.4.58.
@@ -31,6 +33,8 @@ Fix, tested with 60,000:
 LimitRequestFieldSize 262144
 ```
 
+Before you use it: In httpd.conf or apache2.conf. With several virtual hosts, the value of the first one can count for all. Every request may now use up to this much memory, so raise it only as far as you need.
+
 ## All request headers together
 
 **396,017 bytes** in version 2.4.58. (about 386.7 KB)
@@ -38,6 +42,7 @@ Past that: HTTP 400 Bad Request.
 
 - Counted: Bytes in all header lines, names and line endings included, sent as lines of up to 4,000 bytes.
 - Setting: LimitRequestFields and LimitRequestFieldSize
+- Note: This is the limit on the number of headers at work, reached with lines of 4,000 bytes. With longer lines more bytes fit, with shorter ones fewer.
 
 ## Number of request headers
 
@@ -52,6 +57,8 @@ Fix, tested with 2,000:
 ```apache
 LimitRequestFields 10000
 ```
+
+Before you use it: In httpd.conf or apache2.conf. With several virtual hosts, the value of the first one can count for all. More parts mean more work per request, which can be used to keep a server busy. Raise it only as far as you need.
 
 ## Largest request body
 
@@ -74,6 +81,8 @@ Fix, tested with 60,000:
 ProxyPass "/" "http://127.0.0.1:3000/" responsefieldsize=262144
 ```
 
+Before you use it: On the ProxyPass line you already have. Every request may now use up to this much memory, so raise it only as far as you need.
+
 ## Number of response headers
 
 **No limit found up to 20,000 headers** in version 2.4.58.
@@ -94,7 +103,8 @@ Past that: The connection is closed.
 Past that: HTTP/1.1 408 Request Timeout.
 
 - Counted: Seconds from connecting until the server gives up on headers that never finish.
-- Setting: Timeout (60), or mod_reqtimeout if loaded
+- Setting: Timeout (60), or RequestReadTimeout if mod_reqtimeout is loaded
+- Note: Ubuntu and Debian load mod_reqtimeout, which gives up after 20 to 40 seconds instead.
 
 ## Requests per connection
 
@@ -111,6 +121,8 @@ Fix, tested with 3,000:
 MaxKeepAliveRequests 0  # 0 means no limit
 ```
 
+Before you use it: In httpd.conf or apache2.conf. KeepAliveTimeout still closes connections that are not used.
+
 ## Wait for a slow app
 
 **60 seconds** in version 2.4.58.
@@ -118,3 +130,4 @@ Past that: HTTP 502.
 
 - Counted: Seconds the proxy waits for the app behind it to start answering.
 - Setting: ProxyTimeout, which follows Timeout (60)
+- Note: The apache2.conf that Ubuntu and Debian install sets Timeout 300, so there it is 300 seconds.

@@ -1,6 +1,6 @@
 # HttpURLConnection in Java: default limits, tested
 
-> Measured 2026-12-22 by running the program until it broke. Defaults.
+> Measured 2026-12-23 by running the program until it broke. Defaults.
 > All data: https://navjotsingh-ca.github.io/real-limits/limits.json
 
 ## Largest response header
@@ -20,7 +20,7 @@ Past that: java.net.ProtocolException: Header size too big: 393217 > 393216.
 ## Redirects followed
 
 **19 redirects** in version 27.0.1.1.
-Past that: java.net.ProtocolException: Server redirected too many times (20)
+Past that: java.net.ProtocolException: Server redirected too many times (20).
 
 - Counted: Redirects in a row that still end in a normal answer.
 

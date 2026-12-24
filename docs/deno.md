@@ -1,6 +1,6 @@
 # Deno: default limits, tested
 
-> Measured 2026-12-22 by running the program until it broke. Deno.serve() and runtime, no flags.
+> Measured 2026-12-23 by running the program until it broke. Deno.serve() and runtime, no flags.
 > All data: https://navjotsingh-ca.github.io/real-limits/limits.json
 
 ## Longest URL
@@ -72,7 +72,7 @@ Past that: RangeError: Invalid string length.
 ## crypto.getRandomValues() size
 
 **65,536 bytes** in version 2.9.8. (64 KB)
-Past that: QuotaExceededError: The ArrayBufferView's byte length (65537) exceeds the number of bytes of entropy available via this API (65536)
+Past that: QuotaExceededError: The ArrayBufferView's byte length (65537) exceeds the number of bytes of entropy available via this API (65536).
 
 - Counted: Bytes in one call.
 

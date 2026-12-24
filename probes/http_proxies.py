@@ -253,9 +253,6 @@ def haproxy(port, raised):
     conf = write(f"haproxy{port}.cfg", f"""{more}
 defaults
   mode http
-  timeout connect 5s
-  timeout client 60s
-  timeout server 60s
 frontend f
   bind {HOST}:{port}
   default_backend b

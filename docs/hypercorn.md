@@ -1,6 +1,6 @@
 # Hypercorn: default limits, tested
 
-> Measured 2026-12-22 by running the program until it broke. Serving a small app directly, with default settings.
+> Measured 2026-12-23 by running the program until it broke. Serving a small app directly, with default settings.
 > All data: https://navjotsingh-ca.github.io/real-limits/limits.json
 
 ## Longest URL

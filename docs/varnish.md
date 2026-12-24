@@ -1,6 +1,6 @@
 # Varnish: default limits, tested
 
-> Measured 2026-12-22 by running the program until it broke. Run as a reverse proxy in front of a small app, with no limits set in its configuration. Caching was off.
+> Measured 2026-12-23 by running the program until it broke. Run as a reverse proxy in front of a small app, with no limits set in its configuration. Caching was off.
 > All data: https://navjotsingh-ca.github.io/real-limits/limits.json
 
 ## Longest URL
@@ -19,6 +19,8 @@ varnishd -p http_req_hdr_len=256k -p http_req_size=512k \
   -p workspace_client=2m -p workspace_backend=2m -p http_max_hdr=1024
 ```
 
+Before you use it: Add the -p options to the command that starts varnishd. Every request takes this workspace, so Varnish needs much more memory. Every request may now use up to this much memory, so raise it only as far as you need.
+
 ## Largest single request header
 
 **8,184 characters** in version 7.1.1.
@@ -34,6 +36,8 @@ varnishd -p http_req_hdr_len=256k -p http_req_size=512k \
   -p http_resp_hdr_len=256k -p http_resp_size=512k \
   -p workspace_client=2m -p workspace_backend=2m -p http_max_hdr=1024
 ```
+
+Before you use it: Add the -p options to the command that starts varnishd. Every request takes this workspace, so Varnish needs much more memory. Every request may now use up to this much memory, so raise it only as far as you need.
 
 ## All request headers together
 
@@ -51,6 +55,8 @@ varnishd -p http_req_hdr_len=256k -p http_req_size=512k \
   -p workspace_client=2m -p workspace_backend=2m -p http_max_hdr=1024
 ```
 
+Before you use it: Add the -p options to the command that starts varnishd. Every request takes this workspace, so Varnish needs much more memory. Every request may now use up to this much memory, so raise it only as far as you need.
+
 ## Number of request headers
 
 **58 headers** in version 7.1.1.
@@ -66,6 +72,8 @@ varnishd -p http_req_hdr_len=256k -p http_req_size=512k \
   -p http_resp_hdr_len=256k -p http_resp_size=512k \
   -p workspace_client=2m -p workspace_backend=2m -p http_max_hdr=1024
 ```
+
+Before you use it: Add the -p options to the command that starts varnishd. Every request takes this workspace, so Varnish needs much more memory. More parts mean more work per request, which can be used to keep a server busy. Raise it only as far as you need.
 
 ## Largest request body
 
@@ -88,6 +96,8 @@ varnishd -p http_req_hdr_len=256k -p http_req_size=512k \
   -p http_resp_hdr_len=256k -p http_resp_size=512k \
   -p workspace_client=2m -p workspace_backend=2m -p http_max_hdr=1024
 ```
+
+Before you use it: Add the -p options to the command that starts varnishd. Every request takes this workspace, so Varnish needs much more memory. On the command that starts your app, or in NODE_OPTIONS. Every request may now use up to this much memory, so raise it only as far as you need.
 
 ## Number of response headers
 

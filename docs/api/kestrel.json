@@ -5,11 +5,11 @@
   "website": "https://navjotsingh-ca.github.io/real-limits",
   "source": "https://github.com/NavjotSingh-ca/real-limits",
   "license": "CC0-1.0 (data), MIT (code)",
-  "measured_on": "2026-12-22",
+  "measured_on": "2026-12-23",
   "limits": 777,
   "measurements": 1062,
   "programs": 112,
-  "how_to_read": "max is the largest value that worked in the version named. The next larger whole value failed; what_happens says how. max null means nothing failed up to tested_to. silent true means there was no error although data was lost or changed. If a warning is still printed or logged somewhere, the field warning says where. fix was tested: it made tested_with work."
+  "how_to_read": "max is the largest value that worked in the version named. The next larger whole value failed; what_happens says how. max null means nothing failed up to tested_to. silent true means there was no error although data was lost or changed. If there is still a trace, such as a line in a log or a value your code can ask for, the field warning says where. fix was tested: it made tested_with work. fix.care says where it goes and what it costs."
  },
  "program": {
   "id": "kestrel",
@@ -43,7 +43,8 @@
    "fix": {
     "code": "builder.WebHost.ConfigureKestrel(o =>\n    o.Limits.MaxRequestLineSize = 65536);",
     "language": "csharp",
-    "tested_with": 50000
+    "tested_with": 50000,
+    "care": "In Program.cs. Every request may now use up to this much memory, so raise it only as far as you need."
    },
    "changed_between_versions": false,
    "results": [
@@ -79,7 +80,8 @@
    "fix": {
     "code": "builder.WebHost.ConfigureKestrel(o =>\n    o.Limits.MaxRequestHeadersTotalSize = 1 << 20);",
     "language": "csharp",
-    "tested_with": 500000
+    "tested_with": 500000,
+    "care": "In Program.cs. Every request may now use up to this much memory, so raise it only as far as you need."
    },
    "changed_between_versions": false,
    "results": [
@@ -115,7 +117,8 @@
    "fix": {
     "code": "builder.WebHost.ConfigureKestrel(o =>\n    o.Limits.MaxRequestHeadersTotalSize = 1 << 20);",
     "language": "csharp",
-    "tested_with": 300000
+    "tested_with": 300000,
+    "care": "In Program.cs. Every request may now use up to this much memory, so raise it only as far as you need."
    },
    "changed_between_versions": false,
    "results": [
@@ -151,7 +154,8 @@
    "fix": {
     "code": "builder.WebHost.ConfigureKestrel(o =>\n    o.Limits.MaxRequestHeaderCount = 1000);",
     "language": "csharp",
-    "tested_with": 500
+    "tested_with": 500,
+    "care": "In Program.cs. More parts mean more work per request, which can be used to keep a server busy. Raise it only as far as you need."
    },
    "changed_between_versions": false,
    "results": [
@@ -187,7 +191,8 @@
    "fix": {
     "code": "builder.WebHost.ConfigureKestrel(o =>\n    o.Limits.MaxRequestBodySize = 1L << 30);",
     "language": "csharp",
-    "tested_with": 104857600
+    "tested_with": 104857600,
+    "care": "In Program.cs. It counts for every route. The whole body is read into memory, so anyone who can send a request can fill it. Use it only on the routes that need it, if you can."
    },
    "changed_between_versions": false,
    "results": [
@@ -312,7 +317,8 @@
    "fix": {
     "code": "builder.Services.Configure<FormOptions>(o =>\n    o.ValueCountLimit = 10000);",
     "language": "csharp",
-    "tested_with": 5000
+    "tested_with": 5000,
+    "care": "In Program.cs. More parts mean more work per request, which can be used to keep a server busy. Raise it only as far as you need."
    },
    "changed_between_versions": false,
    "results": [
@@ -348,7 +354,8 @@
    "fix": {
     "code": "builder.Services.Configure<FormOptions>(o =>\n    o.ValueLengthLimit = 100 << 20);",
     "language": "csharp",
-    "tested_with": 20971520
+    "tested_with": 20971520,
+    "care": "In Program.cs. The whole request still has its own limit of 30,000,000 bytes."
    },
    "changed_between_versions": false,
    "results": [
@@ -384,7 +391,8 @@
    "fix": {
     "code": "builder.Services.Configure<FormOptions>(o =>\n    o.KeyLengthLimit = 65536);",
     "language": "csharp",
-    "tested_with": 10000
+    "tested_with": 10000,
+    "care": "In Program.cs. More parts mean more work per request, which can be used to keep a server busy. Raise it only as far as you need."
    },
    "changed_between_versions": false,
    "results": [
@@ -420,7 +428,8 @@
    "fix": {
     "code": "builder.Services.ConfigureHttpJsonOptions(o =>\n    o.SerializerOptions.MaxDepth = 500);",
     "language": "csharp",
-    "tested_with": 200
+    "tested_with": 200,
+    "care": "In Program.cs. This is for minimal APIs. Controllers need AddControllers().AddJsonOptions() instead. Deeper data needs more of the stack. Stay low for data that comes from outside."
    },
    "changed_between_versions": false,
    "results": [

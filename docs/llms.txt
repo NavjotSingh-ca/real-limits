@@ -23,10 +23,10 @@ These lose or change data without an error. Check them first when data goes miss
 - PHP 8.6.1: files per upload: 20 files. Past that: No error. Only 20 of 21 files arrive. PHP only writes a warning to its error log.
 - PHP 8.6.1: form fields: 1,001 fields. Past that: No error. Only 1001 of 1002 fields arrive. PHP only writes a warning to its error log.
 - qs (query string parser) 6.17.2: items in an array: 20 items. Past that: No error. The array becomes an object with numbered keys.
-- Busboy 1.6.0: largest text field: 1,048,576 bytes (1 MB). Past that: No error. The app saw 1048576 of 1048577.
-- Tomcat 10.1.63: largest form body (urlencoded): 2,097,152 bytes (2 MB). Past that: No error. getParameter() returns nothing.
-- Go 1.27.5: largest form body (urlencoded): 10,485,760 bytes (10 MB). Past that: No error. r.FormValue() returns an empty string.
-- MySQL 9.7.4: GROUP_CONCAT() result: 1,024 bytes. Past that: No error. The result was cut (Row 1 was cut by GROUP_CONCAT()) There is only a warning, which you see if you ask with SHOW WARNINGS.
+- Busboy 1.6.0: largest text field: 1,048,576 bytes (1 MB). Past that: No error. The app saw 1048576 of 1048577. Only info.valueTruncated says so.
+- Tomcat 10.1.63: largest form body (urlencoded): 2,097,152 bytes (2 MB). Past that: No error. getParameter() returns nothing. Nothing is logged. Only a request attribute tells, see the note.
+- Go 1.27.5: largest form body (urlencoded): 10,485,760 bytes (10 MB). Past that: No error. r.FormValue() returns an empty string. Only r.ParseForm() returns the reason: http: POST too large.
+- MySQL 9.7.4: GROUP_CONCAT() result: 1,024 bytes. Past that: No error. The result was cut (Row 1 was cut by GROUP_CONCAT()). There is only a warning, which you see if you ask with SHOW WARNINGS.
 - PostgreSQL 19.0: longest table or column name: 63 characters. Past that: No error. The name was cut to 63 bytes. PostgreSQL only sends a NOTICE.
 - Memcached 1.6.24: longest expiry time in seconds: 2,592,000 seconds (30 days). Past that: No error. Answers STORED, but the item is already gone when you read it.
 - bcrypt (npm) 6.0.0: password bytes that count: 72 bytes. Past that: No error. The rest of the password is ignored, so a different password also logs in.
@@ -36,8 +36,8 @@ These lose or change data without an error. Check them first when data goes miss
 - Node.js 26.15.1: largest whole number in JSON: 9,007,199,254,740,992. Past that: No error. 9007199254740993 becomes 9007199254740992.
 - Linux (kernel 7.0.0): line typed or pasted into a terminal: 4,095 characters. Past that: No error. The program receives only 4095 characters.
 - Bash 5.2.21: exit code: 255. Past that: No error. exit 256 becomes exit code 0.
-- Go 1.27.5: bufio.Scanner line: 65,535 bytes (64 KB). Past that: No error. Scan() returns false. The reason is only in s.Err(): bufio.Scanner: token too long.
-- [All 70 silent limits](https://navjotsingh-ca.github.io/real-limits/silent.md)
+- Go 1.27.5: bufio.Scanner line: 65,535 bytes (64 KB). Past that: No error. Scan() returns false, as it does at the end of the input. Only s.Err() has the reason: bufio.Scanner: token too long.
+- [All 69 silent limits](https://navjotsingh-ca.github.io/real-limits/silent.md)
 
 ## Web servers and proxies
 

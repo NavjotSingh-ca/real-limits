@@ -5,11 +5,11 @@
   "website": "https://navjotsingh-ca.github.io/real-limits",
   "source": "https://github.com/NavjotSingh-ca/real-limits",
   "license": "CC0-1.0 (data), MIT (code)",
-  "measured_on": "2026-12-22",
+  "measured_on": "2026-12-23",
   "limits": 777,
   "measurements": 1062,
   "programs": 112,
-  "how_to_read": "max is the largest value that worked in the version named. The next larger whole value failed; what_happens says how. max null means nothing failed up to tested_to. silent true means there was no error although data was lost or changed. If a warning is still printed or logged somewhere, the field warning says where. fix was tested: it made tested_with work."
+  "how_to_read": "max is the largest value that worked in the version named. The next larger whole value failed; what_happens says how. max null means nothing failed up to tested_to. silent true means there was no error although data was lost or changed. If there is still a trace, such as a line in a log or a value your code can ask for, the field warning says where. fix was tested: it made tested_with work. fix.care says where it goes and what it costs."
  },
  "program": {
   "id": "deno",
@@ -321,7 +321,7 @@
    "version": "2.9.8",
    "max": 65536,
    "silent": false,
-   "what_happens": "QuotaExceededError: The ArrayBufferView's byte length (65537) exceeds the number of bytes of entropy available via this API (65536)",
+   "what_happens": "QuotaExceededError: The ArrayBufferView's byte length (65537) exceeds the number of bytes of entropy available via this API (65536).",
    "changed_between_versions": false,
    "results": [
     {
@@ -330,14 +330,14 @@
      "max": 65536,
      "past_it": {
       "kind": "error",
-      "what_happens": "QuotaExceededError: The ArrayBufferView's byte length (65537) exceeds the number of bytes of entropy available via this API (65536)"
+      "what_happens": "QuotaExceededError: The ArrayBufferView's byte length (65537) exceeds the number of bytes of entropy available via this API (65536)."
      },
      "measured_on": "2026-12-21"
     }
    ],
    "search_words": "quotaexceedederror getrandomvalues 65536",
    "url": "https://navjotsingh-ca.github.io/real-limits/deno/#get-random-values-bytes",
-   "summary": "Deno 2.9.8: crypto.getRandomValues() size: 65,536 bytes (64 KB). Past that: QuotaExceededError: The ArrayBufferView's byte length (65537) exceeds the number of bytes of entropy available via this API (65536)"
+   "summary": "Deno 2.9.8: crypto.getRandomValues() size: 65,536 bytes (64 KB). Past that: QuotaExceededError: The ArrayBufferView's byte length (65537) exceeds the number of bytes of entropy available via this API (65536)."
   },
   {
    "id": "deno.spread-arguments",

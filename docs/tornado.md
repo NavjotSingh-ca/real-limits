@@ -1,6 +1,6 @@
 # Tornado: default limits, tested
 
-> Measured 2026-12-22 by running the program until it broke. Serving a small app directly, with default settings.
+> Measured 2026-12-23 by running the program until it broke. Serving a small app directly, with default settings.
 > All data: https://navjotsingh-ca.github.io/real-limits/limits.json
 
 ## Longest URL
@@ -17,6 +17,8 @@ Fix, tested with 500,000:
 app.listen(8888, max_header_size=1 << 20)
 ```
 
+Before you use it: Every request may now use up to this much memory, so raise it only as far as you need.
+
 ## Largest single request header
 
 **65,491 characters** in version 6.6.2. (about 64 KB)
@@ -31,6 +33,8 @@ Fix, tested with 500,000:
 app.listen(8888, max_header_size=1 << 20)
 ```
 
+Before you use it: Every request may now use up to this much memory, so raise it only as far as you need.
+
 ## All request headers together
 
 **65,518 bytes** in version 6.6.2. (about 64 KB)
@@ -44,6 +48,8 @@ Fix, tested with 500,000:
 ```python
 app.listen(8888, max_header_size=1 << 20)
 ```
+
+Before you use it: Every request may now use up to this much memory, so raise it only as far as you need.
 
 ## Number of request headers
 

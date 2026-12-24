@@ -5,11 +5,11 @@
   "website": "https://navjotsingh-ca.github.io/real-limits",
   "source": "https://github.com/NavjotSingh-ca/real-limits",
   "license": "CC0-1.0 (data), MIT (code)",
-  "measured_on": "2026-12-22",
+  "measured_on": "2026-12-23",
   "limits": 777,
   "measurements": 1062,
   "programs": 112,
-  "how_to_read": "max is the largest value that worked in the version named. The next larger whole value failed; what_happens says how. max null means nothing failed up to tested_to. silent true means there was no error although data was lost or changed. If a warning is still printed or logged somewhere, the field warning says where. fix was tested: it made tested_with work."
+  "how_to_read": "max is the largest value that worked in the version named. The next larger whole value failed; what_happens says how. max null means nothing failed up to tested_to. silent true means there was no error although data was lost or changed. If there is still a trace, such as a line in a log or a value your code can ask for, the field warning says where. fix was tested: it made tested_with work. fix.care says where it goes and what it costs."
  },
  "program": {
   "id": "formidable",
@@ -37,7 +37,8 @@
    "fix": {
     "code": "formidable({ maxFileSize: 500 * 1024 * 1024, maxTotalFileSize: 500 * 1024 * 1024 })",
     "language": "js",
-    "tested_with": 262144000
+    "tested_with": 262144000,
+    "care": "Files are written to disk while they arrive, so large ones can fill it."
    },
    "changed_between_versions": false,
    "results": [
@@ -73,7 +74,8 @@
    "fix": {
     "code": "formidable({ maxFieldsSize: 50 * 1024 * 1024 })",
     "language": "js",
-    "tested_with": 31457280
+    "tested_with": 31457280,
+    "care": "The whole body is read into memory, so anyone who can send a request can fill it. Use it only on the routes that need it, if you can."
    },
    "changed_between_versions": false,
    "results": [
@@ -109,7 +111,8 @@
    "fix": {
     "code": "formidable({ maxFields: 10000 })",
     "language": "js",
-    "tested_with": 5000
+    "tested_with": 5000,
+    "care": "More parts mean more work per request, which can be used to keep a server busy. Raise it only as far as you need."
    },
    "changed_between_versions": false,
    "results": [

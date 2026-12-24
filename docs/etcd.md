@@ -1,6 +1,6 @@
 # etcd: default limits, tested
 
-> Measured 2026-12-22 by running the program until it broke. One node, default flags.
+> Measured 2026-12-23 by running the program until it broke. One node, default flags.
 > All data: https://navjotsingh-ca.github.io/real-limits/limits.json
 
 ## Largest value
@@ -19,6 +19,8 @@ Fix, tested with 5,242,880:
 etcd --max-request-bytes 10485760
 ```
 
+Before you use it: etcd is made for small values, and large ones slow down the whole cluster. The official Go client has its own limit of 2 MB.
+
 ## Operations in a transaction
 
 **128 operations** in version 3.7.5.
@@ -33,3 +35,5 @@ Fix, tested with 500:
 ```sh
 etcd --max-txn-ops 1000
 ```
+
+Before you use it: Large transactions hold up everybody else on the cluster.

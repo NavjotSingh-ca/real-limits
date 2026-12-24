@@ -5,11 +5,11 @@
   "website": "https://navjotsingh-ca.github.io/real-limits",
   "source": "https://github.com/NavjotSingh-ca/real-limits",
   "license": "CC0-1.0 (data), MIT (code)",
-  "measured_on": "2026-12-22",
+  "measured_on": "2026-12-23",
   "limits": 777,
   "measurements": 1062,
   "programs": 112,
-  "how_to_read": "max is the largest value that worked in the version named. The next larger whole value failed; what_happens says how. max null means nothing failed up to tested_to. silent true means there was no error although data was lost or changed. If a warning is still printed or logged somewhere, the field warning says where. fix was tested: it made tested_with work."
+  "how_to_read": "max is the largest value that worked in the version named. The next larger whole value failed; what_happens says how. max null means nothing failed up to tested_to. silent true means there was no error although data was lost or changed. If there is still a trace, such as a line in a log or a value your code can ask for, the field warning says where. fix was tested: it made tested_with work. fix.care says where it goes and what it costs."
  },
  "program": {
   "id": "tomcat",
@@ -35,12 +35,13 @@
    "version": "10.1.63",
    "max": 8158,
    "silent": false,
-   "what_happens": "HTTP 400 HTTP Status 400 – Bad Request.",
+   "what_happens": "HTTP 400 Bad Request.",
    "setting": "maxHttpRequestHeaderSize (8192)",
    "fix": {
     "code": "<Connector port=\"8080\" protocol=\"HTTP/1.1\"\n           maxHttpRequestHeaderSize=\"65536\" />",
     "language": "xml",
-    "tested_with": 50000
+    "tested_with": 50000,
+    "care": "Add the attribute to the Connector you already have in conf/server.xml. Every request may now use up to this much memory, so raise it only as far as you need."
    },
    "changed_between_versions": false,
    "results": [
@@ -51,14 +52,14 @@
      "package": "10.1.63~us1-0ubuntu1~24.04.1",
      "past_it": {
       "kind": "error",
-      "what_happens": "HTTP 400 HTTP Status 400 – Bad Request."
+      "what_happens": "HTTP 400 Bad Request."
      },
      "measured_on": "2026-12-21"
     }
    ],
    "search_words": "max url length uri too long 414 request line query string",
    "url": "https://navjotsingh-ca.github.io/real-limits/tomcat/#url-length",
-   "summary": "Tomcat 10.1.63: longest URL: 8,158 characters. Past that: HTTP 400 HTTP Status 400 – Bad Request."
+   "summary": "Tomcat 10.1.63: longest URL: 8,158 characters. Past that: HTTP 400 Bad Request."
   },
   {
    "id": "tomcat.header-size",
@@ -72,12 +73,13 @@
    "version": "10.1.63",
    "max": 8147,
    "silent": false,
-   "what_happens": "HTTP 400 HTTP Status 400 – Bad Request.",
+   "what_happens": "HTTP 400 Bad Request.",
    "setting": "maxHttpRequestHeaderSize (8192)",
    "fix": {
     "code": "<Connector port=\"8080\" protocol=\"HTTP/1.1\"\n           maxHttpRequestHeaderSize=\"65536\" />",
     "language": "xml",
-    "tested_with": 50000
+    "tested_with": 50000,
+    "care": "Add the attribute to the Connector you already have in conf/server.xml. Every request may now use up to this much memory, so raise it only as far as you need."
    },
    "changed_between_versions": false,
    "results": [
@@ -88,14 +90,14 @@
      "package": "10.1.63~us1-0ubuntu1~24.04.1",
      "past_it": {
       "kind": "error",
-      "what_happens": "HTTP 400 HTTP Status 400 – Bad Request."
+      "what_happens": "HTTP 400 Bad Request."
      },
      "measured_on": "2026-12-21"
     }
    ],
    "search_words": "max header size cookie too large 431 400 bad request authorization jwt token Request header is too large IllegalArgumentException",
    "url": "https://navjotsingh-ca.github.io/real-limits/tomcat/#header-size",
-   "summary": "Tomcat 10.1.63: largest single request header: 8,147 characters. Past that: HTTP 400 HTTP Status 400 – Bad Request."
+   "summary": "Tomcat 10.1.63: largest single request header: 8,147 characters. Past that: HTTP 400 Bad Request."
   },
   {
    "id": "tomcat.headers-total",
@@ -109,12 +111,13 @@
    "version": "10.1.63",
    "max": 8174,
    "silent": false,
-   "what_happens": "HTTP 400 HTTP Status 400 – Bad Request.",
+   "what_happens": "HTTP 400 Bad Request.",
    "setting": "maxHttpRequestHeaderSize (8192)",
    "fix": {
     "code": "<Connector port=\"8080\" protocol=\"HTTP/1.1\"\n           maxHttpRequestHeaderSize=\"65536\" />",
     "language": "xml",
-    "tested_with": 50000
+    "tested_with": 50000,
+    "care": "Add the attribute to the Connector you already have in conf/server.xml. Every request may now use up to this much memory, so raise it only as far as you need."
    },
    "changed_between_versions": false,
    "results": [
@@ -125,14 +128,14 @@
      "package": "10.1.63~us1-0ubuntu1~24.04.1",
      "past_it": {
       "kind": "error",
-      "what_happens": "HTTP 400 HTTP Status 400 – Bad Request."
+      "what_happens": "HTTP 400 Bad Request."
      },
      "measured_on": "2026-12-21"
     }
    ],
    "search_words": "total header size limit 431 request header fields too large Request header is too large IllegalArgumentException",
    "url": "https://navjotsingh-ca.github.io/real-limits/tomcat/#headers-total",
-   "summary": "Tomcat 10.1.63: all request headers together: 8,174 bytes. Past that: HTTP 400 HTTP Status 400 – Bad Request."
+   "summary": "Tomcat 10.1.63: all request headers together: 8,174 bytes. Past that: HTTP 400 Bad Request."
   },
   {
    "id": "tomcat.header-count",
@@ -146,7 +149,7 @@
    "version": "10.1.63",
    "max": 100,
    "silent": false,
-   "what_happens": "HTTP 400 HTTP Status 400 – Bad Request.",
+   "what_happens": "HTTP 400 Bad Request.",
    "setting": "maxHeaderCount (100)",
    "changed_between_versions": false,
    "results": [
@@ -157,14 +160,14 @@
      "package": "10.1.63~us1-0ubuntu1~24.04.1",
      "past_it": {
       "kind": "error",
-      "what_happens": "HTTP 400 HTTP Status 400 – Bad Request."
+      "what_happens": "HTTP 400 Bad Request."
      },
      "measured_on": "2026-12-21"
     }
    ],
    "search_words": "max number of headers too many headers",
    "url": "https://navjotsingh-ca.github.io/real-limits/tomcat/#header-count",
-   "summary": "Tomcat 10.1.63: number of request headers: 100 headers. Past that: HTTP 400 HTTP Status 400 – Bad Request."
+   "summary": "Tomcat 10.1.63: number of request headers: 100 headers. Past that: HTTP 400 Bad Request."
   },
   {
    "id": "tomcat.body-size",
@@ -304,14 +307,16 @@
    "version": "10.1.63",
    "max": 10000,
    "silent": true,
-   "what_happens": "No error. The app saw 10000 of 10001.",
+   "what_happens": "No error. The app saw 10000 of 10001. Tomcat writes one line to its log the first time, and nothing after that.",
+   "warning": "Tomcat writes one line to its log the first time, and nothing after that.",
    "setting": "maxParameterCount (10000 in this version)",
    "fix": {
     "code": "<Connector port=\"8080\" protocol=\"HTTP/1.1\"\n           maxParameterCount=\"50000\" />",
     "language": "xml",
-    "tested_with": 20000
+    "tested_with": 20000,
+    "care": "Add the attribute to the Connector you already have in conf/server.xml. More parts mean more work per request, which can be used to keep a server busy. Raise it only as far as you need."
    },
-   "note": "Extra fields vanish. Check request.getAttribute(\"org.apache.catalina.parameter_parse_failed\").",
+   "note": "The server.xml that comes with Tomcat 10.1 sets 1,000 instead. Extra fields vanish. Your code can ask: request.getAttribute(\"org.apache.catalina.parameter_parse_failed\") is then true.",
    "changed_between_versions": false,
    "results": [
     {
@@ -328,7 +333,7 @@
    ],
    "search_words": "too many form fields max_input_vars",
    "url": "https://navjotsingh-ca.github.io/real-limits/tomcat/#form-fields",
-   "summary": "Tomcat 10.1.63: form fields: 10,000 fields. Past that: No error. The app saw 10000 of 10001."
+   "summary": "Tomcat 10.1.63: form fields: 10,000 fields. Past that: No error. The app saw 10000 of 10001. Tomcat writes one line to its log the first time, and nothing after that."
   },
   {
    "id": "tomcat.form-body-size",
@@ -342,14 +347,16 @@
    "version": "10.1.63",
    "max": 2097152,
    "silent": true,
-   "what_happens": "No error. getParameter() returns nothing.",
+   "what_happens": "No error. getParameter() returns nothing. Nothing is logged. Only a request attribute tells, see the note.",
+   "warning": "Nothing is logged. Only a request attribute tells, see the note.",
    "setting": "maxPostSize (2097152)",
    "fix": {
     "code": "<Connector port=\"8080\" protocol=\"HTTP/1.1\"\n           maxPostSize=\"10485760\" />",
     "language": "xml",
-    "tested_with": 5242880
+    "tested_with": 5242880,
+    "care": "Add the attribute to the Connector you already have in conf/server.xml. The whole body is read into memory, so anyone who can send a request can fill it. Use it only on the routes that need it, if you can."
    },
-   "note": "getParameter() returns null as if the field was never sent.",
+   "note": "getParameter() returns null as if the field was never sent, and nothing is logged. Your code can ask: request.getAttribute(\"org.apache.catalina.parameter_parse_failed\") is then true.",
    "changed_between_versions": false,
    "results": [
     {
@@ -366,7 +373,7 @@
    ],
    "search_words": "form post too large empty parameters multi-part request contained parameter data excluding uploaded files that exceeded the limit for maxPostSize",
    "url": "https://navjotsingh-ca.github.io/real-limits/tomcat/#form-body-size",
-   "summary": "Tomcat 10.1.63: largest form body (urlencoded): 2,097,152 bytes (2 MB). Past that: No error. getParameter() returns nothing."
+   "summary": "Tomcat 10.1.63: largest form body (urlencoded): 2,097,152 bytes (2 MB). Past that: No error. getParameter() returns nothing. Nothing is logged. Only a request attribute tells, see the note."
   }
  ]
 }

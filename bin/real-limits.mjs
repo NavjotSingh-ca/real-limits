@@ -55,7 +55,7 @@ function limit(id, version) {
 
 function line(l, version) {
   const r = pick(l, version);
-  const value = r.max === null ? `no limit found (tested up to ${say(r.tested_to)}${unit(l)})` : `${l.unit === "seconds" && r.max < 86400 ? "about " : ""}${say(r.max)}${unit(l, r.max)}. Past that: ${r.past_it.what_happens}${l.warning && r.past_it.kind === "silent" ? " " + l.warning : ""}`;
+  const value = r.max === null ? `no limit found (tested up to ${say(r.tested_to)}${unit(l)})` : `${l.unit === "seconds" && r.max === 0 ? "less than 1 second" : `${l.unit === "seconds" && r.max < 86400 ? "about " : ""}${say(r.max)}${unit(l, r.max)}`}. Past that: ${r.past_it.what_happens}${l.warning && r.past_it.kind === "silent" ? " " + l.warning : ""}`;
   return `${l.id} (${l.program_name} ${r.version}): ${l.title}: ${value}`;
 }
 
@@ -64,7 +64,7 @@ function full(l, version) {
   const out = [line(l, version), `Counted: ${l.counts}`];
   if (r.past_it?.further_on) out.push(`Far past the limit: ${r.past_it.further_on}`);
   if (l.setting) out.push(`Setting: ${l.setting}`);
-  if (l.fix) out.push(`Fix (tested, ${say(l.fix.tested_with)}${unit(l, l.fix.tested_with)} worked):\n${l.fix.code}`);
+  if (l.fix) out.push(`Fix (tested, ${say(l.fix.tested_with)}${unit(l, l.fix.tested_with)} worked):\n${l.fix.code}\nBefore you use it: ${l.fix.care}`);
   if (l.note) out.push(`Note: ${l.note}`);
   if (l.results.length > 1) out.push(`All versions tested: ${l.results.map((x) => `${x.version} (${x.source}): ${x.max === null ? `none up to ${say(x.tested_to)}` : say(x.max)}`).join("; ")}`);
   for (const c of l.elsewhere ?? []) out.push(`${c.who} says ${c.says} (${c.verdict}): ${c.url}`);
@@ -147,7 +147,7 @@ function stack({ programs: names, what, value }) {
   if (value !== undefined) head = over.length ? `${say(value)} is too much for: ${over.map((s) => `${s.name} (${say(s.r.max)})`).join(", ")}.` : `${say(value)} fits everywhere it was measured.${weakest ? ` The lowest is ${weakest.name} with ${say(weakest.r.max)}${unit(weakest.l, weakest.r.max)}.` : ""}`;
   if (blank.length) head += ` Not known for: ${blank.join(", ")}.`;
   if (ROOM[what]) lines.push("", ROOM[what]);
-  const fixes = (value === undefined ? known.slice(0, 1) : over).filter((s) => s.l.fix).map((s) => `Tested fix for ${s.name}:\n${s.l.fix.code}`);
+  const fixes = (value === undefined ? known.slice(0, 1) : over).filter((s) => s.l.fix).map((s) => `Tested fix for ${s.name}:\n${s.l.fix.code}\nBefore you use it: ${s.l.fix.care}`);
   return {
     text: [head, "", ...lines, ...(fixes.length ? ["", ...fixes] : [])].join("\n"),
     data: { what, value: value ?? null, too_much_for: over.map((s) => s.l.id), lowest: weakest ? { id: weakest.l.id, version: weakest.r.version, max: weakest.r.max, unit: weakest.l.unit } : null, steps: steps.map((s) => ({ program: s.name, id: s.l?.id ?? null, version: s.r?.version ?? null, max: s.r?.max ?? null, tested_to: s.r?.tested_to ?? null })), not_in_this_data: unknown.map((u) => u.name) },

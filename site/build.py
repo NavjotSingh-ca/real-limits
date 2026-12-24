@@ -18,8 +18,9 @@ from urllib.parse import urlencode
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
-sys.path.insert(0, HERE)
-from catalog import AFTER, ALIASES, CLAIMS, GROUPS, L, LOG, NOTES, OVERRIDE, P, PACKAGES, S, WARNS  # noqa: E402
+sys.path[:0] = [HERE, os.path.join(ROOT, "probes")]
+import compare  # noqa: E402
+from catalog import AFTER, ALIASES, CLAIMS, CLAIMS_READ, GROUPS, KIND, L, LOG, NOTES, OVERRIDE, P, PACKAGES, S, WARNS, care  # noqa: E402
 
 SITE = "https://navjotsingh-ca.github.io/real-limits"
 REPO = "https://github.com/NavjotSingh-ca/real-limits"
@@ -45,14 +46,20 @@ def version_key(v):
 def after(over, limit_id=None):
     """What you see past the limit, in one sentence."""
     if limit_id in AFTER:
-        return AFTER[limit_id] + ("" if AFTER[limit_id][-1] in ".})" else ".")
+        return AFTER[limit_id] + ("" if AFTER[limit_id][-1] in "." else ".")
     d = re.sub(r"HTTP (\d{3}) \1\b", r"HTTP \1", over["detail"]).strip()
+    # Error pages that say the same thing twice.
+    d = re.sub(r"HTTP (\d{3}) (?:HTTP Status|Error) \1(?: –)? ", r"HTTP \1 ", d)
+    d = re.sub(r"HTTP (\d{3}) Error: \1 ", r"HTTP \1 ", d)
+    d = re.sub(r"HTTP (\d{3}) Bad Message \1 reason: ", r"HTTP \1 ", d)
+    d = re.sub(r"HTTP (\d{3}) (.+?) \2 Description: ", r"HTTP \1 \2: ", d)
+    d = re.sub(r"^(HTTP \d{3}) Error response$", r"\1", d)
     d = re.sub(r"([A-Za-z])\1{19,}", r"\1\1\1…", d)
     d = re.sub(r"\(?host='127\.0\.0\.1', port=\d+\)?", "(host='localhost')", re.sub(r"127\.0\.0\.1:\d+", "localhost", d))
     d = re.sub(r"^(Message|Page\.goto): | \(x, line \d+\)", "", d)
     if "about:neterror" in d:
         d = f"The browser shows an error page ({re.search(r'neterror.e=(\w+)', d)[1]})"
-    d = re.sub(r" in \S*reallimits-\S+( on line \d+)?", "", d)
+    d = re.sub(r" in \S*reallimits-\S+( on line \d+)?", "", d).removesuffix(":")
     d = re.sub(r"/(resp-header|resp-count|redirect|slow)/[\w./-]*", "/…", d)
     fixed = {
         "connection closed with no HTTP answer": "The connection is dropped with no answer.", "connection reset with no HTTP answer": "The connection is dropped with no answer.", "no answer with no HTTP answer": "The request hangs. No answer comes.",
@@ -66,7 +73,7 @@ def after(over, limit_id=None):
         d = "No error. " + start(d.split(": ", 1)[1])
     elif over["kind"] == "silent" and not d.startswith("HTTP"):
         d = "No error. " + start(d)
-    return d if d[-1] in ".!?…)" else d + "."
+    return d if d[-1] in ".!?…" else d + "."
 
 
 def other_run():
@@ -105,11 +112,11 @@ def load():
             if value is None:
                 row["tested_to"] = r["tested_to"]
             else:
-                row["past_it"] = {"kind": r["over"]["kind"], "what_happens": after(r["over"], limit_id)}
-                if r.get("far_over"):
+                row["past_it"] = {"kind": KIND.get(limit_id, r["over"]["kind"]), "what_happens": after(r["over"], limit_id)}
+                if r.get("far_over") and limit_id not in KIND:
                     row["past_it"]["further_on"] = after(r["far_over"])
             before = first.get((limit_id, r["version"], r["source"]))
-            TWICE["all"] += (limit_id, r["version"], r["source"]) in first
+            TWICE["all"] += (limit_id, r["version"], r["source"]) in first and limit_id not in compare.OTHER_TEST
             if before is not None and value is not None and abs(before - value) > (1.5 if unit == "seconds" else 0):
                 before = round(before)
                 row["max"], row["other_run"] = min(value, before), max(value, before)
@@ -138,7 +145,7 @@ def load():
             item["setting"] = S[program][key]
         if limit_id in fixes:
             f = fixes[limit_id]
-            item["fix"] = {"code": f["how"], "language": f["lang"], "tested_with": f["tested_with"]}
+            item["fix"] = {"code": f["how"], "language": f["lang"], "tested_with": f["tested_with"], "care": care(program, key)}
         notes = [NOTES[limit_id]] if limit_id in NOTES else []
         if "max_when_sent_in_one_go" in top and limit_id != "jetty.url-length":
             notes.append(f"Up to {number(top['max_when_sent_in_one_go'])} can work when the request arrives in one go. On a slow connection it arrives in pieces, and then this lower number counts.")
@@ -239,7 +246,7 @@ def write_data(limits, date):
     meta = {
         "name": "Real Limits", "about": "The limits software really has by default, found by running it until it breaks.", "website": SITE, "source": REPO, "license": "CC0-1.0 (data), MIT (code)",
         "measured_on": date, "limits": len(limits), "measurements": tests, "programs": len({i["program"] for i in limits}),
-        "how_to_read": "max is the largest value that worked in the version named. The next larger whole value failed; what_happens says how. max null means nothing failed up to tested_to. silent true means there was no error although data was lost or changed. If a warning is still printed or logged somewhere, the field warning says where. fix was tested: it made tested_with work.",
+        "how_to_read": "max is the largest value that worked in the version named. The next larger whole value failed; what_happens says how. max null means nothing failed up to tested_to. silent true means there was no error although data was lost or changed. If there is still a trace, such as a line in a log or a value your code can ask for, the field warning says where. fix was tested: it made tested_with work. fix.care says where it goes and what it costs.",
     }
     aliases = {p: ALIASES.get(p, []) for p in P if any(i["program"] == p for i in limits)}
     programs = [{"id": p, "name": P[p][0], "group": P[p][1], "also_called": aliases[p], "setup": P[p][2], "url": f"{SITE}/{slug(p)}/"} for p in aliases]
@@ -276,7 +283,7 @@ def limit_md(i, level="##"):
     for c in i.get("elsewhere", []):
         lines.append(f"- Elsewhere: [{c['who']}]({c['url']}) says {c['says']} ({c['verdict']}).")
     if "fix" in i:
-        lines += ["", f"Fix, tested with {number(i['fix']['tested_with'])}:", "", f"```{i['fix']['language']}", i["fix"]["code"], "```"]
+        lines += ["", f"Fix, tested with {number(i['fix']['tested_with'])}:", "", f"```{i['fix']['language']}", i["fix"]["code"], "```", "", f"Before you use it: {i['fix']['care']}"]
     return "\n".join(lines) + "\n"
 
 
@@ -308,14 +315,14 @@ def write_for_agents(limits, meta, programs):
     for p in programs:
         full.append(f"## {p['name']}\n\nSetup: {p['setup']}\n")
         for i in by[p["id"]]:
-            extra = (f" Setting: {i['setting']}." if "setting" in i else "") + (f" Tested fix: `{' '.join(i['fix']['code'].split())}`" if "fix" in i else "") + (f" Note: {i['note']}" if "note" in i else "")
+            extra = (f" Setting: {i['setting']}." if "setting" in i else "") + (f" Tested fix: `{' '.join(i['fix']['code'].split())}` ({i['fix']['care']})" if "fix" in i else "") + (f" Note: {i['note']}" if "note" in i else "")
             older = [r for r in i["results"][1:] if (r["max"], r.get("tested_to")) != (i["max"], i.get("tested_to"))]
             if older:
                 extra += " Other versions: " + ", ".join(f"{r['version']}: " + (number(r["max"]) if r["max"] is not None else "no limit found") for r in older) + "."
             full.append(f"- {i['summary']}{extra}")
         full.append("")
     out("docs/llms-full.txt", "\n".join(full).rstrip() + "\n")
-    out("docs/silent.md", f"# Limits that fail without an error\n\n> {len(silent)} limits where data is cut, dropped or changed and there is no error. For {sum("warning" in i for i in silent)} of them, a warning is printed or logged somewhere.\n\n" + "\n".join(f"- {i['summary']} ([details]({i['url']}))" for i in silent) + "\n")
+    out("docs/silent.md", f"# Limits that fail without an error\n\n> {len(silent)} limits where data is cut, dropped or changed and there is no error. For {sum("warning" in i for i in silent)} of them there is a trace if you know where to look, such as a line in a log or a value your code can ask for.\n\n" + "\n".join(f"- {i['summary']} ([details]({i['url']}))" for i in silent) + "\n")
 
 
 # ---- the website ----------------------------------------------------------------------------------------------
@@ -396,7 +403,7 @@ def limit_html(i):
         parts.append(f'<p class="note">{e(i["note"])}</p>')
     if "fix" in i:
         f = i["fix"]
-        parts.append(f'<div class="fix"><h3>Fix</h3><pre><code>{e(f["code"])}</code></pre><p>We ran this, and {number(f["tested_with"])}{" " + units(f["tested_with"], i["unit"]) if units(f["tested_with"], i["unit"]) else ""} worked.</p></div>')
+        parts.append(f'<div class="fix"><h3>Fix</h3><pre><code>{e(f["code"])}</code></pre><p>We ran this, and {number(f["tested_with"])}{" " + units(f["tested_with"], i["unit"]) if units(f["tested_with"], i["unit"]) else ""} worked. {e(f["care"])}</p></div>')
     if "setting" in i:
         parts.append(f'<p>Setting: <code>{e(i["setting"])}</code></p>')
     if len(i["results"]) > 1 or i["results"][0].get("package"):
@@ -409,8 +416,8 @@ def limit_html(i):
     return "\n".join(parts)
 
 
-# Shown first, on the site and in the README. No error, and no warning either.
-PICKS = ["bcrypt-npm.password-bytes", "chromium.cookies-per-site", "qs.array-items", "memcached.ttl-seconds", "node.json-whole-number", "php.password-hash-bytes", "go.form-body-size", "bash.exit-code", "linux.terminal-line-characters"]
+# Shown first, on the site and in the README. No error, and no trace either.
+PICKS = ["bcrypt-npm.password-bytes", "chromium.cookies-per-site", "qs.array-items", "memcached.ttl-seconds", "node.json-whole-number", "php.password-hash-bytes", "qs.object-depth", "bash.exit-code", "linux.terminal-line-characters"]
 
 
 def write_site(limits, meta, programs):
@@ -425,12 +432,12 @@ def write_site(limits, meta, programs):
         rows = by[p["id"]]
         toc = "".join(f'<li><a href="#{i["limit"]}">{e(i["title"])}</a> <span>{e(amount(i)) if i["max"] is not None else "none found"}</span></li>' for i in rows)
         versions = sorted({r["version"] for i in rows for r in i["results"]}, key=version_key, reverse=True)
-        head = f'<header class="top small">{bar}<h1>{e(p["name"])} limits</h1><p>{e(p["setup"])} Tested {"version" if len(versions) == 1 else "versions"} {e(", ".join(versions))} on {day(meta["measured_on"])}.</p></header>'
+        head = f'<header class="top small">{bar}<h1>{e(p["name"])} limits</h1><p>{e(p["setup"])} Tested {"version" if len(versions) == 1 else "versions"} {e(", ".join(versions))} on {day(max(r["measured_on"] for i in rows for r in i["results"]))}.</p></header>'
         first = "; ".join(f"{i['title']}: {amount(i)}" for i in rows if i["max"] is not None)[:150]
         out(f"docs/{slug(p['id'])}/index.html", page(f"{p['name']} limits: real default numbers, tested", f"{p['name']} default limits found by testing. {first}", f'{head}<main id="main" class="program"><ul class="toc">{toc}</ul>{"".join(limit_html(i) for i in rows)}<p class="raw">Same data for programs: <a href="../api/{slug(p["id"])}.json">JSON</a>, <a href="../{slug(p["id"])}.md">Markdown</a></p></main>', f"{slug(p['id'])}/", f"{slug(p['id'])}.md"))
 
     row = lambda i, base="": f'<li><a href="{base}{slug(i["program"])}/#{i["limit"]}"><b>{e(i["program_name"])}</b> {e(lower(i["title"]))}</a>{plate(i)}</li>'
-    out("docs/silent/index.html", page("Limits that fail without an error", f"{len(silent)} software limits that cut, drop or change your data without an error.", f'<header class="top small">{bar}<h1>Limits that fail without an error</h1><p>{len(silent)} places where data is cut, dropped or changed and there is no error. For {sum("warning" in i for i in silent)} of them, a warning is printed or logged somewhere you may not look.</p></header><main id="main"><ul class="rows">{"".join(row(i, "../") for i in silent)}</ul></main>', "silent/", "silent.md"))
+    out("docs/silent/index.html", page("Limits that fail without an error", f"{len(silent)} software limits that cut, drop or change your data without an error.", f'<header class="top small">{bar}<h1>Limits that fail without an error</h1><p>{len(silent)} places where data is cut, dropped or changed and there is no error. For {sum("warning" in i for i in silent)} of them there is a trace if you know where to look, such as a line in a log or a value your code can ask for.</p></header><main id="main"><ul class="rows">{"".join(row(i, "../") for i in silent)}</ul></main>', "silent/", "silent.md"))
 
     picks = PICKS
     wrong = [(i, c) for i in limits for c in i.get("elsewhere", []) if c["verdict"] in ("too low", "out of date")]
@@ -451,7 +458,7 @@ def write_site(limits, meta, programs):
 <section id="stack" hidden><h2>What breaks first in your stack?</h2><p>Pick what your request passes through. The first one to give up decides what your users can send.</p>
 <form onsubmit="return false"><fieldset><legend>What gets big</legend><div class="chips" id="what"></div></fieldset><fieldset><legend>What it passes</legend><div class="chips" id="parts"></div></fieldset></form><div id="weakest" aria-live="polite"></div></section>
 <section><h2>These fail without telling you</h2><p>No error, no crash. Your data is just gone or changed.</p><ul class="rows">{"".join(row(ids[k]) for k in picks if k in ids)}</ul><p><a class="more" href="silent/">All {len(silent)} silent limits</a></p></section>
-<section><h2>Numbers you may have read elsewhere</h2><p>Compared on {day(meta['measured_on'])} with the newest version we tested. Some of these were right when they were written.</p><div class="scroll"><table class="wrong"><tr><th>Limit</th><th>They say</th><th class="n">We measured</th></tr>{table}</table></div></section>
+<section><h2>Numbers you may have read elsewhere</h2><p>Read on {day(CLAIMS_READ)} and compared with the newest version we tested. Some of these were right when they were written.</p><div class="scroll"><table class="wrong"><tr><th>Limit</th><th>They say</th><th class="n">We measured</th></tr>{table}</table></div></section>
 <section id="programs"><h2>All programs</h2><div class="groups">{groups}</div></section>
 <section id="agents"><h2>For AI agents and scripts</h2><p>Everything here is also plain data. No key, no sign-up.</p>
 <ul class="links"><li><a href="llms.txt">llms.txt</a> <span>start here</span></li><li><a href="limits.json">limits.json</a> <span>everything</span></li><li><a href="llms-full.txt">llms-full.txt</a> <span>one line per limit</span></li><li><a href="api/index.json">api/index.json</a> <span>one file per program</span></li><li><a href="limits.csv">limits.csv</a> <span>for spreadsheets</span></li></ul>
@@ -477,10 +484,8 @@ def write_readme(limits, meta):
     said = lambda i: re.sub(r"^No error\. ", "", i["what_happens"])
     silent = "| Program | Limit | One step further |\n| --- | --- | --- |\n" + "\n".join(f"| {i['program_name']} | {i['title']}: **{amount(i)}** | {said(i)} |" for i in (ids[p] for p in picks if p in ids))
     example = {k: v for k, v in ids["nginx.header-size"].items() if k in ("id", "title", "counts", "unit", "version", "max", "silent", "what_happens", "setting", "fix", "url")}
-    sys.path.insert(0, os.path.join(ROOT, "probes"))
-    import compare
     there, here, first = (compare.rows(os.path.join(ROOT, "data", d)) for d in ("github-run", "runs", "first-run"))
-    both = [k for k in there if k in here and k in first]
+    both = [k for k in there if k in here and k in first and k[0] not in compare.OTHER_TEST]
     equal = sum(compare.same(here[k][1], there[k][1], first[k][1].get("max")) for k in both)
     parts = {"public": number(len(both)), "publicsame": number(equal), "programs": str(meta["programs"]), "twice": number(TWICE["all"]), "same": number(TWICE["all"] - TWICE["different"]), "different": number(TWICE["different"]), "silentcount": str(sum(i["silent"] for i in limits)), "warned": str(sum("warning" in i for i in limits)), "silent": f"\n{silent}\n", "example": f"\n```json\n{json.dumps(example, indent=2, ensure_ascii=False)}\n```\n"}
     path = os.path.join(ROOT, "README.md")

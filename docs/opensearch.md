@@ -1,6 +1,6 @@
 # OpenSearch: default limits, tested
 
-> Measured 2026-12-22 by running the program until it broke. One node, no limits set. OpenSearch began as a copy of Elasticsearch and kept many of its defaults, but this is not a test of Elasticsearch.
+> Measured 2026-12-23 by running the program until it broke. One node, no limits set. OpenSearch began as a copy of Elasticsearch and kept many of its defaults, but this is not a test of Elasticsearch.
 > All data: https://navjotsingh-ca.github.io/real-limits/limits.json
 
 ## Longest URL
@@ -26,10 +26,12 @@ PUT /my-index/_settings
 { "index.max_regex_length": 5000 }
 ```
 
+Before you use it: One request can now use much more memory on every node.
+
 ## Longest index name
 
 **255 bytes** in version 3.10.1.
-Past that: invalid_index_name_exception: Invalid index name [aaa…], index name is too long, (256 > 255)
+Past that: invalid_index_name_exception: Invalid index name [aaa…], index name is too long, (256 > 255).
 
 - Counted: Bytes.
 
@@ -48,6 +50,8 @@ PUT /my-index/_settings
 { "index.mapping.total_fields.limit": 5000 }
 ```
 
+Before you use it: Every field costs memory on every node. Often it is better to turn off dynamic mapping.
+
 ## Nesting of fields
 
 **20 levels** in version 3.10.1.
@@ -62,6 +66,8 @@ Fix, tested with 40:
 PUT /my-index/_settings
 { "index.mapping.depth.limit": 50 }
 ```
+
+Before you use it: Deeper data needs more of the stack. Stay low for data that comes from outside.
 
 ## Nested fields in an index
 
@@ -78,6 +84,8 @@ PUT /my-index/_settings
 { "index.mapping.nested_fields.limit": 200 }
 ```
 
+Before you use it: Every field costs memory on every node. Often it is better to turn off dynamic mapping.
+
 ## Nested objects in a document
 
 **10,000 objects** in version 3.10.1.
@@ -92,6 +100,8 @@ Fix, tested with 30,000:
 PUT /my-index/_settings
 { "index.mapping.nested_objects.limit": 50000 }
 ```
+
+Before you use it: One request can now use much more memory on every node.
 
 ## Shards on one node
 
@@ -133,6 +143,8 @@ PUT /my-index/_settings
 { "index.max_result_window": 50000 }
 ```
 
+Before you use it: One request can now use much more memory on every node.
+
 ## Terms in a terms query
 
 **65,536 terms** in version 3.10.1.
@@ -147,6 +159,8 @@ Fix, tested with 150,000:
 PUT /my-index/_settings
 { "index.max_terms_count": 200000 }
 ```
+
+Before you use it: One request can now use much more memory on every node.
 
 ## Clauses in a bool query
 
@@ -163,6 +177,8 @@ PUT /_cluster/settings
 { "persistent": { "indices.query.bool.max_clause_count": 5000 } }
 ```
 
+Before you use it: One request can now use much more memory on every node.
+
 ## Inner hits
 
 **100 results** in version 3.10.1.
@@ -178,6 +194,8 @@ PUT /my-index/_settings
 { "index.max_inner_result_window": 1000 }
 ```
 
+Before you use it: One request can now use much more memory on every node.
+
 ## Buckets in an aggregation
 
 **65,535 buckets** in version 3.10.1.
@@ -192,6 +210,8 @@ Fix, tested with 150,000:
 PUT /_cluster/settings
 { "persistent": { "search.max_buckets": 200000 } }
 ```
+
+Before you use it: One request can now use much more memory on every node.
 
 ## Largest request
 

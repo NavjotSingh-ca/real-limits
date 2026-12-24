@@ -1,6 +1,6 @@
 # Memcached: default limits, tested
 
-> Measured 2026-12-22 by running the program until it broke. No options.
+> Measured 2026-12-23 by running the program until it broke. No options.
 > All data: https://navjotsingh-ca.github.io/real-limits/limits.json
 
 ## Largest value
@@ -16,6 +16,8 @@ Fix, tested with 5,242,880:
 ```sh
 memcached -I 8m
 ```
+
+Before you use it: All items together still have only the memory from -m, 64 MB by default, so raise that too.
 
 ## Longest key
 
@@ -37,3 +39,5 @@ Fix, tested with 5,184,000:
 ```python
 expires = int(time.time()) + 60 * 86400  # past 30 days, send a date instead of a number of seconds
 ```
+
+Before you use it: The clocks of both computers must be right.

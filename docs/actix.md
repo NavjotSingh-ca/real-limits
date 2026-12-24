@@ -1,6 +1,6 @@
 # Actix Web (Rust): default limits, tested
 
-> Measured 2026-12-22 by running the program until it broke. HttpServer with the usual extractors: web::Json, String, web::Form and web::Bytes.
+> Measured 2026-12-23 by running the program until it broke. HttpServer with the usual extractors: web::Json, String, web::Form and web::Bytes.
 > All data: https://navjotsingh-ca.github.io/real-limits/limits.json
 
 ## Longest URL
@@ -47,6 +47,8 @@ Fix, tested with 5,242,880:
 App::new().app_data(web::PayloadConfig::default().limit(10 * 1024 * 1024))
 ```
 
+Before you use it: The whole body is read into memory, so anyone who can send a request can fill it. Use it only on the routes that need it, if you can.
+
 ## Idle time before a connection is closed
 
 **5 seconds** in version 4.24.2.
@@ -70,7 +72,7 @@ Past that: HTTP/1.1 408 Request Timeout.
 ## Largest JSON body
 
 **2,097,152 bytes** in version 4.24.2. (2 MB)
-Past that: HTTP 413 JSON payload (2097153 bytes) is larger than allowed (limit: 2097152 bytes)
+Past that: HTTP 413 JSON payload (2097153 bytes) is larger than allowed (limit: 2097152 bytes).
 
 - Counted: Bytes in the whole JSON body.
 - Setting: JsonConfig::limit (2 MB)
@@ -81,19 +83,23 @@ Fix, tested with 5,242,880:
 App::new().app_data(web::JsonConfig::default().limit(10 * 1024 * 1024))
 ```
 
+Before you use it: The whole body is read into memory, so anyone who can send a request can fill it. Use it only on the routes that need it, if you can.
+
 ## Largest form body (urlencoded)
 
 **32,768 bytes** in version 4.24.2. (32 KB)
-Past that: HTTP 413 URL-encoded payload is larger (32769 bytes) than allowed (limit: 32768 bytes)
+Past that: HTTP 413 URL-encoded payload is larger (32769 bytes) than allowed (limit: 32768 bytes).
 
 - Counted: Bytes in the whole form body.
-- Setting: FormConfig::limit
+- Setting: FormConfig::limit (32 KB)
 
 Fix, tested with 5,242,880:
 
 ```rust
 App::new().app_data(web::FormConfig::default().limit(10 * 1024 * 1024))
 ```
+
+Before you use it: The whole body is read into memory, so anyone who can send a request can fill it. Use it only on the routes that need it, if you can.
 
 ## Largest text body
 
@@ -108,3 +114,5 @@ Fix, tested with 5,242,880:
 ```rust
 App::new().app_data(web::PayloadConfig::default().limit(10 * 1024 * 1024))
 ```
+
+Before you use it: The whole body is read into memory, so anyone who can send a request can fill it. Use it only on the routes that need it, if you can.

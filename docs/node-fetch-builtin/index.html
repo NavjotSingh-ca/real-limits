@@ -23,16 +23,16 @@
 </head>
 <body>
 <a class="skip" href="#main">Skip to the content</a>
-<header class="top small"><nav class="bar"><a href="../">Real Limits</a></nav><h1>fetch() in Node.js limits</h1><p>The built-in fetch, no options. Tested versions 26.15.1, 24.24.0 on <time datetime="2026-12-22">22 December 2026</time>.</p></header><main id="main" class="program"><ul class="toc"><li><a href="#response-header-size">Largest response header</a> <span>16,363 characters</span></li><li><a href="#response-header-count">Number of response headers</a> <span>2,185 headers</span></li><li><a href="#redirects">Redirects followed</a> <span>20 redirects</span></li><li><a href="#wait-for-response">Wait for a response</a> <span>301 seconds</span></li></ul><article id="response-header-size"><h2><a href="#response-header-size">Largest response header</a></h2>
-<div class="plate loud"><div class="ok"><strong>16,363</strong><span>characters, about 16 KB</span></div><div class="over"><b>At 16,364</b><span>Headers Overflow Error (UND_ERR_HEADERS_OVERFLOW)</span></div></div>
+<header class="top small"><nav class="bar"><a href="../">Real Limits</a></nav><h1>fetch() in Node.js limits</h1><p>The built-in fetch, no options. Tested versions 26.15.1, 24.24.0 on <time datetime="2026-12-21">21 December 2026</time>.</p></header><main id="main" class="program"><ul class="toc"><li><a href="#response-header-size">Largest response header</a> <span>16,363 characters</span></li><li><a href="#response-header-count">Number of response headers</a> <span>2,185 headers</span></li><li><a href="#redirects">Redirects followed</a> <span>20 redirects</span></li><li><a href="#wait-for-response">Wait for a response</a> <span>301 seconds</span></li></ul><article id="response-header-size"><h2><a href="#response-header-size">Largest response header</a></h2>
+<div class="plate loud"><div class="ok"><strong>16,363</strong><span>characters, about 16 KB</span></div><div class="over"><b>At 16,364</b><span>Headers Overflow Error (UND_ERR_HEADERS_OVERFLOW).</span></div></div>
 <p>Characters in one header of the answer.</p>
 <p class="note">The error only says &quot;fetch failed&quot;. The real reason is in error.cause.</p>
-<div class="fix"><h3>Fix</h3><pre><code>node --max-http-header-size=65536 app.js</code></pre><p>We ran this, and 50,000 characters worked.</p></div>
+<div class="fix"><h3>Fix</h3><pre><code>node --max-http-header-size=65536 app.js</code></pre><p>We ran this, and 50,000 characters worked. On the command that starts your app, or in NODE_OPTIONS. Every request may now use up to this much memory, so raise it only as far as you need.</p></div>
 <p>Setting: <code>--max-http-header-size (16384)</code></p>
 <details><summary>Versions tested</summary><div class="scroll"><table><tr><th>Version</th><th class="n">Limit</th><th>Installed from</th></tr><tr><td>26.15.1</td><td class="n">16,363</td><td>conda-forge</td></tr><tr><td>24.24.0</td><td class="n">16,363</td><td>conda-forge</td></tr></table></div></details>
 <p class="differ"><a href="https://github.com/NavjotSingh-ca/real-limits/issues/new?template=report.yml&amp;title=%5Breport%5D+node-fetch-builtin.response-header-size&amp;limit=node-fetch-builtin.response-header-size">Saw a different number?</a></p>
 </article><article id="response-header-count"><h2><a href="#response-header-count">Number of response headers</a></h2>
-<div class="plate loud"><div class="ok"><strong>2,185</strong><span>headers</span></div><div class="over"><b>At 2,186</b><span>Headers Overflow Error (UND_ERR_HEADERS_OVERFLOW)</span></div></div>
+<div class="plate loud"><div class="ok"><strong>2,185</strong><span>headers</span></div><div class="over"><b>At 2,186</b><span>Headers Overflow Error (UND_ERR_HEADERS_OVERFLOW).</span></div></div>
 <p>Header lines in one answer.</p>
 <details><summary>Versions tested</summary><div class="scroll"><table><tr><th>Version</th><th class="n">Limit</th><th>Installed from</th></tr><tr><td>26.15.1</td><td class="n">2,185</td><td>conda-forge</td></tr><tr><td>24.24.0</td><td class="n">2,185</td><td>conda-forge</td></tr></table></div></details>
 <p class="differ"><a href="https://github.com/NavjotSingh-ca/real-limits/issues/new?template=report.yml&amp;title=%5Breport%5D+node-fetch-builtin.response-header-count&amp;limit=node-fetch-builtin.response-header-count">Saw a different number?</a></p>
@@ -42,7 +42,7 @@
 <details><summary>Versions tested</summary><div class="scroll"><table><tr><th>Version</th><th class="n">Limit</th><th>Installed from</th></tr><tr><td>26.15.1</td><td class="n">20</td><td>conda-forge</td></tr><tr><td>24.24.0</td><td class="n">20</td><td>conda-forge</td></tr></table></div></details>
 <p class="differ"><a href="https://github.com/NavjotSingh-ca/real-limits/issues/new?template=report.yml&amp;title=%5Breport%5D+node-fetch-builtin.redirects&amp;limit=node-fetch-builtin.redirects">Saw a different number?</a></p>
 </article><article id="wait-for-response"><h2><a href="#wait-for-response">Wait for a response</a></h2>
-<div class="plate loud"><div class="ok"><strong>301</strong><span>seconds</span></div><div class="over"><b>After that</b><span>Headers Timeout Error (UND_ERR_HEADERS_TIMEOUT)</span></div></div>
+<div class="plate loud"><div class="ok"><strong>301</strong><span>seconds</span></div><div class="over"><b>After that</b><span>Headers Timeout Error (UND_ERR_HEADERS_TIMEOUT).</span></div></div>
 <p>Seconds the client waits for a server that accepted the request but has not answered.</p>
 <p>Setting: <code>undici&#x27;s headersTimeout (300 s)</code></p>
 <details><summary>Versions tested</summary><div class="scroll"><table><tr><th>Version</th><th class="n">Limit</th><th>Installed from</th></tr><tr><td>26.15.1</td><td class="n">301</td><td>conda-forge</td></tr><tr><td>24.24.0</td><td class="n">301</td><td>conda-forge</td></tr></table></div></details>

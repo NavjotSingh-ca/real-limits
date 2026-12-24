@@ -1,6 +1,6 @@
 # Redis: default limits, tested
 
-> Measured 2026-12-22 by running the program until it broke. No config file.
+> Measured 2026-12-23 by running the program until it broke. No config file.
 > All data: https://navjotsingh-ca.github.io/real-limits/limits.json
 
 ## Largest value
@@ -15,7 +15,7 @@ Past that: ERR Protocol error: invalid bulk length.
 ## Largest string built with SETRANGE or APPEND
 
 **536,870,912 bytes** in version 8.12.2. (512 MB)
-Past that: ERR string exceeds maximum allowed size (proto-max-bulk-len)
+Past that: ERR string exceeds maximum allowed size (proto-max-bulk-len).
 
 - Counted: Bytes in the final value.
 - Setting: proto-max-bulk-len (512mb)

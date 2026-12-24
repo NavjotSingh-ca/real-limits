@@ -1,6 +1,6 @@
 # lighttpd: default limits, tested
 
-> Measured 2026-12-22 by running the program until it broke. Run as a reverse proxy in front of a small app, with no limits set in its configuration.
+> Measured 2026-12-23 by running the program until it broke. Run as a reverse proxy in front of a small app, with no limits set in its configuration.
 > All data: https://navjotsingh-ca.github.io/real-limits/limits.json
 
 ## Longest URL
@@ -18,6 +18,8 @@ Fix, tested with 40,000:
 server.max-request-field-size = 65535
 ```
 
+Before you use it: In lighttpd.conf. Every request may now use up to this much memory, so raise it only as far as you need.
+
 ## Largest single request header
 
 **8,147 characters** in version 1.4.84.
@@ -33,6 +35,8 @@ Fix, tested with 40,000:
 server.max-request-field-size = 65535
 ```
 
+Before you use it: In lighttpd.conf. Every request may now use up to this much memory, so raise it only as far as you need.
+
 ## All request headers together
 
 **8,174 bytes** in version 1.4.84.
@@ -47,6 +51,8 @@ Fix, tested with 40,000:
 ```lighttpd
 server.max-request-field-size = 65535
 ```
+
+Before you use it: In lighttpd.conf. Every request may now use up to this much memory, so raise it only as far as you need.
 
 ## Number of request headers
 

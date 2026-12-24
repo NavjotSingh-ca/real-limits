@@ -497,12 +497,10 @@
    "id": "haproxy.app-response-wait",
    "version": "2.8.30",
    "source": "ubuntu-24.04",
-   "max": 60.0,
-   "over": {
-    "kind": "timeout",
-    "detail": "HTTP 504"
-   },
-   "measured_on": "2026-12-21"
+   "max": null,
+   "tested_to": 400,
+   "package": "2.8.30-0ubuntu0.24.04.2",
+   "measured_on": "2026-12-23"
   },
   {
    "id": "haproxy.body-size",
@@ -511,8 +509,9 @@
    "max": null,
    "tested_to": 2147483648,
    "calls": 32,
-   "seconds": 3.7,
-   "measured_on": "2026-12-21"
+   "seconds": 3.6,
+   "package": "2.8.30-0ubuntu0.24.04.2",
+   "measured_on": "2026-12-23"
   },
   {
    "id": "haproxy.header-count",
@@ -525,7 +524,8 @@
    },
    "calls": 19,
    "seconds": 0.0,
-   "measured_on": "2026-12-21"
+   "package": "2.8.30-0ubuntu0.24.04.2",
+   "measured_on": "2026-12-23"
   },
   {
    "id": "haproxy.header-size",
@@ -537,8 +537,9 @@
     "detail": "HTTP 400 400 Bad request Your browser sent an invalid request."
    },
    "calls": 34,
-   "seconds": 0.1,
-   "measured_on": "2026-12-21"
+   "seconds": 0.0,
+   "package": "2.8.30-0ubuntu0.24.04.2",
+   "measured_on": "2026-12-23"
   },
   {
    "id": "haproxy.headers-total",
@@ -550,19 +551,18 @@
     "detail": "HTTP 400 400 Bad request Your browser sent an invalid request."
    },
    "calls": 28,
-   "seconds": 0.1,
-   "measured_on": "2026-12-21"
+   "seconds": 0.0,
+   "package": "2.8.30-0ubuntu0.24.04.2",
+   "measured_on": "2026-12-23"
   },
   {
    "id": "haproxy.keepalive-idle",
    "version": "2.8.30",
    "source": "ubuntu-24.04",
-   "max": 60.0,
-   "over": {
-    "kind": "disconnect",
-    "detail": "connection closed with no answer"
-   },
-   "measured_on": "2026-12-21"
+   "max": null,
+   "tested_to": 400,
+   "package": "2.8.30-0ubuntu0.24.04.2",
+   "measured_on": "2026-12-23"
   },
   {
    "id": "haproxy.requests-per-connection",
@@ -570,7 +570,8 @@
    "source": "ubuntu-24.04",
    "max": null,
    "tested_to": 5000,
-   "measured_on": "2026-12-21"
+   "package": "2.8.30-0ubuntu0.24.04.2",
+   "measured_on": "2026-12-23"
   },
   {
    "id": "haproxy.response-header-count",
@@ -583,7 +584,8 @@
    },
    "calls": 20,
    "seconds": 0.0,
-   "measured_on": "2026-12-21"
+   "package": "2.8.30-0ubuntu0.24.04.2",
+   "measured_on": "2026-12-23"
   },
   {
    "id": "haproxy.response-header-size",
@@ -595,19 +597,18 @@
     "detail": "HTTP 502 502 Bad Gateway The server returned an invalid or incomplete response."
    },
    "calls": 34,
-   "seconds": 0.1,
-   "measured_on": "2026-12-21"
+   "seconds": 0.0,
+   "package": "2.8.30-0ubuntu0.24.04.2",
+   "measured_on": "2026-12-23"
   },
   {
    "id": "haproxy.slow-request-headers",
    "version": "2.8.30",
    "source": "ubuntu-24.04",
-   "max": 60.0,
-   "over": {
-    "kind": "timeout",
-    "detail": "HTTP/1.1 408 Request Time-out"
-   },
-   "measured_on": "2026-12-21"
+   "max": null,
+   "tested_to": 400,
+   "package": "2.8.30-0ubuntu0.24.04.2",
+   "measured_on": "2026-12-23"
   },
   {
    "id": "haproxy.url-length",
@@ -619,8 +620,9 @@
     "detail": "HTTP 400 400 Bad request Your browser sent an invalid request."
    },
    "calls": 34,
-   "seconds": 0.1,
-   "measured_on": "2026-12-21"
+   "seconds": 0.0,
+   "package": "2.8.30-0ubuntu0.24.04.2",
+   "measured_on": "2026-12-23"
   },
   {
    "id": "lighttpd.app-response-wait",

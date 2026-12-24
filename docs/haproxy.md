@@ -1,6 +1,6 @@
 # HAProxy: default limits, tested
 
-> Measured 2026-12-22 by running the program until it broke. Run as a reverse proxy. HAProxy needs timeouts in its config, so its three time limits are the 60 seconds set for this test, not defaults.
+> Measured 2026-12-23 by running the program until it broke. Run as a reverse proxy in front of a small app, with no limits set in its configuration.
 > All data: https://navjotsingh-ca.github.io/real-limits/limits.json
 
 ## Longest URL
@@ -18,6 +18,8 @@ global
   tune.bufsize 262144
 ```
 
+Before you use it: In the global section you already have in haproxy.cfg. Memory use per connection grows with it, and HAProxy's manual says to lower maxconn by the same factor. Every request may now use up to this much memory, so raise it only as far as you need.
+
 ## Largest single request header
 
 **15,228 characters** in version 2.8.30. (about 14.9 KB)
@@ -32,6 +34,8 @@ Fix, tested with 60,000:
 global
   tune.bufsize 262144
 ```
+
+Before you use it: In the global section you already have in haproxy.cfg. Memory use per connection grows with it, and HAProxy's manual says to lower maxconn by the same factor. Every request may now use up to this much memory, so raise it only as far as you need.
 
 ## All request headers together
 
@@ -48,6 +52,8 @@ global
   tune.bufsize 262144
 ```
 
+Before you use it: In the global section you already have in haproxy.cfg. Memory use per connection grows with it, and HAProxy's manual says to lower maxconn by the same factor. Every request may now use up to this much memory, so raise it only as far as you need.
+
 ## Number of request headers
 
 **100 headers** in version 2.8.30.
@@ -63,6 +69,8 @@ global
   tune.bufsize 262144
   tune.http.maxhdr 5000
 ```
+
+Before you use it: In the global section you already have in haproxy.cfg. Memory use per connection grows with it, and HAProxy's manual says to lower maxconn by the same factor. More parts mean more work per request, which can be used to keep a server busy. Raise it only as far as you need.
 
 ## Largest request body
 
@@ -85,6 +93,8 @@ global
   tune.bufsize 262144
 ```
 
+Before you use it: In the global section you already have in haproxy.cfg. Memory use per connection grows with it, and HAProxy's manual says to lower maxconn by the same factor. On the command that starts your app, or in NODE_OPTIONS. Every request may now use up to this much memory, so raise it only as far as you need.
+
 ## Number of response headers
 
 **100 headers** in version 2.8.30.
@@ -95,19 +105,19 @@ Past that: HTTP 502 Bad Gateway The server returned an invalid or incomplete res
 
 ## Idle time before a connection is closed
 
-**60 seconds** in version 2.8.30.
-Past that: The connection is closed.
+**No limit found up to 400 seconds** in version 2.8.30.
 
 - Counted: Seconds an open connection may sit unused after a request.
-- Setting: timeout client
+- Setting: timeout client (none)
+- Note: HAProxy has no time limit of its own, and warns about that when it starts. Always set one. The haproxy.cfg that Ubuntu and Debian install sets 50 seconds.
 
 ## Time allowed to finish sending headers
 
-**60 seconds** in version 2.8.30.
-Past that: HTTP/1.1 408 Request Time-out.
+**No limit found up to 400 seconds** in version 2.8.30.
 
 - Counted: Seconds from connecting until the server gives up on headers that never finish.
-- Setting: timeout client
+- Setting: timeout client (none)
+- Note: HAProxy has no time limit of its own, and warns about that when it starts. Always set one. The haproxy.cfg that Ubuntu and Debian install sets 50 seconds.
 
 ## Requests per connection
 
@@ -117,8 +127,8 @@ Past that: HTTP/1.1 408 Request Time-out.
 
 ## Wait for a slow app
 
-**60 seconds** in version 2.8.30.
-Past that: HTTP 504.
+**No limit found up to 400 seconds** in version 2.8.30.
 
 - Counted: Seconds the proxy waits for the app behind it to start answering.
-- Setting: timeout server
+- Setting: timeout server (none)
+- Note: HAProxy has no time limit of its own, and warns about that when it starts. Always set one. The haproxy.cfg that Ubuntu and Debian install sets 50 seconds.

@@ -1,6 +1,6 @@
 # Go: default limits, tested
 
-> Measured 2026-12-22 by running the program until it broke. net/http's ListenAndServe and the standard library.
+> Measured 2026-12-23 by running the program until it broke. net/http's ListenAndServe and the standard library.
 > All data: https://navjotsingh-ca.github.io/real-limits/limits.json
 
 ## Longest URL
@@ -64,11 +64,11 @@ Past that: HTTP 431 Request Header Fields Too Large.
 ## Largest form body (urlencoded)
 
 **10,485,760 bytes** in version 1.27.5. (10 MB)
-Past that: No error. r.FormValue() returns an empty string. **This one is silent.**
+Past that: No error. r.FormValue() returns an empty string. Only r.ParseForm() returns the reason: http: POST too large. **This one is silent.**
 
 - Counted: Bytes in the whole form body.
 - Setting: a fixed 10 MB cap in ParseForm, unless you use http.MaxBytesReader
-- Note: FormValue() ignores the error. Call r.ParseForm() yourself and check what it returns.
+- Note: FormValue() ignores the error. Call r.ParseForm() yourself first and check what it returns.
 
 ## JSON nesting
 
@@ -80,7 +80,7 @@ Past that: exceeded max depth.
 ## bufio.Scanner line
 
 **65,535 bytes** in version 1.27.5. (64 KB)
-Past that: No error. Scan() returns false. The reason is only in s.Err(): bufio.Scanner: token too long. **This one is silent.**
+Past that: No error. Scan() returns false, as it does at the end of the input. Only s.Err() has the reason: bufio.Scanner: token too long. **This one is silent.**
 
 - Counted: Bytes in one line.
 - Setting: bufio.MaxScanTokenSize (64 * 1024)
@@ -90,3 +90,5 @@ Fix, tested with 5,242,880:
 ```go
 scanner.Buffer(nil, 10*1024*1024)  // before the first Scan()
 ```
+
+Before you use it: One line may now take up to 10 MB of memory.

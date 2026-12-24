@@ -1,6 +1,6 @@
 # Squid: default limits, tested
 
-> Measured 2026-12-22 by running the program until it broke. Run as a reverse proxy (accelerator) with caching off.
+> Measured 2026-12-23 by running the program until it broke. Run as a reverse proxy (accelerator) with caching off.
 > All data: https://navjotsingh-ca.github.io/real-limits/limits.json
 
 ## Longest URL
@@ -30,6 +30,8 @@ Fix, tested with 200,000:
 ```squid
 request_header_max_size 256 KB
 ```
+
+Before you use it: In squid.conf. Every request may now use up to this much memory, so raise it only as far as you need.
 
 ## Number of request headers
 

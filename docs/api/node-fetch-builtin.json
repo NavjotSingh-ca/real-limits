@@ -5,11 +5,11 @@
   "website": "https://navjotsingh-ca.github.io/real-limits",
   "source": "https://github.com/NavjotSingh-ca/real-limits",
   "license": "CC0-1.0 (data), MIT (code)",
-  "measured_on": "2026-12-22",
+  "measured_on": "2026-12-23",
   "limits": 777,
   "measurements": 1062,
   "programs": 112,
-  "how_to_read": "max is the largest value that worked in the version named. The next larger whole value failed; what_happens says how. max null means nothing failed up to tested_to. silent true means there was no error although data was lost or changed. If a warning is still printed or logged somewhere, the field warning says where. fix was tested: it made tested_with work."
+  "how_to_read": "max is the largest value that worked in the version named. The next larger whole value failed; what_happens says how. max null means nothing failed up to tested_to. silent true means there was no error although data was lost or changed. If there is still a trace, such as a line in a log or a value your code can ask for, the field warning says where. fix was tested: it made tested_with work. fix.care says where it goes and what it costs."
  },
  "program": {
   "id": "node-fetch-builtin",
@@ -37,12 +37,13 @@
    "version": "26.15.1",
    "max": 16363,
    "silent": false,
-   "what_happens": "Headers Overflow Error (UND_ERR_HEADERS_OVERFLOW)",
+   "what_happens": "Headers Overflow Error (UND_ERR_HEADERS_OVERFLOW).",
    "setting": "--max-http-header-size (16384)",
    "fix": {
     "code": "node --max-http-header-size=65536 app.js",
     "language": "sh",
-    "tested_with": 50000
+    "tested_with": 50000,
+    "care": "On the command that starts your app, or in NODE_OPTIONS. Every request may now use up to this much memory, so raise it only as far as you need."
    },
    "note": "The error only says \"fetch failed\". The real reason is in error.cause.",
    "changed_between_versions": false,
@@ -53,7 +54,7 @@
      "max": 16363,
      "past_it": {
       "kind": "error",
-      "what_happens": "Headers Overflow Error (UND_ERR_HEADERS_OVERFLOW)"
+      "what_happens": "Headers Overflow Error (UND_ERR_HEADERS_OVERFLOW)."
      },
      "measured_on": "2026-12-21"
     },
@@ -63,14 +64,14 @@
      "max": 16363,
      "past_it": {
       "kind": "error",
-      "what_happens": "Headers Overflow Error (UND_ERR_HEADERS_OVERFLOW)"
+      "what_happens": "Headers Overflow Error (UND_ERR_HEADERS_OVERFLOW)."
      },
      "measured_on": "2026-12-21"
     }
    ],
    "search_words": "upstream sent too big header 502 bad gateway set-cookie large response header overflow",
    "url": "https://navjotsingh-ca.github.io/real-limits/node-fetch-builtin/#response-header-size",
-   "summary": "fetch() in Node.js 26.15.1: largest response header: 16,363 characters (about 16 KB). Past that: Headers Overflow Error (UND_ERR_HEADERS_OVERFLOW)"
+   "summary": "fetch() in Node.js 26.15.1: largest response header: 16,363 characters (about 16 KB). Past that: Headers Overflow Error (UND_ERR_HEADERS_OVERFLOW)."
   },
   {
    "id": "node-fetch-builtin.response-header-count",
@@ -84,7 +85,7 @@
    "version": "26.15.1",
    "max": 2185,
    "silent": false,
-   "what_happens": "Headers Overflow Error (UND_ERR_HEADERS_OVERFLOW)",
+   "what_happens": "Headers Overflow Error (UND_ERR_HEADERS_OVERFLOW).",
    "changed_between_versions": false,
    "results": [
     {
@@ -93,7 +94,7 @@
      "max": 2185,
      "past_it": {
       "kind": "error",
-      "what_happens": "Headers Overflow Error (UND_ERR_HEADERS_OVERFLOW)"
+      "what_happens": "Headers Overflow Error (UND_ERR_HEADERS_OVERFLOW)."
      },
      "measured_on": "2026-12-21"
     },
@@ -103,14 +104,14 @@
      "max": 2185,
      "past_it": {
       "kind": "error",
-      "what_happens": "Headers Overflow Error (UND_ERR_HEADERS_OVERFLOW)"
+      "what_happens": "Headers Overflow Error (UND_ERR_HEADERS_OVERFLOW)."
      },
      "measured_on": "2026-12-21"
     }
    ],
    "search_words": "too many response headers",
    "url": "https://navjotsingh-ca.github.io/real-limits/node-fetch-builtin/#response-header-count",
-   "summary": "fetch() in Node.js 26.15.1: number of response headers: 2,185 headers. Past that: Headers Overflow Error (UND_ERR_HEADERS_OVERFLOW)"
+   "summary": "fetch() in Node.js 26.15.1: number of response headers: 2,185 headers. Past that: Headers Overflow Error (UND_ERR_HEADERS_OVERFLOW)."
   },
   {
    "id": "node-fetch-builtin.redirects",
@@ -164,7 +165,7 @@
    "version": "26.15.1",
    "max": 301,
    "silent": false,
-   "what_happens": "Headers Timeout Error (UND_ERR_HEADERS_TIMEOUT)",
+   "what_happens": "Headers Timeout Error (UND_ERR_HEADERS_TIMEOUT).",
    "setting": "undici's headersTimeout (300 s)",
    "changed_between_versions": false,
    "results": [
@@ -174,7 +175,7 @@
      "max": 301,
      "past_it": {
       "kind": "timeout",
-      "what_happens": "Headers Timeout Error (UND_ERR_HEADERS_TIMEOUT)"
+      "what_happens": "Headers Timeout Error (UND_ERR_HEADERS_TIMEOUT)."
      },
      "measured_on": "2026-12-21"
     },
@@ -184,14 +185,14 @@
      "max": 301,
      "past_it": {
       "kind": "timeout",
-      "what_happens": "Headers Timeout Error (UND_ERR_HEADERS_TIMEOUT)"
+      "what_happens": "Headers Timeout Error (UND_ERR_HEADERS_TIMEOUT)."
      },
      "measured_on": "2026-12-21"
     }
    ],
    "search_words": "default timeout request hangs forever",
    "url": "https://navjotsingh-ca.github.io/real-limits/node-fetch-builtin/#wait-for-response",
-   "summary": "fetch() in Node.js 26.15.1: wait for a response: about 301 seconds. Past that: Headers Timeout Error (UND_ERR_HEADERS_TIMEOUT)"
+   "summary": "fetch() in Node.js 26.15.1: wait for a response: about 301 seconds. Past that: Headers Timeout Error (UND_ERR_HEADERS_TIMEOUT)."
   }
  ]
 }

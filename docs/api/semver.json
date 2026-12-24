@@ -5,11 +5,11 @@
   "website": "https://navjotsingh-ca.github.io/real-limits",
   "source": "https://github.com/NavjotSingh-ca/real-limits",
   "license": "CC0-1.0 (data), MIT (code)",
-  "measured_on": "2026-12-22",
+  "measured_on": "2026-12-23",
   "limits": 777,
   "measurements": 1062,
   "programs": 112,
-  "how_to_read": "max is the largest value that worked in the version named. The next larger whole value failed; what_happens says how. max null means nothing failed up to tested_to. silent true means there was no error although data was lost or changed. If a warning is still printed or logged somewhere, the field warning says where. fix was tested: it made tested_with work."
+  "how_to_read": "max is the largest value that worked in the version named. The next larger whole value failed; what_happens says how. max null means nothing failed up to tested_to. silent true means there was no error although data was lost or changed. If there is still a trace, such as a line in a log or a value your code can ask for, the field warning says where. fix was tested: it made tested_with work. fix.care says where it goes and what it costs."
  },
  "program": {
   "id": "semver",
@@ -31,8 +31,8 @@
    "unit": "characters",
    "version": "7.8.6",
    "max": 256,
-   "silent": true,
-   "what_happens": "No error. valid() returns null.",
+   "silent": false,
+   "what_happens": "valid() returns null.",
    "changed_between_versions": false,
    "results": [
     {
@@ -40,15 +40,15 @@
      "source": "npm",
      "max": 256,
      "past_it": {
-      "kind": "silent",
-      "what_happens": "No error. valid() returns null."
+      "kind": "error",
+      "what_happens": "valid() returns null."
      },
-     "measured_on": "2026-12-21"
+     "measured_on": "2026-12-23"
     }
    ],
    "search_words": "invalid version null",
    "url": "https://navjotsingh-ca.github.io/real-limits/semver/#version-length",
-   "summary": "semver (npm) 7.8.6: longest version string: 256 characters. Past that: No error. valid() returns null."
+   "summary": "semver (npm) 7.8.6: longest version string: 256 characters. Past that: valid() returns null."
   }
  ]
 }

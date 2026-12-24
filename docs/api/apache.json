@@ -5,11 +5,11 @@
   "website": "https://navjotsingh-ca.github.io/real-limits",
   "source": "https://github.com/NavjotSingh-ca/real-limits",
   "license": "CC0-1.0 (data), MIT (code)",
-  "measured_on": "2026-12-22",
+  "measured_on": "2026-12-23",
   "limits": 777,
   "measurements": 1062,
   "programs": 112,
-  "how_to_read": "max is the largest value that worked in the version named. The next larger whole value failed; what_happens says how. max null means nothing failed up to tested_to. silent true means there was no error although data was lost or changed. If a warning is still printed or logged somewhere, the field warning says where. fix was tested: it made tested_with work."
+  "how_to_read": "max is the largest value that worked in the version named. The next larger whole value failed; what_happens says how. max null means nothing failed up to tested_to. silent true means there was no error although data was lost or changed. If there is still a trace, such as a line in a log or a value your code can ask for, the field warning says where. fix was tested: it made tested_with work. fix.care says where it goes and what it costs."
  },
  "program": {
   "id": "apache",
@@ -40,7 +40,8 @@
    "fix": {
     "code": "LimitRequestLine 262144",
     "language": "apache",
-    "tested_with": 60000
+    "tested_with": 60000,
+    "care": "In httpd.conf or apache2.conf. With several virtual hosts, the value of the first one can count for all. Every request may now use up to this much memory, so raise it only as far as you need."
    },
    "changed_between_versions": false,
    "results": [
@@ -77,7 +78,8 @@
    "fix": {
     "code": "LimitRequestFieldSize 262144",
     "language": "apache",
-    "tested_with": 60000
+    "tested_with": 60000,
+    "care": "In httpd.conf or apache2.conf. With several virtual hosts, the value of the first one can count for all. Every request may now use up to this much memory, so raise it only as far as you need."
    },
    "changed_between_versions": false,
    "results": [
@@ -111,6 +113,7 @@
    "silent": false,
    "what_happens": "HTTP 400 Bad Request.",
    "setting": "LimitRequestFields and LimitRequestFieldSize",
+   "note": "This is the limit on the number of headers at work, reached with lines of 4,000 bytes. With longer lines more bytes fit, with shorter ones fewer.",
    "changed_between_versions": false,
    "results": [
     {
@@ -146,7 +149,8 @@
    "fix": {
     "code": "LimitRequestFields 10000",
     "language": "apache",
-    "tested_with": 2000
+    "tested_with": 2000,
+    "care": "In httpd.conf or apache2.conf. With several virtual hosts, the value of the first one can count for all. More parts mean more work per request, which can be used to keep a server busy. Raise it only as far as you need."
    },
    "changed_between_versions": false,
    "results": [
@@ -212,7 +216,8 @@
    "fix": {
     "code": "ProxyPass \"/\" \"http://127.0.0.1:3000/\" responsefieldsize=262144",
     "language": "apache",
-    "tested_with": 60000
+    "tested_with": 60000,
+    "care": "On the ProxyPass line you already have. Every request may now use up to this much memory, so raise it only as far as you need."
    },
    "changed_between_versions": false,
    "results": [
@@ -305,7 +310,8 @@
    "max": 60,
    "silent": false,
    "what_happens": "HTTP/1.1 408 Request Timeout.",
-   "setting": "Timeout (60), or mod_reqtimeout if loaded",
+   "setting": "Timeout (60), or RequestReadTimeout if mod_reqtimeout is loaded",
+   "note": "Ubuntu and Debian load mod_reqtimeout, which gives up after 20 to 40 seconds instead.",
    "changed_between_versions": false,
    "results": [
     {
@@ -341,7 +347,8 @@
    "fix": {
     "code": "MaxKeepAliveRequests 0  # 0 means no limit",
     "language": "apache",
-    "tested_with": 3000
+    "tested_with": 3000,
+    "care": "In httpd.conf or apache2.conf. KeepAliveTimeout still closes connections that are not used."
    },
    "note": "MaxKeepAliveRequests counts the requests after the first one, so 100 means 101.",
    "changed_between_versions": false,
@@ -376,6 +383,7 @@
    "silent": false,
    "what_happens": "HTTP 502.",
    "setting": "ProxyTimeout, which follows Timeout (60)",
+   "note": "The apache2.conf that Ubuntu and Debian install sets Timeout 300, so there it is 300 seconds.",
    "changed_between_versions": false,
    "results": [
     {

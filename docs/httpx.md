@@ -1,6 +1,6 @@
 # httpx: default limits, tested
 
-> Measured 2026-12-22 by running the program until it broke. httpx.get(url, follow_redirects=True).
+> Measured 2026-12-23 by running the program until it broke. httpx.get(url, follow_redirects=True).
 > All data: https://navjotsingh-ca.github.io/real-limits/limits.json
 
 ## Largest response header
@@ -30,6 +30,8 @@ Fix, tested with 80:
 ```python
 httpx.Client(follow_redirects=True, max_redirects=100)
 ```
+
+Before you use it: A redirect loop now goes round this many times before it stops.
 
 ## Wait for a response
 

@@ -1,6 +1,6 @@
 # uWSGI: default limits, tested
 
-> Measured 2026-12-22 by running the program until it broke. --http-socket with a WSGI app.
+> Measured 2026-12-23 by running the program until it broke. --http-socket with a WSGI app.
 > All data: https://navjotsingh-ca.github.io/real-limits/limits.json
 
 ## Longest URL
@@ -18,6 +18,8 @@ Fix, tested with 20,000:
 uwsgi --buffer-size 65535
 ```
 
+Before you use it: Every request may now use up to this much memory, so raise it only as far as you need.
+
 ## Largest single request header
 
 **3,888 characters** in version 2.0.24.
@@ -31,6 +33,8 @@ Fix, tested with 50,000:
 ```sh
 uwsgi --buffer-size 65535
 ```
+
+Before you use it: Every request may now use up to this much memory, so raise it only as far as you need.
 
 ## All request headers together
 

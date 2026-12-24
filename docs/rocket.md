@@ -1,6 +1,6 @@
 # Rocket (Rust): default limits, tested
 
-> Measured 2026-12-22 by running the program until it broke. The usual data guards: Json, String, Form and Vec<u8>. No Rocket.toml.
+> Measured 2026-12-23 by running the program until it broke. The usual data guards: Json, String, Form and Vec<u8>. No Rocket.toml.
 > All data: https://navjotsingh-ca.github.io/real-limits/limits.json
 
 ## Longest URL
@@ -24,6 +24,7 @@ Past that: HTTP 431.
 Past that: HTTP 431.
 
 - Counted: Bytes in all header lines, names and line endings included, sent as lines of up to 4,000 bytes.
+- Note: This is the limit on the number of headers at work, reached with lines of 4,000 bytes. With longer lines more bytes fit, with shorter ones fewer.
 
 ## Number of request headers
 
@@ -48,6 +49,8 @@ Fix, tested with 5,242,880:
 [default.limits]
 bytes = "10 MiB"
 ```
+
+Before you use it: The whole body is read into memory, so anyone who can send a request can fill it. Use it only on the routes that need it, if you can.
 
 ## Idle time before a connection is closed
 
@@ -83,6 +86,8 @@ Fix, tested with 5,242,880:
 json = "10 MiB"
 ```
 
+Before you use it: The whole body is read into memory, so anyone who can send a request can fill it. Use it only on the routes that need it, if you can.
+
 ## Largest form body (urlencoded)
 
 **32,768 bytes** in version 0.5.4. (32 KB)
@@ -98,6 +103,8 @@ Fix, tested with 5,242,880:
 [default.limits]
 form = "10 MiB"
 ```
+
+Before you use it: The whole body is read into memory, so anyone who can send a request can fill it. Use it only on the routes that need it, if you can.
 
 ## Largest text body
 
@@ -115,3 +122,5 @@ Fix, tested with 5,242,880:
 [default.limits]
 string = "10 MiB"
 ```
+
+Before you use it: The whole body is read into memory, so anyone who can send a request can fill it. Use it only on the routes that need it, if you can.

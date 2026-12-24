@@ -23,16 +23,16 @@
 </head>
 <body>
 <a class="skip" href="#main">Skip to the content</a>
-<header class="top small"><nav class="bar"><a href="../">Real Limits</a></nav><h1>Fastify limits</h1><p>fastify() with no options. Tested version 5.12.10 on <time datetime="2026-12-22">22 December 2026</time>.</p></header><main id="main" class="program"><ul class="toc"><li><a href="#json-body-size">Largest JSON body</a> <span>1,048,576 bytes</span></li><li><a href="#route-parameter-length">Longest route parameter</a> <span>100 characters</span></li></ul><article id="json-body-size"><h2><a href="#json-body-size">Largest JSON body</a></h2>
+<header class="top small"><nav class="bar"><a href="../">Real Limits</a></nav><h1>Fastify limits</h1><p>fastify() with no options. Tested version 5.12.10 on <time datetime="2026-12-21">21 December 2026</time>.</p></header><main id="main" class="program"><ul class="toc"><li><a href="#json-body-size">Largest JSON body</a> <span>1,048,576 bytes</span></li><li><a href="#route-parameter-length">Longest route parameter</a> <span>100 characters</span></li></ul><article id="json-body-size"><h2><a href="#json-body-size">Largest JSON body</a></h2>
 <div class="plate loud"><div class="ok"><strong>1,048,576</strong><span>bytes, 1 MB</span></div><div class="over"><b>At 1,048,577</b><span>HTTP 413 {&quot;statusCode&quot;:413,&quot;code&quot;:&quot;FST_ERR_CTP_BODY_TOO_LARGE&quot;,&quot;error&quot;:&quot;Payload Too Large&quot;,&quot;message&quot;:&quot;Request body is too large&quot;}.</span></div></div>
 <p>Bytes in the whole JSON body.</p>
-<div class="fix"><h3>Fix</h3><pre><code>const app = fastify({ bodyLimit: 10 * 1024 * 1024 });</code></pre><p>We ran this, and 5,242,880 bytes worked.</p></div>
+<div class="fix"><h3>Fix</h3><pre><code>const app = fastify({ bodyLimit: 10 * 1024 * 1024 });</code></pre><p>We ran this, and 5,242,880 bytes worked. The whole body is read into memory, so anyone who can send a request can fill it. Use it only on the routes that need it, if you can.</p></div>
 <p>Setting: <code>bodyLimit (1048576)</code></p>
 <p class="differ"><a href="https://github.com/NavjotSingh-ca/real-limits/issues/new?template=report.yml&amp;title=%5Breport%5D+fastify.json-body-size&amp;limit=fastify.json-body-size">Saw a different number?</a></p>
 </article><article id="route-parameter-length"><h2><a href="#route-parameter-length">Longest route parameter</a></h2>
-<div class="plate loud"><div class="ok"><strong>100</strong><span>characters</span></div><div class="over"><b>At 101</b><span>HTTP 414 {&quot;error&quot;:&quot;Bad Request&quot;,&quot;code&quot;:&quot;FST_ERR_MAX_PARAM_LENGTH&quot;,&quot;message&quot;:&quot;&#x27;/item/aaa…</span></div></div>
+<div class="plate loud"><div class="ok"><strong>100</strong><span>characters</span></div><div class="over"><b>At 101</b><span>HTTP 414 FST_ERR_MAX_PARAM_LENGTH.</span></div></div>
 <p>Characters in one :parameter of a route.</p>
-<div class="fix"><h3>Fix</h3><pre><code>const app = fastify({ routerOptions: { maxParamLength: 500 } });</code></pre><p>We ran this, and 400 characters worked.</p></div>
+<div class="fix"><h3>Fix</h3><pre><code>const app = fastify({ routerOptions: { maxParamLength: 500 } });</code></pre><p>We ran this, and 400 characters worked. Long parameters are slow if the route uses a regular expression.</p></div>
 <p>Setting: <code>routerOptions.maxParamLength (100)</code></p>
 <p class="differ"><a href="https://github.com/NavjotSingh-ca/real-limits/issues/new?template=report.yml&amp;title=%5Breport%5D+fastify.route-parameter-length&amp;limit=fastify.route-parameter-length">Saw a different number?</a></p>
 </article><p class="raw">Same data for programs: <a href="../api/fastify.json">JSON</a>, <a href="../fastify.md">Markdown</a></p></main>

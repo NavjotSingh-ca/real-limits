@@ -1,6 +1,6 @@
 # NestJS: default limits, tested
 
-> Measured 2026-12-22 by running the program until it broke. A controller on the default Express platform. No body options.
+> Measured 2026-12-23 by running the program until it broke. A controller on the default Express platform. No body options.
 > All data: https://navjotsingh-ca.github.io/real-limits/limits.json
 
 ## Largest JSON body
@@ -18,6 +18,8 @@ const app = await NestFactory.create<NestExpressApplication>(AppModule);
 app.useBodyParser('json', { limit: '10mb' });
 ```
 
+Before you use it: The whole body is read into memory, so anyone who can send a request can fill it. Use it only on the routes that need it, if you can.
+
 ## Largest form body (urlencoded)
 
 **102,400 bytes** in version 12.7.4. (100 KB)
@@ -33,6 +35,8 @@ const app = await NestFactory.create<NestExpressApplication>(AppModule);
 app.useBodyParser('urlencoded', { limit: '10mb', extended: true });
 ```
 
+Before you use it: The whole body is read into memory, so anyone who can send a request can fill it. Use it only on the routes that need it, if you can.
+
 ## Form fields
 
 **1,000 fields** in version 12.7.4.
@@ -47,3 +51,5 @@ Fix, tested with 5,000:
 const app = await NestFactory.create<NestExpressApplication>(AppModule);
 app.useBodyParser('urlencoded', { extended: true, parameterLimit: 10000 });
 ```
+
+Before you use it: More parts mean more work per request, which can be used to keep a server busy. Raise it only as far as you need.

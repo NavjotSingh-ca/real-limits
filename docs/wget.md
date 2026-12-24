@@ -1,6 +1,6 @@
 # Wget: default limits, tested
 
-> Measured 2026-12-22 by running the program until it broke. wget -t 1.
+> Measured 2026-12-23 by running the program until it broke. wget -t 1.
 > All data: https://navjotsingh-ca.github.io/real-limits/limits.json
 
 ## Largest response header
@@ -30,6 +30,8 @@ Fix, tested with 80:
 ```sh
 wget --max-redirect=100 https://example.com
 ```
+
+Before you use it: A redirect loop now goes round this many times before it stops.
 
 ## Wait for a response
 

@@ -5,11 +5,11 @@
   "website": "https://navjotsingh-ca.github.io/real-limits",
   "source": "https://github.com/NavjotSingh-ca/real-limits",
   "license": "CC0-1.0 (data), MIT (code)",
-  "measured_on": "2026-12-22",
+  "measured_on": "2026-12-23",
   "limits": 777,
   "measurements": 1062,
   "programs": 112,
-  "how_to_read": "max is the largest value that worked in the version named. The next larger whole value failed; what_happens says how. max null means nothing failed up to tested_to. silent true means there was no error although data was lost or changed. If a warning is still printed or logged somewhere, the field warning says where. fix was tested: it made tested_with work."
+  "how_to_read": "max is the largest value that worked in the version named. The next larger whole value failed; what_happens says how. max null means nothing failed up to tested_to. silent true means there was no error although data was lost or changed. If there is still a trace, such as a line in a log or a value your code can ask for, the field warning says where. fix was tested: it made tested_with work. fix.care says where it goes and what it costs."
  },
  "program": {
   "id": "mariadb",
@@ -65,7 +65,7 @@
    "version": "10.11.14",
    "max": 1017,
    "silent": false,
-   "what_happens": "Can't create table `lim`.`t` (errno: 185 \"Too many columns\")",
+   "what_happens": "Can't create table `lim`.`t` (errno: 185 \"Too many columns\").",
    "changed_between_versions": false,
    "results": [
     {
@@ -75,14 +75,14 @@
      "package": "1:10.11.14-0ubuntu0.24.04.1",
      "past_it": {
       "kind": "error",
-      "what_happens": "Can't create table `lim`.`t` (errno: 185 \"Too many columns\")"
+      "what_happens": "Can't create table `lim`.`t` (errno: 185 \"Too many columns\")."
      },
      "measured_on": "2026-12-21"
     }
    ],
    "search_words": "too many columns",
    "url": "https://navjotsingh-ca.github.io/real-limits/mariadb/#columns-per-table",
-   "summary": "MariaDB 10.11.14: columns in a table: 1,017 columns. Past that: Can't create table `lim`.`t` (errno: 185 \"Too many columns\")"
+   "summary": "MariaDB 10.11.14: columns in a table: 1,017 columns. Past that: Can't create table `lim`.`t` (errno: 185 \"Too many columns\")."
   },
   {
    "id": "mariadb.index-columns",
@@ -406,7 +406,7 @@
    "version": "10.11.14",
    "max": 1048576,
    "silent": true,
-   "what_happens": "No error. The result was cut (Row 1 was cut by GROUP_CONCAT()) There is only a warning, which you see if you ask with SHOW WARNINGS.",
+   "what_happens": "No error. The result was cut (Row 1 was cut by GROUP_CONCAT()). There is only a warning, which you see if you ask with SHOW WARNINGS.",
    "warning": "There is only a warning, which you see if you ask with SHOW WARNINGS.",
    "setting": "group_concat_max_len (1M)",
    "changed_between_versions": false,
@@ -418,14 +418,14 @@
      "package": "1:10.11.14-0ubuntu0.24.04.1",
      "past_it": {
       "kind": "silent",
-      "what_happens": "No error. The result was cut (Row 1 was cut by GROUP_CONCAT())"
+      "what_happens": "No error. The result was cut (Row 1 was cut by GROUP_CONCAT())."
      },
      "measured_on": "2026-12-21"
     }
    ],
    "search_words": "group_concat truncated 1024 cut off",
    "url": "https://navjotsingh-ca.github.io/real-limits/mariadb/#group-concat-length",
-   "summary": "MariaDB 10.11.14: GROUP_CONCAT() result: 1,048,576 bytes (1 MB). Past that: No error. The result was cut (Row 1 was cut by GROUP_CONCAT()) There is only a warning, which you see if you ask with SHOW WARNINGS."
+   "summary": "MariaDB 10.11.14: GROUP_CONCAT() result: 1,048,576 bytes (1 MB). Past that: No error. The result was cut (Row 1 was cut by GROUP_CONCAT()). There is only a warning, which you see if you ask with SHOW WARNINGS."
   },
   {
    "id": "mariadb.query-size",
@@ -471,7 +471,7 @@
    "version": "10.11.14",
    "max": 1024,
    "silent": false,
-   "what_happens": "Comment for field 'x' is too long (max = 1024)",
+   "what_happens": "Comment for field 'x' is too long (max = 1024).",
    "changed_between_versions": false,
    "results": [
     {
@@ -481,14 +481,14 @@
      "package": "1:10.11.14-0ubuntu0.24.04.1",
      "past_it": {
       "kind": "error",
-      "what_happens": "Comment for field 'x' is too long (max = 1024)"
+      "what_happens": "Comment for field 'x' is too long (max = 1024)."
      },
      "measured_on": "2026-12-21"
     }
    ],
    "search_words": "comment too long",
    "url": "https://navjotsingh-ca.github.io/real-limits/mariadb/#column-comment-length",
-   "summary": "MariaDB 10.11.14: column comment: 1,024 characters. Past that: Comment for field 'x' is too long (max = 1024)"
+   "summary": "MariaDB 10.11.14: column comment: 1,024 characters. Past that: Comment for field 'x' is too long (max = 1024)."
   },
   {
    "id": "mariadb.table-comment-length",
@@ -502,7 +502,7 @@
    "version": "10.11.14",
    "max": 2048,
    "silent": false,
-   "what_happens": "Comment for table 't' is too long (max = 2048)",
+   "what_happens": "Comment for table 't' is too long (max = 2048).",
    "changed_between_versions": false,
    "results": [
     {
@@ -512,14 +512,14 @@
      "package": "1:10.11.14-0ubuntu0.24.04.1",
      "past_it": {
       "kind": "error",
-      "what_happens": "Comment for table 't' is too long (max = 2048)"
+      "what_happens": "Comment for table 't' is too long (max = 2048)."
      },
      "measured_on": "2026-12-21"
     }
    ],
    "search_words": "comment for table too long",
    "url": "https://navjotsingh-ca.github.io/real-limits/mariadb/#table-comment-length",
-   "summary": "MariaDB 10.11.14: table comment: 2,048 characters. Past that: Comment for table 't' is too long (max = 2048)"
+   "summary": "MariaDB 10.11.14: table comment: 2,048 characters. Past that: Comment for table 't' is too long (max = 2048)."
   },
   {
    "id": "mariadb.user-name-length",
@@ -533,7 +533,7 @@
    "version": "10.11.14",
    "max": 128,
    "silent": false,
-   "what_happens": "String 'aaa…...' is too long for user name (should be no longer than 128)",
+   "what_happens": "String 'aaa…...' is too long for user name (should be no longer than 128).",
    "changed_between_versions": false,
    "results": [
     {
@@ -543,14 +543,14 @@
      "package": "1:10.11.14-0ubuntu0.24.04.1",
      "past_it": {
       "kind": "error",
-      "what_happens": "String 'aaa…...' is too long for user name (should be no longer than 128)"
+      "what_happens": "String 'aaa…...' is too long for user name (should be no longer than 128)."
      },
      "measured_on": "2026-12-21"
     }
    ],
    "search_words": "user name too long",
    "url": "https://navjotsingh-ca.github.io/real-limits/mariadb/#user-name-length",
-   "summary": "MariaDB 10.11.14: user name: 128 characters. Past that: String 'aaa…...' is too long for user name (should be no longer than 128)"
+   "summary": "MariaDB 10.11.14: user name: 128 characters. Past that: String 'aaa…...' is too long for user name (should be no longer than 128)."
   },
   {
    "id": "mariadb.prepared-placeholders",

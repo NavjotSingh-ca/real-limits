@@ -5,11 +5,11 @@
   "website": "https://navjotsingh-ca.github.io/real-limits",
   "source": "https://github.com/NavjotSingh-ca/real-limits",
   "license": "CC0-1.0 (data), MIT (code)",
-  "measured_on": "2026-12-22",
+  "measured_on": "2026-12-23",
   "limits": 777,
   "measurements": 1062,
   "programs": 112,
-  "how_to_read": "max is the largest value that worked in the version named. The next larger whole value failed; what_happens says how. max null means nothing failed up to tested_to. silent true means there was no error although data was lost or changed. If a warning is still printed or logged somewhere, the field warning says where. fix was tested: it made tested_with work."
+  "how_to_read": "max is the largest value that worked in the version named. The next larger whole value failed; what_happens says how. max null means nothing failed up to tested_to. silent true means there was no error although data was lost or changed. If there is still a trace, such as a line in a log or a value your code can ask for, the field warning says where. fix was tested: it made tested_with work. fix.care says where it goes and what it costs."
  },
  "program": {
   "id": "grpc-node",
@@ -66,12 +66,13 @@
    "version": "1.14.7",
    "max": 4194304,
    "silent": false,
-   "what_happens": "RESOURCE_EXHAUSTED: Received message larger than max (4194305 vs 4194304)",
+   "what_happens": "RESOURCE_EXHAUSTED: Received message larger than max (4194305 vs 4194304).",
    "setting": "grpc.max_receive_message_length (4 MB)",
    "fix": {
     "code": "new grpc.Server({ 'grpc.max_receive_message_length': 50 * 1024 * 1024 })",
     "language": "js",
-    "tested_with": 20971520
+    "tested_with": 20971520,
+    "care": "Each message is held in memory as a whole, so many large ones at once can fill it."
    },
    "changed_between_versions": false,
    "results": [
@@ -81,14 +82,14 @@
      "max": 4194304,
      "past_it": {
       "kind": "error",
-      "what_happens": "RESOURCE_EXHAUSTED: Received message larger than max (4194305 vs 4194304)"
+      "what_happens": "RESOURCE_EXHAUSTED: Received message larger than max (4194305 vs 4194304)."
      },
      "measured_on": "2026-12-21"
     }
    ],
    "search_words": "resource_exhausted received message larger than max 4194304 grpc 4mb",
    "url": "https://navjotsingh-ca.github.io/real-limits/grpc-node/#request-message-size",
-   "summary": "gRPC in Node.js (@grpc/grpc-js) 1.14.7: largest message a server accepts: 4,194,304 bytes (4 MB). Past that: RESOURCE_EXHAUSTED: Received message larger than max (4194305 vs 4194304)"
+   "summary": "gRPC in Node.js (@grpc/grpc-js) 1.14.7: largest message a server accepts: 4,194,304 bytes (4 MB). Past that: RESOURCE_EXHAUSTED: Received message larger than max (4194305 vs 4194304)."
   },
   {
    "id": "grpc-node.answer-message-size",
@@ -102,12 +103,13 @@
    "version": "1.14.7",
    "max": 4194304,
    "silent": false,
-   "what_happens": "RESOURCE_EXHAUSTED: Received message larger than max (4194305 vs 4194304)",
+   "what_happens": "RESOURCE_EXHAUSTED: Received message larger than max (4194305 vs 4194304).",
    "setting": "grpc.max_receive_message_length (4 MB)",
    "fix": {
     "code": "new Client(address, credentials, { 'grpc.max_receive_message_length': 50 * 1024 * 1024 })",
     "language": "js",
-    "tested_with": 20971520
+    "tested_with": 20971520,
+    "care": "Each message is held in memory as a whole, so many large ones at once can fill it."
    },
    "changed_between_versions": false,
    "results": [
@@ -117,14 +119,14 @@
      "max": 4194304,
      "past_it": {
       "kind": "error",
-      "what_happens": "RESOURCE_EXHAUSTED: Received message larger than max (4194305 vs 4194304)"
+      "what_happens": "RESOURCE_EXHAUSTED: Received message larger than max (4194305 vs 4194304)."
      },
      "measured_on": "2026-12-21"
     }
    ],
    "search_words": "resource_exhausted received message larger than max 4194304 grpc 4mb",
    "url": "https://navjotsingh-ca.github.io/real-limits/grpc-node/#answer-message-size",
-   "summary": "gRPC in Node.js (@grpc/grpc-js) 1.14.7: largest message a client accepts: 4,194,304 bytes (4 MB). Past that: RESOURCE_EXHAUSTED: Received message larger than max (4194305 vs 4194304)"
+   "summary": "gRPC in Node.js (@grpc/grpc-js) 1.14.7: largest message a client accepts: 4,194,304 bytes (4 MB). Past that: RESOURCE_EXHAUSTED: Received message larger than max (4194305 vs 4194304)."
   }
  ]
 }

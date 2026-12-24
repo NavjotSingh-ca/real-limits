@@ -1,6 +1,6 @@
 # Gunicorn (gthread workers): default limits, tested
 
-> Measured 2026-12-22 by running the program until it broke. -k gthread --threads 8.
+> Measured 2026-12-23 by running the program until it broke. -k gthread --threads 8.
 > All data: https://navjotsingh-ca.github.io/real-limits/limits.json
 
 ## Longest URL
@@ -25,6 +25,7 @@ Past that: HTTP 431 Request Header Fields Too Large.
 Past that: HTTP 431 Request Header Fields Too Large.
 
 - Counted: Bytes in all header lines, names and line endings included, sent as lines of up to 4,000 bytes.
+- Note: This is the limit on the number of headers at work, reached with lines of 4,000 bytes. With longer lines more bytes fit, with shorter ones fewer.
 
 ## Number of request headers
 

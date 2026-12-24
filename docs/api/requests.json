@@ -5,11 +5,11 @@
   "website": "https://navjotsingh-ca.github.io/real-limits",
   "source": "https://github.com/NavjotSingh-ca/real-limits",
   "license": "CC0-1.0 (data), MIT (code)",
-  "measured_on": "2026-12-22",
+  "measured_on": "2026-12-23",
   "limits": 777,
   "measurements": 1062,
   "programs": 112,
-  "how_to_read": "max is the largest value that worked in the version named. The next larger whole value failed; what_happens says how. max null means nothing failed up to tested_to. silent true means there was no error although data was lost or changed. If a warning is still printed or logged somewhere, the field warning says where. fix was tested: it made tested_with work."
+  "how_to_read": "max is the largest value that worked in the version named. The next larger whole value failed; what_happens says how. max null means nothing failed up to tested_to. silent true means there was no error although data was lost or changed. If there is still a trace, such as a line in a log or a value your code can ask for, the field warning says where. fix was tested: it made tested_with work. fix.care says where it goes and what it costs."
  },
  "program": {
   "id": "requests",
@@ -34,7 +34,7 @@
    "version": "2.34.2",
    "max": 65527,
    "silent": false,
-   "what_happens": "ConnectionError: ('Connection aborted.', LineTooLong('got more than 65536 bytes when reading header line'))",
+   "what_happens": "ConnectionError: ('Connection aborted.', LineTooLong('got more than 65536 bytes when reading header line')).",
    "changed_between_versions": false,
    "results": [
     {
@@ -43,14 +43,14 @@
      "max": 65527,
      "past_it": {
       "kind": "error",
-      "what_happens": "ConnectionError: ('Connection aborted.', LineTooLong('got more than 65536 bytes when reading header line'))"
+      "what_happens": "ConnectionError: ('Connection aborted.', LineTooLong('got more than 65536 bytes when reading header line'))."
      },
      "measured_on": "2026-12-21"
     }
    ],
    "search_words": "upstream sent too big header 502 bad gateway set-cookie large response header overflow",
    "url": "https://navjotsingh-ca.github.io/real-limits/requests/#response-header-size",
-   "summary": "requests 2.34.2: largest response header: 65,527 characters (about 64 KB). Past that: ConnectionError: ('Connection aborted.', LineTooLong('got more than 65536 bytes when reading header line'))"
+   "summary": "requests 2.34.2: largest response header: 65,527 characters (about 64 KB). Past that: ConnectionError: ('Connection aborted.', LineTooLong('got more than 65536 bytes when reading header line'))."
   },
   {
    "id": "requests.response-header-count",
@@ -64,7 +64,7 @@
    "version": "2.34.2",
    "max": 99,
    "silent": false,
-   "what_happens": "ConnectionError: ('Connection aborted.', HTTPException('got more than 100 headers'))",
+   "what_happens": "ConnectionError: ('Connection aborted.', HTTPException('got more than 100 headers')).",
    "changed_between_versions": false,
    "results": [
     {
@@ -73,14 +73,14 @@
      "max": 99,
      "past_it": {
       "kind": "error",
-      "what_happens": "ConnectionError: ('Connection aborted.', HTTPException('got more than 100 headers'))"
+      "what_happens": "ConnectionError: ('Connection aborted.', HTTPException('got more than 100 headers'))."
      },
      "measured_on": "2026-12-21"
     }
    ],
    "search_words": "too many response headers",
    "url": "https://navjotsingh-ca.github.io/real-limits/requests/#response-header-count",
-   "summary": "requests 2.34.2: number of response headers: 99 headers. Past that: ConnectionError: ('Connection aborted.', HTTPException('got more than 100 headers'))"
+   "summary": "requests 2.34.2: number of response headers: 99 headers. Past that: ConnectionError: ('Connection aborted.', HTTPException('got more than 100 headers'))."
   },
   {
    "id": "requests.redirects",
@@ -99,7 +99,8 @@
    "fix": {
     "code": "session = requests.Session()\nsession.max_redirects = 100",
     "language": "python",
-    "tested_with": 80
+    "tested_with": 80,
+    "care": "A redirect loop now goes round this many times before it stops."
    },
    "changed_between_versions": false,
    "results": [

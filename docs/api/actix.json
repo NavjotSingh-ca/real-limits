@@ -5,11 +5,11 @@
   "website": "https://navjotsingh-ca.github.io/real-limits",
   "source": "https://github.com/NavjotSingh-ca/real-limits",
   "license": "CC0-1.0 (data), MIT (code)",
-  "measured_on": "2026-12-22",
+  "measured_on": "2026-12-23",
   "limits": 777,
   "measurements": 1062,
   "programs": 112,
-  "how_to_read": "max is the largest value that worked in the version named. The next larger whole value failed; what_happens says how. max null means nothing failed up to tested_to. silent true means there was no error although data was lost or changed. If a warning is still printed or logged somewhere, the field warning says where. fix was tested: it made tested_with work."
+  "how_to_read": "max is the largest value that worked in the version named. The next larger whole value failed; what_happens says how. max null means nothing failed up to tested_to. silent true means there was no error although data was lost or changed. If there is still a trace, such as a line in a log or a value your code can ask for, the field warning says where. fix was tested: it made tested_with work. fix.care says where it goes and what it costs."
  },
  "program": {
   "id": "actix",
@@ -164,7 +164,8 @@
    "fix": {
     "code": "App::new().app_data(web::PayloadConfig::default().limit(10 * 1024 * 1024))",
     "language": "rust",
-    "tested_with": 5242880
+    "tested_with": 5242880,
+    "care": "The whole body is read into memory, so anyone who can send a request can fill it. Use it only on the routes that need it, if you can."
    },
    "changed_between_versions": false,
    "results": [
@@ -282,12 +283,13 @@
    "version": "4.24.2",
    "max": 2097152,
    "silent": false,
-   "what_happens": "HTTP 413 JSON payload (2097153 bytes) is larger than allowed (limit: 2097152 bytes)",
+   "what_happens": "HTTP 413 JSON payload (2097153 bytes) is larger than allowed (limit: 2097152 bytes).",
    "setting": "JsonConfig::limit (2 MB)",
    "fix": {
     "code": "App::new().app_data(web::JsonConfig::default().limit(10 * 1024 * 1024))",
     "language": "rust",
-    "tested_with": 5242880
+    "tested_with": 5242880,
+    "care": "The whole body is read into memory, so anyone who can send a request can fill it. Use it only on the routes that need it, if you can."
    },
    "changed_between_versions": false,
    "results": [
@@ -297,14 +299,14 @@
      "max": 2097152,
      "past_it": {
       "kind": "error",
-      "what_happens": "HTTP 413 JSON payload (2097153 bytes) is larger than allowed (limit: 2097152 bytes)"
+      "what_happens": "HTTP 413 JSON payload (2097153 bytes) is larger than allowed (limit: 2097152 bytes)."
      },
      "measured_on": "2026-12-21"
     }
    ],
    "search_words": "payload too large 413 request entity too large json limit",
    "url": "https://navjotsingh-ca.github.io/real-limits/actix/#json-body-size",
-   "summary": "Actix Web (Rust) 4.24.2: largest JSON body: 2,097,152 bytes (2 MB). Past that: HTTP 413 JSON payload (2097153 bytes) is larger than allowed (limit: 2097152 bytes)"
+   "summary": "Actix Web (Rust) 4.24.2: largest JSON body: 2,097,152 bytes (2 MB). Past that: HTTP 413 JSON payload (2097153 bytes) is larger than allowed (limit: 2097152 bytes)."
   },
   {
    "id": "actix.urlencoded-body-size",
@@ -318,12 +320,13 @@
    "version": "4.24.2",
    "max": 32768,
    "silent": false,
-   "what_happens": "HTTP 413 URL-encoded payload is larger (32769 bytes) than allowed (limit: 32768 bytes)",
-   "setting": "FormConfig::limit",
+   "what_happens": "HTTP 413 URL-encoded payload is larger (32769 bytes) than allowed (limit: 32768 bytes).",
+   "setting": "FormConfig::limit (32 KB)",
    "fix": {
     "code": "App::new().app_data(web::FormConfig::default().limit(10 * 1024 * 1024))",
     "language": "rust",
-    "tested_with": 5242880
+    "tested_with": 5242880,
+    "care": "The whole body is read into memory, so anyone who can send a request can fill it. Use it only on the routes that need it, if you can."
    },
    "changed_between_versions": false,
    "results": [
@@ -333,14 +336,14 @@
      "max": 32768,
      "past_it": {
       "kind": "error",
-      "what_happens": "HTTP 413 URL-encoded payload is larger (32769 bytes) than allowed (limit: 32768 bytes)"
+      "what_happens": "HTTP 413 URL-encoded payload is larger (32769 bytes) than allowed (limit: 32768 bytes)."
      },
      "measured_on": "2026-12-21"
     }
    ],
    "search_words": "form post too large 413 urlencoded limit",
    "url": "https://navjotsingh-ca.github.io/real-limits/actix/#urlencoded-body-size",
-   "summary": "Actix Web (Rust) 4.24.2: largest form body (urlencoded): 32,768 bytes (32 KB). Past that: HTTP 413 URL-encoded payload is larger (32769 bytes) than allowed (limit: 32768 bytes)"
+   "summary": "Actix Web (Rust) 4.24.2: largest form body (urlencoded): 32,768 bytes (32 KB). Past that: HTTP 413 URL-encoded payload is larger (32769 bytes) than allowed (limit: 32768 bytes)."
   },
   {
    "id": "actix.text-body-size",
@@ -359,7 +362,8 @@
    "fix": {
     "code": "App::new().app_data(web::PayloadConfig::default().limit(10 * 1024 * 1024))",
     "language": "rust",
-    "tested_with": 5242880
+    "tested_with": 5242880,
+    "care": "The whole body is read into memory, so anyone who can send a request can fill it. Use it only on the routes that need it, if you can."
    },
    "changed_between_versions": false,
    "results": [

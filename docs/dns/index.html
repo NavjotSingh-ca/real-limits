@@ -23,13 +23,13 @@
 </head>
 <body>
 <a class="skip" href="#main">Skip to the content</a>
-<header class="top small"><nav class="bar"><a href="../">Real Limits</a></nav><h1>DNS names limits</h1><p>As checked by dig before it sends anything. Tested version dig 9.18.39 on <time datetime="2026-12-22">22 December 2026</time>.</p></header><main id="main" class="program"><ul class="toc"><li><a href="#label-characters">One part of a domain name</a> <span>63 characters</span></li><li><a href="#name-characters">Whole domain name</a> <span>253 characters</span></li></ul><article id="label-characters"><h2><a href="#label-characters">One part of a domain name</a></h2>
-<div class="plate loud"><div class="ok"><strong>63</strong><span>characters</span></div><div class="over"><b>At 64</b><span>the name is not a legal name (label too long)</span></div></div>
+<header class="top small"><nav class="bar"><a href="../">Real Limits</a></nav><h1>DNS names limits</h1><p>As checked by dig before it sends anything. Tested version dig 9.18.39 on <time datetime="2026-12-21">21 December 2026</time>.</p></header><main id="main" class="program"><ul class="toc"><li><a href="#label-characters">One part of a domain name</a> <span>63 characters</span></li><li><a href="#name-characters">Whole domain name</a> <span>253 characters</span></li></ul><article id="label-characters"><h2><a href="#label-characters">One part of a domain name</a></h2>
+<div class="plate loud"><div class="ok"><strong>63</strong><span>characters</span></div><div class="over"><b>At 64</b><span>the name is not a legal name (label too long).</span></div></div>
 <p>Characters between two dots.</p>
 <details><summary>Versions tested</summary><div class="scroll"><table><tr><th>Version</th><th class="n">Limit</th><th>Installed from</th></tr><tr><td>dig 9.18.39</td><td class="n">63</td><td>Ubuntu 24.04 package (1:9.18.39-0ubuntu0.24.04.9)</td></tr></table></div></details>
 <p class="differ"><a href="https://github.com/NavjotSingh-ca/real-limits/issues/new?template=report.yml&amp;title=%5Breport%5D+dns.label-characters&amp;limit=dns.label-characters">Saw a different number?</a></p>
 </article><article id="name-characters"><h2><a href="#name-characters">Whole domain name</a></h2>
-<div class="plate loud"><div class="ok"><strong>253</strong><span>characters</span></div><div class="over"><b>At 254</b><span>the name is not a legal name (ran out of space)</span></div></div>
+<div class="plate loud"><div class="ok"><strong>253</strong><span>characters</span></div><div class="over"><b>At 254</b><span>the name is not a legal name (ran out of space).</span></div></div>
 <p>Characters, dots included, without a final dot.</p>
 <details><summary>Versions tested</summary><div class="scroll"><table><tr><th>Version</th><th class="n">Limit</th><th>Installed from</th></tr><tr><td>dig 9.18.39</td><td class="n">253</td><td>Ubuntu 24.04 package (1:9.18.39-0ubuntu0.24.04.9)</td></tr></table></div></details>
 <p class="differ"><a href="https://github.com/NavjotSingh-ca/real-limits/issues/new?template=report.yml&amp;title=%5Breport%5D+dns.name-characters&amp;limit=dns.name-characters">Saw a different number?</a></p>

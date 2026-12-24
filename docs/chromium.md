@@ -1,6 +1,6 @@
 # Chromium: default limits, tested
 
-> Measured 2026-12-22 by running the program until it broke. Headless, fresh profile. Chrome, Edge, Brave and Opera are built on it.
+> Measured 2026-12-23 by running the program until it broke. Headless, fresh profile. Chrome, Edge, Brave and Opera are built on it.
 > All data: https://navjotsingh-ca.github.io/real-limits/limits.json
 
 ## Largest cookie
@@ -10,6 +10,7 @@ Past that: No error. The cookie was not saved. **This one is silent.**
 
 - Counted: Characters in the name and value together, without the = sign.
 - Versions: 161.0.8219.4 (Playwright build): 4,096; 158.0.8127.107 (Playwright build): 4,096
+- Note: Counted in bytes: an accented letter takes 2, an emoji 4.
 
 ## Longest cookie attribute
 
@@ -26,7 +27,7 @@ Past that: No error. Only 150 of 181 cookies were kept. **This one is silent.**
 
 - Counted: Cookies one site can keep at the same time.
 - Versions: 161.0.8219.4 (Playwright build): 180; 158.0.8127.107 (Playwright build): 180
-- Note: Cookie number 181 makes the browser throw away the oldest ones until 150 are left. A login cookie can be among them.
+- Note: Cookie number 181 makes the browser throw away the ones that were not used for the longest time, until 150 are left. A login cookie can be among them.
 - Elsewhere: [Sorumatik](https://en.sorumatik.co/t/maximum-size-of-a-cookie/177128) says 20 to 50 (too low).
 - Elsewhere: [Flowsery](https://flowsery.com/blog/cookie-size-limit) says 180, then purged to 150 (matches).
 
@@ -43,7 +44,7 @@ Past that: No error. It was shortened to 400 days. **This one is silent.**
 **5,242,880 characters** in version 161.0.8219.4. (5 MB)
 Past that: QuotaExceededError: Failed to execute 'setItem' on 'Storage': Setting the value of 'k' exceeded the quota.
 
-- Counted: Characters in all keys and values of one site together.
+- Counted: Characters in all keys and values of one origin (scheme, host and port) together.
 - Versions: 161.0.8219.4 (Playwright build): 5,242,880; 158.0.8127.107 (Playwright build): 5,242,880
 - Note: Counted in characters, not bytes. That is 5 MB of English text by one count and 10 MB in memory by another, which is why guides disagree.
 
@@ -66,7 +67,7 @@ Past that: TypeError: Failed to fetch.
 ## Longest page address
 
 **2,097,152 characters** in version 161.0.8219.4. (2 MB)
-Past that: The page does not open (net::ERR_ABORTED)
+Past that: The page does not open (net::ERR_ABORTED).
 
 - Counted: Characters in the whole URL when opening a page.
 - Versions: 161.0.8219.4 (Playwright build): 2,097,152; 158.0.8127.107 (Playwright build): 2,097,152
@@ -124,7 +125,7 @@ Past that: TypeError: Failed to fetch.
 ## Requests at the same time to one host (HTTP/1.1)
 
 **6 requests** in version 161.0.8219.4.
-Past that: No error. Further requests wait in a queue.
+Past that: Further requests wait in a queue.
 
 - Counted: Requests in progress at once.
 - Versions: 161.0.8219.4 (Playwright build): 6; 158.0.8127.107 (Playwright build): 6
@@ -156,11 +157,11 @@ Past that: No error. The oldest entry is forgotten. **This one is silent.**
 ## history.pushState() calls in a burst
 
 **200 calls** in version 161.0.8219.4.
-Past that: No error. No error in the script: the call does nothing. Only the browser console shows a warning. **This one is silent.**
+Past that: No error. The call does nothing. Only the browser console shows a warning. **This one is silent.**
 
 - Counted: Calls in one go that still change the address.
 - Versions: 161.0.8219.4 (Playwright build): 200; 158.0.8127.107 (Playwright build): 200
-- Note: Further calls do nothing until some time has passed. Only a console warning says so.
+- Note: Further calls work again after some time.
 
 ## Nesting of HTML elements
 

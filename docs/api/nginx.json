@@ -5,11 +5,11 @@
   "website": "https://navjotsingh-ca.github.io/real-limits",
   "source": "https://github.com/NavjotSingh-ca/real-limits",
   "license": "CC0-1.0 (data), MIT (code)",
-  "measured_on": "2026-12-22",
+  "measured_on": "2026-12-23",
   "limits": 777,
   "measurements": 1062,
   "programs": 112,
-  "how_to_read": "max is the largest value that worked in the version named. The next larger whole value failed; what_happens says how. max null means nothing failed up to tested_to. silent true means there was no error although data was lost or changed. If a warning is still printed or logged somewhere, the field warning says where. fix was tested: it made tested_with work."
+  "how_to_read": "max is the largest value that worked in the version named. The next larger whole value failed; what_happens says how. max null means nothing failed up to tested_to. silent true means there was no error although data was lost or changed. If there is still a trace, such as a line in a log or a value your code can ask for, the field warning says where. fix was tested: it made tested_with work. fix.care says where it goes and what it costs."
  },
  "program": {
   "id": "nginx",
@@ -37,7 +37,8 @@
    "fix": {
     "code": "large_client_header_buffers 8 256k;",
     "language": "nginx",
-    "tested_with": 60000
+    "tested_with": 60000,
+    "care": "In nginx.conf, inside http { }. When several sites share an address, nginx can use the value of the default one. Every request may now use up to this much memory, so raise it only as far as you need."
    },
    "changed_between_versions": false,
    "results": [
@@ -92,7 +93,8 @@
    "fix": {
     "code": "large_client_header_buffers 8 256k;",
     "language": "nginx",
-    "tested_with": 60000
+    "tested_with": 60000,
+    "care": "In nginx.conf, inside http { }. When several sites share an address, nginx can use the value of the default one. Every request may now use up to this much memory, so raise it only as far as you need."
    },
    "note": "A cookie must also fit in the answer that sets it, and there nginx stops much earlier: see the largest response header.",
    "changed_between_versions": false,
@@ -140,7 +142,8 @@
    "fix": {
     "code": "large_client_header_buffers 8 256k;",
     "language": "nginx",
-    "tested_with": 200000
+    "tested_with": 200000,
+    "care": "In nginx.conf, inside http { }. When several sites share an address, nginx can use the value of the default one. Every request may now use up to this much memory, so raise it only as far as you need."
    },
    "note": "Four buffers of 8 KB. Each header must fit in one buffer, so the total you reach depends on how well your headers fill them.",
    "changed_between_versions": false,
@@ -229,7 +232,8 @@
    "fix": {
     "code": "client_max_body_size 100m;  # 0 means no limit",
     "language": "nginx",
-    "tested_with": 52428800
+    "tested_with": 52428800,
+    "care": "In http { }, server { } or one location { }. Large bodies are written to disk while they arrive, so they can fill it."
    },
    "changed_between_versions": false,
    "results": [
@@ -270,15 +274,16 @@
    "unit": "characters",
    "version": "1.31.11",
    "max": 4015,
-   "silent": true,
-   "what_happens": "HTTP 200, but the page arrived empty or damaged (0 bytes)",
+   "silent": false,
+   "what_happens": "HTTP 502 Bad Gateway.",
    "setting": "proxy_buffer_size (4k or 8k, one memory page)",
    "fix": {
     "code": "proxy_buffer_size 256k;\nproxy_buffers 8 256k;\nproxy_busy_buffers_size 512k;",
     "language": "nginx",
-    "tested_with": 60000
+    "tested_with": 60000,
+    "care": "In http { }, server { } or one location { }. Every request may now use up to 2 MB of memory."
    },
-   "note": "At exactly one character over, nginx answers 200 OK but the page arrives empty. From the next character on it answers 502. The exact number depends on what other headers the app sends: all of them share one 4,096 byte buffer here. On systems with larger memory pages the default is 8k.",
+   "note": "Exactly one character over, 4,016, is a special case: nginx answers 200 OK and the page arrives empty. From the next character on it answers 502. The exact number depends on what other headers the app sends: all of them share one 4,096 byte buffer here. On systems with larger memory pages the default is 8k.",
    "changed_between_versions": false,
    "results": [
     {
@@ -286,9 +291,8 @@
      "source": "conda-forge",
      "max": 4015,
      "past_it": {
-      "kind": "silent",
-      "what_happens": "HTTP 200, but the page arrived empty or damaged (0 bytes)",
-      "further_on": "HTTP 502 Bad Gateway."
+      "kind": "error",
+      "what_happens": "HTTP 502 Bad Gateway."
      },
      "measured_on": "2026-12-21"
     },
@@ -298,16 +302,15 @@
      "max": 4015,
      "package": "1.24.0-2ubuntu7.23",
      "past_it": {
-      "kind": "silent",
-      "what_happens": "HTTP 200, but the page arrived empty or damaged (0 bytes)",
-      "further_on": "HTTP 502 Bad Gateway."
+      "kind": "error",
+      "what_happens": "HTTP 502 Bad Gateway."
      },
      "measured_on": "2026-12-21"
     }
    ],
    "search_words": "upstream sent too big header 502 bad gateway set-cookie large response header overflow upstream sent too big header while reading response header from upstream 502 after login setting a big cookie set-cookie",
    "url": "https://navjotsingh-ca.github.io/real-limits/nginx/#response-header-size",
-   "summary": "nginx 1.31.11: largest response header: 4,015 characters. Past that: HTTP 200, but the page arrived empty or damaged (0 bytes)"
+   "summary": "nginx 1.31.11: largest response header: 4,015 characters. Past that: HTTP 502 Bad Gateway."
   },
   {
    "id": "nginx.response-header-count",
@@ -452,7 +455,8 @@
    "fix": {
     "code": "keepalive_requests 100000;",
     "language": "nginx",
-    "tested_with": 3000
+    "tested_with": 3000,
+    "care": "In http { } or server { }. nginx frees some memory only when a connection closes, so keep a limit."
    },
    "changed_between_versions": false,
    "results": [

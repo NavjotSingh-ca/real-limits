@@ -14,6 +14,8 @@ import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TIMES = ("keepalive-idle", "slow-request-headers", "app-response-wait", "wait-for-response", "login-seconds", "idle-seconds")
+# The published number comes from a better test than the first runs had, so there is nothing to compare with.
+OTHER_TEST = ("haproxy.keepalive-idle", "haproxy.slow-request-headers", "haproxy.app-response-wait")
 # These depend on free stack space or on chance, so they are never exactly the same twice.
 LOOSE = ("call-depth", "spread-arguments", "recursion-depth", "all-arguments-bytes")
 

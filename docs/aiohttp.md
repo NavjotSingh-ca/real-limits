@@ -1,6 +1,6 @@
 # aiohttp (server): default limits, tested
 
-> Measured 2026-12-22 by running the program until it broke. Serving a small app directly, with default settings.
+> Measured 2026-12-23 by running the program until it broke. Serving a small app directly, with default settings.
 > All data: https://navjotsingh-ca.github.io/real-limits/limits.json
 
 ## Longest URL
@@ -17,6 +17,8 @@ Fix, tested with 50,000:
 web.run_app(app, max_line_size=65536)
 ```
 
+Before you use it: Every request may now use up to this much memory, so raise it only as far as you need.
+
 ## Largest single request header
 
 **8,190 characters** in version 3.14.5.
@@ -31,12 +33,15 @@ Fix, tested with 50,000:
 web.run_app(app, max_field_size=65536)
 ```
 
+Before you use it: Every request may now use up to this much memory, so raise it only as far as you need.
+
 ## All request headers together
 
 **508,017 bytes** in version 3.14.5. (about 496.1 KB)
 Past that: HTTP 400 Too many headers received.
 
 - Counted: Bytes in all header lines, names and line endings included, sent as lines of up to 4,000 bytes.
+- Note: This is the limit on the number of headers at work, reached with lines of 4,000 bytes. With longer lines more bytes fit, with shorter ones fewer.
 
 ## Number of request headers
 
@@ -86,6 +91,8 @@ Fix, tested with 5,242,880:
 app = web.Application(client_max_size=10 * 1024 * 1024)
 ```
 
+Before you use it: The whole body is read into memory, so anyone who can send a request can fill it. Use it only on the routes that need it, if you can.
+
 ## Largest text field in a multipart form
 
 **1,048,494 bytes** in version 3.14.5. (about 1023.9 KB)
@@ -99,3 +106,5 @@ Fix, tested with 5,242,880:
 ```python
 app = web.Application(client_max_size=10 * 1024 * 1024)
 ```
+
+Before you use it: The whole body is read into memory, so anyone who can send a request can fill it. Use it only on the routes that need it, if you can.

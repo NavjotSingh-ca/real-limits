@@ -1,6 +1,6 @@
 # dash (sh on Debian and Ubuntu): default limits, tested
 
-> Measured 2026-12-22 by running the program until it broke. sh -c 'exit N'.
+> Measured 2026-12-23 by running the program until it broke. sh -c 'exit N'.
 > All data: https://navjotsingh-ca.github.io/real-limits/limits.json
 
 ## Exit code

@@ -23,32 +23,32 @@
 </head>
 <body>
 <a class="skip" href="#main">Skip to the content</a>
-<header class="top small"><nav class="bar"><a href="../">Real Limits</a></nav><h1>Tomcat limits</h1><p>One plain HTTP connector with no attributes set. Tested version 10.1.63 on <time datetime="2026-12-22">22 December 2026</time>.</p></header><main id="main" class="program"><ul class="toc"><li><a href="#url-length">Longest URL</a> <span>8,158 characters</span></li><li><a href="#header-size">Largest single request header</a> <span>8,147 characters</span></li><li><a href="#headers-total">All request headers together</a> <span>8,174 bytes</span></li><li><a href="#header-count">Number of request headers</a> <span>100 headers</span></li><li><a href="#body-size">Largest request body</a> <span>none found</span></li><li><a href="#keepalive-idle">Idle time before a connection is closed</a> <span>60 seconds</span></li><li><a href="#slow-request-headers">Time allowed to finish sending headers</a> <span>60 seconds</span></li><li><a href="#requests-per-connection">Requests per connection</a> <span>100 requests</span></li><li><a href="#form-fields">Form fields</a> <span>10,000 fields</span></li><li><a href="#form-body-size">Largest form body (urlencoded)</a> <span>2,097,152 bytes</span></li></ul><article id="url-length"><h2><a href="#url-length">Longest URL</a></h2>
-<div class="plate loud"><div class="ok"><strong>8,158</strong><span>characters</span></div><div class="over"><b>At 8,159</b><span>HTTP 400 HTTP Status 400 – Bad Request.</span></div></div>
+<header class="top small"><nav class="bar"><a href="../">Real Limits</a></nav><h1>Tomcat limits</h1><p>One plain HTTP connector with no attributes set. Tested version 10.1.63 on <time datetime="2026-12-21">21 December 2026</time>.</p></header><main id="main" class="program"><ul class="toc"><li><a href="#url-length">Longest URL</a> <span>8,158 characters</span></li><li><a href="#header-size">Largest single request header</a> <span>8,147 characters</span></li><li><a href="#headers-total">All request headers together</a> <span>8,174 bytes</span></li><li><a href="#header-count">Number of request headers</a> <span>100 headers</span></li><li><a href="#body-size">Largest request body</a> <span>none found</span></li><li><a href="#keepalive-idle">Idle time before a connection is closed</a> <span>60 seconds</span></li><li><a href="#slow-request-headers">Time allowed to finish sending headers</a> <span>60 seconds</span></li><li><a href="#requests-per-connection">Requests per connection</a> <span>100 requests</span></li><li><a href="#form-fields">Form fields</a> <span>10,000 fields</span></li><li><a href="#form-body-size">Largest form body (urlencoded)</a> <span>2,097,152 bytes</span></li></ul><article id="url-length"><h2><a href="#url-length">Longest URL</a></h2>
+<div class="plate loud"><div class="ok"><strong>8,158</strong><span>characters</span></div><div class="over"><b>At 8,159</b><span>HTTP 400 Bad Request.</span></div></div>
 <p>Characters after the host name: path and query together, in one GET request.</p>
 <div class="fix"><h3>Fix</h3><pre><code>&lt;Connector port=&quot;8080&quot; protocol=&quot;HTTP/1.1&quot;
-           maxHttpRequestHeaderSize=&quot;65536&quot; /&gt;</code></pre><p>We ran this, and 50,000 characters worked.</p></div>
+           maxHttpRequestHeaderSize=&quot;65536&quot; /&gt;</code></pre><p>We ran this, and 50,000 characters worked. Add the attribute to the Connector you already have in conf/server.xml. Every request may now use up to this much memory, so raise it only as far as you need.</p></div>
 <p>Setting: <code>maxHttpRequestHeaderSize (8192)</code></p>
 <details><summary>Versions tested</summary><div class="scroll"><table><tr><th>Version</th><th class="n">Limit</th><th>Installed from</th></tr><tr><td>10.1.63</td><td class="n">8,158</td><td>Ubuntu 24.04 package (10.1.63~us1-0ubuntu1~24.04.1)</td></tr></table></div></details>
 <p class="differ"><a href="https://github.com/NavjotSingh-ca/real-limits/issues/new?template=report.yml&amp;title=%5Breport%5D+tomcat.url-length&amp;limit=tomcat.url-length">Saw a different number?</a></p>
 </article><article id="header-size"><h2><a href="#header-size">Largest single request header</a></h2>
-<div class="plate loud"><div class="ok"><strong>8,147</strong><span>characters</span></div><div class="over"><b>At 8,148</b><span>HTTP 400 HTTP Status 400 – Bad Request.</span></div></div>
+<div class="plate loud"><div class="ok"><strong>8,147</strong><span>characters</span></div><div class="over"><b>At 8,148</b><span>HTTP 400 Bad Request.</span></div></div>
 <p>Characters in one header&#x27;s value (a cookie or token, for example). The whole request had only the usual few headers besides this.</p>
 <div class="fix"><h3>Fix</h3><pre><code>&lt;Connector port=&quot;8080&quot; protocol=&quot;HTTP/1.1&quot;
-           maxHttpRequestHeaderSize=&quot;65536&quot; /&gt;</code></pre><p>We ran this, and 50,000 characters worked.</p></div>
+           maxHttpRequestHeaderSize=&quot;65536&quot; /&gt;</code></pre><p>We ran this, and 50,000 characters worked. Add the attribute to the Connector you already have in conf/server.xml. Every request may now use up to this much memory, so raise it only as far as you need.</p></div>
 <p>Setting: <code>maxHttpRequestHeaderSize (8192)</code></p>
 <details><summary>Versions tested</summary><div class="scroll"><table><tr><th>Version</th><th class="n">Limit</th><th>Installed from</th></tr><tr><td>10.1.63</td><td class="n">8,147</td><td>Ubuntu 24.04 package (10.1.63~us1-0ubuntu1~24.04.1)</td></tr></table></div></details>
 <p class="differ"><a href="https://github.com/NavjotSingh-ca/real-limits/issues/new?template=report.yml&amp;title=%5Breport%5D+tomcat.header-size&amp;limit=tomcat.header-size">Saw a different number?</a></p>
 </article><article id="headers-total"><h2><a href="#headers-total">All request headers together</a></h2>
-<div class="plate loud"><div class="ok"><strong>8,174</strong><span>bytes</span></div><div class="over"><b>At 8,175</b><span>HTTP 400 HTTP Status 400 – Bad Request.</span></div></div>
+<div class="plate loud"><div class="ok"><strong>8,174</strong><span>bytes</span></div><div class="over"><b>At 8,175</b><span>HTTP 400 Bad Request.</span></div></div>
 <p>Bytes in all header lines, names and line endings included, sent as lines of up to 4,000 bytes.</p>
 <div class="fix"><h3>Fix</h3><pre><code>&lt;Connector port=&quot;8080&quot; protocol=&quot;HTTP/1.1&quot;
-           maxHttpRequestHeaderSize=&quot;65536&quot; /&gt;</code></pre><p>We ran this, and 50,000 bytes worked.</p></div>
+           maxHttpRequestHeaderSize=&quot;65536&quot; /&gt;</code></pre><p>We ran this, and 50,000 bytes worked. Add the attribute to the Connector you already have in conf/server.xml. Every request may now use up to this much memory, so raise it only as far as you need.</p></div>
 <p>Setting: <code>maxHttpRequestHeaderSize (8192)</code></p>
 <details><summary>Versions tested</summary><div class="scroll"><table><tr><th>Version</th><th class="n">Limit</th><th>Installed from</th></tr><tr><td>10.1.63</td><td class="n">8,174</td><td>Ubuntu 24.04 package (10.1.63~us1-0ubuntu1~24.04.1)</td></tr></table></div></details>
 <p class="differ"><a href="https://github.com/NavjotSingh-ca/real-limits/issues/new?template=report.yml&amp;title=%5Breport%5D+tomcat.headers-total&amp;limit=tomcat.headers-total">Saw a different number?</a></p>
 </article><article id="header-count"><h2><a href="#header-count">Number of request headers</a></h2>
-<div class="plate loud"><div class="ok"><strong>100</strong><span>headers</span></div><div class="over"><b>At 101</b><span>HTTP 400 HTTP Status 400 – Bad Request.</span></div></div>
+<div class="plate loud"><div class="ok"><strong>100</strong><span>headers</span></div><div class="over"><b>At 101</b><span>HTTP 400 Bad Request.</span></div></div>
 <p>Header lines in one request, Host included.</p>
 <p>Setting: <code>maxHeaderCount (100)</code></p>
 <details><summary>Versions tested</summary><div class="scroll"><table><tr><th>Version</th><th class="n">Limit</th><th>Installed from</th></tr><tr><td>10.1.63</td><td class="n">100</td><td>Ubuntu 24.04 package (10.1.63~us1-0ubuntu1~24.04.1)</td></tr></table></div></details>
@@ -79,20 +79,20 @@
 <details><summary>Versions tested</summary><div class="scroll"><table><tr><th>Version</th><th class="n">Limit</th><th>Installed from</th></tr><tr><td>10.1.63</td><td class="n">100</td><td>Ubuntu 24.04 package (10.1.63~us1-0ubuntu1~24.04.1)</td></tr></table></div></details>
 <p class="differ"><a href="https://github.com/NavjotSingh-ca/real-limits/issues/new?template=report.yml&amp;title=%5Breport%5D+tomcat.requests-per-connection&amp;limit=tomcat.requests-per-connection">Saw a different number?</a></p>
 </article><article id="form-fields"><h2><a href="#form-fields">Form fields</a></h2>
-<div class="plate silent"><div class="ok"><strong>10,000</strong><span>fields</span></div><div class="over"><b>At 10,001: no error</b><span>The app saw 10000 of 10001.</span></div></div>
+<div class="plate silent"><div class="ok"><strong>10,000</strong><span>fields</span></div><div class="over"><b>At 10,001: no error</b><span>The app saw 10000 of 10001. Tomcat writes one line to its log the first time, and nothing after that.</span></div></div>
 <p>Fields in one form.</p>
-<p class="note">Extra fields vanish. Check request.getAttribute(&quot;org.apache.catalina.parameter_parse_failed&quot;).</p>
+<p class="note">The server.xml that comes with Tomcat 10.1 sets 1,000 instead. Extra fields vanish. Your code can ask: request.getAttribute(&quot;org.apache.catalina.parameter_parse_failed&quot;) is then true.</p>
 <div class="fix"><h3>Fix</h3><pre><code>&lt;Connector port=&quot;8080&quot; protocol=&quot;HTTP/1.1&quot;
-           maxParameterCount=&quot;50000&quot; /&gt;</code></pre><p>We ran this, and 20,000 fields worked.</p></div>
+           maxParameterCount=&quot;50000&quot; /&gt;</code></pre><p>We ran this, and 20,000 fields worked. Add the attribute to the Connector you already have in conf/server.xml. More parts mean more work per request, which can be used to keep a server busy. Raise it only as far as you need.</p></div>
 <p>Setting: <code>maxParameterCount (10000 in this version)</code></p>
 <details><summary>Versions tested</summary><div class="scroll"><table><tr><th>Version</th><th class="n">Limit</th><th>Installed from</th></tr><tr><td>10.1.63</td><td class="n">10,000</td><td>Ubuntu 24.04 package (10.1.63~us1-0ubuntu1~24.04.1)</td></tr></table></div></details>
 <p class="differ"><a href="https://github.com/NavjotSingh-ca/real-limits/issues/new?template=report.yml&amp;title=%5Breport%5D+tomcat.form-fields&amp;limit=tomcat.form-fields">Saw a different number?</a></p>
 </article><article id="form-body-size"><h2><a href="#form-body-size">Largest form body (urlencoded)</a></h2>
-<div class="plate silent"><div class="ok"><strong>2,097,152</strong><span>bytes, 2 MB</span></div><div class="over"><b>At 2,097,153: no error</b><span>getParameter() returns nothing.</span></div></div>
+<div class="plate silent"><div class="ok"><strong>2,097,152</strong><span>bytes, 2 MB</span></div><div class="over"><b>At 2,097,153: no error</b><span>getParameter() returns nothing. Nothing is logged. Only a request attribute tells, see the note.</span></div></div>
 <p>Bytes in the whole form body.</p>
-<p class="note">getParameter() returns null as if the field was never sent.</p>
+<p class="note">getParameter() returns null as if the field was never sent, and nothing is logged. Your code can ask: request.getAttribute(&quot;org.apache.catalina.parameter_parse_failed&quot;) is then true.</p>
 <div class="fix"><h3>Fix</h3><pre><code>&lt;Connector port=&quot;8080&quot; protocol=&quot;HTTP/1.1&quot;
-           maxPostSize=&quot;10485760&quot; /&gt;</code></pre><p>We ran this, and 5,242,880 bytes worked.</p></div>
+           maxPostSize=&quot;10485760&quot; /&gt;</code></pre><p>We ran this, and 5,242,880 bytes worked. Add the attribute to the Connector you already have in conf/server.xml. The whole body is read into memory, so anyone who can send a request can fill it. Use it only on the routes that need it, if you can.</p></div>
 <p>Setting: <code>maxPostSize (2097152)</code></p>
 <details><summary>Versions tested</summary><div class="scroll"><table><tr><th>Version</th><th class="n">Limit</th><th>Installed from</th></tr><tr><td>10.1.63</td><td class="n">2,097,152</td><td>Ubuntu 24.04 package (10.1.63~us1-0ubuntu1~24.04.1)</td></tr></table></div></details>
 <p class="differ"><a href="https://github.com/NavjotSingh-ca/real-limits/issues/new?template=report.yml&amp;title=%5Breport%5D+tomcat.form-body-size&amp;limit=tomcat.form-body-size">Saw a different number?</a></p>

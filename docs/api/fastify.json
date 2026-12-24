@@ -5,11 +5,11 @@
   "website": "https://navjotsingh-ca.github.io/real-limits",
   "source": "https://github.com/NavjotSingh-ca/real-limits",
   "license": "CC0-1.0 (data), MIT (code)",
-  "measured_on": "2026-12-22",
+  "measured_on": "2026-12-23",
   "limits": 777,
   "measurements": 1062,
   "programs": 112,
-  "how_to_read": "max is the largest value that worked in the version named. The next larger whole value failed; what_happens says how. max null means nothing failed up to tested_to. silent true means there was no error although data was lost or changed. If a warning is still printed or logged somewhere, the field warning says where. fix was tested: it made tested_with work."
+  "how_to_read": "max is the largest value that worked in the version named. The next larger whole value failed; what_happens says how. max null means nothing failed up to tested_to. silent true means there was no error although data was lost or changed. If there is still a trace, such as a line in a log or a value your code can ask for, the field warning says where. fix was tested: it made tested_with work. fix.care says where it goes and what it costs."
  },
  "program": {
   "id": "fastify",
@@ -37,7 +37,8 @@
    "fix": {
     "code": "const app = fastify({ bodyLimit: 10 * 1024 * 1024 });",
     "language": "js",
-    "tested_with": 5242880
+    "tested_with": 5242880,
+    "care": "The whole body is read into memory, so anyone who can send a request can fill it. Use it only on the routes that need it, if you can."
    },
    "changed_between_versions": false,
    "results": [
@@ -68,12 +69,13 @@
    "version": "5.12.10",
    "max": 100,
    "silent": false,
-   "what_happens": "HTTP 414 {\"error\":\"Bad Request\",\"code\":\"FST_ERR_MAX_PARAM_LENGTH\",\"message\":\"'/item/aaa…",
+   "what_happens": "HTTP 414 FST_ERR_MAX_PARAM_LENGTH.",
    "setting": "routerOptions.maxParamLength (100)",
    "fix": {
     "code": "const app = fastify({ routerOptions: { maxParamLength: 500 } });",
     "language": "js",
-    "tested_with": 400
+    "tested_with": 400,
+    "care": "Long parameters are slow if the route uses a regular expression."
    },
    "changed_between_versions": false,
    "results": [
@@ -83,14 +85,14 @@
      "max": 100,
      "past_it": {
       "kind": "error",
-      "what_happens": "HTTP 414 {\"error\":\"Bad Request\",\"code\":\"FST_ERR_MAX_PARAM_LENGTH\",\"message\":\"'/item/aaa…"
+      "what_happens": "HTTP 414 FST_ERR_MAX_PARAM_LENGTH."
      },
      "measured_on": "2026-12-21"
     }
    ],
    "search_words": "route not found 404 414 long id uuid token in path",
    "url": "https://navjotsingh-ca.github.io/real-limits/fastify/#route-parameter-length",
-   "summary": "Fastify 5.12.10: longest route parameter: 100 characters. Past that: HTTP 414 {\"error\":\"Bad Request\",\"code\":\"FST_ERR_MAX_PARAM_LENGTH\",\"message\":\"'/item/aaa…"
+   "summary": "Fastify 5.12.10: longest route parameter: 100 characters. Past that: HTTP 414 FST_ERR_MAX_PARAM_LENGTH."
   }
  ]
 }

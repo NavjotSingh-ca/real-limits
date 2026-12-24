@@ -23,10 +23,10 @@
 </head>
 <body>
 <a class="skip" href="#main">Skip to the content</a>
-<header class="top small"><nav class="bar"><a href="../">Real Limits</a></nav><h1>ws (WebSocket library) limits</h1><p>WebSocketServer with no limits set. Tested version 8.23.4 on <time datetime="2026-12-22">22 December 2026</time>.</p></header><main id="main" class="program"><ul class="toc"><li><a href="#message-size">Largest message the server accepts</a> <span>104,857,600 bytes</span></li></ul><article id="message-size"><h2><a href="#message-size">Largest message the server accepts</a></h2>
+<header class="top small"><nav class="bar"><a href="../">Real Limits</a></nav><h1>ws (WebSocket library) limits</h1><p>WebSocketServer with no limits set. Tested version 8.23.4 on <time datetime="2026-12-21">21 December 2026</time>.</p></header><main id="main" class="program"><ul class="toc"><li><a href="#message-size">Largest message the server accepts</a> <span>104,857,600 bytes</span></li></ul><article id="message-size"><h2><a href="#message-size">Largest message the server accepts</a></h2>
 <div class="plate loud"><div class="ok"><strong>104,857,600</strong><span>bytes, 100 MB</span></div><div class="over"><b>At 104,857,601</b><span>connection closed with code 1009.</span></div></div>
 <p>Bytes in one message.</p>
-<div class="fix"><h3>Fix</h3><pre><code>new WebSocketServer({ port: 8080, maxPayload: 500 * 1024 * 1024 })</code></pre><p>We ran this, and 157,286,400 bytes worked.</p></div>
+<div class="fix"><h3>Fix</h3><pre><code>new WebSocketServer({ port: 8080, maxPayload: 500 * 1024 * 1024 })</code></pre><p>We ran this, and 157,286,400 bytes worked. Each message is held in memory as a whole, so many large ones at once can fill it.</p></div>
 <p>Setting: <code>maxPayload (100 MB)</code></p>
 <p class="differ"><a href="https://github.com/NavjotSingh-ca/real-limits/issues/new?template=report.yml&amp;title=%5Breport%5D+ws.message-size&amp;limit=ws.message-size">Saw a different number?</a></p>
 </article><p class="raw">Same data for programs: <a href="../api/ws.json">JSON</a>, <a href="../ws.md">Markdown</a></p></main>

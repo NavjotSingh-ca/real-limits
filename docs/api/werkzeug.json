@@ -5,11 +5,11 @@
   "website": "https://navjotsingh-ca.github.io/real-limits",
   "source": "https://github.com/NavjotSingh-ca/real-limits",
   "license": "CC0-1.0 (data), MIT (code)",
-  "measured_on": "2026-12-22",
+  "measured_on": "2026-12-23",
   "limits": 777,
   "measurements": 1062,
   "programs": 112,
-  "how_to_read": "max is the largest value that worked in the version named. The next larger whole value failed; what_happens says how. max null means nothing failed up to tested_to. silent true means there was no error although data was lost or changed. If a warning is still printed or logged somewhere, the field warning says where. fix was tested: it made tested_with work."
+  "how_to_read": "max is the largest value that worked in the version named. The next larger whole value failed; what_happens says how. max null means nothing failed up to tested_to. silent true means there was no error although data was lost or changed. If there is still a trace, such as a line in a log or a value your code can ask for, the field warning says where. fix was tested: it made tested_with work. fix.care says where it goes and what it costs."
  },
  "program": {
   "id": "werkzeug",
@@ -35,7 +35,7 @@
    "version": "3.1.9",
    "max": 65521,
    "silent": false,
-   "what_happens": "HTTP 414 Error response.",
+   "what_happens": "HTTP 414.",
    "changed_between_versions": false,
    "results": [
     {
@@ -44,14 +44,14 @@
      "max": 65521,
      "past_it": {
       "kind": "error",
-      "what_happens": "HTTP 414 Error response."
+      "what_happens": "HTTP 414."
      },
      "measured_on": "2026-12-21"
     }
    ],
    "search_words": "max url length uri too long 414 request line query string",
    "url": "https://navjotsingh-ca.github.io/real-limits/werkzeug/#url-length",
-   "summary": "Werkzeug dev server 3.1.9: longest URL: 65,521 characters (about 64 KB). Past that: HTTP 414 Error response."
+   "summary": "Werkzeug dev server 3.1.9: longest URL: 65,521 characters (about 64 KB). Past that: HTTP 414."
   },
   {
    "id": "werkzeug.header-size",
@@ -65,7 +65,7 @@
    "version": "3.1.9",
    "max": 65526,
    "silent": false,
-   "what_happens": "HTTP 431 Error response.",
+   "what_happens": "HTTP 431.",
    "changed_between_versions": false,
    "results": [
     {
@@ -74,14 +74,14 @@
      "max": 65526,
      "past_it": {
       "kind": "error",
-      "what_happens": "HTTP 431 Error response."
+      "what_happens": "HTTP 431."
      },
      "measured_on": "2026-12-21"
     }
    ],
    "search_words": "max header size cookie too large 431 400 bad request authorization jwt token",
    "url": "https://navjotsingh-ca.github.io/real-limits/werkzeug/#header-size",
-   "summary": "Werkzeug dev server 3.1.9: largest single request header: 65,526 characters (about 64 KB). Past that: HTTP 431 Error response."
+   "summary": "Werkzeug dev server 3.1.9: largest single request header: 65,526 characters (about 64 KB). Past that: HTTP 431."
   },
   {
    "id": "werkzeug.headers-total",
@@ -95,7 +95,8 @@
    "version": "3.1.9",
    "max": 392017,
    "silent": false,
-   "what_happens": "HTTP 431 Error response.",
+   "what_happens": "HTTP 431.",
+   "note": "This is the limit on the number of headers at work, reached with lines of 4,000 bytes. With longer lines more bytes fit, with shorter ones fewer.",
    "changed_between_versions": false,
    "results": [
     {
@@ -104,14 +105,14 @@
      "max": 392017,
      "past_it": {
       "kind": "error",
-      "what_happens": "HTTP 431 Error response."
+      "what_happens": "HTTP 431."
      },
      "measured_on": "2026-12-21"
     }
    ],
    "search_words": "total header size limit 431 request header fields too large",
    "url": "https://navjotsingh-ca.github.io/real-limits/werkzeug/#headers-total",
-   "summary": "Werkzeug dev server 3.1.9: all request headers together: 392,017 bytes (about 382.8 KB). Past that: HTTP 431 Error response."
+   "summary": "Werkzeug dev server 3.1.9: all request headers together: 392,017 bytes (about 382.8 KB). Past that: HTTP 431."
   },
   {
    "id": "werkzeug.header-count",
@@ -125,7 +126,7 @@
    "version": "3.1.9",
    "max": 99,
    "silent": false,
-   "what_happens": "HTTP 431 Error response.",
+   "what_happens": "HTTP 431.",
    "changed_between_versions": false,
    "results": [
     {
@@ -134,14 +135,14 @@
      "max": 99,
      "past_it": {
       "kind": "error",
-      "what_happens": "HTTP 431 Error response."
+      "what_happens": "HTTP 431."
      },
      "measured_on": "2026-12-21"
     }
    ],
    "search_words": "max number of headers too many headers",
    "url": "https://navjotsingh-ca.github.io/real-limits/werkzeug/#header-count",
-   "summary": "Werkzeug dev server 3.1.9: number of request headers: 99 headers. Past that: HTTP 431 Error response."
+   "summary": "Werkzeug dev server 3.1.9: number of request headers: 99 headers. Past that: HTTP 431."
   },
   {
    "id": "werkzeug.body-size",

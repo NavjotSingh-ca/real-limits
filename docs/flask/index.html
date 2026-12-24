@@ -23,7 +23,7 @@
 </head>
 <body>
 <a class="skip" href="#main">Skip to the content</a>
-<header class="top small"><nav class="bar"><a href="../">Real Limits</a></nav><h1>Flask limits</h1><p>Served by Waitress. No config set. Tested version 3.1.3 on <time datetime="2026-12-22">22 December 2026</time>.</p></header><main id="main" class="program"><ul class="toc"><li><a href="#json-body-size">Largest JSON body</a> <span>none found</span></li><li><a href="#urlencoded-body-size">Largest form body (urlencoded)</a> <span>none found</span></li><li><a href="#form-parts">Parts in a multipart form</a> <span>1,000 parts</span></li><li><a href="#form-text-field-size">Largest text field in a multipart form</a> <span>500,000 bytes</span></li></ul><article id="json-body-size"><h2><a href="#json-body-size">Largest JSON body</a></h2>
+<header class="top small"><nav class="bar"><a href="../">Real Limits</a></nav><h1>Flask limits</h1><p>Served by Waitress. No config set. Tested version 3.1.3 on <time datetime="2026-12-21">21 December 2026</time>.</p></header><main id="main" class="program"><ul class="toc"><li><a href="#json-body-size">Largest JSON body</a> <span>none found</span></li><li><a href="#urlencoded-body-size">Largest form body (urlencoded)</a> <span>none found</span></li><li><a href="#form-parts">Parts in a multipart form</a> <span>1,000 parts</span></li><li><a href="#form-text-field-size">Largest text field in a multipart form</a> <span>500,000 bytes</span></li></ul><article id="json-body-size"><h2><a href="#json-body-size">Largest JSON body</a></h2>
 <div class="plate open"><div class="ok"><strong>No limit found</strong><span>tested up to 134,217,728 bytes (128 MB)</span></div></div>
 <p>Bytes in the whole JSON body.</p>
 <p class="note">Flask has no limit until you set MAX_CONTENT_LENGTH, so anyone can send you a huge body.</p>
@@ -36,13 +36,13 @@
 </article><article id="form-parts"><h2><a href="#form-parts">Parts in a multipart form</a></h2>
 <div class="plate loud"><div class="ok"><strong>1,000</strong><span>parts</span></div><div class="over"><b>At 1,001</b><span>HTTP 413 Request Entity Too Large.</span></div></div>
 <p>Fields in one multipart form.</p>
-<div class="fix"><h3>Fix</h3><pre><code>app.config[&#x27;MAX_FORM_PARTS&#x27;] = 10000</code></pre><p>We ran this, and 5,000 parts worked.</p></div>
+<div class="fix"><h3>Fix</h3><pre><code>app.config[&#x27;MAX_FORM_PARTS&#x27;] = 10000</code></pre><p>We ran this, and 5,000 parts worked. More parts mean more work per request, which can be used to keep a server busy. Raise it only as far as you need.</p></div>
 <p>Setting: <code>MAX_FORM_PARTS (1000)</code></p>
 <p class="differ"><a href="https://github.com/NavjotSingh-ca/real-limits/issues/new?template=report.yml&amp;title=%5Breport%5D+flask.form-parts&amp;limit=flask.form-parts">Saw a different number?</a></p>
 </article><article id="form-text-field-size"><h2><a href="#form-text-field-size">Largest text field in a multipart form</a></h2>
 <div class="plate loud"><div class="ok"><strong>500,000</strong><span>bytes, about 488.3 KB</span></div><div class="over"><b>At 500,001</b><span>HTTP 413 Request Entity Too Large.</span></div></div>
 <p>Bytes in one non-file field.</p>
-<div class="fix"><h3>Fix</h3><pre><code>app.config[&#x27;MAX_FORM_MEMORY_SIZE&#x27;] = 10 * 1024 * 1024</code></pre><p>We ran this, and 5,242,880 bytes worked.</p></div>
+<div class="fix"><h3>Fix</h3><pre><code>app.config[&#x27;MAX_FORM_MEMORY_SIZE&#x27;] = 10 * 1024 * 1024</code></pre><p>We ran this, and 5,242,880 bytes worked. The whole body is read into memory, so anyone who can send a request can fill it. Use it only on the routes that need it, if you can.</p></div>
 <p>Setting: <code>MAX_FORM_MEMORY_SIZE (500000)</code></p>
 <p class="differ"><a href="https://github.com/NavjotSingh-ca/real-limits/issues/new?template=report.yml&amp;title=%5Breport%5D+flask.form-text-field-size&amp;limit=flask.form-text-field-size">Saw a different number?</a></p>
 </article><p class="raw">Same data for programs: <a href="../api/flask.json">JSON</a>, <a href="../flask.md">Markdown</a></p></main>

@@ -30,12 +30,12 @@ It prints `Wrong password accepted: true`. bcrypt reads only the first 72 bytes 
 | Memcached | Longest expiry time in seconds: **2,592,000 seconds** | Answers STORED, but the item is already gone when you read it. |
 | Node.js | Largest whole number in JSON: **9,007,199,254,740,992** | 9007199254740993 becomes 9007199254740992. |
 | PHP | Password bytes that count (password_hash): **72 bytes** | The rest of the password is ignored, so a different password also logs in. |
-| Go | Largest form body (urlencoded): **10,485,760 bytes** | r.FormValue() returns an empty string. |
+| qs (query string parser) | Nesting of objects: **5 levels** | Only 5 levels were read, the rest is kept as one odd key. |
 | Bash | Exit code: **255** | exit 256 becomes exit code 0. |
 | Linux | Line typed or pasted into a terminal: **4,095 characters** | The program receives only 4095 characters. |
 <!--/-->
 
-There are <!--silentcount-->70<!--/--> limits like these that [fail without an error](https://navjotsingh-ca.github.io/real-limits/silent/). For <!--warned-->13<!--/--> of them a warning is printed or logged somewhere, and the list says where. The ones above gave no warning.
+There are <!--silentcount-->69<!--/--> limits like these that [fail without an error](https://navjotsingh-ca.github.io/real-limits/silent/). For <!--warned-->23<!--/--> of them there is a trace if you know where to look, such as a line in a log or a value your code can ask for, and the list says where. The ones above leave none.
 
 ## Use it from an AI agent
 
@@ -147,14 +147,15 @@ You can also [fill in the form yourself](https://github.com/NavjotSingh-ca/real-
   "fix": {
     "code": "large_client_header_buffers 8 256k;",
     "language": "nginx",
-    "tested_with": 60000
+    "tested_with": 60000,
+    "care": "In nginx.conf, inside http { }. When several sites share an address, nginx can use the value of the default one. Every request may now use up to this much memory, so raise it only as far as you need."
   },
   "url": "https://navjotsingh-ca.github.io/real-limits/nginx/#header-size"
 }
 ```
 <!--/-->
 
-`max` is the largest value that worked. `max: null` means nothing failed up to `tested_to`, not that there is no limit. `silent: true` means there was no error.
+`max` is the largest value that worked. `max: null` means nothing failed up to `tested_to`, not that there is no limit. `silent: true` means there was no error. `fix.care` says where the setting goes, and what raising it costs.
 
 ## How it is measured
 
@@ -166,11 +167,11 @@ You can also [fill in the form yourself](https://github.com/NavjotSingh-ca/real-
 
 For web servers, the requests were sent twice: in one go, and in small pieces like on a slow connection. Where that changed the number, the lower one is published.
 
-Then everything was measured a second time: of <!--twice-->997<!--/--> numbers, <!--same-->978<!--/--> came out the same. The other <!--different-->19<!--/--> move a little from run to run, because of timing, free memory or how the program started. For those the lower value is shown. Both runs are in [`data/runs`](data/runs) and [`data/first-run`](data/first-run).
+Then everything was measured a second time: of <!--twice-->994<!--/--> numbers, <!--same-->975<!--/--> came out the same. The other <!--different-->19<!--/--> move a little from run to run, because of timing, free memory or how the program started. For those the lower value is shown. Both runs are in [`data/runs`](data/runs) and [`data/first-run`](data/first-run).
 
 Two more checks, so that you don't have to take our word for it:
 
-- **On another computer, in public.** GitHub's own computers install every program from scratch and run every test. Of <!--public-->931<!--/--> numbers for the same versions, <!--publicsame-->922<!--/--> came out the same. The others differ by a few bytes, or depend on timing or free memory. [The runs and their full logs](https://github.com/NavjotSingh-ca/real-limits/actions/workflows/measure.yml) are open, and so are [the results](data/github-run).
+- **On another computer, in public.** GitHub's own computers install every program from scratch and run every test. Of <!--public-->928<!--/--> numbers for the same versions, <!--publicsame-->919<!--/--> came out the same. The others differ by a few bytes, or depend on timing or free memory. [The runs and their full logs](https://github.com/NavjotSingh-ca/real-limits/actions/workflows/measure.yml) are open, and so are [the results](data/github-run).
 - **With other code.** [`bin/measure.js`](bin/measure.js), written separately in another language, measured 40 web servers again. 185 of 200 numbers were identical. The other 15 are limits that depend on how the data arrives, that differ between a long path and a long query, or that fail silently and can't be seen from outside. The notes on those limits say so.
 
 **It keeps itself up to date.** Every month GitHub does all of this again with the newest version of every program, and opens an issue that lists what changed.

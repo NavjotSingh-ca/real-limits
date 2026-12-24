@@ -1,6 +1,6 @@
 # Gunicorn: default limits, tested
 
-> Measured 2026-12-22 by running the program until it broke. Default sync workers.
+> Measured 2026-12-23 by running the program until it broke. Default sync workers.
 > All data: https://navjotsingh-ca.github.io/real-limits/limits.json
 
 ## Longest URL
@@ -17,6 +17,8 @@ Fix, tested with 60,000:
 gunicorn --limit-request-line 0 app:app  # 0 means no limit
 ```
 
+Before you use it: Gunicorn allows at most 8,190 here, or no limit at all. Use 0 only behind a proxy that has a limit of its own.
+
 ## Largest single request header
 
 **8,180 characters** in version 27.0.1.
@@ -31,12 +33,15 @@ Fix, tested with 60,000:
 gunicorn --limit-request-field_size 65536 app:app
 ```
 
+Before you use it: Every request may now use up to this much memory, so raise it only as far as you need.
+
 ## All request headers together
 
 **396,017 bytes** in version 27.0.1. (about 386.7 KB)
 Past that: HTTP 431 Request Header Fields Too Large.
 
 - Counted: Bytes in all header lines, names and line endings included, sent as lines of up to 4,000 bytes.
+- Note: This is the limit on the number of headers at work, reached with lines of 4,000 bytes. With longer lines more bytes fit, with shorter ones fewer.
 
 ## Number of request headers
 
@@ -51,6 +56,8 @@ Fix, tested with 500:
 ```sh
 gunicorn --limit-request-fields 1000 app:app
 ```
+
+Before you use it: More parts mean more work per request, which can be used to keep a server busy. Raise it only as far as you need.
 
 ## Largest request body
 

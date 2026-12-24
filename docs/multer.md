@@ -1,6 +1,6 @@
 # Multer: default limits, tested
 
-> Measured 2026-12-22 by running the program until it broke. multer() with memory storage and no limits option.
+> Measured 2026-12-23 by running the program until it broke. multer() with memory storage and no limits option.
 > All data: https://navjotsingh-ca.github.io/real-limits/limits.json
 
 ## Largest text field
@@ -16,6 +16,8 @@ Fix, tested with 5,242,880:
 ```js
 multer({ limits: { fieldSize: 10 * 1024 * 1024 } })
 ```
+
+Before you use it: The whole body is read into memory, so anyone who can send a request can fill it. Use it only on the routes that need it, if you can.
 
 ## Longest field name
 

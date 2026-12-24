@@ -23,7 +23,7 @@
 </head>
 <body>
 <a class="skip" href="#main">Skip to the content</a>
-<header class="top small"><nav class="bar"><a href="../">Real Limits</a></nav><h1>Git limits</h1><p>A new repository on ext4. Tested versions 2.56.1, 2.43.0 on <time datetime="2026-12-22">22 December 2026</time>.</p></header><main id="main" class="program"><ul class="toc"><li><a href="#branch-name-characters">Longest branch name</a> <span>250 characters</span></li></ul><article id="branch-name-characters"><h2><a href="#branch-name-characters">Longest branch name</a></h2>
+<header class="top small"><nav class="bar"><a href="../">Real Limits</a></nav><h1>Git limits</h1><p>A new repository on ext4. Tested versions 2.56.1, 2.43.0 on <time datetime="2026-12-21">21 December 2026</time>.</p></header><main id="main" class="program"><ul class="toc"><li><a href="#branch-name-characters">Longest branch name</a> <span>250 characters</span></li></ul><article id="branch-name-characters"><h2><a href="#branch-name-characters">Longest branch name</a></h2>
 <div class="plate loud"><div class="ok"><strong>250</strong><span>characters</span></div><div class="over"><b>At 251</b><span>fatal: cannot lock ref &#x27;refs/heads/aaa…&#x27;: Unable to create &#x27;…/repo2.56.1/.git/refs/heads/aaa….lock&#x27;: File name too long.</span></div></div>
 <p>Characters without a slash. The file system&#x27;s 255 minus Git&#x27;s .lock.</p>
 <details><summary>Versions tested</summary><div class="scroll"><table><tr><th>Version</th><th class="n">Limit</th><th>Installed from</th></tr><tr><td>2.56.1</td><td class="n">250</td><td>conda-forge</td></tr><tr><td>2.43.0</td><td class="n">250</td><td>Ubuntu 24.04 package (1:2.43.0-1ubuntu7.5)</td></tr></table></div></details>

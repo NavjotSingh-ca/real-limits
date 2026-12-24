@@ -1,6 +1,6 @@
 # Traefik: default limits, tested
 
-> Measured 2026-12-22 by running the program until it broke. Run as a reverse proxy in front of a small app, with no limits set in its configuration.
+> Measured 2026-12-23 by running the program until it broke. Run as a reverse proxy in front of a small app, with no limits set in its configuration.
 > All data: https://navjotsingh-ca.github.io/real-limits/limits.json
 
 ## Longest URL
@@ -21,6 +21,8 @@ entryPoints:
       maxHeaderBytes: 4194304
 ```
 
+Before you use it: In the static configuration (traefik.yml), not with the routes. Every request may now use up to this much memory, so raise it only as far as you need.
+
 ## Largest single request header
 
 **1,052,641 characters** in version 3.8.3. (1 MB)
@@ -39,6 +41,8 @@ entryPoints:
       maxHeaderBytes: 4194304
 ```
 
+Before you use it: In the static configuration (traefik.yml), not with the routes. Every request may now use up to this much memory, so raise it only as far as you need.
+
 ## All request headers together
 
 **1,052,668 bytes** in version 3.8.3. (1 MB)
@@ -56,6 +60,8 @@ entryPoints:
     http:
       maxHeaderBytes: 4194304
 ```
+
+Before you use it: In the static configuration (traefik.yml), not with the routes. Every request may now use up to this much memory, so raise it only as far as you need.
 
 ## Number of request headers
 

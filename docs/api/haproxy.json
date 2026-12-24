@@ -5,18 +5,18 @@
   "website": "https://navjotsingh-ca.github.io/real-limits",
   "source": "https://github.com/NavjotSingh-ca/real-limits",
   "license": "CC0-1.0 (data), MIT (code)",
-  "measured_on": "2026-12-22",
+  "measured_on": "2026-12-23",
   "limits": 777,
   "measurements": 1062,
   "programs": 112,
-  "how_to_read": "max is the largest value that worked in the version named. The next larger whole value failed; what_happens says how. max null means nothing failed up to tested_to. silent true means there was no error although data was lost or changed. If a warning is still printed or logged somewhere, the field warning says where. fix was tested: it made tested_with work."
+  "how_to_read": "max is the largest value that worked in the version named. The next larger whole value failed; what_happens says how. max null means nothing failed up to tested_to. silent true means there was no error although data was lost or changed. If there is still a trace, such as a line in a log or a value your code can ask for, the field warning says where. fix was tested: it made tested_with work. fix.care says where it goes and what it costs."
  },
  "program": {
   "id": "haproxy",
   "name": "HAProxy",
   "group": "web",
   "also_called": [],
-  "setup": "Run as a reverse proxy. HAProxy needs timeouts in its config, so its three time limits are the 60 seconds set for this test, not defaults.",
+  "setup": "Run as a reverse proxy in front of a small app, with no limits set in its configuration.",
   "url": "https://navjotsingh-ca.github.io/real-limits/haproxy/"
  },
  "limits": [
@@ -37,7 +37,8 @@
    "fix": {
     "code": "global\n  tune.bufsize 262144",
     "language": "haproxy",
-    "tested_with": 60000
+    "tested_with": 60000,
+    "care": "In the global section you already have in haproxy.cfg. Memory use per connection grows with it, and HAProxy's manual says to lower maxconn by the same factor. Every request may now use up to this much memory, so raise it only as far as you need."
    },
    "changed_between_versions": false,
    "results": [
@@ -50,7 +51,7 @@
       "kind": "error",
       "what_happens": "HTTP 400 Bad request Your browser sent an invalid request."
      },
-     "measured_on": "2026-12-21"
+     "measured_on": "2026-12-23"
     }
    ],
    "search_words": "max url length uri too long 414 request line query string",
@@ -74,7 +75,8 @@
    "fix": {
     "code": "global\n  tune.bufsize 262144",
     "language": "haproxy",
-    "tested_with": 60000
+    "tested_with": 60000,
+    "care": "In the global section you already have in haproxy.cfg. Memory use per connection grows with it, and HAProxy's manual says to lower maxconn by the same factor. Every request may now use up to this much memory, so raise it only as far as you need."
    },
    "changed_between_versions": false,
    "results": [
@@ -87,7 +89,7 @@
       "kind": "error",
       "what_happens": "HTTP 400 Bad request Your browser sent an invalid request."
      },
-     "measured_on": "2026-12-21"
+     "measured_on": "2026-12-23"
     }
    ],
    "search_words": "max header size cookie too large 431 400 bad request authorization jwt token",
@@ -111,7 +113,8 @@
    "fix": {
     "code": "global\n  tune.bufsize 262144",
     "language": "haproxy",
-    "tested_with": 100000
+    "tested_with": 100000,
+    "care": "In the global section you already have in haproxy.cfg. Memory use per connection grows with it, and HAProxy's manual says to lower maxconn by the same factor. Every request may now use up to this much memory, so raise it only as far as you need."
    },
    "changed_between_versions": false,
    "results": [
@@ -124,7 +127,7 @@
       "kind": "error",
       "what_happens": "HTTP 400 Bad request Your browser sent an invalid request."
      },
-     "measured_on": "2026-12-21"
+     "measured_on": "2026-12-23"
     }
    ],
    "search_words": "total header size limit 431 request header fields too large",
@@ -148,7 +151,8 @@
    "fix": {
     "code": "global\n  tune.bufsize 262144\n  tune.http.maxhdr 5000",
     "language": "haproxy",
-    "tested_with": 1000
+    "tested_with": 1000,
+    "care": "In the global section you already have in haproxy.cfg. Memory use per connection grows with it, and HAProxy's manual says to lower maxconn by the same factor. More parts mean more work per request, which can be used to keep a server busy. Raise it only as far as you need."
    },
    "changed_between_versions": false,
    "results": [
@@ -161,7 +165,7 @@
       "kind": "error",
       "what_happens": "HTTP 400 Bad request Your browser sent an invalid request."
      },
-     "measured_on": "2026-12-21"
+     "measured_on": "2026-12-23"
     }
    ],
    "search_words": "max number of headers too many headers",
@@ -189,7 +193,7 @@
      "max": null,
      "package": "2.8.30-0ubuntu0.24.04.2",
      "tested_to": 2147483648,
-     "measured_on": "2026-12-21"
+     "measured_on": "2026-12-23"
     }
    ],
    "search_words": "max upload size body too large 413 payload too large file upload",
@@ -213,7 +217,8 @@
    "fix": {
     "code": "global\n  tune.bufsize 262144",
     "language": "haproxy",
-    "tested_with": 60000
+    "tested_with": 60000,
+    "care": "In the global section you already have in haproxy.cfg. Memory use per connection grows with it, and HAProxy's manual says to lower maxconn by the same factor. On the command that starts your app, or in NODE_OPTIONS. Every request may now use up to this much memory, so raise it only as far as you need."
    },
    "changed_between_versions": false,
    "results": [
@@ -226,7 +231,7 @@
       "kind": "error",
       "what_happens": "HTTP 502 Bad Gateway The server returned an invalid or incomplete response."
      },
-     "measured_on": "2026-12-21"
+     "measured_on": "2026-12-23"
     }
    ],
    "search_words": "upstream sent too big header 502 bad gateway set-cookie large response header overflow",
@@ -258,7 +263,7 @@
       "kind": "error",
       "what_happens": "HTTP 502 Bad Gateway The server returned an invalid or incomplete response."
      },
-     "measured_on": "2026-12-21"
+     "measured_on": "2026-12-23"
     }
    ],
    "search_words": "too many response headers",
@@ -275,27 +280,25 @@
    "counts": "Seconds an open connection may sit unused after a request.",
    "unit": "seconds",
    "version": "2.8.30",
-   "max": 60,
+   "max": null,
    "silent": false,
-   "what_happens": "The connection is closed.",
-   "setting": "timeout client",
+   "tested_to": 400,
+   "setting": "timeout client (none)",
+   "note": "HAProxy has no time limit of its own, and warns about that when it starts. Always set one. The haproxy.cfg that Ubuntu and Debian install sets 50 seconds.",
    "changed_between_versions": false,
    "results": [
     {
      "version": "2.8.30",
      "source": "Ubuntu 24.04 package",
-     "max": 60,
+     "max": null,
      "package": "2.8.30-0ubuntu0.24.04.2",
-     "past_it": {
-      "kind": "disconnect",
-      "what_happens": "The connection is closed."
-     },
-     "measured_on": "2026-12-21"
+     "tested_to": 400,
+     "measured_on": "2026-12-23"
     }
    ],
    "search_words": "keep-alive timeout idle connection reset 502 econnreset",
    "url": "https://navjotsingh-ca.github.io/real-limits/haproxy/#keepalive-idle",
-   "summary": "HAProxy 2.8.30: idle time before a connection is closed: about 60 seconds. Past that: The connection is closed."
+   "summary": "HAProxy 2.8.30: no limit found for \"idle time before a connection is closed\", tested up to 400 seconds."
   },
   {
    "id": "haproxy.slow-request-headers",
@@ -307,27 +310,25 @@
    "counts": "Seconds from connecting until the server gives up on headers that never finish.",
    "unit": "seconds",
    "version": "2.8.30",
-   "max": 60,
+   "max": null,
    "silent": false,
-   "what_happens": "HTTP/1.1 408 Request Time-out.",
-   "setting": "timeout client",
+   "tested_to": 400,
+   "setting": "timeout client (none)",
+   "note": "HAProxy has no time limit of its own, and warns about that when it starts. Always set one. The haproxy.cfg that Ubuntu and Debian install sets 50 seconds.",
    "changed_between_versions": false,
    "results": [
     {
      "version": "2.8.30",
      "source": "Ubuntu 24.04 package",
-     "max": 60,
+     "max": null,
      "package": "2.8.30-0ubuntu0.24.04.2",
-     "past_it": {
-      "kind": "timeout",
-      "what_happens": "HTTP/1.1 408 Request Time-out."
-     },
-     "measured_on": "2026-12-21"
+     "tested_to": 400,
+     "measured_on": "2026-12-23"
     }
    ],
    "search_words": "slowloris header timeout 408 request timeout",
    "url": "https://navjotsingh-ca.github.io/real-limits/haproxy/#slow-request-headers",
-   "summary": "HAProxy 2.8.30: time allowed to finish sending headers: about 60 seconds. Past that: HTTP/1.1 408 Request Time-out."
+   "summary": "HAProxy 2.8.30: no limit found for \"time allowed to finish sending headers\", tested up to 400 seconds."
   },
   {
    "id": "haproxy.requests-per-connection",
@@ -350,7 +351,7 @@
      "max": null,
      "package": "2.8.30-0ubuntu0.24.04.2",
      "tested_to": 5000,
-     "measured_on": "2026-12-21"
+     "measured_on": "2026-12-23"
     }
    ],
    "search_words": "keepalive_requests max keep alive requests",
@@ -367,27 +368,25 @@
    "counts": "Seconds the proxy waits for the app behind it to start answering.",
    "unit": "seconds",
    "version": "2.8.30",
-   "max": 60,
+   "max": null,
    "silent": false,
-   "what_happens": "HTTP 504.",
-   "setting": "timeout server",
+   "tested_to": 400,
+   "setting": "timeout server (none)",
+   "note": "HAProxy has no time limit of its own, and warns about that when it starts. Always set one. The haproxy.cfg that Ubuntu and Debian install sets 50 seconds.",
    "changed_between_versions": false,
    "results": [
     {
      "version": "2.8.30",
      "source": "Ubuntu 24.04 package",
-     "max": 60,
+     "max": null,
      "package": "2.8.30-0ubuntu0.24.04.2",
-     "past_it": {
-      "kind": "timeout",
-      "what_happens": "HTTP 504."
-     },
-     "measured_on": "2026-12-21"
+     "tested_to": 400,
+     "measured_on": "2026-12-23"
     }
    ],
    "search_words": "504 gateway timeout proxy_read_timeout slow backend upstream timed out",
    "url": "https://navjotsingh-ca.github.io/real-limits/haproxy/#app-response-wait",
-   "summary": "HAProxy 2.8.30: wait for a slow app: about 60 seconds. Past that: HTTP 504."
+   "summary": "HAProxy 2.8.30: no limit found for \"wait for a slow app\", tested up to 400 seconds."
   }
  ]
 }
