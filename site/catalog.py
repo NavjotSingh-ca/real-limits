@@ -249,7 +249,7 @@ S = {
 # ---- things worth knowing that the number alone does not say ---------------------------------------------
 
 NOTES = {
-    "nginx.response-header-size": "Exactly one character over, 4,016, is a special case: nginx answers 200 OK and the page arrives empty. From the next character on it answers 502. The exact number depends on what other headers the app sends: all of them share one 4,096 byte buffer here. On systems with larger memory pages the default is 8k.",
+    "nginx.response-header-size": "The exact number depends on what other headers the app sends: all of them share one 4,096 byte buffer here. On systems with larger memory pages the default is 8k.",
     "nginx.header-size": "A cookie must also fit in the answer that sets it, and there nginx stops much earlier: see the largest response header.",
     "nginx.headers-total": "Four buffers of 8 KB. Each header must fit in one buffer, so the total you reach depends on how well your headers fill them.",
     "apache.requests-per-connection": "MaxKeepAliveRequests counts the requests after the first one, so 100 means 101.", "lighttpd.requests-per-connection": "The setting counts the requests after the first one, so 1000 means 1,001.",
@@ -385,7 +385,7 @@ LOG = {
 # ---- clearer words, where the message came from the test's own client or held leftovers of the test ----------------
 
 AFTER = {
-    "nginx.response-header-size": "HTTP 502 Bad Gateway",
+    "nginx.response-header-size": "HTTP 200 with an empty page at exactly this size, and HTTP 502 Bad Gateway from the next one on", "postgresql.indexed-text-length": "index row size 2712 exceeds btree version 4 maximum 2704 for index \"…\"",
     "puma.url-length": "HTTP 400: HTTP element REQUEST_PATH is longer than the (8192) allowed length (Puma::HttpParserError)", "puma.header-size": "HTTP 400: HTTP element FIELD_VALUE is longer than the 80 * 1024 allowed length (Puma::HttpParserError)",
     "hapi.json-body-size": "HTTP 413 Payload content length greater than maximum allowed: 1048576", "fastify.route-parameter-length": "HTTP 414 FST_ERR_MAX_PARAM_LENGTH",
     "php.upload-file-size": "No error. The file is gone, and $_FILES has size 0",
@@ -462,6 +462,7 @@ WHERE = {
     "opensearch": "",
 }
 CARE = {
+    "fastify.route-parameter-length": "In older versions: fastify({ maxParamLength: 500 }). Long parameters are slow if the route uses a regular expression.",
     "nginx.body-size": "In http { }, server { } or one location { }. Large bodies are written to disk while they arrive, so they can fill it.",
     "nginx.response-header-size": "In http { }, server { } or one location { }. Every request may now use up to 2 MB of memory.",
     "nginx.requests-per-connection": "In http { } or server { }. nginx frees some memory only when a connection closes, so keep a limit.",

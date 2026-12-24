@@ -1,4 +1,14 @@
-**More honest about silent limits.** 70 limits fail without an error. We went over them again and found that for 13 of them a warning is still printed or logged somewhere. Each one now says where, in the new field `warning`.
+**Two fixes did harm, and are replaced.** The one for large emails in Postfix set a limit above the size of a mailbox, and Postfix then stops delivering mail on the same computer. The one for long unique text in PostgreSQL refused text with a backslash. If you used one of them, look at it again: [Postfix](https://navjotsingh-ca.github.io/real-limits/postfix/#message-size), [PostgreSQL](https://navjotsingh-ca.github.io/real-limits/postgresql/#indexed-text-length).
+
+**Corrected numbers.** HAProxy has no time limits of its own: the 60 seconds shown before were a setting of the test. PHP does not answer 413 to a form that is too large, except in its built-in test server: `$_POST` arrives empty. The 3 seconds of urllib3 count only for `urllib3.request()`, and a PoolManager waits forever.
+
+**Every fix says where it goes and what it costs**, in the new field `fix.care`.
+
+**Search that knows what it does not know.** Questions about Kafka, Safari, HTTP/2 or memory got a confident wrong answer. Now the answer says that it is not in the data. Slips of the keyboard and versions ("caddy 2.6 header size") work too. 478 questions are now a test.
+
+**69 limits fail without an error.** For 23 of them there is a trace if you know where to look, and the list says where.
+
+## From 1.3.1
 
 **Check us in ten seconds.** The README starts with a command that shows one of these limits on your own computer.
 

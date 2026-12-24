@@ -60,9 +60,9 @@
 <details><summary>Versions tested</summary><div class="scroll"><table><tr><th>Version</th><th class="n">Limit</th><th>Installed from</th></tr><tr><td>1.31.11</td><td class="n">1,048,576</td><td>conda-forge</td></tr><tr><td>1.24.0</td><td class="n">1,048,576</td><td>Ubuntu 24.04 package (1.24.0-2ubuntu7.23)</td></tr></table></div></details>
 <p class="differ"><a href="https://github.com/NavjotSingh-ca/real-limits/issues/new?template=report.yml&amp;title=%5Breport%5D+nginx.body-size&amp;limit=nginx.body-size">Saw a different number?</a></p>
 </article><article id="response-header-size"><h2><a href="#response-header-size">Largest response header</a></h2>
-<div class="plate loud"><div class="ok"><strong>4,015</strong><span>characters</span></div><div class="over"><b>At 4,016</b><span>HTTP 502 Bad Gateway.</span></div></div>
+<div class="plate loud"><div class="ok"><strong>4,015</strong><span>characters</span></div><div class="over"><b>At 4,016</b><span>HTTP 200 with an empty page at exactly this size, and HTTP 502 Bad Gateway from the next one on.</span></div></div>
 <p>Characters in one header of the answer.</p>
-<p class="note">Exactly one character over, 4,016, is a special case: nginx answers 200 OK and the page arrives empty. From the next character on it answers 502. The exact number depends on what other headers the app sends: all of them share one 4,096 byte buffer here. On systems with larger memory pages the default is 8k.</p>
+<p class="note">The exact number depends on what other headers the app sends: all of them share one 4,096 byte buffer here. On systems with larger memory pages the default is 8k.</p>
 <div class="fix"><h3>Fix</h3><pre><code>proxy_buffer_size 256k;
 proxy_buffers 8 256k;
 proxy_busy_buffers_size 512k;</code></pre><p>We ran this, and 60,000 characters worked. In http { }, server { } or one location { }. Every request may now use up to 2 MB of memory.</p></div>

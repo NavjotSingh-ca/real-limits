@@ -33,4 +33,4 @@ Fix, tested with 400:
 const app = fastify({ routerOptions: { maxParamLength: 500 } });
 ```
 
-Before you use it: Long parameters are slow if the route uses a regular expression.
+Before you use it: In older versions: fastify({ maxParamLength: 500 }). Long parameters are slow if the route uses a regular expression.

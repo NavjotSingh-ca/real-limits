@@ -275,7 +275,7 @@
    "version": "1.31.11",
    "max": 4015,
    "silent": false,
-   "what_happens": "HTTP 502 Bad Gateway.",
+   "what_happens": "HTTP 200 with an empty page at exactly this size, and HTTP 502 Bad Gateway from the next one on.",
    "setting": "proxy_buffer_size (4k or 8k, one memory page)",
    "fix": {
     "code": "proxy_buffer_size 256k;\nproxy_buffers 8 256k;\nproxy_busy_buffers_size 512k;",
@@ -283,7 +283,7 @@
     "tested_with": 60000,
     "care": "In http { }, server { } or one location { }. Every request may now use up to 2 MB of memory."
    },
-   "note": "Exactly one character over, 4,016, is a special case: nginx answers 200 OK and the page arrives empty. From the next character on it answers 502. The exact number depends on what other headers the app sends: all of them share one 4,096 byte buffer here. On systems with larger memory pages the default is 8k.",
+   "note": "The exact number depends on what other headers the app sends: all of them share one 4,096 byte buffer here. On systems with larger memory pages the default is 8k.",
    "changed_between_versions": false,
    "results": [
     {
@@ -292,7 +292,7 @@
      "max": 4015,
      "past_it": {
       "kind": "error",
-      "what_happens": "HTTP 502 Bad Gateway."
+      "what_happens": "HTTP 200 with an empty page at exactly this size, and HTTP 502 Bad Gateway from the next one on."
      },
      "measured_on": "2026-12-21"
     },
@@ -303,14 +303,14 @@
      "package": "1.24.0-2ubuntu7.23",
      "past_it": {
       "kind": "error",
-      "what_happens": "HTTP 502 Bad Gateway."
+      "what_happens": "HTTP 200 with an empty page at exactly this size, and HTTP 502 Bad Gateway from the next one on."
      },
      "measured_on": "2026-12-21"
     }
    ],
    "search_words": "upstream sent too big header 502 bad gateway set-cookie large response header overflow upstream sent too big header while reading response header from upstream 502 after login setting a big cookie set-cookie login loop sso saml oauth keycloak",
    "url": "https://navjotsingh-ca.github.io/real-limits/nginx/#response-header-size",
-   "summary": "nginx 1.31.11: largest response header: 4,015 characters. Past that: HTTP 502 Bad Gateway."
+   "summary": "nginx 1.31.11: largest response header: 4,015 characters. Past that: HTTP 200 with an empty page at exactly this size, and HTTP 502 Bad Gateway from the next one on."
   },
   {
    "id": "nginx.response-header-count",

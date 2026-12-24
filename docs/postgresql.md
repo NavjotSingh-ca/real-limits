@@ -57,7 +57,7 @@ Past that: length for type varchar cannot exceed 10485760.
 ## Longest text in a unique index
 
 **2,692 characters** in version 19.0.
-Past that: index row size 2712 exceeds btree version 4 maximum 2704 for index "lim_x_key" DETAIL: Index row references tuple (0,1) in relation "lim". HINT: Values larger than 1/3 of a buffer page cannot be indexed. Consider a function index of an MD5…
+Past that: index row size 2712 exceeds btree version 4 maximum 2704 for index "…".
 
 - Counted: Characters of text that does not compress, such as a token.
 - Versions: 19.0 (conda-forge): 2,692; 18.7 (conda-forge): 2,692; 16.16 (Ubuntu 24.04 package): 2,692; 16.15 (Ubuntu 24.04 package): 2,692

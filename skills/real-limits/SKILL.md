@@ -36,7 +36,7 @@ If you cannot run commands, read `https://navjotsingh-ca.github.io/real-limits/<
 1. Compare versions. Results name the version tested. If yours differs, say so.
 2. Check every hop. A request passes a client, often a proxy, an app server and a framework, and the lowest limit decides. `stack` does this.
 3. Read "silent" as a warning. There is no error, so add a check in the code: compare counts or lengths, or look at the return value.
-4. Raise a limit only to what is needed. It often protects the server from abuse.
+4. Raise a limit only to what is needed. It often protects the server from abuse. "Before you use it" under a fix says where the setting goes and what it costs: pass that on.
 5. "No limit found" means nothing failed up to the size tested. It does not mean unlimited, and it can mean anyone can fill the server's memory.
 6. Hosting platforms (Cloudflare, Vercel, AWS and others) add their own, often lower, limits. These are not included.
 

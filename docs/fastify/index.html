@@ -32,7 +32,7 @@
 </article><article id="route-parameter-length"><h2><a href="#route-parameter-length">Longest route parameter</a></h2>
 <div class="plate loud"><div class="ok"><strong>100</strong><span>characters</span></div><div class="over"><b>At 101</b><span>HTTP 414 FST_ERR_MAX_PARAM_LENGTH.</span></div></div>
 <p>Characters in one :parameter of a route.</p>
-<div class="fix"><h3>Fix</h3><pre><code>const app = fastify({ routerOptions: { maxParamLength: 500 } });</code></pre><p>We ran this, and 400 characters worked. Long parameters are slow if the route uses a regular expression.</p></div>
+<div class="fix"><h3>Fix</h3><pre><code>const app = fastify({ routerOptions: { maxParamLength: 500 } });</code></pre><p>We ran this, and 400 characters worked. In older versions: fastify({ maxParamLength: 500 }). Long parameters are slow if the route uses a regular expression.</p></div>
 <p>Setting: <code>routerOptions.maxParamLength (100)</code></p>
 <p class="differ"><a href="https://github.com/NavjotSingh-ca/real-limits/issues/new?template=report.yml&amp;title=%5Breport%5D+fastify.route-parameter-length&amp;limit=fastify.route-parameter-length">Saw a different number?</a></p>
 </article><p class="raw">Same data for programs: <a href="../api/fastify.json">JSON</a>, <a href="../fastify.md">Markdown</a></p></main>

@@ -75,7 +75,7 @@
     "code": "const app = fastify({ routerOptions: { maxParamLength: 500 } });",
     "language": "js",
     "tested_with": 400,
-    "care": "Long parameters are slow if the route uses a regular expression."
+    "care": "In older versions: fastify({ maxParamLength: 500 }). Long parameters are slow if the route uses a regular expression."
    },
    "changed_between_versions": false,
    "results": [

@@ -22,7 +22,7 @@ import { all as limits, el, plate } from "./plate.js";
     for (const r of found) {
       const li = el("li"), a = el("a"); a.href = r[2]; a.append(el("b", "", r[0]), " " + r[1]); li.append(a, plate(r)); ul.append(li);
     }
-    list.append(el("h2", "", found.length === 1 ? "1 limit" : `${found.length} limits`), ul);
+    list.append(el("h2", "", found.length === 1 ? "1 limit" : found.length < 30 ? `${found.length} limits` : "The 30 closest limits"), ul);
   }
 
   let timer;

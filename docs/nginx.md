@@ -85,12 +85,12 @@ Before you use it: In http { }, server { } or one location { }. Large bodies are
 ## Largest response header
 
 **4,015 characters** in version 1.31.11.
-Past that: HTTP 502 Bad Gateway.
+Past that: HTTP 200 with an empty page at exactly this size, and HTTP 502 Bad Gateway from the next one on.
 
 - Counted: Characters in one header of the answer.
 - Setting: proxy_buffer_size (4k or 8k, one memory page)
 - Versions: 1.31.11 (conda-forge): 4,015; 1.24.0 (Ubuntu 24.04 package): 4,015
-- Note: Exactly one character over, 4,016, is a special case: nginx answers 200 OK and the page arrives empty. From the next character on it answers 502. The exact number depends on what other headers the app sends: all of them share one 4,096 byte buffer here. On systems with larger memory pages the default is 8k.
+- Note: The exact number depends on what other headers the app sends: all of them share one 4,096 byte buffer here. On systems with larger memory pages the default is 8k.
 
 Fix, tested with 60,000:
 
