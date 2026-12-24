@@ -12,6 +12,9 @@ HERE=$(cd "$(dirname "$0")" && pwd)
 LATEST=${LATEST:-}
 say() { echo; echo "== $(date +%T) $*"; }
 retry() { for i in 1 2 3 4; do "$@" && return; sleep $((i * 10)); done; return 1; }
+# The monthly run (LATEST=1) has nobody looking. One program that can't be installed must not stop the others then:
+# it is left out, and the report says that it was not measured.
+try() { "$@" || { [ -n "$LATEST" ] && echo "NOT INSTALLED: $*" >&2; }; }
 
 say "Ubuntu packages"
 printf '#!/bin/sh\nexit 101\n' > /usr/sbin/policy-rc.d && chmod +x /usr/sbin/policy-rc.d  # nothing starts by itself
@@ -32,7 +35,7 @@ export MAMBA_ROOT_PREFIX=/opt/mm/root
 # name, the version behind the published numbers, and what to install for LATEST=1
 while IFS='|' read -r name fixed newest; do
   specs=$fixed; [ -n "$LATEST" ] && specs=$newest
-  retry /opt/mm/bin/micromamba create -y -q -n $name -c conda-forge $specs < /dev/null
+  try retry /opt/mm/bin/micromamba create -y -q -n $name -c conda-forge $specs < /dev/null
 done <<'LIST'
 nginx|nginx=1.31.11|nginx
 caddy|caddy=2.11.9|caddy
@@ -78,26 +81,29 @@ libraries() { if [ -n "$LATEST" ]; then for x in "$@"; do echo "$x" | sed -E 's/
 
 say "Libraries for Node.js"
 mkdir -p /opt/js && cd /opt/js && echo '{"private":true}' > package.json
-retry npm install --no-audit --no-fund --loglevel=error $(libraries express@5.3.0 fastify@5.12.10 koa@3.3.1 koa-bodyparser@4.4.1 @hapi/hapi@21.4.15 multer@2.5.0 busboy@1.6.0 formidable@3.5.4 qs@6.17.2 semver@7.8.6 ws@8.23.4 \
+node_libraries() { retry npm install --no-audit --no-fund --loglevel=error "$@" || { [ -n "$LATEST" ] && for x in "$@"; do try npm install --no-audit --no-fund --loglevel=error --legacy-peer-deps "$x"; done; }; }
+node_libraries $(libraries express@5.3.0 fastify@5.12.10 koa@3.3.1 koa-bodyparser@4.4.1 @hapi/hapi@21.4.15 multer@2.5.0 busboy@1.6.0 formidable@3.5.4 qs@6.17.2 semver@7.8.6 ws@8.23.4 \
   socket.io@4.8.4 socket.io-client@4.8.4 axios@1.22.0 got@16.3.2 node-fetch@3.3.2 superagent@10.4.2 bcrypt@6.0.0 bcryptjs@3.0.3 hono@5.0.4 @hono/node-server@2.1.13 \
   @nestjs/core@12.7.4 @nestjs/common@12.7.4 @nestjs/platform-express@12.7.4 @grpc/grpc-js@1.14.7) reflect-metadata rxjs
 mkdir -p /opt/next && cp -r "$HERE"/apps/next/. /opt/next && cd /opt/next
-[ -n "$LATEST" ] && sed -i -E 's/("(next|react|react-dom)": *)"[^"]*"/\1"latest"/g' package.json
-retry npm install --no-audit --no-fund --loglevel=error && NEXT_TELEMETRY_DISABLED=1 npx next build > /dev/null
+[ -z "$LATEST" ] || sed -i -E 's/("(next|react|react-dom)": *)"[^"]*"/\1"latest"/g' package.json
+next_app() { retry npm install --no-audit --no-fund --loglevel=error && NEXT_TELEMETRY_DISABLED=1 npx next build > /dev/null; }
+try next_app
 
 say "Libraries for Python"
 /opt/mm/root/envs/py313/bin/python -m venv /opt/py  # one of the libraries needs 3.13
-retry /opt/py/bin/pip install -q $(libraries aiohttp==3.14.5 bcrypt==5.1.0 boto3==1.45.6 bottle==0.13.5 cheroot==11.1.2 daphne==4.2.3 Django==6.1.4 fastapi==0.168.4 granian==2.8.10 grpcio==1.86.1 gunicorn==27.0.1 httpx==0.29.0 \
+python_libraries() { retry /opt/py/bin/pip install -q "$@" || { [ -n "$LATEST" ] && for x in "$@"; do try /opt/py/bin/pip install -q "$x"; done; }; }
+python_libraries $(libraries aiohttp==3.14.5 bcrypt==5.1.0 boto3==1.45.6 bottle==0.13.5 cheroot==11.1.2 daphne==4.2.3 Django==6.1.4 fastapi==0.168.4 granian==2.8.10 grpcio==1.86.1 gunicorn==27.0.1 httpx==0.29.0 \
   hypercorn==0.18.0 pika==1.5.2 paho-mqtt==2.2.0 nats-py==2.17.0 playwright==1.66.1 psycopg==3.3.10 psycopg-binary==3.3.10 pymemcache==4.0.0 pymongo==4.20.3 PyMySQL==1.2.4 python-multipart==0.0.37 Quart==0.23.1 redis==8.2.1 \
   requests==2.34.2 selenium==4.55.0 tornado==6.6.2 uvicorn==0.58.0 waitress==3.0.2) "uvicorn[standard]" cryptography
 export PLAYWRIGHT_BROWSERS_PATH=/opt/pw-browsers
-retry /opt/py/bin/playwright install --with-deps chromium > /dev/null
+try retry /opt/py/bin/playwright install --with-deps chromium > /dev/null
 
 say "Apps that have to be compiled"
 export DOTNET_ROOT=/opt/mm/root/envs/dn/lib/dotnet DOTNET_CLI_TELEMETRY_OPTOUT=1 DOTNET_SYSTEM_GLOBALIZATION_INVARIANT=1
-mkdir -p /tmp/kestrel && cp "$HERE"/apps/kestrel/* /tmp/kestrel && cd /tmp/kestrel && retry "$DOTNET_ROOT/dotnet" publish -c Release -o out > /dev/null
+mkdir -p /tmp/kestrel && cp "$HERE"/apps/kestrel/* /tmp/kestrel && cd /tmp/kestrel && try retry "$DOTNET_ROOT/dotnet" publish -c Release -o out > /dev/null
 mkdir -p /opt/rust-app && cp -r "$HERE"/apps/rust/. /opt/rust-app && cd /opt/rust-app
 export CARGO_HOME=/opt/cargo PATH="/opt/mm/root/envs/rust/bin:$PATH"
-[ -n "$LATEST" ] && rm -f Cargo.lock
-retry cargo build --release --quiet
+[ -z "$LATEST" ] || rm -f Cargo.lock
+try retry cargo build --release --quiet
 say "Ready"

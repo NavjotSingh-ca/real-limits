@@ -8,7 +8,7 @@ import sys
 import time
 from concurrent.futures import ThreadPoolExecutor
 
-from core import WORK, Fail, Recorder, conda, forge, run, ubuntu, write
+from core import WORK, Fail, Recorder, conda, forge, optional, run, ubuntu, write
 from http_apps import APPS, CF, PY, RUST, UB, pip_version, rust_version
 from wire import HOST, Origin
 
@@ -103,7 +103,7 @@ def wget_got(r):
 def catalogue():
     import json
     ver = lambda *c: run(list(c)).stdout.split("\n")[0]
-    nv = lambda p: json.load(open(f"/opt/js/node_modules/{p}/package.json"))["version"]
+    nv = optional()(lambda p: json.load(open(f"/opt/js/node_modules/{p}/package.json"))["version"])
     node = conda("node24", "node")
     out = [
         ("curl", ubuntu("curl"), UB, curl("/usr/bin/curl"), curl_got),
@@ -122,11 +122,12 @@ def catalogue():
     for lib, src in PYTHON.items():
         out.append((lib, pip_version(lib.replace("-client", "")), "pypi", script([PY], PYC % indent(src), ".py", lib), parse_got))
     gobin = f"{WORK}/goclient"
-    r = run([conda("go", "go"), "build", "-o", gobin, f"{APPS}/clients.go"], env={**os.environ, "HOME": WORK, "GO111MODULE": "off", "CGO_ENABLED": "0"}, timeout=300)
-    assert not r.returncode, r.stderr
+    build = optional(None)(run)
+    r = build([conda("go", "go"), "build", "-o", gobin, f"{APPS}/clients.go"], env={**os.environ, "HOME": WORK, "GO111MODULE": "off", "CGO_ENABLED": "0"}, timeout=300)
+    assert os.environ.get("LATEST") or not r.returncode, r.stderr
     out.append(("reqwest", rust_version("reqwest"), "crates.io", lambda url: [RUST, "get", url], parse_got))
     out.append(("go-http-get", forge("go", "go"), CF, lambda url: [gobin, url], parse_got))
-    r = run([conda("jdk", "javac"), "-nowarn", "-d", WORK, f"{APPS}/Get.java"])
+    build([conda("jdk", "javac"), "-nowarn", "-d", WORK, f"{APPS}/Get.java"])
     out.append(("java-httpclient", forge("jdk", "openjdk"), CF, lambda url: [conda("jdk", "java"), "-cp", WORK, "Get", "client", url], parse_got))
     out.append(("java-urlconnection", forge("jdk", "openjdk"), CF, lambda url: [conda("jdk", "java"), "-cp", WORK, "Get", "conn", url], parse_got))
     for v, src, b in ((ubuntu("php8.3-cli"), UB, "/usr/bin/php8.3"), (forge("php", "php"), CF, conda("php", "php"))):
@@ -166,7 +167,9 @@ def main():
         except Fail as f:
             return {"max": round(GAVE_UP[tag], 1), "over": {"kind": "timeout", "detail": f.detail}}
     with ThreadPoolExecutor(40) as pool:
-        for c, r in zip(waits, pool.map(wait, waits)):
+        for c, r in zip(waits, pool.map(optional(None)(wait), waits)):
+            if r is None:
+                continue
             rec.add(f"{c[0]}.wait-for-response", c[1], c[2], r)
     rec.save()
 

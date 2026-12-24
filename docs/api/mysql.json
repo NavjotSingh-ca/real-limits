@@ -363,7 +363,7 @@
      "measured_on": "2026-12-21"
     }
    ],
-   "search_words": "varchar max length 65535 row size too large ERROR 1118 Row size too large the maximum row size for the used table type not counting BLOBs is 65535",
+   "search_words": "varchar max length 65535 row size too large ERROR 1118 Row size too large the maximum row size for the used table type is 65535",
    "url": "https://navjotsingh-ca.github.io/real-limits/mysql/#varchar-latin1-declared",
    "summary": "MySQL 9.7.4: largest VARCHAR(n) in latin1: 65,532 characters (64 KB). Past that: Row size too large. The maximum row size for the used table type, not counting BLOBs, is 65535. This includes storage overhead, check the manual. You have to change some columns to TEXT or BLOBs."
   },
@@ -380,6 +380,7 @@
    "max": 768,
    "silent": false,
    "what_happens": "Specified key was too long; max key length is 3072 bytes.",
+   "note": "In tables with ROW_FORMAT=COMPACT the limit is 767 bytes, which is VARCHAR(191). That is where the 191 in many projects comes from.",
    "changed_between_versions": false,
    "results": [
     {
@@ -421,6 +422,7 @@
    "max": 65535,
    "silent": false,
    "what_happens": "Data too long for column 'x' at row 1.",
+   "note": "BLOB has the same limit. With strict SQL mode switched off, MySQL cuts the value and only warns.",
    "changed_between_versions": false,
    "results": [
     {
@@ -445,7 +447,7 @@
      "measured_on": "2026-12-21"
     }
    ],
-   "search_words": "data too long for column text 64kb ERROR 1406 22001",
+   "search_words": "data too long for column text blob 64kb ERROR 1406 22001",
    "url": "https://navjotsingh-ca.github.io/real-limits/mysql/#text-column-size",
    "summary": "MySQL 9.7.4: TEXT column size: 65,535 bytes (64 KB). Past that: Data too long for column 'x' at row 1."
   },

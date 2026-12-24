@@ -4,7 +4,7 @@ import json
 import os
 import sys
 
-from core import MM, WORK, Fail, Recorder, conda, forge, run, ubuntu, write
+from core import MM, WORK, Fail, Recorder, conda, forge, optional, run, said_version, ubuntu, write
 
 UB, CF = "ubuntu-24.04", "conda-forge"
 
@@ -189,7 +189,8 @@ def bcrypt(rec):
 
 if __name__ == "__main__":
     rec = Recorder("runtimes")
-    ver = lambda *c: run(list(c)).stdout.split("\n")[0].strip().lstrip("v")
+    ver = said_version
+    javascript, python, php, go, java, ruby, bcrypt = (optional(None)(f) for f in (javascript, python, php, go, java, ruby, bcrypt))
     for env in ("node18", "node20", "node24", "node26"):
         javascript(rec, "node", ver(conda(env, "node"), "--version"), [conda(env, "node")])
     javascript(rec, "bun", ver(conda("bun", "bun"), "--version"), [conda("bun", "bun")])

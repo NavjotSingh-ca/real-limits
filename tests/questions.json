@@ -107,6 +107,7 @@
   "mariadb max packet": "mariadb.query-size",
   "mysql varchar max": "mysql.varchar-utf8mb4-declared",
   "mysql text size": "mysql.text-column-size",
+  "mysql blob size": "mysql.text-column-size",
   "Data too long for column": "mysql.text-column-size",
   "group_concat truncated": "mysql.group-concat-length",
   "group_concat_max_len": "mysql.group-concat-length",

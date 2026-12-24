@@ -3,7 +3,7 @@
 import json
 import sys
 
-from core import Recorder, conda
+from core import Recorder, conda, optional
 from http_apps import PY, pip_version
 from runtimes import program
 
@@ -52,7 +52,7 @@ LIMITS = [("request-message-size", "request", dict(ceiling=1 << 27, repeat=1)), 
 def main():
     rec = Recorder("rpc")
     only = sys.argv[1:]
-    js = json.load(open("/opt/js/node_modules/@grpc/grpc-js/package.json"))["version"]
+    js = optional()(lambda: json.load(open("/opt/js/node_modules/@grpc/grpc-js/package.json"))["version"])()
     for key, version, source, cmd, text, suffix in (("grpc-python", pip_version("grpcio"), "pypi", [PY], PYTHON, ".py"), ("grpc-node", js, "npm", [conda("node24", "node")], NODE, ".mjs")):
         if only and key not in only:
             continue

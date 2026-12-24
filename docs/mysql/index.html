@@ -73,11 +73,13 @@ max_connections = 500</code></pre><p>We ran this, and 400 connections worked. In
 </article><article id="indexed-varchar-utf8mb4"><h2><a href="#indexed-varchar-utf8mb4">Largest indexed VARCHAR(n) in utf8mb4</a></h2>
 <div class="plate loud"><div class="ok"><strong>768</strong><span>characters</span></div><div class="over"><b>At 769</b><span>Specified key was too long; max key length is 3072 bytes.</span></div></div>
 <p>The n in a UNIQUE key.</p>
+<p class="note">In tables with ROW_FORMAT=COMPACT the limit is 767 bytes, which is VARCHAR(191). That is where the 191 in many projects comes from.</p>
 <details><summary>Versions tested</summary><div class="scroll"><table><tr><th>Version</th><th class="n">Limit</th><th>Installed from</th></tr><tr><td>9.7.4</td><td class="n">768</td><td>conda-forge</td></tr><tr><td>8.0.46</td><td class="n">768</td><td>Ubuntu 24.04 package (8.0.46-0ubuntu0.24.04.6)</td></tr></table></div></details>
 <p class="differ"><a href="https://github.com/NavjotSingh-ca/real-limits/issues/new?template=report.yml&amp;title=%5Breport%5D+mysql.indexed-varchar-utf8mb4&amp;limit=mysql.indexed-varchar-utf8mb4">Saw a different number?</a></p>
 </article><article id="text-column-size"><h2><a href="#text-column-size">TEXT column size</a></h2>
 <div class="plate loud"><div class="ok"><strong>65,535</strong><span>bytes, 64 KB</span></div><div class="over"><b>At 65,536</b><span>Data too long for column &#x27;x&#x27; at row 1.</span></div></div>
 <p>Bytes in one TEXT value.</p>
+<p class="note">BLOB has the same limit. With strict SQL mode switched off, MySQL cuts the value and only warns.</p>
 <details><summary>Versions tested</summary><div class="scroll"><table><tr><th>Version</th><th class="n">Limit</th><th>Installed from</th></tr><tr><td>9.7.4</td><td class="n">65,535</td><td>conda-forge</td></tr><tr><td>8.0.46</td><td class="n">65,535</td><td>Ubuntu 24.04 package (8.0.46-0ubuntu0.24.04.6)</td></tr></table></div></details>
 <p class="differ"><a href="https://github.com/NavjotSingh-ca/real-limits/issues/new?template=report.yml&amp;title=%5Breport%5D+mysql.text-column-size&amp;limit=mysql.text-column-size">Saw a different number?</a></p>
 </article><article id="indexes-per-table"><h2><a href="#indexes-per-table">Indexes per table</a></h2>

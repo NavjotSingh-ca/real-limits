@@ -195,7 +195,7 @@ const PART = new Set("string query parser storage object server client built-in 
 export function row(name, title, rest, after, max, key = "") {
   const r = { name: words(name), typed: words(name, false).filter((w) => !PART.has(w)), heading: title, title: words(title), rest: words(rest), after: words(after), max };
   r.list = [...r.name, ...r.title, ...r.rest, ...r.after];
-  r.set = new Set(r.list);
+  r.set = new Set(max === null ? r.list : [...r.list, String(max), String(max + 1)]);
   r.said = ` ${r.after.join(" ")} `;
   r.key = key.includes("-") ? ` ${words(key.replaceAll("-", " ")).join(" ")} ` : "";
   r.text = ` ${r.title.join(" ")} | ${r.rest.join(" ")} | ${r.after.join(" ")} `;

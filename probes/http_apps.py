@@ -4,7 +4,7 @@ import os
 import subprocess
 import sys
 
-from core import MM, WORK, Recorder, conda, forge, run, ubuntu
+from core import MM, WORK, Recorder, conda, forge, optional, run, said_version, ubuntu
 from http_proxies import CF, UB, HOST, Server, measure_server, measure_times, write
 
 APPS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "apps")
@@ -18,10 +18,12 @@ def simple(*cmd, **env):
     return command
 
 
+@optional()
 def pip_version(name):
     return run([PY, "-c", f"import importlib.metadata as m; print(m.version('{name}'))"]).stdout.strip()
 
 
+@optional("/missing")
 def go_binary():
     out = f"{WORK}/goecho"
     r = run([conda("go", "go"), "build", "-o", out, f"{APPS}/main.go"], env={**os.environ, "HOME": WORK, "GOFLAGS": "-mod=mod", "GO111MODULE": "off", "CGO_ENABLED": "0"}, timeout=300)
@@ -30,6 +32,7 @@ def go_binary():
     return out
 
 
+@optional()
 def rust_version(crate):
     lock = open("/opt/rust-app/Cargo.lock").read()
     return lock.split(f'name = "{crate}"\nversion = "')[1].split('"')[0]
@@ -38,6 +41,7 @@ def rust_version(crate):
 RUST = "/opt/rust-app/target/release/limits"  # built from apps/rust
 
 
+@optional(["/missing"])
 def java_echo():
     r = run([conda("jdk", "javac"), "-d", WORK, f"{APPS}/Echo.java"])
     if r.returncode:
@@ -80,7 +84,7 @@ def uwsgi(port, raised):
 
 def catalogue():
     node = f"{APPS}/echo.mjs"
-    v = lambda *c: run(list(c)).stdout.split("\n")[0].strip().lstrip("v")
+    v = said_version
     out = [("node", v(conda(e, "node"), "--version"), CF, simple(conda(e, "node"), node)) for e in ("node18", "node20", "node24", "node26")]
     out += [
         ("bun", v(conda("bun", "bun"), "--version"), CF, simple(conda("bun", "bun"), "run", f"{APPS}/bun_serve.js")),

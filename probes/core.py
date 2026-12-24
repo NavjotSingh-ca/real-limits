@@ -127,6 +127,9 @@ class Recorder:
         return any((r["id"], r["version"], r["source"]) == (limit_id, version, source) for r in json.load(open(self.path))["results"])
 
     def add(self, limit_id, version, source, result):
+        if not re.fullmatch(r"(?:[a-z]+ )?\d[\w.+~:-]{0,60}", version):  # it is not installed, so whatever was seen is not a limit
+            self.errors.append({"id": limit_id, "error": f"no version: {version!r}"})
+            return
         row = {"id": limit_id, "version": version, "source": source, **result}
         if getattr(version, "package", None):
             row["package"] = version.package
@@ -139,6 +142,9 @@ class Recorder:
 
     def measure(self, limit_id, version, source, probe, **how):
         if not self.wanted(limit_id) or self.done(limit_id, version, source):
+            return None
+        if version in ("", "missing"):
+            self.errors.append({"id": limit_id, "error": "not installed"})
             return None
         started = time.time()
         try:
@@ -193,6 +199,28 @@ class Version(str):
     package = None
 
 
+def optional(otherwise="missing"):
+    """The monthly run (LATEST=1) installs whatever is newest, with nobody looking. A program that is not there then must not stop the others."""
+    def wrap(f):
+        def inner(*args, **kw):
+            try:
+                return f(*args, **kw)
+            except Exception as error:
+                if not os.environ.get("LATEST"):
+                    raise
+                print(f"NOT THERE: {f.__name__} {args}: {str(error)[:300]}", flush=True)
+                return otherwise
+        return inner
+    return wrap
+
+
+@optional()
+def said_version(*cmd):
+    """The version a program gives itself."""
+    return Version(run(list(cmd)).stdout.split("\n")[0].strip().lstrip("v"))
+
+
+@optional()
 def ubuntu(package):
     full = subprocess.run(["dpkg-query", "-W", "-f=${Version}", package], capture_output=True, text=True, check=True).stdout
     v = Version(re.match(r"(?:\d+:)?([\d.]+)", full).group(1))
@@ -200,6 +228,7 @@ def ubuntu(package):
     return v
 
 
+@optional()
 def forge(env, package):
     """The version of a conda-forge package in one of the environments."""
     for path in glob.glob(f"{MM}/{env}/conda-meta/{package}-*.json"):

@@ -9,7 +9,7 @@ import sys
 
 import requests
 
-from core import MM, WORK, Fail, Recorder, conda, run, wait_until, write
+from core import MM, WORK, Fail, Recorder, conda, optional, run, wait_until, write
 from databases import CF, popen, port, stop_all
 
 requests.packages.urllib3.disable_warnings()
@@ -203,8 +203,9 @@ def opensearch(rec, version):
 def main():
     rec = Recorder("platforms")
     only = sys.argv[1:]
-    k = run([conda("k8s", "kube-apiserver"), "--version"]).stdout.split("v")[-1].strip()
-    o = run([f"{MM}/os/libexec/opensearch/bin/opensearch", "--version"], env={**os.environ, "OPENSEARCH_JAVA_HOME": f"{MM}/os/lib/jvm"}).stdout
+    ask = optional(subprocess.CompletedProcess([], 1, "", ""))(run)
+    k = ask([conda("k8s", "kube-apiserver"), "--version"]).stdout.split("v")[-1].strip()
+    o = ask([f"{MM}/os/libexec/opensearch/bin/opensearch", "--version"], env={**os.environ, "OPENSEARCH_JAVA_HOME": f"{MM}/os/lib/jvm"}).stdout
     for key, job in (("kubernetes", lambda: kubernetes(rec, k)), ("opensearch", lambda: opensearch(rec, re.search(r"Version: ([\d.]+)", o).group(1)))):
         if only and key not in only:
             continue

@@ -328,7 +328,7 @@
      "measured_on": "2026-12-21"
     }
    ],
-   "search_words": "data too long for column text 64kb",
+   "search_words": "data too long for column text blob 64kb",
    "url": "https://navjotsingh-ca.github.io/real-limits/mariadb/#text-column-size",
    "summary": "MariaDB 10.11.14: TEXT column size: 65,535 bytes (64 KB). Past that: Data too long for column 'x' at row 1."
   },

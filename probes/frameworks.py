@@ -4,7 +4,7 @@ import json
 import os
 import sys
 
-from core import MM, WORK, Fail, Recorder, conda, forge, run, ubuntu, write
+from core import MM, WORK, Fail, Recorder, conda, forge, optional, run, ubuntu, write
 from http_apps import APPS, CF, PY, RUST, UB, go_binary, java_echo, jetty, pip_version, rust_version, simple, tomcat
 from http_proxies import Server, judge
 from runtimes import program
@@ -13,6 +13,7 @@ from wire import exchange, head
 B = "limitboundary"
 
 
+@optional()
 def npm_version(p):
     return json.load(open(f"/opt/js/node_modules/{p}/package.json"))["version"]
 
@@ -53,6 +54,7 @@ def node_app(kind):
 def main():
     rec = Recorder("frameworks")
     only = sys.argv[1:]
+    serve = optional(None)(Server)
 
     def app(key, version, source, command, tests, **kw):
         if only and key not in only:
@@ -84,8 +86,7 @@ def main():
         ("urlencoded-fields", ("/form", FORM, fields, keys), dict(ceiling=20000)),
     ])
     app("fastify", npm_version("fastify"), "npm", node_app("fastify"), [("json-body-size", ("/json", JSON, json_body, minus8), json_size)])
-    if not only or "fastify" in only:
-        s = Server("fastify", npm_version("fastify"), "npm", node_app("fastify"))
+    if (not only or "fastify" in only) and rec.wanted("fastify.route-parameter-length") and (s := serve("fastify", npm_version("fastify"), "npm", node_app("fastify"))):
         rec.measure("fastify.route-parameter-length", s.version, "npm", lambda n: judge(s.ask(head("/item/" + "a" * n)), lambda g: g["size"] == n), ceiling=10000)
         s.stop()
     app("koa-bodyparser", npm_version("koa-bodyparser"), "npm", node_app("koa"), [
@@ -124,14 +125,13 @@ def main():
     # Next.js, production build
     def nextjs(port, raised):
         return ["env", "NEXT_TELEMETRY_DISABLED=1", conda("node24", "node"), "/opt/next/node_modules/next/dist/bin/next", "start", "/opt/next", "-H", "127.0.0.1", "-p", str(port)]
-    nv = json.load(open("/opt/next/node_modules/next/package.json"))["version"]
+    nv = npm_version("../../next/node_modules/next")
     app("nextjs", nv, "npm", nextjs, [
         ("pages-api-body-size", ("/api/json", JSON, json_body, minus8), json_size),
         ("route-handler-body-size", ("/api/route", JSON, json_body, minus8), json_size),
     ], ready="/")
-    if (not only or "nextjs" in only) and rec.wanted("nextjs.server-action-body-size"):
+    if (not only or "nextjs" in only) and rec.wanted("nextjs.server-action-body-size") and (s := serve("nextjs", nv, "npm", nextjs, ready="/act")):
         import re
-        s = Server("nextjs", nv, "npm", nextjs, ready="/act")
         action = re.search(rb'name="(\$ACTION_ID_[0-9a-f]+)"', s.ask(head("/act"))["body"]).group(1)
         base = len(part(action, b"") + part(b"a", b"") + end)
 

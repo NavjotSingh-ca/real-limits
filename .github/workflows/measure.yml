@@ -1,6 +1,9 @@
 name: Measure everything
 # Installs about 110 programs from scratch on one of GitHub's computers and runs every test, in public.
-# Every month it does this with the newest versions, so the data keeps up by itself.
+# Every month it does this with the newest versions. Nothing is published by itself: the new numbers wait on the branch
+# measured/latest, and one issue says what changed. Both are replaced the next month, so they do not pile up.
+# GitHub switches off monthly runs in a repository where nothing happened for 60 days. "Enable workflow" on this
+# workflow's page switches them on again.
 on:
   schedule:
     - cron: "17 4 3 * *"
@@ -14,6 +17,7 @@ on:
     branches: [measure, measure-latest]
 permissions:
   contents: read
+concurrency: { group: measure, cancel-in-progress: false }
 env:
   LATEST: ${{ (github.event_name == 'schedule' || inputs.latest || github.ref_name == 'measure-latest') && '1' || '' }}
 jobs:
@@ -30,6 +34,7 @@ jobs:
           - { part: rest, tests: frameworks brokers platforms rpc mail system fixes }
     steps:
       - uses: actions/checkout@v5
+        with: { persist-credentials: false } # hundreds of packages from the internet run in this job
       - name: Make room
         run: sudo rm -rf /usr/local/lib/android /usr/share/dotnet /opt/ghc /opt/hostedtoolcache/CodeQL /usr/local/.ghcup; df -h /
       - name: Turn off AppArmor, which would keep MySQL in the container from its own files
@@ -38,7 +43,7 @@ jobs:
         run: |
           mkdir -p out && chmod 777 out
           docker run --rm --privileged --shm-size=1g --ulimit nofile=1048576:1048576 --ulimit stack=8388608:8388608 -e LATEST -e RUNS_DIR=/real-limits/out -v "$PWD:/real-limits" ubuntu:24.04 \
-            bash -c "/real-limits/probes/setup.sh && /real-limits/probes/run.sh ${{ matrix.tests }}"
+            bash -c "/real-limits/probes/setup.sh && /real-limits/probes/run.sh ${{ matrix.tests }}; /real-limits/probes/again.sh /real-limits/out ${{ matrix.tests }}"
       - uses: actions/upload-artifact@v5
         if: always()
         with: { name: "results-${{ matrix.part }}", path: out, if-no-files-found: warn }
@@ -54,23 +59,16 @@ jobs:
       - uses: actions/checkout@v5
       - uses: actions/download-artifact@v5
         with: { path: out, merge-multiple: true }
+        continue-on-error: true # when nothing was measured at all, the issue says so
       - name: Compare with the published numbers
         id: compare
         run: |
-          python3 probes/compare.py out --add | tee report.md >> "$GITHUB_STEP_SUMMARY"
-          mkdir -p "$RUNNER_TEMP/keep" && cp -r out report.md "$RUNNER_TEMP/keep/"
-      - name: Put the new numbers on a branch and say so
+          mkdir -p out && python3 probes/compare.py out --add | tee "$RUNNER_TEMP/report.md" >> "$GITHUB_STEP_SUMMARY"
+          rm -rf out
+      - name: Put the new numbers on a branch and say so in one issue
         env:
           GH_TOKEN: ${{ github.token }}
-          RUN: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          TOTAL: ${{ steps.compare.outputs.total }}
           VERSIONS: ${{ steps.compare.outputs.versions }}
-          DIFFERENT: ${{ steps.compare.outputs.different }}
-        run: |
-          branch="measured/$(date +%F)-$GITHUB_RUN_NUMBER"
-          rm -rf out report.md
-          python3 site/build.py
-          mkdir -p data/github-run && cp "$RUNNER_TEMP"/keep/out/*.json data/github-run/
-          git config user.name "github-actions[bot]" && git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git switch -c "$branch" && git add -A && git commit -qm "Measured on GitHub: $VERSIONS numbers for new versions" && git push -q origin "$branch"
-          { cat "$RUNNER_TEMP/keep/report.md"; echo; echo "[Full log]($RUN)"; echo; echo "To publish the numbers for new versions, [look at the changes]($GITHUB_SERVER_URL/$GITHUB_REPOSITORY/compare/main...$branch?expand=1), then press \"Create pull request\" and \"Merge\"."; } | head -c 60000 > body.md
-          gh issue create --title "Measured on $(date +%F): $VERSIONS numbers for new versions, $DIFFERENT different" --body-file body.md --label measured || { gh label create measured --color ffc800 && gh issue create --title "Measured on $(date +%F): $VERSIONS numbers for new versions, $DIFFERENT different" --body-file body.md --label measured; }
+          CHANGED: ${{ steps.compare.outputs.changed }}
+        run: .github/say-measured.sh "$RUNNER_TEMP/report.md"

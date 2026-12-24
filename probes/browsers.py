@@ -322,9 +322,17 @@ if __name__ == "__main__":
     for kind in (Chromium, Firefox):
         if sys.argv[1:] and kind.key not in sys.argv[1:]:
             continue
-        b = kind()
+        try:
+            b = kind()
+        except Exception as error:
+            print("START FAILED", kind.key, str(error)[-700:])
+            rec.errors.append({"id": kind.key, "error": str(error)})
+            continue
         try:
             measure(rec, b)
+        except Exception as error:
+            print("STOPPED", kind.key, str(error)[-700:])
+            rec.errors.append({"id": kind.key, "error": str(error)})
         finally:
             b.close()
     rec.save()

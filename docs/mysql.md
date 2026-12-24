@@ -88,6 +88,7 @@ Past that: Specified key was too long; max key length is 3072 bytes.
 
 - Counted: The n in a UNIQUE key.
 - Versions: 9.7.4 (conda-forge): 768; 8.0.46 (Ubuntu 24.04 package): 768
+- Note: In tables with ROW_FORMAT=COMPACT the limit is 767 bytes, which is VARCHAR(191). That is where the 191 in many projects comes from.
 
 ## TEXT column size
 
@@ -96,6 +97,7 @@ Past that: Data too long for column 'x' at row 1.
 
 - Counted: Bytes in one TEXT value.
 - Versions: 9.7.4 (conda-forge): 65,535; 8.0.46 (Ubuntu 24.04 package): 65,535
+- Note: BLOB has the same limit. With strict SQL mode switched off, MySQL cuts the value and only warns.
 
 ## Indexes per table
 
