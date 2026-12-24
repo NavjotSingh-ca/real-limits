@@ -88,7 +88,7 @@
      "measured_on": "2026-12-21"
     }
    ],
-   "search_words": "max url length uri too long 414 request line query string",
+   "search_words": "max url length url too long uri too long 414 request line query string",
    "url": "https://navjotsingh-ca.github.io/real-limits/node/#url-length",
    "summary": "Node.js 26.15.1: longest URL: 16,370 characters (about 16 KB). Past that: HTTP 431."
   },
@@ -331,7 +331,7 @@
      "measured_on": "2026-12-21"
     }
    ],
-   "search_words": "max upload size body too large 413 payload too large file upload",
+   "search_words": "max upload size body too large 413 payload too large file upload content-length too long",
    "url": "https://navjotsingh-ca.github.io/real-limits/node/#body-size",
    "summary": "Node.js 26.15.1: no limit found for \"largest request body\", tested up to 2,147,483,648 bytes."
   },
@@ -393,7 +393,7 @@
      "measured_on": "2026-12-21"
     }
    ],
-   "search_words": "keep-alive timeout idle connection reset 502 econnreset ECONNRESET socket hang up upstream prematurely closed connection random 502 load balancer alb",
+   "search_words": "keep-alive timeout idle connection reset 502 ECONNRESET socket hang up upstream prematurely closed connection random 502 load balancer alb",
    "url": "https://navjotsingh-ca.github.io/real-limits/node/#keepalive-idle",
    "summary": "Node.js 26.15.1: idle time before a connection is closed: about 6 seconds. Past that: The connection is closed."
   },
@@ -575,7 +575,7 @@
      "measured_on": "2026-12-21"
     }
    ],
-   "search_words": "settimeout fires immediately 2147483647 32-bit overflow 24.8 days",
+   "search_words": "settimeout fires immediately 2147483647 32-bit overflow 24.8 days timeoutoverflowwarning does not fit into a 32-bit signed integer",
    "url": "https://navjotsingh-ca.github.io/real-limits/node/#settimeout-delay-ms",
    "summary": "Node.js 26.15.1: longest setTimeout() delay: 2,147,483,647 milliseconds (about 24.8 days). Past that: No error. It fires immediately. It prints a TimeoutOverflowWarning."
   },
@@ -805,7 +805,7 @@
      "measured_on": "2026-12-21"
     }
    ],
-   "search_words": "maximum bigint size exceeded",
+   "search_words": "maximum bigint size exceeded max bigint size",
    "url": "https://navjotsingh-ca.github.io/real-limits/node/#bigint-bits",
    "summary": "Node.js 26.15.1: largest BigInt: 1,073,741,824 bits. Past that: RangeError: Maximum BigInt size exceeded."
   },

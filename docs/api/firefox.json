@@ -49,7 +49,7 @@
      "measured_on": "2026-12-21"
     }
    ],
-   "search_words": "cookie size limit 4096 4kb cookie not saved",
+   "search_words": "cookie size limit 4096 4kb cookie not saved not set ignored rejected jwt in cookie",
    "url": "https://navjotsingh-ca.github.io/real-limits/firefox/#cookie-size",
    "summary": "Firefox 162.0: largest cookie: 4,096 characters. Past that: No error. The cookie was not saved."
   },
@@ -111,7 +111,7 @@
      "measured_on": "2026-12-21"
     }
    ],
-   "search_words": "max cookies per domain cookies disappear logged out",
+   "search_words": "max cookies per domain cookies disappear logged out lost after login",
    "url": "https://navjotsingh-ca.github.io/real-limits/firefox/#cookies-per-site",
    "summary": "Firefox 162.0: cookies per site: 180 cookies. Past that: No error. Only 150 of 181 cookies were kept."
   },
@@ -687,7 +687,7 @@
      "measured_on": "2026-12-22"
     }
    ],
-   "search_words": "max element height virtual scroll list too tall 33554428",
+   "search_words": "max element height div height virtual scroll list too tall 33554428",
    "url": "https://navjotsingh-ca.github.io/real-limits/firefox/#element-height-px",
    "summary": "Firefox 162.0: tallest element: 17,844,342 pixels. Past that: No error. It is drawn 17844340px tall."
   },
@@ -747,7 +747,7 @@
      "measured_on": "2026-12-21"
     }
    ],
-   "search_words": "canvas max width blank",
+   "search_words": "canvas max width blank toblob todataurl returns null",
    "url": "https://navjotsingh-ca.github.io/real-limits/firefox/#canvas-width",
    "summary": "Firefox 162.0: widest canvas: 65,535 pixels. Past that: NS_ERROR_FAILURE when the page draws on it or reads it."
   },
@@ -777,7 +777,7 @@
      "measured_on": "2026-12-21"
     }
    ],
-   "search_words": "canvas max height blank",
+   "search_words": "canvas max height blank toblob todataurl returns null",
    "url": "https://navjotsingh-ca.github.io/real-limits/firefox/#canvas-height",
    "summary": "Firefox 162.0: tallest canvas: 65,535 pixels. Past that: NS_ERROR_FAILURE when the page draws on it or reads it."
   },
@@ -807,7 +807,7 @@
      "measured_on": "2026-12-21"
     }
    ],
-   "search_words": "canvas max area 16384 blank export",
+   "search_words": "canvas max size area 16384 blank export toblob todataurl returns null",
    "url": "https://navjotsingh-ca.github.io/real-limits/firefox/#canvas-square-side",
    "summary": "Firefox 162.0: largest square canvas: 23,168 pixels. Past that: NS_ERROR_FAILURE when the page draws on it or reads it."
   },
@@ -838,7 +838,7 @@
      "measured_on": "2026-12-21"
     }
    ],
-   "search_words": "settimeout fires immediately 2147483647 32-bit overflow 24.8 days",
+   "search_words": "settimeout fires immediately 2147483647 32-bit overflow 24.8 days timeoutoverflowwarning does not fit into a 32-bit signed integer",
    "url": "https://navjotsingh-ca.github.io/real-limits/firefox/#settimeout-delay-ms",
    "summary": "Firefox 162.0: longest setTimeout() delay: 2,147,483,647 milliseconds (about 24.8 days). Past that: No error. It fires immediately."
   },
@@ -958,7 +958,7 @@
      "measured_on": "2026-12-21"
     }
    ],
-   "search_words": "maximum bigint size exceeded",
+   "search_words": "maximum bigint size exceeded max bigint size",
    "url": "https://navjotsingh-ca.github.io/real-limits/firefox/#bigint-bits",
    "summary": "Firefox 162.0: largest BigInt: 1,048,576 bits. Past that: RangeError: BigInt is too large to allocate."
   },

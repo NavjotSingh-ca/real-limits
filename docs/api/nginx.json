@@ -72,7 +72,7 @@
      "verdict": "too low"
     }
    ],
-   "search_words": "max url length uri too long 414 request line query string client sent too long uri while reading client request line",
+   "search_words": "max url length url too long uri too long 414 request line query string client sent too long uri while reading client request line",
    "url": "https://navjotsingh-ca.github.io/real-limits/nginx/#url-length",
    "summary": "nginx 1.31.11: longest URL: 8,177 characters. Past that: HTTP 414 Request-URI Too Large."
   },
@@ -259,7 +259,7 @@
      "measured_on": "2026-12-21"
     }
    ],
-   "search_words": "max upload size body too large 413 payload too large file upload client intended to send too large body 413 request entity too large",
+   "search_words": "max upload size body too large 413 payload too large file upload content-length too long client intended to send too large body 413 request entity too large",
    "url": "https://navjotsingh-ca.github.io/real-limits/nginx/#body-size",
    "summary": "nginx 1.31.11: largest request body: 1,048,576 bytes (1 MB). Past that: HTTP 413 Request Entity Too Large."
   },
@@ -308,7 +308,7 @@
      "measured_on": "2026-12-21"
     }
    ],
-   "search_words": "upstream sent too big header 502 bad gateway set-cookie large response header overflow upstream sent too big header while reading response header from upstream 502 after login setting a big cookie set-cookie",
+   "search_words": "upstream sent too big header 502 bad gateway set-cookie large response header overflow upstream sent too big header while reading response header from upstream 502 after login setting a big cookie set-cookie login loop sso saml oauth keycloak",
    "url": "https://navjotsingh-ca.github.io/real-limits/nginx/#response-header-size",
    "summary": "nginx 1.31.11: largest response header: 4,015 characters. Past that: HTTP 502 Bad Gateway."
   },
@@ -392,7 +392,7 @@
      "measured_on": "2026-12-21"
     }
    ],
-   "search_words": "keep-alive timeout idle connection reset 502 econnreset",
+   "search_words": "keep-alive timeout idle connection reset 502",
    "url": "https://navjotsingh-ca.github.io/real-limits/nginx/#keepalive-idle",
    "summary": "nginx 1.31.11: idle time before a connection is closed: about 75 seconds. Past that: The connection is closed."
   },

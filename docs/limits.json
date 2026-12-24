@@ -336,7 +336,8 @@
     "express.js",
     "expressjs",
     "body-parser",
-    "raw-body"
+    "raw-body",
+    "nodejs"
    ],
    "setup": "express.json(), express.urlencoded() and friends with no options.",
    "url": "https://navjotsingh-ca.github.io/real-limits/express/"
@@ -683,7 +684,6 @@
    "also_called": [
     "s3",
     "amazon s3",
-    "aws",
     "object storage"
    ],
    "setup": "One node, default settings. MinIO follows Amazon S3's documented limits, but this is not a test of Amazon S3.",
@@ -1172,7 +1172,7 @@
      "verdict": "too low"
     }
    ],
-   "search_words": "max url length uri too long 414 request line query string client sent too long uri while reading client request line",
+   "search_words": "max url length url too long uri too long 414 request line query string client sent too long uri while reading client request line",
    "url": "https://navjotsingh-ca.github.io/real-limits/nginx/#url-length",
    "summary": "nginx 1.31.11: longest URL: 8,177 characters. Past that: HTTP 414 Request-URI Too Large."
   },
@@ -1359,7 +1359,7 @@
      "measured_on": "2026-12-21"
     }
    ],
-   "search_words": "max upload size body too large 413 payload too large file upload client intended to send too large body 413 request entity too large",
+   "search_words": "max upload size body too large 413 payload too large file upload content-length too long client intended to send too large body 413 request entity too large",
    "url": "https://navjotsingh-ca.github.io/real-limits/nginx/#body-size",
    "summary": "nginx 1.31.11: largest request body: 1,048,576 bytes (1 MB). Past that: HTTP 413 Request Entity Too Large."
   },
@@ -1408,7 +1408,7 @@
      "measured_on": "2026-12-21"
     }
    ],
-   "search_words": "upstream sent too big header 502 bad gateway set-cookie large response header overflow upstream sent too big header while reading response header from upstream 502 after login setting a big cookie set-cookie",
+   "search_words": "upstream sent too big header 502 bad gateway set-cookie large response header overflow upstream sent too big header while reading response header from upstream 502 after login setting a big cookie set-cookie login loop sso saml oauth keycloak",
    "url": "https://navjotsingh-ca.github.io/real-limits/nginx/#response-header-size",
    "summary": "nginx 1.31.11: largest response header: 4,015 characters. Past that: HTTP 502 Bad Gateway."
   },
@@ -1492,7 +1492,7 @@
      "measured_on": "2026-12-21"
     }
    ],
-   "search_words": "keep-alive timeout idle connection reset 502 econnreset",
+   "search_words": "keep-alive timeout idle connection reset 502",
    "url": "https://navjotsingh-ca.github.io/real-limits/nginx/#keepalive-idle",
    "summary": "nginx 1.31.11: idle time before a connection is closed: about 75 seconds. Past that: The connection is closed."
   },
@@ -1662,7 +1662,7 @@
      "measured_on": "2026-12-21"
     }
    ],
-   "search_words": "max url length uri too long 414 request line query string",
+   "search_words": "max url length url too long uri too long 414 request line query string",
    "url": "https://navjotsingh-ca.github.io/real-limits/apache/#url-length",
    "summary": "Apache httpd 2.4.58: longest URL: 8,178 characters. Past that: HTTP 414 Request-URI Too Long."
   },
@@ -1800,7 +1800,7 @@
      "measured_on": "2026-12-21"
     }
    ],
-   "search_words": "max upload size body too large 413 payload too large file upload",
+   "search_words": "max upload size body too large 413 payload too large file upload content-length too long",
    "url": "https://navjotsingh-ca.github.io/real-limits/apache/#body-size",
    "summary": "Apache httpd 2.4.58: no limit found for \"largest request body\", tested up to 2,147,483,648 bytes."
   },
@@ -1898,7 +1898,7 @@
      "measured_on": "2026-12-21"
     }
    ],
-   "search_words": "keep-alive timeout idle connection reset 502 econnreset",
+   "search_words": "keep-alive timeout idle connection reset 502",
    "url": "https://navjotsingh-ca.github.io/real-limits/apache/#keepalive-idle",
    "summary": "Apache httpd 2.4.58: idle time before a connection is closed: about 5 seconds. Past that: The connection is closed."
   },
@@ -2041,7 +2041,7 @@
      "measured_on": "2026-12-23"
     }
    ],
-   "search_words": "max url length uri too long 414 request line query string",
+   "search_words": "max url length url too long uri too long 414 request line query string",
    "url": "https://navjotsingh-ca.github.io/real-limits/haproxy/#url-length",
    "summary": "HAProxy 2.8.30: longest URL: 15,243 characters (about 14.9 KB). Past that: HTTP 400 Bad request Your browser sent an invalid request."
   },
@@ -2183,7 +2183,7 @@
      "measured_on": "2026-12-23"
     }
    ],
-   "search_words": "max upload size body too large 413 payload too large file upload",
+   "search_words": "max upload size body too large 413 payload too large file upload content-length too long",
    "url": "https://navjotsingh-ca.github.io/real-limits/haproxy/#body-size",
    "summary": "HAProxy 2.8.30: no limit found for \"largest request body\", tested up to 2,147,483,648 bytes."
   },
@@ -2283,7 +2283,7 @@
      "measured_on": "2026-12-23"
     }
    ],
-   "search_words": "keep-alive timeout idle connection reset 502 econnreset",
+   "search_words": "keep-alive timeout idle connection reset 502",
    "url": "https://navjotsingh-ca.github.io/real-limits/haproxy/#keepalive-idle",
    "summary": "HAProxy 2.8.30: no limit found for \"idle time before a connection is closed\", tested up to 400 seconds."
   },
@@ -2420,7 +2420,7 @@
      "measured_on": "2026-12-21"
     }
    ],
-   "search_words": "max url length uri too long 414 request line query string",
+   "search_words": "max url length url too long uri too long 414 request line query string",
    "url": "https://navjotsingh-ca.github.io/real-limits/caddy/#url-length",
    "summary": "Caddy 2.11.9: longest URL: 20,460 characters (about 20 KB). Past that: HTTP 431 Request Header Fields Too Large."
   },
@@ -2606,7 +2606,7 @@
      "measured_on": "2026-12-21"
     }
    ],
-   "search_words": "max upload size body too large 413 payload too large file upload",
+   "search_words": "max upload size body too large 413 payload too large file upload content-length too long",
    "url": "https://navjotsingh-ca.github.io/real-limits/caddy/#body-size",
    "summary": "Caddy 2.11.9: no limit found for \"largest request body\", tested up to 2,147,483,648 bytes."
   },
@@ -2718,7 +2718,7 @@
      "measured_on": "2026-12-21"
     }
    ],
-   "search_words": "keep-alive timeout idle connection reset 502 econnreset",
+   "search_words": "keep-alive timeout idle connection reset 502",
    "url": "https://navjotsingh-ca.github.io/real-limits/caddy/#keepalive-idle",
    "summary": "Caddy 2.11.9: idle time before a connection is closed: about 300 seconds. Past that: The connection is closed."
   },
@@ -2864,7 +2864,7 @@
      "measured_on": "2026-12-21"
     }
    ],
-   "search_words": "max url length uri too long 414 request line query string",
+   "search_words": "max url length url too long uri too long 414 request line query string",
    "url": "https://navjotsingh-ca.github.io/real-limits/traefik/#url-length",
    "summary": "Traefik 3.8.3: longest URL: 1,052,652 characters (1 MB). Past that: HTTP 431 Request Header Fields Too Large."
   },
@@ -2995,7 +2995,7 @@
      "measured_on": "2026-12-21"
     }
    ],
-   "search_words": "max upload size body too large 413 payload too large file upload",
+   "search_words": "max upload size body too large 413 payload too large file upload content-length too long",
    "url": "https://navjotsingh-ca.github.io/real-limits/traefik/#body-size",
    "summary": "Traefik 3.8.3: no limit found for \"largest request body\", tested up to 2,147,483,648 bytes."
   },
@@ -3080,7 +3080,7 @@
      "measured_on": "2026-12-21"
     }
    ],
-   "search_words": "keep-alive timeout idle connection reset 502 econnreset",
+   "search_words": "keep-alive timeout idle connection reset 502",
    "url": "https://navjotsingh-ca.github.io/real-limits/traefik/#keepalive-idle",
    "summary": "Traefik 3.8.3: idle time before a connection is closed: about 180 seconds. Past that: The connection is closed."
   },
@@ -3213,7 +3213,7 @@
      "measured_on": "2026-12-21"
     }
    ],
-   "search_words": "max url length uri too long 414 request line query string",
+   "search_words": "max url length url too long uri too long 414 request line query string",
    "url": "https://navjotsingh-ca.github.io/real-limits/lighttpd/#url-length",
    "summary": "lighttpd 1.4.84: longest URL: 8,158 characters. Past that: HTTP 431 Request Header Fields Too Large."
   },
@@ -3386,7 +3386,7 @@
      "measured_on": "2026-12-21"
     }
    ],
-   "search_words": "max upload size body too large 413 payload too large file upload",
+   "search_words": "max upload size body too large 413 payload too large file upload content-length too long",
    "url": "https://navjotsingh-ca.github.io/real-limits/lighttpd/#body-size",
    "summary": "lighttpd 1.4.84: no limit found for \"largest request body\", tested up to 2,147,483,648 bytes."
   },
@@ -3510,7 +3510,7 @@
      "measured_on": "2026-12-21"
     }
    ],
-   "search_words": "keep-alive timeout idle connection reset 502 econnreset",
+   "search_words": "keep-alive timeout idle connection reset 502",
    "url": "https://navjotsingh-ca.github.io/real-limits/lighttpd/#keepalive-idle",
    "summary": "lighttpd 1.4.84: idle time before a connection is closed: about 6 seconds. Past that: The connection is closed."
   },
@@ -3668,7 +3668,7 @@
      "measured_on": "2026-12-21"
     }
    ],
-   "search_words": "max url length uri too long 414 request line query string",
+   "search_words": "max url length url too long uri too long 414 request line query string",
    "url": "https://navjotsingh-ca.github.io/real-limits/varnish/#url-length",
    "summary": "Varnish 7.1.1: longest URL: 32,734 characters (about 32 KB). Past that: The connection is dropped with no answer."
   },
@@ -3810,7 +3810,7 @@
      "measured_on": "2026-12-21"
     }
    ],
-   "search_words": "max upload size body too large 413 payload too large file upload",
+   "search_words": "max upload size body too large 413 payload too large file upload content-length too long",
    "url": "https://navjotsingh-ca.github.io/real-limits/varnish/#body-size",
    "summary": "Varnish 7.1.1: no limit found for \"largest request body\", tested up to 2,147,483,648 bytes."
   },
@@ -3912,7 +3912,7 @@
      "measured_on": "2026-12-21"
     }
    ],
-   "search_words": "keep-alive timeout idle connection reset 502 econnreset",
+   "search_words": "keep-alive timeout idle connection reset 502",
    "url": "https://navjotsingh-ca.github.io/real-limits/varnish/#keepalive-idle",
    "summary": "Varnish 7.1.1: idle time before a connection is closed: about 5 seconds. Past that: The connection is closed."
   },
@@ -4035,7 +4035,7 @@
      "measured_on": "2026-12-21"
     }
    ],
-   "search_words": "max url length uri too long 414 request line query string",
+   "search_words": "max url length url too long uri too long 414 request line query string",
    "url": "https://navjotsingh-ca.github.io/real-limits/squid/#url-length",
    "summary": "Squid 6.14: longest URL: 8,175 characters. Past that: HTTP 400 ERROR: The requested URL could not be retrieved."
   },
@@ -4163,7 +4163,7 @@
      "measured_on": "2026-12-21"
     }
    ],
-   "search_words": "max upload size body too large 413 payload too large file upload",
+   "search_words": "max upload size body too large 413 payload too large file upload content-length too long",
    "url": "https://navjotsingh-ca.github.io/real-limits/squid/#body-size",
    "summary": "Squid 6.14: no limit found for \"largest request body\", tested up to 2,147,483,648 bytes."
   },
@@ -4258,7 +4258,7 @@
      "measured_on": "2026-12-21"
     }
    ],
-   "search_words": "keep-alive timeout idle connection reset 502 econnreset",
+   "search_words": "keep-alive timeout idle connection reset 502",
    "url": "https://navjotsingh-ca.github.io/real-limits/squid/#keepalive-idle",
    "summary": "Squid 6.14: idle time before a connection is closed: about 120 seconds. Past that: The connection is closed."
   },
@@ -4377,7 +4377,7 @@
      "measured_on": "2026-12-21"
     }
    ],
-   "search_words": "max url length uri too long 414 request line query string",
+   "search_words": "max url length url too long uri too long 414 request line query string",
    "url": "https://navjotsingh-ca.github.io/real-limits/h2o/#url-length",
    "summary": "H2O 2.2.5: longest URL: 417,758 characters (about 408 KB). Past that: HTTP 400 Bad Request."
   },
@@ -4509,7 +4509,7 @@
      "measured_on": "2026-12-21"
     }
    ],
-   "search_words": "max upload size body too large 413 payload too large file upload",
+   "search_words": "max upload size body too large 413 payload too large file upload content-length too long",
    "url": "https://navjotsingh-ca.github.io/real-limits/h2o/#body-size",
    "summary": "H2O 2.2.5: largest request body: 1,073,741,824 bytes (1 GB). Past that: HTTP 413 request entity is too large."
   },
@@ -4600,7 +4600,7 @@
      "measured_on": "2026-12-21"
     }
    ],
-   "search_words": "keep-alive timeout idle connection reset 502 econnreset",
+   "search_words": "keep-alive timeout idle connection reset 502",
    "url": "https://navjotsingh-ca.github.io/real-limits/h2o/#keepalive-idle",
    "summary": "H2O 2.2.5: idle time before a connection is closed: about 10 seconds. Past that: The connection is closed."
   },
@@ -4723,7 +4723,7 @@
      "measured_on": "2026-12-21"
     }
    ],
-   "search_words": "max url length uri too long 414 request line query string",
+   "search_words": "max url length url too long uri too long 414 request line query string",
    "url": "https://navjotsingh-ca.github.io/real-limits/trafficserver/#url-length",
    "summary": "Apache Traffic Server 9.2.3: longest URL: 65,520 characters (about 64 KB). Past that: HTTP 400 Bad Request: Could not process this request."
   },
@@ -4849,7 +4849,7 @@
      "measured_on": "2026-12-21"
     }
    ],
-   "search_words": "max upload size body too large 413 payload too large file upload",
+   "search_words": "max upload size body too large 413 payload too large file upload content-length too long",
    "url": "https://navjotsingh-ca.github.io/real-limits/trafficserver/#body-size",
    "summary": "Apache Traffic Server 9.2.3: no limit found for \"largest request body\", tested up to 2,147,483,648 bytes."
   },
@@ -4945,7 +4945,7 @@
      "measured_on": "2026-12-21"
     }
    ],
-   "search_words": "keep-alive timeout idle connection reset 502 econnreset",
+   "search_words": "keep-alive timeout idle connection reset 502",
    "url": "https://navjotsingh-ca.github.io/real-limits/trafficserver/#keepalive-idle",
    "summary": "Apache Traffic Server 9.2.3: idle time before a connection is closed: about 121 seconds. Past that: The connection is closed."
   },
@@ -5102,7 +5102,7 @@
      "measured_on": "2026-12-21"
     }
    ],
-   "search_words": "max url length uri too long 414 request line query string",
+   "search_words": "max url length url too long uri too long 414 request line query string",
    "url": "https://navjotsingh-ca.github.io/real-limits/node/#url-length",
    "summary": "Node.js 26.15.1: longest URL: 16,370 characters (about 16 KB). Past that: HTTP 431."
   },
@@ -5345,7 +5345,7 @@
      "measured_on": "2026-12-21"
     }
    ],
-   "search_words": "max upload size body too large 413 payload too large file upload",
+   "search_words": "max upload size body too large 413 payload too large file upload content-length too long",
    "url": "https://navjotsingh-ca.github.io/real-limits/node/#body-size",
    "summary": "Node.js 26.15.1: no limit found for \"largest request body\", tested up to 2,147,483,648 bytes."
   },
@@ -5407,7 +5407,7 @@
      "measured_on": "2026-12-21"
     }
    ],
-   "search_words": "keep-alive timeout idle connection reset 502 econnreset ECONNRESET socket hang up upstream prematurely closed connection random 502 load balancer alb",
+   "search_words": "keep-alive timeout idle connection reset 502 ECONNRESET socket hang up upstream prematurely closed connection random 502 load balancer alb",
    "url": "https://navjotsingh-ca.github.io/real-limits/node/#keepalive-idle",
    "summary": "Node.js 26.15.1: idle time before a connection is closed: about 6 seconds. Past that: The connection is closed."
   },
@@ -5589,7 +5589,7 @@
      "measured_on": "2026-12-21"
     }
    ],
-   "search_words": "settimeout fires immediately 2147483647 32-bit overflow 24.8 days",
+   "search_words": "settimeout fires immediately 2147483647 32-bit overflow 24.8 days timeoutoverflowwarning does not fit into a 32-bit signed integer",
    "url": "https://navjotsingh-ca.github.io/real-limits/node/#settimeout-delay-ms",
    "summary": "Node.js 26.15.1: longest setTimeout() delay: 2,147,483,647 milliseconds (about 24.8 days). Past that: No error. It fires immediately. It prints a TimeoutOverflowWarning."
   },
@@ -5819,7 +5819,7 @@
      "measured_on": "2026-12-21"
     }
    ],
-   "search_words": "maximum bigint size exceeded",
+   "search_words": "maximum bigint size exceeded max bigint size",
    "url": "https://navjotsingh-ca.github.io/real-limits/node/#bigint-bits",
    "summary": "Node.js 26.15.1: largest BigInt: 1,073,741,824 bits. Past that: RangeError: Maximum BigInt size exceeded."
   },
@@ -6139,7 +6139,7 @@
      "measured_on": "2026-12-21"
     }
    ],
-   "search_words": "max url length uri too long 414 request line query string",
+   "search_words": "max url length url too long uri too long 414 request line query string",
    "url": "https://navjotsingh-ca.github.io/real-limits/bun/#url-length",
    "summary": "Bun 1.4.5: longest URL: 16,350 characters (about 16 KB). Past that: HTTP 431."
   },
@@ -6260,7 +6260,7 @@
      "measured_on": "2026-12-21"
     }
    ],
-   "search_words": "max upload size body too large 413 payload too large file upload",
+   "search_words": "max upload size body too large 413 payload too large file upload content-length too long",
    "url": "https://navjotsingh-ca.github.io/real-limits/bun/#body-size",
    "summary": "Bun 1.4.5: largest request body: 134,217,728 bytes (128 MB). Past that: HTTP 413."
   },
@@ -6290,7 +6290,7 @@
      "measured_on": "2026-12-21"
     }
    ],
-   "search_words": "keep-alive timeout idle connection reset 502 econnreset",
+   "search_words": "keep-alive timeout idle connection reset 502",
    "url": "https://navjotsingh-ca.github.io/real-limits/bun/#keepalive-idle",
    "summary": "Bun 1.4.5: idle time before a connection is closed: about 12 seconds. Past that: The connection is closed."
   },
@@ -6378,7 +6378,7 @@
      "measured_on": "2026-12-21"
     }
    ],
-   "search_words": "settimeout fires immediately 2147483647 32-bit overflow 24.8 days",
+   "search_words": "settimeout fires immediately 2147483647 32-bit overflow 24.8 days timeoutoverflowwarning does not fit into a 32-bit signed integer",
    "url": "https://navjotsingh-ca.github.io/real-limits/bun/#settimeout-delay-ms",
    "summary": "Bun 1.4.5: longest setTimeout() delay: 2,147,483,647 milliseconds (about 24.8 days). Past that: No error. It fires immediately. It prints a TimeoutOverflowWarning."
   },
@@ -6495,7 +6495,7 @@
      "measured_on": "2026-12-21"
     }
    ],
-   "search_words": "maximum bigint size exceeded",
+   "search_words": "maximum bigint size exceeded max bigint size",
    "url": "https://navjotsingh-ca.github.io/real-limits/bun/#bigint-bits",
    "summary": "Bun 1.4.5: largest BigInt: 1,073,741,824 bits. Past that: RangeError: Out of memory: BigInt generated from this operation is too big."
   },
@@ -6640,7 +6640,7 @@
      "measured_on": "2026-12-21"
     }
    ],
-   "search_words": "max url length uri too long 414 request line query string",
+   "search_words": "max url length url too long uri too long 414 request line query string",
    "url": "https://navjotsingh-ca.github.io/real-limits/deno/#url-length",
    "summary": "Deno 2.9.8: longest URL: 65,506 characters (about 64 KB). Past that: HTTP 400."
   },
@@ -6757,7 +6757,7 @@
      "measured_on": "2026-12-21"
     }
    ],
-   "search_words": "max upload size body too large 413 payload too large file upload",
+   "search_words": "max upload size body too large 413 payload too large file upload content-length too long",
    "url": "https://navjotsingh-ca.github.io/real-limits/deno/#body-size",
    "summary": "Deno 2.9.8: no limit found for \"largest request body\", tested up to 2,147,483,648 bytes."
   },
@@ -6784,7 +6784,7 @@
      "measured_on": "2026-12-21"
     }
    ],
-   "search_words": "keep-alive timeout idle connection reset 502 econnreset",
+   "search_words": "keep-alive timeout idle connection reset 502",
    "url": "https://navjotsingh-ca.github.io/real-limits/deno/#keepalive-idle",
    "summary": "Deno 2.9.8: no limit found for \"idle time before a connection is closed\", tested up to 400 seconds."
   },
@@ -6869,7 +6869,7 @@
      "measured_on": "2026-12-21"
     }
    ],
-   "search_words": "settimeout fires immediately 2147483647 32-bit overflow 24.8 days",
+   "search_words": "settimeout fires immediately 2147483647 32-bit overflow 24.8 days timeoutoverflowwarning does not fit into a 32-bit signed integer",
    "url": "https://navjotsingh-ca.github.io/real-limits/deno/#settimeout-delay-ms",
    "summary": "Deno 2.9.8: longest setTimeout() delay: 2,147,483,647 milliseconds (about 24.8 days). Past that: No error. It fires immediately. It prints a TimeoutOverflowWarning."
   },
@@ -6989,7 +6989,7 @@
      "measured_on": "2026-12-21"
     }
    ],
-   "search_words": "maximum bigint size exceeded",
+   "search_words": "maximum bigint size exceeded max bigint size",
    "url": "https://navjotsingh-ca.github.io/real-limits/deno/#bigint-bits",
    "summary": "Deno 2.9.8: largest BigInt: 1,073,741,760 bits. Past that: RangeError: Maximum BigInt size exceeded."
   },
@@ -7140,7 +7140,7 @@
      "measured_on": "2026-12-21"
     }
    ],
-   "search_words": "max url length uri too long 414 request line query string",
+   "search_words": "max url length url too long uri too long 414 request line query string",
    "url": "https://navjotsingh-ca.github.io/real-limits/go/#url-length",
    "summary": "Go 1.27.5: longest URL: 1,052,638 characters (1 MB). Past that: HTTP 431 Request Header Fields Too Large."
   },
@@ -7250,6 +7250,7 @@
    "max": null,
    "silent": false,
    "tested_to": 2147483648,
+   "note": "The error \"http: request body too large\" comes from http.MaxBytesReader, so from a limit that the app itself has set.",
    "changed_between_versions": false,
    "results": [
     {
@@ -7260,7 +7261,7 @@
      "measured_on": "2026-12-21"
     }
    ],
-   "search_words": "max upload size body too large 413 payload too large file upload",
+   "search_words": "max upload size body too large 413 payload too large file upload content-length too long http: request body too large MaxBytesReader",
    "url": "https://navjotsingh-ca.github.io/real-limits/go/#body-size",
    "summary": "Go 1.27.5: no limit found for \"largest request body\", tested up to 2,147,483,648 bytes."
   },
@@ -7288,7 +7289,7 @@
      "measured_on": "2026-12-21"
     }
    ],
-   "search_words": "keep-alive timeout idle connection reset 502 econnreset",
+   "search_words": "keep-alive timeout idle connection reset 502",
    "url": "https://navjotsingh-ca.github.io/real-limits/go/#keepalive-idle",
    "summary": "Go 1.27.5: no limit found for \"idle time before a connection is closed\", tested up to 400 seconds."
   },
@@ -7474,7 +7475,7 @@
      "measured_on": "2026-12-21"
     }
    ],
-   "search_words": "max url length uri too long 414 request line query string",
+   "search_words": "max url length url too long uri too long 414 request line query string",
    "url": "https://navjotsingh-ca.github.io/real-limits/java-httpserver/#url-length",
    "summary": "Java HttpServer 27.0.1.1: longest URL: 389,027 characters (about 379.9 KB). Past that: The connection is dropped with no answer."
   },
@@ -7591,7 +7592,7 @@
      "measured_on": "2026-12-21"
     }
    ],
-   "search_words": "max upload size body too large 413 payload too large file upload",
+   "search_words": "max upload size body too large 413 payload too large file upload content-length too long",
    "url": "https://navjotsingh-ca.github.io/real-limits/java-httpserver/#body-size",
    "summary": "Java HttpServer 27.0.1.1: no limit found for \"largest request body\", tested up to 2,147,483,648 bytes."
   },
@@ -7623,7 +7624,7 @@
      "measured_on": "2026-12-21"
     }
    ],
-   "search_words": "keep-alive timeout idle connection reset 502 econnreset",
+   "search_words": "keep-alive timeout idle connection reset 502",
    "url": "https://navjotsingh-ca.github.io/real-limits/java-httpserver/#keepalive-idle",
    "summary": "Java HttpServer 27.0.1.1: idle time before a connection is closed: about 31 seconds. Past that: The connection is closed."
   },
@@ -7715,7 +7716,7 @@
      "measured_on": "2026-12-21"
     }
    ],
-   "search_words": "max url length uri too long 414 request line query string",
+   "search_words": "max url length url too long uri too long 414 request line query string",
    "url": "https://navjotsingh-ca.github.io/real-limits/tomcat/#url-length",
    "summary": "Tomcat 10.1.63: longest URL: 8,158 characters. Past that: HTTP 400 Bad Request."
   },
@@ -7851,7 +7852,7 @@
      "measured_on": "2026-12-21"
     }
    ],
-   "search_words": "max upload size body too large 413 payload too large file upload",
+   "search_words": "max upload size body too large 413 payload too large file upload content-length too long",
    "url": "https://navjotsingh-ca.github.io/real-limits/tomcat/#body-size",
    "summary": "Tomcat 10.1.63: no limit found for \"largest request body\", tested up to 2,147,483,648 bytes."
   },
@@ -7884,7 +7885,7 @@
      "measured_on": "2026-12-21"
     }
    ],
-   "search_words": "keep-alive timeout idle connection reset 502 econnreset",
+   "search_words": "keep-alive timeout idle connection reset 502",
    "url": "https://navjotsingh-ca.github.io/real-limits/tomcat/#keepalive-idle",
    "summary": "Tomcat 10.1.63: idle time before a connection is closed: about 60 seconds. Past that: The connection is closed."
   },
@@ -7989,7 +7990,7 @@
      "measured_on": "2026-12-21"
     }
    ],
-   "search_words": "too many form fields max_input_vars",
+   "search_words": "too many form fields missing",
    "url": "https://navjotsingh-ca.github.io/real-limits/tomcat/#form-fields",
    "summary": "Tomcat 10.1.63: form fields: 10,000 fields. Past that: No error. The app saw 10000 of 10001. Tomcat writes one line to its log the first time, and nothing after that."
   },
@@ -8063,7 +8064,7 @@
      "measured_on": "2026-12-21"
     }
    ],
-   "search_words": "max url length uri too long 414 request line query string",
+   "search_words": "max url length url too long uri too long 414 request line query string",
    "url": "https://navjotsingh-ca.github.io/real-limits/jetty/#url-length",
    "summary": "Jetty 9.4.53: longest URL: 8,170 characters. Past that: HTTP 431 Request Header Fields Too Large."
   },
@@ -8186,7 +8187,7 @@
      "measured_on": "2026-12-21"
     }
    ],
-   "search_words": "max upload size body too large 413 payload too large file upload",
+   "search_words": "max upload size body too large 413 payload too large file upload content-length too long",
    "url": "https://navjotsingh-ca.github.io/real-limits/jetty/#body-size",
    "summary": "Jetty 9.4.53: no limit found for \"largest request body\", tested up to 2,147,483,648 bytes."
   },
@@ -8218,7 +8219,7 @@
      "measured_on": "2026-12-21"
     }
    ],
-   "search_words": "keep-alive timeout idle connection reset 502 econnreset",
+   "search_words": "keep-alive timeout idle connection reset 502",
    "url": "https://navjotsingh-ca.github.io/real-limits/jetty/#keepalive-idle",
    "summary": "Jetty 9.4.53: idle time before a connection is closed: about 30 seconds. Past that: The connection is closed."
   },
@@ -8310,7 +8311,7 @@
      "measured_on": "2026-12-21"
     }
    ],
-   "search_words": "too many form fields max_input_vars",
+   "search_words": "too many form fields missing",
    "url": "https://navjotsingh-ca.github.io/real-limits/jetty/#form-fields",
    "summary": "Jetty 9.4.53: form fields: 1,000 fields. Past that: HTTP 400 Unable to parse form content."
   },
@@ -8379,7 +8380,7 @@
      "measured_on": "2026-12-21"
     }
    ],
-   "search_words": "max url length uri too long 414 request line query string",
+   "search_words": "max url length url too long uri too long 414 request line query string",
    "url": "https://navjotsingh-ca.github.io/real-limits/kestrel/#url-length",
    "summary": "ASP.NET Core (Kestrel) 11.0.0: longest URL: 8,177 characters. Past that: HTTP 414."
   },
@@ -8527,7 +8528,7 @@
      "measured_on": "2026-12-21"
     }
    ],
-   "search_words": "max upload size body too large 413 payload too large file upload Request body too large BadHttpRequestException IIS",
+   "search_words": "max upload size body too large 413 payload too large file upload content-length too long Request body too large BadHttpRequestException",
    "url": "https://navjotsingh-ca.github.io/real-limits/kestrel/#body-size",
    "summary": "ASP.NET Core (Kestrel) 11.0.0: largest request body: 30,000,000 bytes (about 28.6 MB). Past that: HTTP 413."
   },
@@ -8558,7 +8559,7 @@
      "measured_on": "2026-12-21"
     }
    ],
-   "search_words": "keep-alive timeout idle connection reset 502 econnreset",
+   "search_words": "keep-alive timeout idle connection reset 502",
    "url": "https://navjotsingh-ca.github.io/real-limits/kestrel/#keepalive-idle",
    "summary": "ASP.NET Core (Kestrel) 11.0.0: idle time before a connection is closed: about 132 seconds. Past that: The connection is closed."
   },
@@ -8653,7 +8654,7 @@
      "measured_on": "2026-12-21"
     }
    ],
-   "search_words": "too many form fields max_input_vars Form value count limit 1024 exceeded InvalidDataException",
+   "search_words": "too many form fields missing Form value count limit 1024 exceeded InvalidDataException",
    "url": "https://navjotsingh-ca.github.io/real-limits/kestrel/#form-fields",
    "summary": "ASP.NET Core (Kestrel) 11.0.0: form fields: 1,024 fields. Past that: HTTP 500."
   },
@@ -8796,7 +8797,7 @@
      "measured_on": "2026-12-21"
     }
    ],
-   "search_words": "max url length uri too long 414 request line query string",
+   "search_words": "max url length url too long uri too long 414 request line query string",
    "url": "https://navjotsingh-ca.github.io/real-limits/puma/#url-length",
    "summary": "Puma 6.4.2: longest URL: 8,192 characters. Past that: HTTP 400: HTTP element REQUEST_PATH is longer than the (8192) allowed length (Puma::HttpParserError)."
   },
@@ -8918,7 +8919,7 @@
      "measured_on": "2026-12-21"
     }
    ],
-   "search_words": "max upload size body too large 413 payload too large file upload",
+   "search_words": "max upload size body too large 413 payload too large file upload content-length too long",
    "url": "https://navjotsingh-ca.github.io/real-limits/puma/#body-size",
    "summary": "Puma 6.4.2: no limit found for \"largest request body\", tested up to 2,147,483,648 bytes."
   },
@@ -8949,7 +8950,7 @@
      "measured_on": "2026-12-21"
     }
    ],
-   "search_words": "keep-alive timeout idle connection reset 502 econnreset",
+   "search_words": "keep-alive timeout idle connection reset 502",
    "url": "https://navjotsingh-ca.github.io/real-limits/puma/#keepalive-idle",
    "summary": "Puma 6.4.2: idle time before a connection is closed: about 20 seconds. Past that: The connection is closed."
   },
@@ -9038,7 +9039,7 @@
      "measured_on": "2026-12-21"
     }
    ],
-   "search_words": "max url length uri too long 414 request line query string",
+   "search_words": "max url length url too long uri too long 414 request line query string",
    "url": "https://navjotsingh-ca.github.io/real-limits/php-builtin/#url-length",
    "summary": "PHP built-in server (php -S) 8.6.1: longest URL: 81,886 characters (about 80 KB). Past that: The connection is dropped with no answer."
   },
@@ -9159,7 +9160,7 @@
      "measured_on": "2026-12-21"
     }
    ],
-   "search_words": "max upload size body too large 413 payload too large file upload",
+   "search_words": "max upload size body too large 413 payload too large file upload content-length too long",
    "url": "https://navjotsingh-ca.github.io/real-limits/php-builtin/#body-size",
    "summary": "PHP built-in server (php -S) 8.6.1: largest request body: 8,388,608 bytes (8 MB). Past that: HTTP 413 Request Entity Too Large."
   },
@@ -9189,7 +9190,7 @@
      "measured_on": "2026-12-21"
     }
    ],
-   "search_words": "keep-alive timeout idle connection reset 502 econnreset",
+   "search_words": "keep-alive timeout idle connection reset 502",
    "url": "https://navjotsingh-ca.github.io/real-limits/php-builtin/#keepalive-idle",
    "summary": "PHP built-in server (php -S) 8.6.1: idle time before a connection is closed: less than 1 second. Past that: The connection is closed."
   },
@@ -9276,7 +9277,7 @@
      "measured_on": "2026-12-21"
     }
    ],
-   "search_words": "max url length uri too long 414 request line query string",
+   "search_words": "max url length url too long uri too long 414 request line query string",
    "url": "https://navjotsingh-ca.github.io/real-limits/python-http-server/#url-length",
    "summary": "Python http.server 3.15.3: longest URL: 65,521 characters (about 64 KB). Past that: HTTP 414."
   },
@@ -9394,7 +9395,7 @@
      "measured_on": "2026-12-21"
     }
    ],
-   "search_words": "max upload size body too large 413 payload too large file upload",
+   "search_words": "max upload size body too large 413 payload too large file upload content-length too long",
    "url": "https://navjotsingh-ca.github.io/real-limits/python-http-server/#body-size",
    "summary": "Python http.server 3.15.3: no limit found for \"largest request body\", tested up to 2,147,483,648 bytes."
   },
@@ -9421,7 +9422,7 @@
      "measured_on": "2026-12-21"
     }
    ],
-   "search_words": "keep-alive timeout idle connection reset 502 econnreset",
+   "search_words": "keep-alive timeout idle connection reset 502",
    "url": "https://navjotsingh-ca.github.io/real-limits/python-http-server/#keepalive-idle",
    "summary": "Python http.server 3.15.3: no limit found for \"idle time before a connection is closed\", tested up to 400 seconds."
   },
@@ -9514,7 +9515,7 @@
      "measured_on": "2026-12-21"
     }
    ],
-   "search_words": "max url length uri too long 414 request line query string invalid request block size max 4096 skip",
+   "search_words": "max url length url too long uri too long 414 request line query string invalid request block size max 4096 skip",
    "url": "https://navjotsingh-ca.github.io/real-limits/uwsgi/#url-length",
    "summary": "uWSGI 2.0.24: longest URL: 1,952 characters. Past that: The connection is dropped with no answer."
   },
@@ -9644,7 +9645,7 @@
      "measured_on": "2026-12-21"
     }
    ],
-   "search_words": "max upload size body too large 413 payload too large file upload",
+   "search_words": "max upload size body too large 413 payload too large file upload content-length too long",
    "url": "https://navjotsingh-ca.github.io/real-limits/uwsgi/#body-size",
    "summary": "uWSGI 2.0.24: no limit found for \"largest request body\", tested up to 2,147,483,648 bytes."
   },
@@ -9675,7 +9676,7 @@
      "measured_on": "2026-12-21"
     }
    ],
-   "search_words": "keep-alive timeout idle connection reset 502 econnreset",
+   "search_words": "keep-alive timeout idle connection reset 502",
    "url": "https://navjotsingh-ca.github.io/real-limits/uwsgi/#keepalive-idle",
    "summary": "uWSGI 2.0.24: idle time before a connection is closed: less than 1 second. Past that: The connection is closed."
   },
@@ -9775,7 +9776,7 @@
      "measured_on": "2026-12-21"
     }
    ],
-   "search_words": "max url length uri too long 414 request line query string Request Line is too large",
+   "search_words": "max url length url too long uri too long 414 request line query string Request Line is too large",
    "url": "https://navjotsingh-ca.github.io/real-limits/gunicorn/#url-length",
    "summary": "Gunicorn 27.0.1: longest URL: 4,081 characters. Past that: HTTP 414 URI Too Long."
   },
@@ -9907,7 +9908,7 @@
      "measured_on": "2026-12-21"
     }
    ],
-   "search_words": "max upload size body too large 413 payload too large file upload",
+   "search_words": "max upload size body too large 413 payload too large file upload content-length too long",
    "url": "https://navjotsingh-ca.github.io/real-limits/gunicorn/#body-size",
    "summary": "Gunicorn 27.0.1: no limit found for \"largest request body\", tested up to 2,147,483,648 bytes."
   },
@@ -9937,7 +9938,7 @@
      "measured_on": "2026-12-21"
     }
    ],
-   "search_words": "keep-alive timeout idle connection reset 502 econnreset",
+   "search_words": "keep-alive timeout idle connection reset 502",
    "url": "https://navjotsingh-ca.github.io/real-limits/gunicorn/#keepalive-idle",
    "summary": "Gunicorn 27.0.1: idle time before a connection is closed: less than 1 second. Past that: The connection is closed."
   },
@@ -10030,7 +10031,7 @@
      "measured_on": "2026-12-21"
     }
    ],
-   "search_words": "max url length uri too long 414 request line query string",
+   "search_words": "max url length url too long uri too long 414 request line query string",
    "url": "https://navjotsingh-ca.github.io/real-limits/gunicorn-gthread/#url-length",
    "summary": "Gunicorn (gthread workers) 27.0.1: longest URL: 4,081 characters. Past that: HTTP 414 URI Too Long."
   },
@@ -10150,7 +10151,7 @@
      "measured_on": "2026-12-21"
     }
    ],
-   "search_words": "max upload size body too large 413 payload too large file upload",
+   "search_words": "max upload size body too large 413 payload too large file upload content-length too long",
    "url": "https://navjotsingh-ca.github.io/real-limits/gunicorn-gthread/#body-size",
    "summary": "Gunicorn (gthread workers) 27.0.1: no limit found for \"largest request body\", tested up to 2,147,483,648 bytes."
   },
@@ -10181,7 +10182,7 @@
      "measured_on": "2026-12-21"
     }
    ],
-   "search_words": "keep-alive timeout idle connection reset 502 econnreset",
+   "search_words": "keep-alive timeout idle connection reset 502",
    "url": "https://navjotsingh-ca.github.io/real-limits/gunicorn-gthread/#keepalive-idle",
    "summary": "Gunicorn (gthread workers) 27.0.1: idle time before a connection is closed: about 2 seconds. Past that: The connection is closed."
   },
@@ -10265,7 +10266,7 @@
      "measured_on": "2026-12-21"
     }
    ],
-   "search_words": "max url length uri too long 414 request line query string",
+   "search_words": "max url length url too long uri too long 414 request line query string",
    "url": "https://navjotsingh-ca.github.io/real-limits/uvicorn/#url-length",
    "summary": "Uvicorn 0.58.0: longest URL: 65,535 characters (64 KB). Past that: HTTP 400 Invalid HTTP request received."
   },
@@ -10373,7 +10374,7 @@
      "measured_on": "2026-12-21"
     }
    ],
-   "search_words": "max upload size body too large 413 payload too large file upload",
+   "search_words": "max upload size body too large 413 payload too large file upload content-length too long",
    "url": "https://navjotsingh-ca.github.io/real-limits/uvicorn/#body-size",
    "summary": "Uvicorn 0.58.0: no limit found for \"largest request body\", tested up to 2,147,483,648 bytes."
   },
@@ -10404,7 +10405,7 @@
      "measured_on": "2026-12-21"
     }
    ],
-   "search_words": "keep-alive timeout idle connection reset 502 econnreset",
+   "search_words": "keep-alive timeout idle connection reset 502",
    "url": "https://navjotsingh-ca.github.io/real-limits/uvicorn/#keepalive-idle",
    "summary": "Uvicorn 0.58.0: idle time before a connection is closed: about 5 seconds. Past that: The connection is closed."
   },
@@ -10497,7 +10498,7 @@
      "measured_on": "2026-12-21"
     }
    ],
-   "search_words": "max url length uri too long 414 request line query string",
+   "search_words": "max url length url too long uri too long 414 request line query string",
    "url": "https://navjotsingh-ca.github.io/real-limits/uvicorn-h11/#url-length",
    "summary": "Uvicorn (h11 parser) 0.58.0: longest URL: 16,966 characters (about 16.6 KB). Past that: HTTP 400 Invalid HTTP request received."
   },
@@ -10635,7 +10636,7 @@
      "measured_on": "2026-12-21"
     }
    ],
-   "search_words": "max upload size body too large 413 payload too large file upload",
+   "search_words": "max upload size body too large 413 payload too large file upload content-length too long",
    "url": "https://navjotsingh-ca.github.io/real-limits/uvicorn-h11/#body-size",
    "summary": "Uvicorn (h11 parser) 0.58.0: no limit found for \"largest request body\", tested up to 2,147,483,648 bytes."
   },
@@ -10666,7 +10667,7 @@
      "measured_on": "2026-12-21"
     }
    ],
-   "search_words": "keep-alive timeout idle connection reset 502 econnreset",
+   "search_words": "keep-alive timeout idle connection reset 502",
    "url": "https://navjotsingh-ca.github.io/real-limits/uvicorn-h11/#keepalive-idle",
    "summary": "Uvicorn (h11 parser) 0.58.0: idle time before a connection is closed: about 5 seconds. Past that: The connection is closed."
   },
@@ -10752,7 +10753,7 @@
      "measured_on": "2026-12-21"
     }
    ],
-   "search_words": "max url length uri too long 414 request line query string",
+   "search_words": "max url length url too long uri too long 414 request line query string",
    "url": "https://navjotsingh-ca.github.io/real-limits/hypercorn/#url-length",
    "summary": "Hypercorn 0.18.0: longest URL: 16,966 characters (about 16.6 KB). Past that: HTTP 431."
   },
@@ -10875,7 +10876,7 @@
      "measured_on": "2026-12-21"
     }
    ],
-   "search_words": "max upload size body too large 413 payload too large file upload",
+   "search_words": "max upload size body too large 413 payload too large file upload content-length too long",
    "url": "https://navjotsingh-ca.github.io/real-limits/hypercorn/#body-size",
    "summary": "Hypercorn 0.18.0: no limit found for \"largest request body\", tested up to 2,147,483,648 bytes."
   },
@@ -10906,7 +10907,7 @@
      "measured_on": "2026-12-21"
     }
    ],
-   "search_words": "keep-alive timeout idle connection reset 502 econnreset",
+   "search_words": "keep-alive timeout idle connection reset 502",
    "url": "https://navjotsingh-ca.github.io/real-limits/hypercorn/#keepalive-idle",
    "summary": "Hypercorn 0.18.0: idle time before a connection is closed: about 5 seconds. Past that: The connection is closed."
   },
@@ -10998,7 +10999,7 @@
      "measured_on": "2026-12-21"
     }
    ],
-   "search_words": "max url length uri too long 414 request line query string",
+   "search_words": "max url length url too long uri too long 414 request line query string",
    "url": "https://navjotsingh-ca.github.io/real-limits/daphne/#url-length",
    "summary": "Daphne 4.2.3: longest URL: 16,356 characters (about 16 KB). Past that: HTTP 400."
   },
@@ -11116,7 +11117,7 @@
      "measured_on": "2026-12-21"
     }
    ],
-   "search_words": "max upload size body too large 413 payload too large file upload",
+   "search_words": "max upload size body too large 413 payload too large file upload content-length too long",
    "url": "https://navjotsingh-ca.github.io/real-limits/daphne/#body-size",
    "summary": "Daphne 4.2.3: no limit found for \"largest request body\", tested up to 2,147,483,648 bytes."
   },
@@ -11146,7 +11147,7 @@
      "measured_on": "2026-12-21"
     }
    ],
-   "search_words": "keep-alive timeout idle connection reset 502 econnreset",
+   "search_words": "keep-alive timeout idle connection reset 502",
    "url": "https://navjotsingh-ca.github.io/real-limits/daphne/#keepalive-idle",
    "summary": "Daphne 4.2.3: idle time before a connection is closed: about 60 seconds. Past that: The connection is closed."
   },
@@ -11233,7 +11234,7 @@
      "measured_on": "2026-12-21"
     }
    ],
-   "search_words": "max url length uri too long 414 request line query string",
+   "search_words": "max url length url too long uri too long 414 request line query string",
    "url": "https://navjotsingh-ca.github.io/real-limits/granian/#url-length",
    "summary": "Granian 2.8.10: longest URL: 65,534 characters (64 KB). Past that: HTTP 414."
   },
@@ -11353,7 +11354,7 @@
      "measured_on": "2026-12-21"
     }
    ],
-   "search_words": "max upload size body too large 413 payload too large file upload",
+   "search_words": "max upload size body too large 413 payload too large file upload content-length too long",
    "url": "https://navjotsingh-ca.github.io/real-limits/granian/#body-size",
    "summary": "Granian 2.8.10: no limit found for \"largest request body\", tested up to 2,147,483,648 bytes."
   },
@@ -11383,7 +11384,7 @@
      "measured_on": "2026-12-21"
     }
    ],
-   "search_words": "keep-alive timeout idle connection reset 502 econnreset",
+   "search_words": "keep-alive timeout idle connection reset 502",
    "url": "https://navjotsingh-ca.github.io/real-limits/granian/#keepalive-idle",
    "summary": "Granian 2.8.10: idle time before a connection is closed: about 30 seconds. Past that: The connection is closed."
   },
@@ -11477,7 +11478,7 @@
      "measured_on": "2026-12-21"
     }
    ],
-   "search_words": "max url length uri too long 414 request line query string",
+   "search_words": "max url length url too long uri too long 414 request line query string",
    "url": "https://navjotsingh-ca.github.io/real-limits/waitress/#url-length",
    "summary": "Waitress 3.0.2: longest URL: 262,109 characters (about 256 KB). Past that: HTTP 431 Request Header Fields Too Large exceeds max_header of 262144 (generated by waitress)."
   },
@@ -11609,7 +11610,7 @@
      "measured_on": "2026-12-21"
     }
    ],
-   "search_words": "max upload size body too large 413 payload too large file upload",
+   "search_words": "max upload size body too large 413 payload too large file upload content-length too long",
    "url": "https://navjotsingh-ca.github.io/real-limits/waitress/#body-size",
    "summary": "Waitress 3.0.2: largest request body: 1,073,741,823 bytes (1024 MB). Past that: HTTP 413 Request Entity Too Large exceeds max_body of 1073741824 (generated by waitress)."
   },
@@ -11642,7 +11643,7 @@
      "measured_on": "2026-12-21"
     }
    ],
-   "search_words": "keep-alive timeout idle connection reset 502 econnreset",
+   "search_words": "keep-alive timeout idle connection reset 502",
    "url": "https://navjotsingh-ca.github.io/real-limits/waitress/#keepalive-idle",
    "summary": "Waitress 3.0.2: idle time before a connection is closed: about 120 seconds. Past that: The connection is closed."
   },
@@ -11728,7 +11729,7 @@
      "measured_on": "2026-12-21"
     }
    ],
-   "search_words": "max url length uri too long 414 request line query string",
+   "search_words": "max url length url too long uri too long 414 request line query string",
    "url": "https://navjotsingh-ca.github.io/real-limits/cheroot/#url-length",
    "summary": "Cheroot 11.1.2: no limit found for \"longest URL\", tested up to 4,194,304 characters."
   },
@@ -11836,7 +11837,7 @@
      "measured_on": "2026-12-21"
     }
    ],
-   "search_words": "max upload size body too large 413 payload too large file upload",
+   "search_words": "max upload size body too large 413 payload too large file upload content-length too long",
    "url": "https://navjotsingh-ca.github.io/real-limits/cheroot/#body-size",
    "summary": "Cheroot 11.1.2: no limit found for \"largest request body\", tested up to 2,147,483,648 bytes."
   },
@@ -11866,7 +11867,7 @@
      "measured_on": "2026-12-21"
     }
    ],
-   "search_words": "keep-alive timeout idle connection reset 502 econnreset",
+   "search_words": "keep-alive timeout idle connection reset 502",
    "url": "https://navjotsingh-ca.github.io/real-limits/cheroot/#keepalive-idle",
    "summary": "Cheroot 11.1.2: idle time before a connection is closed: about 10 seconds. Past that: The connection is closed."
   },
@@ -11953,7 +11954,7 @@
      "measured_on": "2026-12-21"
     }
    ],
-   "search_words": "max url length uri too long 414 request line query string",
+   "search_words": "max url length url too long uri too long 414 request line query string",
    "url": "https://navjotsingh-ca.github.io/real-limits/werkzeug/#url-length",
    "summary": "Werkzeug dev server 3.1.9: longest URL: 65,521 characters (about 64 KB). Past that: HTTP 414."
   },
@@ -12071,7 +12072,7 @@
      "measured_on": "2026-12-21"
     }
    ],
-   "search_words": "max upload size body too large 413 payload too large file upload",
+   "search_words": "max upload size body too large 413 payload too large file upload content-length too long",
    "url": "https://navjotsingh-ca.github.io/real-limits/werkzeug/#body-size",
    "summary": "Werkzeug dev server 3.1.9: no limit found for \"largest request body\", tested up to 2,147,483,648 bytes."
   },
@@ -12101,7 +12102,7 @@
      "measured_on": "2026-12-21"
     }
    ],
-   "search_words": "keep-alive timeout idle connection reset 502 econnreset",
+   "search_words": "keep-alive timeout idle connection reset 502",
    "url": "https://navjotsingh-ca.github.io/real-limits/werkzeug/#keepalive-idle",
    "summary": "Werkzeug dev server 3.1.9: idle time before a connection is closed: less than 1 second. Past that: The connection is closed."
   },
@@ -12195,7 +12196,7 @@
      "measured_on": "2026-12-21"
     }
    ],
-   "search_words": "max url length uri too long 414 request line query string",
+   "search_words": "max url length url too long uri too long 414 request line query string",
    "url": "https://navjotsingh-ca.github.io/real-limits/tornado/#url-length",
    "summary": "Tornado 6.6.2: longest URL: 65,502 characters (about 64 KB). Past that: The connection is dropped with no answer."
   },
@@ -12330,7 +12331,7 @@
      "measured_on": "2026-12-21"
     }
    ],
-   "search_words": "max upload size body too large 413 payload too large file upload",
+   "search_words": "max upload size body too large 413 payload too large file upload content-length too long",
    "url": "https://navjotsingh-ca.github.io/real-limits/tornado/#body-size",
    "summary": "Tornado 6.6.2: largest request body: 104,857,600 bytes (100 MB). Past that: HTTP 400."
   },
@@ -12357,7 +12358,7 @@
      "measured_on": "2026-12-21"
     }
    ],
-   "search_words": "keep-alive timeout idle connection reset 502 econnreset",
+   "search_words": "keep-alive timeout idle connection reset 502",
    "url": "https://navjotsingh-ca.github.io/real-limits/tornado/#keepalive-idle",
    "summary": "Tornado 6.6.2: no limit found for \"idle time before a connection is closed\", tested up to 400 seconds."
   },
@@ -12448,7 +12449,7 @@
      "measured_on": "2026-12-21"
     }
    ],
-   "search_words": "max url length uri too long 414 request line query string",
+   "search_words": "max url length url too long uri too long 414 request line query string",
    "url": "https://navjotsingh-ca.github.io/real-limits/aiohttp/#url-length",
    "summary": "aiohttp (server) 3.14.5: longest URL: 8,190 characters. Past that: HTTP 400 Got more than 8190 bytes when reading: bytearray(b'/aaa…"
   },
@@ -12573,7 +12574,7 @@
      "measured_on": "2026-12-21"
     }
    ],
-   "search_words": "max upload size body too large 413 payload too large file upload",
+   "search_words": "max upload size body too large 413 payload too large file upload content-length too long",
    "url": "https://navjotsingh-ca.github.io/real-limits/aiohttp/#body-size",
    "summary": "aiohttp (server) 3.14.5: no limit found for \"largest request body\", tested up to 2,147,483,648 bytes."
   },
@@ -12604,7 +12605,7 @@
      "measured_on": "2026-12-21"
     }
    ],
-   "search_words": "keep-alive timeout idle connection reset 502 econnreset",
+   "search_words": "keep-alive timeout idle connection reset 502",
    "url": "https://navjotsingh-ca.github.io/real-limits/aiohttp/#keepalive-idle",
    "summary": "aiohttp (server) 3.14.5: idle time before a connection is closed: about 75 seconds. Past that: The connection is closed."
   },
@@ -12772,7 +12773,7 @@
      "measured_on": "2026-12-21"
     }
    ],
-   "search_words": "payload too large 413 request entity too large json limit PayloadTooLargeError entity.too.large body-parser upload",
+   "search_words": "payload too large 413 request entity too large json limit bodyparser PayloadTooLargeError entity.too.large body-parser upload",
    "url": "https://navjotsingh-ca.github.io/real-limits/express/#json-body-size",
    "summary": "Express 5.3.0: largest JSON body: 102,400 bytes (100 KB). Past that: HTTP 413 PayloadTooLargeError: request entity too large."
   },
@@ -13143,7 +13144,7 @@
      "measured_on": "2026-12-21"
     }
    ],
-   "search_words": "field value too long truncated",
+   "search_words": "field value too long truncated LIMIT_FIELD_VALUE",
    "url": "https://navjotsingh-ca.github.io/real-limits/multer/#field-value-size",
    "summary": "Multer 2.5.0: largest text field: 1,048,576 bytes (1 MB). Past that: HTTP 500 MulterError: Field value too long."
   },
@@ -13190,6 +13191,7 @@
    "max": null,
    "silent": false,
    "tested_to": 134217728,
+   "note": "Multer has no limit for files until you set limits.fileSize, so anyone can send huge ones. The error \"File too large\" (LIMIT_FILE_SIZE) means that the app has set one.",
    "changed_between_versions": false,
    "results": [
     {
@@ -13200,7 +13202,7 @@
      "measured_on": "2026-12-21"
     }
    ],
-   "search_words": "file too large upload limit",
+   "search_words": "file too large upload limit LIMIT_FILE_SIZE MulterError File too large",
    "url": "https://navjotsingh-ca.github.io/real-limits/multer/#file-size",
    "summary": "Multer 2.5.0: no limit found for \"largest file\", tested up to 134,217,728 bytes."
   },
@@ -13674,7 +13676,7 @@
      "measured_on": "2026-12-21"
     }
    ],
-   "search_words": "too many form fields max_input_vars TooManyFieldsSent number of GET/POST parameters exceeded settings.DATA_UPLOAD_MAX_NUMBER_FIELDS admin",
+   "search_words": "too many form fields missing TooManyFieldsSent number of GET/POST parameters exceeded settings.DATA_UPLOAD_MAX_NUMBER_FIELDS admin",
    "url": "https://navjotsingh-ca.github.io/real-limits/django/#form-fields",
    "summary": "Django 6.1.4: form fields: 1,000 fields. Past that: HTTP 400 Bad Request (400)."
   },
@@ -13684,7 +13686,7 @@
    "program_name": "Django",
    "group": "framework",
    "limit": "form-files",
-   "title": "Files per upload",
+   "title": "Files in one form",
    "counts": "Files in one multipart form.",
    "unit": "files",
    "version": "6.1.4",
@@ -13713,7 +13715,7 @@
    ],
    "search_words": "too many files upload multiple files TooManyFilesSent",
    "url": "https://navjotsingh-ca.github.io/real-limits/django/#form-files",
-   "summary": "Django 6.1.4: files per upload: 100 files. Past that: HTTP 400 Bad Request (400)."
+   "summary": "Django 6.1.4: files in one form: 100 files. Past that: HTTP 400 Bad Request (400)."
   },
   {
    "id": "fastapi.json-body-size",
@@ -13776,7 +13778,7 @@
      "measured_on": "2026-12-21"
     }
    ],
-   "search_words": "too many form fields max_input_vars Too many fields. Maximum number of fields is 1000",
+   "search_words": "too many form fields missing Too many fields. Maximum number of fields is 1000",
    "url": "https://navjotsingh-ca.github.io/real-limits/fastapi/#form-fields",
    "summary": "FastAPI / Starlette 0.168.4: form fields: 1,000 fields. Past that: HTTP 400 {\"detail\":\"Too many fields. Maximum number of fields is 1000.\"}."
   },
@@ -13786,7 +13788,7 @@
    "program_name": "FastAPI / Starlette",
    "group": "framework",
    "limit": "form-files",
-   "title": "Files per upload",
+   "title": "Files in one form",
    "counts": "Files in one multipart form.",
    "unit": "files",
    "version": "0.168.4",
@@ -13815,7 +13817,7 @@
    ],
    "search_words": "too many files upload multiple files Too many files. Maximum number of files is 1000",
    "url": "https://navjotsingh-ca.github.io/real-limits/fastapi/#form-files",
-   "summary": "FastAPI / Starlette 0.168.4: files per upload: 1,000 files. Past that: HTTP 400 {\"detail\":\"Too many files. Maximum number of files is 1000.\"}."
+   "summary": "FastAPI / Starlette 0.168.4: files in one form: 1,000 files. Past that: HTTP 400 {\"detail\":\"Too many files. Maximum number of files is 1000.\"}."
   },
   {
    "id": "fastapi.form-text-field-size",
@@ -14011,7 +14013,7 @@
      "measured_on": "2026-12-21"
     }
    ],
-   "search_words": "too many form fields max_input_vars Input variables exceeded 1000 missing post fields",
+   "search_words": "too many form fields missing Input variables exceeded 1000 missing post fields",
    "url": "https://navjotsingh-ca.github.io/real-limits/php/#form-fields",
    "summary": "PHP 8.6.1: form fields: 1,001 fields. Past that: No error. Only 1001 of 1002 fields arrive. PHP only writes a warning to its error log."
   },
@@ -14121,7 +14123,7 @@
    "program_name": "PHP",
    "group": "framework",
    "limit": "files-per-request",
-   "title": "Files per upload",
+   "title": "Files in one form",
    "counts": "Files in one form.",
    "unit": "files",
    "version": "8.6.1",
@@ -14163,7 +14165,7 @@
    ],
    "search_words": "max_file_uploads missing files Maximum number of allowable file uploads has been exceeded",
    "url": "https://navjotsingh-ca.github.io/real-limits/php/#files-per-request",
-   "summary": "PHP 8.6.1: files per upload: 20 files. Past that: No error. Only 20 of 21 files arrive. PHP only writes a warning to its error log."
+   "summary": "PHP 8.6.1: files in one form: 20 files. Past that: No error. Only 20 of 21 files arrive. PHP only writes a warning to its error log."
   },
   {
    "id": "php.form-array-nesting",
@@ -14855,7 +14857,7 @@
      "measured_on": "2026-12-21"
     }
    ],
-   "search_words": "max url length uri too long 414 request line query string",
+   "search_words": "max url length url too long uri too long 414 request line query string",
    "url": "https://navjotsingh-ca.github.io/real-limits/axum/#url-length",
    "summary": "Axum (Rust) 0.8.9: longest URL: 65,534 characters (64 KB). Past that: HTTP 414."
   },
@@ -14987,7 +14989,7 @@
      "measured_on": "2026-12-21"
     }
    ],
-   "search_words": "max upload size body too large 413 payload too large file upload",
+   "search_words": "max upload size body too large 413 payload too large file upload content-length too long",
    "url": "https://navjotsingh-ca.github.io/real-limits/axum/#body-size",
    "summary": "Axum (Rust) 0.8.9: largest request body: 2,097,152 bytes (2 MB). Past that: HTTP 413 Failed to buffer the request body: length limit exceeded."
   },
@@ -15014,7 +15016,7 @@
      "measured_on": "2026-12-21"
     }
    ],
-   "search_words": "keep-alive timeout idle connection reset 502 econnreset",
+   "search_words": "keep-alive timeout idle connection reset 502",
    "url": "https://navjotsingh-ca.github.io/real-limits/axum/#keepalive-idle",
    "summary": "Axum (Rust) 0.8.9: no limit found for \"idle time before a connection is closed\", tested up to 400 seconds."
   },
@@ -15247,7 +15249,7 @@
      "measured_on": "2026-12-21"
     }
    ],
-   "search_words": "max url length uri too long 414 request line query string",
+   "search_words": "max url length url too long uri too long 414 request line query string",
    "url": "https://navjotsingh-ca.github.io/real-limits/actix/#url-length",
    "summary": "Actix Web (Rust) 4.24.2: longest URL: 65,534 characters (64 KB). Past that: HTTP 400."
   },
@@ -15378,7 +15380,7 @@
      "measured_on": "2026-12-21"
     }
    ],
-   "search_words": "max upload size body too large 413 payload too large file upload",
+   "search_words": "max upload size body too large 413 payload too large file upload content-length too long",
    "url": "https://navjotsingh-ca.github.io/real-limits/actix/#body-size",
    "summary": "Actix Web (Rust) 4.24.2: largest request body: 262,144 bytes (256 KB). Past that: HTTP 413 Payload reached size limit."
   },
@@ -15408,7 +15410,7 @@
      "measured_on": "2026-12-21"
     }
    ],
-   "search_words": "keep-alive timeout idle connection reset 502 econnreset",
+   "search_words": "keep-alive timeout idle connection reset 502",
    "url": "https://navjotsingh-ca.github.io/real-limits/actix/#keepalive-idle",
    "summary": "Actix Web (Rust) 4.24.2: idle time before a connection is closed: about 5 seconds. Past that: The connection is closed."
   },
@@ -15606,7 +15608,7 @@
      "measured_on": "2026-12-21"
     }
    ],
-   "search_words": "max url length uri too long 414 request line query string",
+   "search_words": "max url length url too long uri too long 414 request line query string",
    "url": "https://navjotsingh-ca.github.io/real-limits/rocket/#url-length",
    "summary": "Rocket (Rust) 0.5.4: longest URL: 65,534 characters (64 KB). Past that: HTTP 414."
   },
@@ -15738,7 +15740,7 @@
      "measured_on": "2026-12-21"
     }
    ],
-   "search_words": "max upload size body too large 413 payload too large file upload",
+   "search_words": "max upload size body too large 413 payload too large file upload content-length too long",
    "url": "https://navjotsingh-ca.github.io/real-limits/rocket/#body-size",
    "summary": "Rocket (Rust) 0.5.4: largest request body: 8,192 bytes. Past that: HTTP 400 Bad Request."
   },
@@ -15765,7 +15767,7 @@
      "measured_on": "2026-12-21"
     }
    ],
-   "search_words": "keep-alive timeout idle connection reset 502 econnreset",
+   "search_words": "keep-alive timeout idle connection reset 502",
    "url": "https://navjotsingh-ca.github.io/real-limits/rocket/#keepalive-idle",
    "summary": "Rocket (Rust) 0.5.4: no limit found for \"idle time before a connection is closed\", tested up to 400 seconds."
   },
@@ -15972,7 +15974,7 @@
      "measured_on": "2026-12-21"
     }
    ],
-   "search_words": "cookie size limit 4096 4kb cookie not saved",
+   "search_words": "cookie size limit 4096 4kb cookie not saved not set ignored rejected jwt in cookie",
    "url": "https://navjotsingh-ca.github.io/real-limits/chromium/#cookie-size",
    "summary": "Chromium 161.0.8219.4: largest cookie: 4,096 characters. Past that: No error. The cookie was not saved."
   },
@@ -16067,7 +16069,7 @@
      "verdict": "matches"
     }
    ],
-   "search_words": "max cookies per domain cookies disappear logged out",
+   "search_words": "max cookies per domain cookies disappear logged out lost after login",
    "url": "https://navjotsingh-ca.github.io/real-limits/chromium/#cookies-per-site",
    "summary": "Chromium 161.0.8219.4: cookies per site: 180 cookies. Past that: No error. Only 150 of 181 cookies were kept."
   },
@@ -16840,7 +16842,7 @@
      "measured_on": "2026-12-21"
     }
    ],
-   "search_words": "max element height virtual scroll list too tall 33554428",
+   "search_words": "max element height div height virtual scroll list too tall 33554428",
    "url": "https://navjotsingh-ca.github.io/real-limits/chromium/#element-height-px",
    "summary": "Chromium 161.0.8219.4: tallest element: 33,554,428 pixels. Past that: No error. Anything taller is drawn at this height."
   },
@@ -16920,7 +16922,7 @@
      "measured_on": "2026-12-21"
     }
    ],
-   "search_words": "canvas max width blank",
+   "search_words": "canvas max width blank toblob todataurl returns null",
    "url": "https://navjotsingh-ca.github.io/real-limits/chromium/#canvas-width",
    "summary": "Chromium 161.0.8219.4: widest canvas: 65,535 pixels. Past that: No error. The canvas stays blank."
   },
@@ -16960,7 +16962,7 @@
      "measured_on": "2026-12-21"
     }
    ],
-   "search_words": "canvas max height blank",
+   "search_words": "canvas max height blank toblob todataurl returns null",
    "url": "https://navjotsingh-ca.github.io/real-limits/chromium/#canvas-height",
    "summary": "Chromium 161.0.8219.4: tallest canvas: 65,535 pixels. Past that: No error. The canvas stays blank."
   },
@@ -17000,7 +17002,7 @@
      "measured_on": "2026-12-21"
     }
    ],
-   "search_words": "canvas max area 16384 blank export",
+   "search_words": "canvas max size area 16384 blank export toblob todataurl returns null",
    "url": "https://navjotsingh-ca.github.io/real-limits/chromium/#canvas-square-side",
    "summary": "Chromium 161.0.8219.4: largest square canvas: 16,384 pixels. Past that: No error. The canvas stays blank."
   },
@@ -17041,7 +17043,7 @@
      "measured_on": "2026-12-21"
     }
    ],
-   "search_words": "settimeout fires immediately 2147483647 32-bit overflow 24.8 days",
+   "search_words": "settimeout fires immediately 2147483647 32-bit overflow 24.8 days timeoutoverflowwarning does not fit into a 32-bit signed integer",
    "url": "https://navjotsingh-ca.github.io/real-limits/chromium/#settimeout-delay-ms",
    "summary": "Chromium 161.0.8219.4: longest setTimeout() delay: 2,147,483,647 milliseconds (about 24.8 days). Past that: No error. It fires immediately."
   },
@@ -17201,7 +17203,7 @@
      "measured_on": "2026-12-21"
     }
    ],
-   "search_words": "maximum bigint size exceeded",
+   "search_words": "maximum bigint size exceeded max bigint size",
    "url": "https://navjotsingh-ca.github.io/real-limits/chromium/#bigint-bits",
    "summary": "Chromium 161.0.8219.4: largest BigInt: 1,073,741,760 bits. Past that: RangeError: Maximum BigInt size exceeded."
   },
@@ -17346,7 +17348,7 @@
      "measured_on": "2026-12-21"
     }
    ],
-   "search_words": "cookie size limit 4096 4kb cookie not saved",
+   "search_words": "cookie size limit 4096 4kb cookie not saved not set ignored rejected jwt in cookie",
    "url": "https://navjotsingh-ca.github.io/real-limits/firefox/#cookie-size",
    "summary": "Firefox 162.0: largest cookie: 4,096 characters. Past that: No error. The cookie was not saved."
   },
@@ -17408,7 +17410,7 @@
      "measured_on": "2026-12-21"
     }
    ],
-   "search_words": "max cookies per domain cookies disappear logged out",
+   "search_words": "max cookies per domain cookies disappear logged out lost after login",
    "url": "https://navjotsingh-ca.github.io/real-limits/firefox/#cookies-per-site",
    "summary": "Firefox 162.0: cookies per site: 180 cookies. Past that: No error. Only 150 of 181 cookies were kept."
   },
@@ -17984,7 +17986,7 @@
      "measured_on": "2026-12-22"
     }
    ],
-   "search_words": "max element height virtual scroll list too tall 33554428",
+   "search_words": "max element height div height virtual scroll list too tall 33554428",
    "url": "https://navjotsingh-ca.github.io/real-limits/firefox/#element-height-px",
    "summary": "Firefox 162.0: tallest element: 17,844,342 pixels. Past that: No error. It is drawn 17844340px tall."
   },
@@ -18044,7 +18046,7 @@
      "measured_on": "2026-12-21"
     }
    ],
-   "search_words": "canvas max width blank",
+   "search_words": "canvas max width blank toblob todataurl returns null",
    "url": "https://navjotsingh-ca.github.io/real-limits/firefox/#canvas-width",
    "summary": "Firefox 162.0: widest canvas: 65,535 pixels. Past that: NS_ERROR_FAILURE when the page draws on it or reads it."
   },
@@ -18074,7 +18076,7 @@
      "measured_on": "2026-12-21"
     }
    ],
-   "search_words": "canvas max height blank",
+   "search_words": "canvas max height blank toblob todataurl returns null",
    "url": "https://navjotsingh-ca.github.io/real-limits/firefox/#canvas-height",
    "summary": "Firefox 162.0: tallest canvas: 65,535 pixels. Past that: NS_ERROR_FAILURE when the page draws on it or reads it."
   },
@@ -18104,7 +18106,7 @@
      "measured_on": "2026-12-21"
     }
    ],
-   "search_words": "canvas max area 16384 blank export",
+   "search_words": "canvas max size area 16384 blank export toblob todataurl returns null",
    "url": "https://navjotsingh-ca.github.io/real-limits/firefox/#canvas-square-side",
    "summary": "Firefox 162.0: largest square canvas: 23,168 pixels. Past that: NS_ERROR_FAILURE when the page draws on it or reads it."
   },
@@ -18135,7 +18137,7 @@
      "measured_on": "2026-12-21"
     }
    ],
-   "search_words": "settimeout fires immediately 2147483647 32-bit overflow 24.8 days",
+   "search_words": "settimeout fires immediately 2147483647 32-bit overflow 24.8 days timeoutoverflowwarning does not fit into a 32-bit signed integer",
    "url": "https://navjotsingh-ca.github.io/real-limits/firefox/#settimeout-delay-ms",
    "summary": "Firefox 162.0: longest setTimeout() delay: 2,147,483,647 milliseconds (about 24.8 days). Past that: No error. It fires immediately."
   },
@@ -18255,7 +18257,7 @@
      "measured_on": "2026-12-21"
     }
    ],
-   "search_words": "maximum bigint size exceeded",
+   "search_words": "maximum bigint size exceeded max bigint size",
    "url": "https://navjotsingh-ca.github.io/real-limits/firefox/#bigint-bits",
    "summary": "Firefox 162.0: largest BigInt: 1,048,576 bits. Past that: RangeError: BigInt is too large to allocate."
   },
@@ -18406,7 +18408,7 @@
      "measured_on": "2026-12-21"
     }
    ],
-   "search_words": "identifier name too long truncated cut off 63 bytes shortened column index table",
+   "search_words": "identifier name too long truncated cut off 63 bytes shortened column index table identifier exceeds maximum length of 63 characters IdentifierError",
    "url": "https://navjotsingh-ca.github.io/real-limits/postgresql/#identifier-length",
    "summary": "PostgreSQL 19.0: longest table or column name: 63 characters. Past that: No error. The name was cut to 63 bytes. PostgreSQL only sends a NOTICE."
   },
@@ -18603,7 +18605,7 @@
    "program_name": "PostgreSQL",
    "group": "database",
    "limit": "filled-bigint-columns",
-   "title": "BIGINT columns you can fill in one row",
+   "title": "Columns of BIGINT you can fill in one row",
    "counts": "Columns with a value, in one inserted row.",
    "unit": "columns",
    "version": "19.0",
@@ -18657,7 +18659,7 @@
    ],
    "search_words": "row is too big maximum size 8160",
    "url": "https://navjotsingh-ca.github.io/real-limits/postgresql/#filled-bigint-columns",
-   "summary": "PostgreSQL 19.0: BIGINT columns you can fill in one row: 1,017 columns. Past that: row is too big: size 8168, maximum size 8160."
+   "summary": "PostgreSQL 19.0: columns of BIGINT you can fill in one row: 1,017 columns. Past that: row is too big: size 8168, maximum size 8160."
   },
   {
    "id": "postgresql.varchar-declared",
@@ -18911,7 +18913,7 @@
      "measured_on": "2026-12-21"
     }
    ],
-   "search_words": "number of parameters must be between 0 and 65535 bulk insert too many bind variables in list too many bind variables in prepared statement expected maximum of 32767 received prisma P2035",
+   "search_words": "number of parameters must be between 0 and 65535 bulk insert too many bind variables in list in clause too many bind variables in prepared statement expected maximum of 32767 received prisma P2035",
    "url": "https://navjotsingh-ca.github.io/real-limits/postgresql/#query-parameters",
    "summary": "PostgreSQL 19.0: parameters in a query: 65,535 parameters. Past that: executing query failed: number of parameters must be between 0 and 65535."
   },
@@ -19645,7 +19647,7 @@
      "measured_on": "2026-12-21"
     }
    ],
-   "search_words": "identifier name too long truncated cut off 63 bytes shortened column index table",
+   "search_words": "identifier name too long truncated cut off 63 bytes shortened column index table ERROR 1059 42000 identifier name is too long",
    "url": "https://navjotsingh-ca.github.io/real-limits/mysql/#identifier-length",
    "summary": "MySQL 9.7.4: longest table or column name: 64 characters. Past that: Identifier name 'aaa…' is too long."
   },
@@ -19687,7 +19689,7 @@
      "measured_on": "2026-12-21"
     }
    ],
-   "search_words": "too many columns",
+   "search_words": "too many columns ERROR 1117",
    "url": "https://navjotsingh-ca.github.io/real-limits/mysql/#columns-per-table",
    "summary": "MySQL 9.7.4: columns in a table: 1,017 columns. Past that: Too many columns."
   },
@@ -19992,7 +19994,7 @@
      "measured_on": "2026-12-21"
     }
    ],
-   "search_words": "specified key was too long max key length is 3072 bytes 767 191",
+   "search_words": "specified key was too long max key length is 3072 bytes 767 191 ERROR 1071 42000",
    "url": "https://navjotsingh-ca.github.io/real-limits/mysql/#indexed-varchar-utf8mb4",
    "summary": "MySQL 9.7.4: largest indexed VARCHAR(n) in utf8mb4: 768 characters. Past that: Specified key was too long; max key length is 3072 bytes."
   },
@@ -20033,7 +20035,7 @@
      "measured_on": "2026-12-21"
     }
    ],
-   "search_words": "data too long for column text 64kb",
+   "search_words": "data too long for column text 64kb ERROR 1406 22001",
    "url": "https://navjotsingh-ca.github.io/real-limits/mysql/#text-column-size",
    "summary": "MySQL 9.7.4: TEXT column size: 65,535 bytes (64 KB). Past that: Data too long for column 'x' at row 1."
   },
@@ -20074,7 +20076,7 @@
      "measured_on": "2026-12-21"
     }
    ],
-   "search_words": "too many keys specified max 64",
+   "search_words": "too many keys specified max 64 ERROR 1069 42000",
    "url": "https://navjotsingh-ca.github.io/real-limits/mysql/#indexes-per-table",
    "summary": "MySQL 9.7.4: indexes per table: 64 indexes. Past that: Too many keys specified; max 64 keys allowed."
   },
@@ -20115,7 +20117,7 @@
      "measured_on": "2026-12-21"
     }
    ],
-   "search_words": "too many tables join limit 61 64",
+   "search_words": "too many tables join limit 61 64 ERROR 1116",
    "url": "https://navjotsingh-ca.github.io/real-limits/mysql/#tables-per-join",
    "summary": "MySQL 9.7.4: tables in a join: 61 tables. Past that: Too many tables; MySQL can only use 61 tables in a join."
   },
@@ -20213,7 +20215,7 @@
      "measured_on": "2026-12-21"
     }
    ],
-   "search_words": "max_allowed_packet packet too large query too long MySQL server has gone away packet bigger than max_allowed_packet",
+   "search_words": "max_allowed_packet packet too large query too long ERROR 2006 HY000 MySQL server has gone away lost connection to MySQL server during query packet bigger than max_allowed_packet",
    "url": "https://navjotsingh-ca.github.io/real-limits/mysql/#query-size",
    "summary": "MySQL 9.7.4: largest SQL statement: 67,108,862 bytes (64 MB). Past that: Got a packet bigger than 'max_allowed_packet' bytes."
   },
@@ -20418,7 +20420,7 @@
      "measured_on": "2026-12-21"
     }
    ],
-   "search_words": "prepared statement contains too many placeholders bulk insert",
+   "search_words": "prepared statement contains too many placeholders bulk insert ERROR 1390",
    "url": "https://navjotsingh-ca.github.io/real-limits/mysql/#prepared-placeholders",
    "summary": "MySQL 9.7.4: placeholders in a prepared statement: 65,535 parameters. Past that: Prepared statement contains too many placeholders."
   },
@@ -21185,7 +21187,7 @@
      "verdict": "right for SQLite's own default, lower than this build"
     }
    ],
-   "search_words": "too many sql variables variable number must be between bulk insert in list",
+   "search_words": "too many sql variables variable number must be between bulk insert in list in clause",
    "url": "https://navjotsingh-ca.github.io/real-limits/sqlite/#query-parameters",
    "summary": "SQLite 3.55.0: parameters in a query: 250,000 parameters. Past that: Parse error near line 1: variable number must be between ?1 and ?250000."
   },
@@ -21556,7 +21558,7 @@
      "measured_on": "2026-12-21"
     }
    ],
-   "search_words": "value too large object too large for cache request is too large",
+   "search_words": "value too large object too large for cache request is too large SQLITE_TOOBIG",
    "url": "https://navjotsingh-ca.github.io/real-limits/sqlite/#value-size",
    "summary": "SQLite 3.55.0: largest value: 1,000,000,000 bytes (about 953.7 MB). Past that: Error near line 1: string or blob too big."
   },
@@ -22010,7 +22012,7 @@
      "measured_on": "2026-12-21"
     }
    ],
-   "search_words": "object to insert too large 16mb bson BSONObj size is invalid BSONObjectTooLarge 16793600",
+   "search_words": "document too large object to insert too large 16mb bson BSONObj size is invalid BSONObjectTooLarge 16793600",
    "url": "https://navjotsingh-ca.github.io/real-limits/mongodb/#document-size",
    "summary": "MongoDB 9.0.9: largest document: 16,777,216 bytes (16 MB). Past that: object to insert too large. size in bytes: 16777217, max size: 16777216."
   },
@@ -23572,7 +23574,7 @@
      "measured_on": "2026-12-21"
     }
    ],
-   "search_words": "max url length uri too long 414 request line query string",
+   "search_words": "max url length url too long uri too long 414 request line query string",
    "url": "https://navjotsingh-ca.github.io/real-limits/opensearch/#url-length",
    "summary": "OpenSearch 3.10.1: longest URL: 4,083 characters. Past that: too_long_http_line_exception: An HTTP line is larger than 4096 bytes."
   },
@@ -24651,7 +24653,7 @@
      "measured_on": "2026-12-21"
     }
    ],
-   "search_words": "default timeout request hangs forever",
+   "search_words": "default timeout request hangs forever operation timed out",
    "url": "https://navjotsingh-ca.github.io/real-limits/curl/#wait-for-response",
    "summary": "curl 8.24.0: no limit found for \"wait for a response\", tested up to 400 seconds."
   },
@@ -24780,7 +24782,7 @@
      "measured_on": "2026-12-21"
     }
    ],
-   "search_words": "default timeout request hangs forever",
+   "search_words": "default timeout request hangs forever operation timed out",
    "url": "https://navjotsingh-ca.github.io/real-limits/wget/#wait-for-response",
    "summary": "Wget 1.21.4: no limit found for \"wait for a response\", tested up to 400 seconds."
   },
@@ -24949,7 +24951,7 @@
      "measured_on": "2026-12-21"
     }
    ],
-   "search_words": "default timeout request hangs forever",
+   "search_words": "default timeout request hangs forever operation timed out TypeError fetch failed",
    "url": "https://navjotsingh-ca.github.io/real-limits/node-fetch-builtin/#wait-for-response",
    "summary": "fetch() in Node.js 26.15.1: wait for a response: about 301 seconds. Past that: Headers Timeout Error (UND_ERR_HEADERS_TIMEOUT)."
   },
@@ -25043,7 +25045,7 @@
      "measured_on": "2026-12-21"
     }
    ],
-   "search_words": "default timeout request hangs forever",
+   "search_words": "default timeout request hangs forever operation timed out",
    "url": "https://navjotsingh-ca.github.io/real-limits/node-http-get/#wait-for-response",
    "summary": "http.get in Node.js 24.24.0: no limit found for \"wait for a response\", tested up to 400 seconds."
   },
@@ -25166,7 +25168,7 @@
      "measured_on": "2026-12-21"
     }
    ],
-   "search_words": "default timeout request hangs forever",
+   "search_words": "default timeout request hangs forever operation timed out",
    "url": "https://navjotsingh-ca.github.io/real-limits/bun-fetch/#wait-for-response",
    "summary": "fetch() in Bun 1.4.5: wait for a response: about 360 seconds. Past that: The operation timed out. (23)."
   },
@@ -25284,7 +25286,7 @@
      "measured_on": "2026-12-21"
     }
    ],
-   "search_words": "default timeout request hangs forever",
+   "search_words": "default timeout request hangs forever operation timed out",
    "url": "https://navjotsingh-ca.github.io/real-limits/deno-fetch/#wait-for-response",
    "summary": "fetch() in Deno 2.9.8: no limit found for \"wait for a response\", tested up to 400 seconds."
   },
@@ -25442,7 +25444,7 @@
      "measured_on": "2026-12-21"
     }
    ],
-   "search_words": "default timeout request hangs forever",
+   "search_words": "default timeout request hangs forever operation timed out",
    "url": "https://navjotsingh-ca.github.io/real-limits/python-urllib/#wait-for-response",
    "summary": "urllib (Python) 3.15.3: no limit found for \"wait for a response\", tested up to 400 seconds."
   },
@@ -25573,7 +25575,7 @@
      "measured_on": "2026-12-21"
     }
    ],
-   "search_words": "default timeout request hangs forever",
+   "search_words": "default timeout request hangs forever operation timed out",
    "url": "https://navjotsingh-ca.github.io/real-limits/axios/#wait-for-response",
    "summary": "axios 1.22.0: no limit found for \"wait for a response\", tested up to 400 seconds."
   },
@@ -25704,7 +25706,7 @@
      "measured_on": "2026-12-21"
     }
    ],
-   "search_words": "default timeout request hangs forever",
+   "search_words": "default timeout request hangs forever operation timed out",
    "url": "https://navjotsingh-ca.github.io/real-limits/got/#wait-for-response",
    "summary": "got 16.3.2: no limit found for \"wait for a response\", tested up to 400 seconds."
   },
@@ -25834,7 +25836,7 @@
      "measured_on": "2026-12-21"
     }
    ],
-   "search_words": "default timeout request hangs forever",
+   "search_words": "default timeout request hangs forever operation timed out",
    "url": "https://navjotsingh-ca.github.io/real-limits/node-fetch/#wait-for-response",
    "summary": "node-fetch (npm) 3.3.2: no limit found for \"wait for a response\", tested up to 400 seconds."
   },
@@ -25964,7 +25966,7 @@
      "measured_on": "2026-12-21"
     }
    ],
-   "search_words": "default timeout request hangs forever",
+   "search_words": "default timeout request hangs forever operation timed out",
    "url": "https://navjotsingh-ca.github.io/real-limits/superagent/#wait-for-response",
    "summary": "superagent 10.4.2: no limit found for \"wait for a response\", tested up to 400 seconds."
   },
@@ -26090,7 +26092,7 @@
      "measured_on": "2026-12-21"
     }
    ],
-   "search_words": "default timeout request hangs forever",
+   "search_words": "default timeout request hangs forever operation timed out ReadTimeout Read timed out",
    "url": "https://navjotsingh-ca.github.io/real-limits/requests/#wait-for-response",
    "summary": "requests 2.34.2: no limit found for \"wait for a response\", tested up to 400 seconds."
   },
@@ -26219,7 +26221,7 @@
      "measured_on": "2026-12-21"
     }
    ],
-   "search_words": "default timeout request hangs forever",
+   "search_words": "default timeout request hangs forever operation timed out",
    "url": "https://navjotsingh-ca.github.io/real-limits/httpx/#wait-for-response",
    "summary": "httpx 0.29.0: wait for a response: about 5 seconds. Past that: ReadTimeout: timed out."
   },
@@ -26348,7 +26350,7 @@
      "measured_on": "2026-12-21"
     }
    ],
-   "search_words": "default timeout request hangs forever",
+   "search_words": "default timeout request hangs forever operation timed out",
    "url": "https://navjotsingh-ca.github.io/real-limits/urllib3/#wait-for-response",
    "summary": "urllib3 2.8.1: wait for a response: about 3 seconds. Past that: MaxRetryError: HTTPConnectionPool(host='localhost'): Max retries exceeded with url: /… (Caused by ReadTimeoutError(\"HTTPConnectionPool(host='localhost'): Read timed out. (read timeout=3)\"))."
   },
@@ -26482,7 +26484,7 @@
      "measured_on": "2026-12-21"
     }
    ],
-   "search_words": "default timeout request hangs forever",
+   "search_words": "default timeout request hangs forever operation timed out",
    "url": "https://navjotsingh-ca.github.io/real-limits/aiohttp-client/#wait-for-response",
    "summary": "aiohttp (client) 3.14.5: wait for a response: about 301 seconds. Past that: TimeoutError."
   },
@@ -26597,7 +26599,7 @@
      "measured_on": "2026-12-21"
     }
    ],
-   "search_words": "default timeout request hangs forever",
+   "search_words": "default timeout request hangs forever operation timed out",
    "url": "https://navjotsingh-ca.github.io/real-limits/go-http-get/#wait-for-response",
    "summary": "http.Get in Go 1.27.5: no limit found for \"wait for a response\", tested up to 400 seconds."
   },
@@ -26714,7 +26716,7 @@
      "measured_on": "2026-12-21"
     }
    ],
-   "search_words": "default timeout request hangs forever",
+   "search_words": "default timeout request hangs forever operation timed out",
    "url": "https://navjotsingh-ca.github.io/real-limits/reqwest/#wait-for-response",
    "summary": "reqwest (Rust) 0.13.5: no limit found for \"wait for a response\", tested up to 400 seconds."
   },
@@ -26832,7 +26834,7 @@
      "measured_on": "2026-12-21"
     }
    ],
-   "search_words": "default timeout request hangs forever",
+   "search_words": "default timeout request hangs forever operation timed out",
    "url": "https://navjotsingh-ca.github.io/real-limits/java-httpclient/#wait-for-response",
    "summary": "HttpClient in Java 27.0.1.1: no limit found for \"wait for a response\", tested up to 400 seconds."
   },
@@ -26949,7 +26951,7 @@
      "measured_on": "2026-12-21"
     }
    ],
-   "search_words": "default timeout request hangs forever",
+   "search_words": "default timeout request hangs forever operation timed out",
    "url": "https://navjotsingh-ca.github.io/real-limits/java-urlconnection/#wait-for-response",
    "summary": "HttpURLConnection in Java 27.0.1.1: no limit found for \"wait for a response\", tested up to 400 seconds."
   },
@@ -27109,7 +27111,7 @@
      "measured_on": "2026-12-21"
     }
    ],
-   "search_words": "default timeout request hangs forever",
+   "search_words": "default timeout request hangs forever operation timed out",
    "url": "https://navjotsingh-ca.github.io/real-limits/php-file-get-contents/#wait-for-response",
    "summary": "file_get_contents in PHP 8.6.1: wait for a response: about 60 seconds. Past that: file_get_contents(): Failed to open stream: HTTP request failed!"
   },
@@ -28021,7 +28023,7 @@
      "measured_on": "2026-12-21"
     }
    ],
-   "search_words": "file name too long enametoolong 255 ENAMETOOLONG File name too long",
+   "search_words": "file name too long enametoolong 255 ENAMETOOLONG cannot create file name too long",
    "url": "https://navjotsingh-ca.github.io/real-limits/linux/#filename-bytes",
    "summary": "Linux (kernel 7.0.0): longest file name: 255 bytes. Past that: File name too long."
   },
@@ -28141,7 +28143,7 @@
      "measured_on": "2026-12-21"
     }
    ],
-   "search_words": "argument list too long single argument 128kb max_arg_strlen E2BIG Argument list too long",
+   "search_words": "one single argument too long 128kb max_arg_strlen E2BIG MAX_ARG_STRLEN",
    "url": "https://navjotsingh-ca.github.io/real-limits/linux/#one-argument-bytes",
    "summary": "Linux (kernel 7.0.0): one command line argument: 131,071 bytes (128 KB). Past that: Argument list too long."
   },
@@ -28455,7 +28457,7 @@
      "measured_on": "2026-12-21"
     }
    ],
-   "search_words": "useradd invalid user name 32",
+   "search_words": "username useradd invalid user name 32",
    "url": "https://navjotsingh-ca.github.io/real-limits/linux/#user-name-characters",
    "summary": "Linux (kernel 7.0.0): user name: 32 characters. Past that: useradd: invalid user name 'aaa…': use --badname to ignore."
   },
@@ -28723,7 +28725,7 @@
      "measured_on": "2026-12-21"
     }
    ],
-   "search_words": "domain name max length 253 255",
+   "search_words": "domain name length max length 253 255",
    "url": "https://navjotsingh-ca.github.io/real-limits/dns/#name-characters",
    "summary": "DNS names (dig 9.18.39): whole domain name: 253 characters. Past that: the name is not a legal name (ran out of space)."
   },

@@ -152,7 +152,7 @@
      "verdict": "right for SQLite's own default, lower than this build"
     }
    ],
-   "search_words": "too many sql variables variable number must be between bulk insert in list",
+   "search_words": "too many sql variables variable number must be between bulk insert in list in clause",
    "url": "https://navjotsingh-ca.github.io/real-limits/sqlite/#query-parameters",
    "summary": "SQLite 3.55.0: parameters in a query: 250,000 parameters. Past that: Parse error near line 1: variable number must be between ?1 and ?250000."
   },
@@ -523,7 +523,7 @@
      "measured_on": "2026-12-21"
     }
    ],
-   "search_words": "value too large object too large for cache request is too large",
+   "search_words": "value too large object too large for cache request is too large SQLITE_TOOBIG",
    "url": "https://navjotsingh-ca.github.io/real-limits/sqlite/#value-size",
    "summary": "SQLite 3.55.0: largest value: 1,000,000,000 bytes (about 953.7 MB). Past that: Error near line 1: string or blob too big."
   },

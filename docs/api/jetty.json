@@ -52,7 +52,7 @@
      "measured_on": "2026-12-21"
     }
    ],
-   "search_words": "max url length uri too long 414 request line query string",
+   "search_words": "max url length url too long uri too long 414 request line query string",
    "url": "https://navjotsingh-ca.github.io/real-limits/jetty/#url-length",
    "summary": "Jetty 9.4.53: longest URL: 8,170 characters. Past that: HTTP 431 Request Header Fields Too Large."
   },
@@ -175,7 +175,7 @@
      "measured_on": "2026-12-21"
     }
    ],
-   "search_words": "max upload size body too large 413 payload too large file upload",
+   "search_words": "max upload size body too large 413 payload too large file upload content-length too long",
    "url": "https://navjotsingh-ca.github.io/real-limits/jetty/#body-size",
    "summary": "Jetty 9.4.53: no limit found for \"largest request body\", tested up to 2,147,483,648 bytes."
   },
@@ -207,7 +207,7 @@
      "measured_on": "2026-12-21"
     }
    ],
-   "search_words": "keep-alive timeout idle connection reset 502 econnreset",
+   "search_words": "keep-alive timeout idle connection reset 502",
    "url": "https://navjotsingh-ca.github.io/real-limits/jetty/#keepalive-idle",
    "summary": "Jetty 9.4.53: idle time before a connection is closed: about 30 seconds. Past that: The connection is closed."
   },
@@ -299,7 +299,7 @@
      "measured_on": "2026-12-21"
     }
    ],
-   "search_words": "too many form fields max_input_vars",
+   "search_words": "too many form fields missing",
    "url": "https://navjotsingh-ca.github.io/real-limits/jetty/#form-fields",
    "summary": "Jetty 9.4.53: form fields: 1,000 fields. Past that: HTTP 400 Unable to parse form content."
   },

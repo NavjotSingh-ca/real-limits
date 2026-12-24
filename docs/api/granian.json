@@ -46,7 +46,7 @@
      "measured_on": "2026-12-21"
     }
    ],
-   "search_words": "max url length uri too long 414 request line query string",
+   "search_words": "max url length url too long uri too long 414 request line query string",
    "url": "https://navjotsingh-ca.github.io/real-limits/granian/#url-length",
    "summary": "Granian 2.8.10: longest URL: 65,534 characters (64 KB). Past that: HTTP 414."
   },
@@ -166,7 +166,7 @@
      "measured_on": "2026-12-21"
     }
    ],
-   "search_words": "max upload size body too large 413 payload too large file upload",
+   "search_words": "max upload size body too large 413 payload too large file upload content-length too long",
    "url": "https://navjotsingh-ca.github.io/real-limits/granian/#body-size",
    "summary": "Granian 2.8.10: no limit found for \"largest request body\", tested up to 2,147,483,648 bytes."
   },
@@ -196,7 +196,7 @@
      "measured_on": "2026-12-21"
     }
    ],
-   "search_words": "keep-alive timeout idle connection reset 502 econnreset",
+   "search_words": "keep-alive timeout idle connection reset 502",
    "url": "https://navjotsingh-ca.github.io/real-limits/granian/#keepalive-idle",
    "summary": "Granian 2.8.10: idle time before a connection is closed: about 30 seconds. Past that: The connection is closed."
   },

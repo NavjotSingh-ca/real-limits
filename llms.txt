@@ -20,7 +20,7 @@ Please report it, with the consent of the person you work for: `npx -y github:Na
 
 These lose or change data without an error. Check them first when data goes missing.
 
-- PHP 8.6.1: files per upload: 20 files. Past that: No error. Only 20 of 21 files arrive. PHP only writes a warning to its error log.
+- PHP 8.6.1: files in one form: 20 files. Past that: No error. Only 20 of 21 files arrive. PHP only writes a warning to its error log.
 - PHP 8.6.1: form fields: 1,001 fields. Past that: No error. Only 1001 of 1002 fields arrive. PHP only writes a warning to its error log.
 - qs (query string parser) 6.17.2: items in an array: 20 items. Past that: No error. The array becomes an object with numbered keys.
 - Busboy 1.6.0: largest text field: 1,048,576 bytes (1 MB). Past that: No error. The app saw 1048576 of 1048577. Only info.valueTruncated says so.
@@ -90,11 +90,11 @@ These lose or change data without an error. Check them first when data goes miss
 - [Formidable](https://navjotsingh-ca.github.io/real-limits/formidable.md): largest file: 200 MB; all text fields together: 20 MB; form fields: 1,000 fields
 - [Next.js](https://navjotsingh-ca.github.io/real-limits/nextjs.md): largest JSON body in a Pages API route: 1 MB; largest JSON body in an App Router route handler: none found; largest Server Action body: 1 MB
 - [Flask](https://navjotsingh-ca.github.io/real-limits/flask.md): largest JSON body: none found; largest form body (urlencoded): none found; parts in a multipart form: 1,000 parts; largest text field in a multipart form: 500,000 bytes
-- [Django](https://navjotsingh-ca.github.io/real-limits/django.md): largest request body, without files: 2,621,440 bytes; form fields: 1,000 fields; files per upload: 100 files
-- [FastAPI / Starlette](https://navjotsingh-ca.github.io/real-limits/fastapi.md): largest JSON body: none found; form fields: 1,000 fields; files per upload: 1,000 files; largest text field in a multipart form: 1 MB
+- [Django](https://navjotsingh-ca.github.io/real-limits/django.md): largest request body, without files: 2,621,440 bytes; form fields: 1,000 fields; files in one form: 100 files
+- [FastAPI / Starlette](https://navjotsingh-ca.github.io/real-limits/fastapi.md): largest JSON body: none found; form fields: 1,000 fields; files in one form: 1,000 files; largest text field in a multipart form: 1 MB
 - [Bottle](https://navjotsingh-ca.github.io/real-limits/bottle.md): largest JSON body: 100 KB; largest form body (urlencoded): 100 KB
 - [Quart](https://navjotsingh-ca.github.io/real-limits/quart.md): largest JSON body: 16 MB
-- [PHP](https://navjotsingh-ca.github.io/real-limits/php.md): form fields: 1,001 fields; largest uploaded file: 2 MB; largest POST body: 8 MB; files per upload: 20 files; nesting of form arrays: 64 levels; 4 more
+- [PHP](https://navjotsingh-ca.github.io/real-limits/php.md): form fields: 1,001 fields; largest uploaded file: 2 MB; largest POST body: 8 MB; files in one form: 20 files; nesting of form arrays: 64 levels; 4 more
 - [qs (query string parser)](https://navjotsingh-ca.github.io/real-limits/qs.md): items in an array: 20 items; highest array index: 19; parameters: 1,000 parameters; nesting of objects: 5 levels
 - [semver (npm)](https://navjotsingh-ca.github.io/real-limits/semver.md): longest version string: 256 characters
 - [ws (WebSocket library)](https://navjotsingh-ca.github.io/real-limits/ws.md): largest message the server accepts: 100 MB
@@ -112,7 +112,7 @@ These lose or change data without an error. Check them first when data goes miss
 
 ## Databases
 
-- [PostgreSQL](https://navjotsingh-ca.github.io/real-limits/postgresql.md): longest table or column name: 63 characters; longest database name: 63 characters; columns in a table: 1,600 columns; columns in a SELECT: 1,664 columns; BIGINT columns you can fill in one row: 1,017 columns; 15 more
+- [PostgreSQL](https://navjotsingh-ca.github.io/real-limits/postgresql.md): longest table or column name: 63 characters; longest database name: 63 characters; columns in a table: 1,600 columns; columns in a SELECT: 1,664 columns; columns of BIGINT you can fill in one row: 1,017 columns; 15 more
 - [MySQL](https://navjotsingh-ca.github.io/real-limits/mysql.md): longest table or column name: 64 characters; columns in a table: 1,017 columns; columns in an index: 16 columns; JSON nesting: 100 levels; connections at the same time: 151 connections; 15 more
 - [MariaDB](https://navjotsingh-ca.github.io/real-limits/mariadb.md): longest table or column name: 64 characters; columns in a table: 1,017 columns; columns in an index: 32 columns; JSON nesting: 31 levels; connections at the same time: 151 connections; 14 more
 - [SQLite](https://navjotsingh-ca.github.io/real-limits/sqlite.md): longest table name: none found; columns in a table: 2,000 columns; parameters in a query: 250,000 parameters; function arguments: 1,000 arguments; JSON nesting: 1,000 levels; 8 more

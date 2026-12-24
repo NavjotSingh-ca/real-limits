@@ -51,7 +51,7 @@
      "measured_on": "2026-12-21"
     }
    ],
-   "search_words": "max url length uri too long 414 request line query string",
+   "search_words": "max url length url too long uri too long 414 request line query string",
    "url": "https://navjotsingh-ca.github.io/real-limits/opensearch/#url-length",
    "summary": "OpenSearch 3.10.1: longest URL: 4,083 characters. Past that: too_long_http_line_exception: An HTTP line is larger than 4096 bytes."
   },

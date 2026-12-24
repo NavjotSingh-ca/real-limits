@@ -144,7 +144,7 @@
      "measured_on": "2026-12-21"
     }
    ],
-   "search_words": "default timeout request hangs forever",
+   "search_words": "default timeout request hangs forever operation timed out ReadTimeout Read timed out",
    "url": "https://navjotsingh-ca.github.io/real-limits/requests/#wait-for-response",
    "summary": "requests 2.34.2: no limit found for \"wait for a response\", tested up to 400 seconds."
   }

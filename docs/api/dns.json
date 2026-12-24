@@ -80,7 +80,7 @@
      "measured_on": "2026-12-21"
     }
    ],
-   "search_words": "domain name max length 253 255",
+   "search_words": "domain name length max length 253 255",
    "url": "https://navjotsingh-ca.github.io/real-limits/dns/#name-characters",
    "summary": "DNS names (dig 9.18.39): whole domain name: 253 characters. Past that: the name is not a legal name (ran out of space)."
   }

@@ -190,7 +190,7 @@
      "measured_on": "2026-12-21"
     }
    ],
-   "search_words": "default timeout request hangs forever",
+   "search_words": "default timeout request hangs forever operation timed out TypeError fetch failed",
    "url": "https://navjotsingh-ca.github.io/real-limits/node-fetch-builtin/#wait-for-response",
    "summary": "fetch() in Node.js 26.15.1: wait for a response: about 301 seconds. Past that: Headers Timeout Error (UND_ERR_HEADERS_TIMEOUT)."
   }

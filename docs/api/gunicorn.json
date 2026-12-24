@@ -53,7 +53,7 @@
      "measured_on": "2026-12-21"
     }
    ],
-   "search_words": "max url length uri too long 414 request line query string Request Line is too large",
+   "search_words": "max url length url too long uri too long 414 request line query string Request Line is too large",
    "url": "https://navjotsingh-ca.github.io/real-limits/gunicorn/#url-length",
    "summary": "Gunicorn 27.0.1: longest URL: 4,081 characters. Past that: HTTP 414 URI Too Long."
   },
@@ -185,7 +185,7 @@
      "measured_on": "2026-12-21"
     }
    ],
-   "search_words": "max upload size body too large 413 payload too large file upload",
+   "search_words": "max upload size body too large 413 payload too large file upload content-length too long",
    "url": "https://navjotsingh-ca.github.io/real-limits/gunicorn/#body-size",
    "summary": "Gunicorn 27.0.1: no limit found for \"largest request body\", tested up to 2,147,483,648 bytes."
   },
@@ -215,7 +215,7 @@
      "measured_on": "2026-12-21"
     }
    ],
-   "search_words": "keep-alive timeout idle connection reset 502 econnreset",
+   "search_words": "keep-alive timeout idle connection reset 502",
    "url": "https://navjotsingh-ca.github.io/real-limits/gunicorn/#keepalive-idle",
    "summary": "Gunicorn 27.0.1: idle time before a connection is closed: less than 1 second. Past that: The connection is closed."
   },

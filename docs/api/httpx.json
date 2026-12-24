@@ -147,7 +147,7 @@
      "measured_on": "2026-12-21"
     }
    ],
-   "search_words": "default timeout request hangs forever",
+   "search_words": "default timeout request hangs forever operation timed out",
    "url": "https://navjotsingh-ca.github.io/real-limits/httpx/#wait-for-response",
    "summary": "httpx 0.29.0: wait for a response: about 5 seconds. Past that: ReadTimeout: timed out."
   }

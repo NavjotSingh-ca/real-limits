@@ -113,7 +113,7 @@
      "measured_on": "2026-12-21"
     }
    ],
-   "search_words": "default timeout request hangs forever",
+   "search_words": "default timeout request hangs forever operation timed out",
    "url": "https://navjotsingh-ca.github.io/real-limits/node-http-get/#wait-for-response",
    "summary": "http.get in Node.js 24.24.0: no limit found for \"wait for a response\", tested up to 400 seconds."
   }

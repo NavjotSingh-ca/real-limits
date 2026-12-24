@@ -66,7 +66,7 @@
      "measured_on": "2026-12-21"
     }
    ],
-   "search_words": "too many form fields max_input_vars Input variables exceeded 1000 missing post fields",
+   "search_words": "too many form fields missing Input variables exceeded 1000 missing post fields",
    "url": "https://navjotsingh-ca.github.io/real-limits/php/#form-fields",
    "summary": "PHP 8.6.1: form fields: 1,001 fields. Past that: No error. Only 1001 of 1002 fields arrive. PHP only writes a warning to its error log."
   },
@@ -176,7 +176,7 @@
    "program_name": "PHP",
    "group": "framework",
    "limit": "files-per-request",
-   "title": "Files per upload",
+   "title": "Files in one form",
    "counts": "Files in one form.",
    "unit": "files",
    "version": "8.6.1",
@@ -218,7 +218,7 @@
    ],
    "search_words": "max_file_uploads missing files Maximum number of allowable file uploads has been exceeded",
    "url": "https://navjotsingh-ca.github.io/real-limits/php/#files-per-request",
-   "summary": "PHP 8.6.1: files per upload: 20 files. Past that: No error. Only 20 of 21 files arrive. PHP only writes a warning to its error log."
+   "summary": "PHP 8.6.1: files in one form: 20 files. Past that: No error. Only 20 of 21 files arrive. PHP only writes a warning to its error log."
   },
   {
    "id": "php.form-array-nesting",

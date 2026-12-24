@@ -46,7 +46,7 @@
      "measured_on": "2026-12-21"
     }
    ],
-   "search_words": "max url length uri too long 414 request line query string",
+   "search_words": "max url length url too long uri too long 414 request line query string",
    "url": "https://navjotsingh-ca.github.io/real-limits/bun/#url-length",
    "summary": "Bun 1.4.5: longest URL: 16,350 characters (about 16 KB). Past that: HTTP 431."
   },
@@ -167,7 +167,7 @@
      "measured_on": "2026-12-21"
     }
    ],
-   "search_words": "max upload size body too large 413 payload too large file upload",
+   "search_words": "max upload size body too large 413 payload too large file upload content-length too long",
    "url": "https://navjotsingh-ca.github.io/real-limits/bun/#body-size",
    "summary": "Bun 1.4.5: largest request body: 134,217,728 bytes (128 MB). Past that: HTTP 413."
   },
@@ -197,7 +197,7 @@
      "measured_on": "2026-12-21"
     }
    ],
-   "search_words": "keep-alive timeout idle connection reset 502 econnreset",
+   "search_words": "keep-alive timeout idle connection reset 502",
    "url": "https://navjotsingh-ca.github.io/real-limits/bun/#keepalive-idle",
    "summary": "Bun 1.4.5: idle time before a connection is closed: about 12 seconds. Past that: The connection is closed."
   },
@@ -285,7 +285,7 @@
      "measured_on": "2026-12-21"
     }
    ],
-   "search_words": "settimeout fires immediately 2147483647 32-bit overflow 24.8 days",
+   "search_words": "settimeout fires immediately 2147483647 32-bit overflow 24.8 days timeoutoverflowwarning does not fit into a 32-bit signed integer",
    "url": "https://navjotsingh-ca.github.io/real-limits/bun/#settimeout-delay-ms",
    "summary": "Bun 1.4.5: longest setTimeout() delay: 2,147,483,647 milliseconds (about 24.8 days). Past that: No error. It fires immediately. It prints a TimeoutOverflowWarning."
   },
@@ -402,7 +402,7 @@
      "measured_on": "2026-12-21"
     }
    ],
-   "search_words": "maximum bigint size exceeded",
+   "search_words": "maximum bigint size exceeded max bigint size",
    "url": "https://navjotsingh-ca.github.io/real-limits/bun/#bigint-bits",
    "summary": "Bun 1.4.5: largest BigInt: 1,073,741,824 bits. Past that: RangeError: Out of memory: BigInt generated from this operation is too big."
   },

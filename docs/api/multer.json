@@ -53,7 +53,7 @@
      "measured_on": "2026-12-21"
     }
    ],
-   "search_words": "field value too long truncated",
+   "search_words": "field value too long truncated LIMIT_FIELD_VALUE",
    "url": "https://navjotsingh-ca.github.io/real-limits/multer/#field-value-size",
    "summary": "Multer 2.5.0: largest text field: 1,048,576 bytes (1 MB). Past that: HTTP 500 MulterError: Field value too long."
   },
@@ -100,6 +100,7 @@
    "max": null,
    "silent": false,
    "tested_to": 134217728,
+   "note": "Multer has no limit for files until you set limits.fileSize, so anyone can send huge ones. The error \"File too large\" (LIMIT_FILE_SIZE) means that the app has set one.",
    "changed_between_versions": false,
    "results": [
     {
@@ -110,7 +111,7 @@
      "measured_on": "2026-12-21"
     }
    ],
-   "search_words": "file too large upload limit",
+   "search_words": "file too large upload limit LIMIT_FILE_SIZE MulterError File too large",
    "url": "https://navjotsingh-ca.github.io/real-limits/multer/#file-size",
    "summary": "Multer 2.5.0: no limit found for \"largest file\", tested up to 134,217,728 bytes."
   }

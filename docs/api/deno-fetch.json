@@ -137,7 +137,7 @@
      "measured_on": "2026-12-21"
     }
    ],
-   "search_words": "default timeout request hangs forever",
+   "search_words": "default timeout request hangs forever operation timed out",
    "url": "https://navjotsingh-ca.github.io/real-limits/deno-fetch/#wait-for-response",
    "summary": "fetch() in Deno 2.9.8: no limit found for \"wait for a response\", tested up to 400 seconds."
   }

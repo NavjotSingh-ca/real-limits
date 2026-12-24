@@ -18,7 +18,6 @@
   "also_called": [
    "s3",
    "amazon s3",
-   "aws",
    "object storage"
   ],
   "setup": "One node, default settings. MinIO follows Amazon S3's documented limits, but this is not a test of Amazon S3.",

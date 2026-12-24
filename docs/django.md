@@ -35,7 +35,7 @@ DATA_UPLOAD_MAX_NUMBER_FIELDS = 10000  # settings.py
 
 Before you use it: More parts mean more work per request, which can be used to keep a server busy. Raise it only as far as you need.
 
-## Files per upload
+## Files in one form
 
 **100 files** in version 6.1.4.
 Past that: HTTP 400 Bad Request (400).

@@ -26,7 +26,7 @@ form = await request.form(max_fields=10000)
 
 Before you use it: This works when you call request.form() yourself. With Form() and File() parameters, use FastAPI(form_limits={...}), which the version tested here has. More parts mean more work per request, which can be used to keep a server busy. Raise it only as far as you need.
 
-## Files per upload
+## Files in one form
 
 **1,000 files** in version 0.168.4.
 Past that: HTTP 400 {"detail":"Too many files. Maximum number of files is 1000."}.

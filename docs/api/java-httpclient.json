@@ -136,7 +136,7 @@
      "measured_on": "2026-12-21"
     }
    ],
-   "search_words": "default timeout request hangs forever",
+   "search_words": "default timeout request hangs forever operation timed out",
    "url": "https://navjotsingh-ca.github.io/real-limits/java-httpclient/#wait-for-response",
    "summary": "HttpClient in Java 27.0.1.1: no limit found for \"wait for a response\", tested up to 400 seconds."
   }

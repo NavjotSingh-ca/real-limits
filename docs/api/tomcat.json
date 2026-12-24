@@ -57,7 +57,7 @@
      "measured_on": "2026-12-21"
     }
    ],
-   "search_words": "max url length uri too long 414 request line query string",
+   "search_words": "max url length url too long uri too long 414 request line query string",
    "url": "https://navjotsingh-ca.github.io/real-limits/tomcat/#url-length",
    "summary": "Tomcat 10.1.63: longest URL: 8,158 characters. Past that: HTTP 400 Bad Request."
   },
@@ -193,7 +193,7 @@
      "measured_on": "2026-12-21"
     }
    ],
-   "search_words": "max upload size body too large 413 payload too large file upload",
+   "search_words": "max upload size body too large 413 payload too large file upload content-length too long",
    "url": "https://navjotsingh-ca.github.io/real-limits/tomcat/#body-size",
    "summary": "Tomcat 10.1.63: no limit found for \"largest request body\", tested up to 2,147,483,648 bytes."
   },
@@ -226,7 +226,7 @@
      "measured_on": "2026-12-21"
     }
    ],
-   "search_words": "keep-alive timeout idle connection reset 502 econnreset",
+   "search_words": "keep-alive timeout idle connection reset 502",
    "url": "https://navjotsingh-ca.github.io/real-limits/tomcat/#keepalive-idle",
    "summary": "Tomcat 10.1.63: idle time before a connection is closed: about 60 seconds. Past that: The connection is closed."
   },
@@ -331,7 +331,7 @@
      "measured_on": "2026-12-21"
     }
    ],
-   "search_words": "too many form fields max_input_vars",
+   "search_words": "too many form fields missing",
    "url": "https://navjotsingh-ca.github.io/real-limits/tomcat/#form-fields",
    "summary": "Tomcat 10.1.63: form fields: 10,000 fields. Past that: No error. The app saw 10000 of 10001. Tomcat writes one line to its log the first time, and nothing after that."
   },

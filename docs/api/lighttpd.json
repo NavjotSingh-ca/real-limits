@@ -64,7 +64,7 @@
      "measured_on": "2026-12-21"
     }
    ],
-   "search_words": "max url length uri too long 414 request line query string",
+   "search_words": "max url length url too long uri too long 414 request line query string",
    "url": "https://navjotsingh-ca.github.io/real-limits/lighttpd/#url-length",
    "summary": "lighttpd 1.4.84: longest URL: 8,158 characters. Past that: HTTP 431 Request Header Fields Too Large."
   },
@@ -237,7 +237,7 @@
      "measured_on": "2026-12-21"
     }
    ],
-   "search_words": "max upload size body too large 413 payload too large file upload",
+   "search_words": "max upload size body too large 413 payload too large file upload content-length too long",
    "url": "https://navjotsingh-ca.github.io/real-limits/lighttpd/#body-size",
    "summary": "lighttpd 1.4.84: no limit found for \"largest request body\", tested up to 2,147,483,648 bytes."
   },
@@ -361,7 +361,7 @@
      "measured_on": "2026-12-21"
     }
    ],
-   "search_words": "keep-alive timeout idle connection reset 502 econnreset",
+   "search_words": "keep-alive timeout idle connection reset 502",
    "url": "https://navjotsingh-ca.github.io/real-limits/lighttpd/#keepalive-idle",
    "summary": "lighttpd 1.4.84: idle time before a connection is closed: about 6 seconds. Past that: The connection is closed."
   },

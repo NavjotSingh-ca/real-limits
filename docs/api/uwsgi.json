@@ -55,7 +55,7 @@
      "measured_on": "2026-12-21"
     }
    ],
-   "search_words": "max url length uri too long 414 request line query string invalid request block size max 4096 skip",
+   "search_words": "max url length url too long uri too long 414 request line query string invalid request block size max 4096 skip",
    "url": "https://navjotsingh-ca.github.io/real-limits/uwsgi/#url-length",
    "summary": "uWSGI 2.0.24: longest URL: 1,952 characters. Past that: The connection is dropped with no answer."
   },
@@ -185,7 +185,7 @@
      "measured_on": "2026-12-21"
     }
    ],
-   "search_words": "max upload size body too large 413 payload too large file upload",
+   "search_words": "max upload size body too large 413 payload too large file upload content-length too long",
    "url": "https://navjotsingh-ca.github.io/real-limits/uwsgi/#body-size",
    "summary": "uWSGI 2.0.24: no limit found for \"largest request body\", tested up to 2,147,483,648 bytes."
   },
@@ -216,7 +216,7 @@
      "measured_on": "2026-12-21"
     }
    ],
-   "search_words": "keep-alive timeout idle connection reset 502 econnreset",
+   "search_words": "keep-alive timeout idle connection reset 502",
    "url": "https://navjotsingh-ca.github.io/real-limits/uwsgi/#keepalive-idle",
    "summary": "uWSGI 2.0.24: idle time before a connection is closed: less than 1 second. Past that: The connection is closed."
   },

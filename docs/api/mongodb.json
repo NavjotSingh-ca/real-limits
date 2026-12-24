@@ -78,7 +78,7 @@
      "measured_on": "2026-12-21"
     }
    ],
-   "search_words": "object to insert too large 16mb bson BSONObj size is invalid BSONObjectTooLarge 16793600",
+   "search_words": "document too large object to insert too large 16mb bson BSONObj size is invalid BSONObjectTooLarge 16793600",
    "url": "https://navjotsingh-ca.github.io/real-limits/mongodb/#document-size",
    "summary": "MongoDB 9.0.9: largest document: 16,777,216 bytes (16 MB). Past that: object to insert too large. size in bytes: 16777217, max size: 16777216."
   },

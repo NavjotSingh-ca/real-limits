@@ -58,7 +58,7 @@ post_max_size = 64M  ; php.ini
 
 Before you use it: PHP-FPM needs a restart afterwards. The web server in front has its own limit, 1 MB in nginx.
 
-## Files per upload
+## Files in one form
 
 **20 files** in version 8.6.1.
 Past that: No error. Only 20 of 21 files arrive. PHP only writes a warning to its error log. **This one is silent.**

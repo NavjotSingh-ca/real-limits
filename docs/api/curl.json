@@ -221,7 +221,7 @@
      "measured_on": "2026-12-21"
     }
    ],
-   "search_words": "default timeout request hangs forever",
+   "search_words": "default timeout request hangs forever operation timed out",
    "url": "https://navjotsingh-ca.github.io/real-limits/curl/#wait-for-response",
    "summary": "curl 8.24.0: no limit found for \"wait for a response\", tested up to 400 seconds."
   }

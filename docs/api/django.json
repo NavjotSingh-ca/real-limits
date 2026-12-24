@@ -92,7 +92,7 @@
      "measured_on": "2026-12-21"
     }
    ],
-   "search_words": "too many form fields max_input_vars TooManyFieldsSent number of GET/POST parameters exceeded settings.DATA_UPLOAD_MAX_NUMBER_FIELDS admin",
+   "search_words": "too many form fields missing TooManyFieldsSent number of GET/POST parameters exceeded settings.DATA_UPLOAD_MAX_NUMBER_FIELDS admin",
    "url": "https://navjotsingh-ca.github.io/real-limits/django/#form-fields",
    "summary": "Django 6.1.4: form fields: 1,000 fields. Past that: HTTP 400 Bad Request (400)."
   },
@@ -102,7 +102,7 @@
    "program_name": "Django",
    "group": "framework",
    "limit": "form-files",
-   "title": "Files per upload",
+   "title": "Files in one form",
    "counts": "Files in one multipart form.",
    "unit": "files",
    "version": "6.1.4",
@@ -131,7 +131,7 @@
    ],
    "search_words": "too many files upload multiple files TooManyFilesSent",
    "url": "https://navjotsingh-ca.github.io/real-limits/django/#form-files",
-   "summary": "Django 6.1.4: files per upload: 100 files. Past that: HTTP 400 Bad Request (400)."
+   "summary": "Django 6.1.4: files in one form: 100 files. Past that: HTTP 400 Bad Request (400)."
   }
  ]
 }

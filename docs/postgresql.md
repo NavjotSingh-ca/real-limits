@@ -37,7 +37,7 @@ Past that: target lists can have at most 1664 entries.
 - Counted: Values in one SELECT list.
 - Versions: 19.0 (conda-forge): 1,664; 18.7 (conda-forge): 1,664; 16.16 (Ubuntu 24.04 package): 1,664; 16.15 (Ubuntu 24.04 package): 1,664
 
-## BIGINT columns you can fill in one row
+## Columns of BIGINT you can fill in one row
 
 **1,017 columns** in version 19.0.
 Past that: row is too big: size 8168, maximum size 8160.

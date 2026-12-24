@@ -403,7 +403,8 @@
     "express.js",
     "expressjs",
     "body-parser",
-    "raw-body"
+    "raw-body",
+    "nodejs"
    ],
    "setup": "express.json(), express.urlencoded() and friends with no options.",
    "url": "https://navjotsingh-ca.github.io/real-limits/express/",
@@ -822,7 +823,6 @@
    "also_called": [
     "s3",
     "amazon s3",
-    "aws",
     "object storage"
    ],
    "setup": "One node, default settings. MinIO follows Amazon S3's documented limits, but this is not a test of Amazon S3.",

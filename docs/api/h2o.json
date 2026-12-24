@@ -47,7 +47,7 @@
      "measured_on": "2026-12-21"
     }
    ],
-   "search_words": "max url length uri too long 414 request line query string",
+   "search_words": "max url length url too long uri too long 414 request line query string",
    "url": "https://navjotsingh-ca.github.io/real-limits/h2o/#url-length",
    "summary": "H2O 2.2.5: longest URL: 417,758 characters (about 408 KB). Past that: HTTP 400 Bad Request."
   },
@@ -179,7 +179,7 @@
      "measured_on": "2026-12-21"
     }
    ],
-   "search_words": "max upload size body too large 413 payload too large file upload",
+   "search_words": "max upload size body too large 413 payload too large file upload content-length too long",
    "url": "https://navjotsingh-ca.github.io/real-limits/h2o/#body-size",
    "summary": "H2O 2.2.5: largest request body: 1,073,741,824 bytes (1 GB). Past that: HTTP 413 request entity is too large."
   },
@@ -270,7 +270,7 @@
      "measured_on": "2026-12-21"
     }
    ],
-   "search_words": "keep-alive timeout idle connection reset 502 econnreset",
+   "search_words": "keep-alive timeout idle connection reset 502",
    "url": "https://navjotsingh-ca.github.io/real-limits/h2o/#keepalive-idle",
    "summary": "H2O 2.2.5: idle time before a connection is closed: about 10 seconds. Past that: The connection is closed."
   },

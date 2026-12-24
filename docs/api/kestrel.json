@@ -59,7 +59,7 @@
      "measured_on": "2026-12-21"
     }
    ],
-   "search_words": "max url length uri too long 414 request line query string",
+   "search_words": "max url length url too long uri too long 414 request line query string",
    "url": "https://navjotsingh-ca.github.io/real-limits/kestrel/#url-length",
    "summary": "ASP.NET Core (Kestrel) 11.0.0: longest URL: 8,177 characters. Past that: HTTP 414."
   },
@@ -207,7 +207,7 @@
      "measured_on": "2026-12-21"
     }
    ],
-   "search_words": "max upload size body too large 413 payload too large file upload Request body too large BadHttpRequestException IIS",
+   "search_words": "max upload size body too large 413 payload too large file upload content-length too long Request body too large BadHttpRequestException",
    "url": "https://navjotsingh-ca.github.io/real-limits/kestrel/#body-size",
    "summary": "ASP.NET Core (Kestrel) 11.0.0: largest request body: 30,000,000 bytes (about 28.6 MB). Past that: HTTP 413."
   },
@@ -238,7 +238,7 @@
      "measured_on": "2026-12-21"
     }
    ],
-   "search_words": "keep-alive timeout idle connection reset 502 econnreset",
+   "search_words": "keep-alive timeout idle connection reset 502",
    "url": "https://navjotsingh-ca.github.io/real-limits/kestrel/#keepalive-idle",
    "summary": "ASP.NET Core (Kestrel) 11.0.0: idle time before a connection is closed: about 132 seconds. Past that: The connection is closed."
   },
@@ -333,7 +333,7 @@
      "measured_on": "2026-12-21"
     }
    ],
-   "search_words": "too many form fields max_input_vars Form value count limit 1024 exceeded InvalidDataException",
+   "search_words": "too many form fields missing Form value count limit 1024 exceeded InvalidDataException",
    "url": "https://navjotsingh-ca.github.io/real-limits/kestrel/#form-fields",
    "summary": "ASP.NET Core (Kestrel) 11.0.0: form fields: 1,024 fields. Past that: HTTP 500."
   },

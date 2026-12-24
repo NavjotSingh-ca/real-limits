@@ -46,7 +46,7 @@
      "measured_on": "2026-12-21"
     }
    ],
-   "search_words": "max url length uri too long 414 request line query string",
+   "search_words": "max url length url too long uri too long 414 request line query string",
    "url": "https://navjotsingh-ca.github.io/real-limits/deno/#url-length",
    "summary": "Deno 2.9.8: longest URL: 65,506 characters (about 64 KB). Past that: HTTP 400."
   },
@@ -163,7 +163,7 @@
      "measured_on": "2026-12-21"
     }
    ],
-   "search_words": "max upload size body too large 413 payload too large file upload",
+   "search_words": "max upload size body too large 413 payload too large file upload content-length too long",
    "url": "https://navjotsingh-ca.github.io/real-limits/deno/#body-size",
    "summary": "Deno 2.9.8: no limit found for \"largest request body\", tested up to 2,147,483,648 bytes."
   },
@@ -190,7 +190,7 @@
      "measured_on": "2026-12-21"
     }
    ],
-   "search_words": "keep-alive timeout idle connection reset 502 econnreset",
+   "search_words": "keep-alive timeout idle connection reset 502",
    "url": "https://navjotsingh-ca.github.io/real-limits/deno/#keepalive-idle",
    "summary": "Deno 2.9.8: no limit found for \"idle time before a connection is closed\", tested up to 400 seconds."
   },
@@ -275,7 +275,7 @@
      "measured_on": "2026-12-21"
     }
    ],
-   "search_words": "settimeout fires immediately 2147483647 32-bit overflow 24.8 days",
+   "search_words": "settimeout fires immediately 2147483647 32-bit overflow 24.8 days timeoutoverflowwarning does not fit into a 32-bit signed integer",
    "url": "https://navjotsingh-ca.github.io/real-limits/deno/#settimeout-delay-ms",
    "summary": "Deno 2.9.8: longest setTimeout() delay: 2,147,483,647 milliseconds (about 24.8 days). Past that: No error. It fires immediately. It prints a TimeoutOverflowWarning."
   },
@@ -395,7 +395,7 @@
      "measured_on": "2026-12-21"
     }
    ],
-   "search_words": "maximum bigint size exceeded",
+   "search_words": "maximum bigint size exceeded max bigint size",
    "url": "https://navjotsingh-ca.github.io/real-limits/deno/#bigint-bits",
    "summary": "Deno 2.9.8: largest BigInt: 1,073,741,760 bits. Past that: RangeError: Maximum BigInt size exceeded."
   },

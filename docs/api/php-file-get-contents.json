@@ -178,7 +178,7 @@
      "measured_on": "2026-12-21"
     }
    ],
-   "search_words": "default timeout request hangs forever",
+   "search_words": "default timeout request hangs forever operation timed out",
    "url": "https://navjotsingh-ca.github.io/real-limits/php-file-get-contents/#wait-for-response",
    "summary": "file_get_contents in PHP 8.6.1: wait for a response: about 60 seconds. Past that: file_get_contents(): Failed to open stream: HTTP request failed!"
   }

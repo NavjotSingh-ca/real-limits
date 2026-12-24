@@ -87,7 +87,7 @@
      "measured_on": "2026-12-21"
     }
    ],
-   "search_words": "identifier name too long truncated cut off 63 bytes shortened column index table",
+   "search_words": "identifier name too long truncated cut off 63 bytes shortened column index table identifier exceeds maximum length of 63 characters IdentifierError",
    "url": "https://navjotsingh-ca.github.io/real-limits/postgresql/#identifier-length",
    "summary": "PostgreSQL 19.0: longest table or column name: 63 characters. Past that: No error. The name was cut to 63 bytes. PostgreSQL only sends a NOTICE."
   },
@@ -284,7 +284,7 @@
    "program_name": "PostgreSQL",
    "group": "database",
    "limit": "filled-bigint-columns",
-   "title": "BIGINT columns you can fill in one row",
+   "title": "Columns of BIGINT you can fill in one row",
    "counts": "Columns with a value, in one inserted row.",
    "unit": "columns",
    "version": "19.0",
@@ -338,7 +338,7 @@
    ],
    "search_words": "row is too big maximum size 8160",
    "url": "https://navjotsingh-ca.github.io/real-limits/postgresql/#filled-bigint-columns",
-   "summary": "PostgreSQL 19.0: BIGINT columns you can fill in one row: 1,017 columns. Past that: row is too big: size 8168, maximum size 8160."
+   "summary": "PostgreSQL 19.0: columns of BIGINT you can fill in one row: 1,017 columns. Past that: row is too big: size 8168, maximum size 8160."
   },
   {
    "id": "postgresql.varchar-declared",
@@ -592,7 +592,7 @@
      "measured_on": "2026-12-21"
     }
    ],
-   "search_words": "number of parameters must be between 0 and 65535 bulk insert too many bind variables in list too many bind variables in prepared statement expected maximum of 32767 received prisma P2035",
+   "search_words": "number of parameters must be between 0 and 65535 bulk insert too many bind variables in list in clause too many bind variables in prepared statement expected maximum of 32767 received prisma P2035",
    "url": "https://navjotsingh-ca.github.io/real-limits/postgresql/#query-parameters",
    "summary": "PostgreSQL 19.0: parameters in a query: 65,535 parameters. Past that: executing query failed: number of parameters must be between 0 and 65535."
   },

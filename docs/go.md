@@ -40,6 +40,7 @@ Past that: HTTP 431 Request Header Fields Too Large.
 **No limit found up to 2,147,483,648 bytes** in version 1.27.5.
 
 - Counted: Bytes in one POST body.
+- Note: The error "http: request body too large" comes from http.MaxBytesReader, so from a limit that the app itself has set.
 
 ## Idle time before a connection is closed
 

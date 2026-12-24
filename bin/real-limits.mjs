@@ -5,7 +5,7 @@
 import { execFileSync } from "node:child_process";
 import { readFileSync } from "node:fs";
 import { createInterface } from "node:readline";
-import { find, missing, row } from "./find.js";
+import { closest, find, look, missing, row } from "./find.js";
 import { measure, PARTS } from "./measure.js";
 import { REPO, compare, write } from "./report.js";
 
@@ -13,7 +13,7 @@ const DATA = JSON.parse(readFileSync(new URL("../data/limits.json", import.meta.
 const { version: VERSION } = JSON.parse(readFileSync(new URL("../package.json", import.meta.url), "utf8"));
 const { meta, programs, limits } = DATA;
 const byId = new Map(limits.map((l) => [l.id, l]));
-const rows = limits.map((l) => { const p = programs.find((x) => x.id === l.program); return row([p.id, p.name, ...p.also_called].join(" "), l.title, [l.limit.replaceAll("-", " "), l.search_words, l.setting ?? "", l.unit].join(" "), [l.what_happens ?? "", l.results[0]?.past_it?.further_on ?? ""].join(" "), l.max); });
+const rows = limits.map((l) => { const p = programs.find((x) => x.id === l.program); return row([p.id, p.name, ...p.also_called].join(" "), l.title, [l.limit.replaceAll("-", " "), l.search_words, l.setting ?? "", l.unit].join(" "), [l.what_happens ?? "", l.results[0]?.past_it?.further_on ?? ""].join(" "), l.max, l.limit); });
 
 // ---- finding things ---------------------------------------------------------------------------
 
@@ -33,7 +33,8 @@ function program(text) {
   const near = programs.filter((x) => name && (x.id.startsWith(name) || plain(x.name).startsWith(name)));
   if (near.length === 1) return { ...near[0], version };
   const close = (near.length ? near : programs.filter((x) => name && plain(x.name + " " + x.id + " " + x.also_called.join(" ")).includes(name.split(" ")[0]))).slice(0, 8);
-  throw new Error(`No program called "${text}".${close.length ? ` Did you mean: ${close.map((x) => x.id).join(", ")}?` : " Use list_programs (or: real-limits programs) to see all of them."}`);
+  if (!close.length) close.push(...new Set(closest(name ?? "", programs.flatMap((x) => [x.id, ...x.also_called])).map((x) => programs.find((q) => q.id === x || q.also_called.includes(x)))));
+  throw new Error(`No program called "${short(text)}".${close.length ? ` Did you mean: ${close.map((x) => x.id).join(", ")}?` : " Use list_programs (or: real-limits programs) to see all of them."}`);
 }
 
 const matches = (tested, asked) => tested === asked || tested.startsWith(asked + ".");
@@ -82,17 +83,38 @@ const ASK = "If you run into a different number in practice, call report_differe
 // A question about whether a cookie or token of some size fits, not only what the limit is.
 const COOKIE_FITS = /\b(cookie|token|jwt)s?\b.*(\d{3,}|\d ?kb|through|fits?\b)|(\d{3,}|\d ?kb).*\b(cookie|token|jwt)s?\b/i;
 
+/** "caddy 2.6 header size" is about version 2.6: { caddy: "2.6" } */
+function versionsIn(query) {
+  const out = {}, text = ` ${String(query).slice(0, 4000).toLowerCase()} `;
+  for (const p of programs) for (const name of [p.id, p.name.toLowerCase(), ...p.also_called.filter((x) => program(x).id === p.id)]) {
+    const at = text.indexOf(name), before = text[at - 1];
+    if (at < 0 || /[\w.-]/.test(before)) continue;
+    // "node 18 header count" is about Node 18, "php 25 files" is not about PHP 25.
+    const [, v, counted] = text.slice(at + name.length).match(/^(?:[ @/-]| version )?v?(\d{1,3}(?:\.\d+)*)(?!\d)( ?(?:%|[kmg]i?b\b|bytes?|characters?|seconds?|fields?|files?|levels?|columns?|headers?|cookies?|connections?|redirects?|minutes?|days?|x\b))?/) ?? [];
+    if (v && (!counted || limits.some((l) => l.program === p.id && l.results.some((r) => matches(r.version, v)))) && !/^[45]\d\d$/.test(v) && !p.also_called.includes(name + v)) out[p.id] = v;
+  }
+  return out;
+}
+
 function search({ query, program: name, silent_only = false, max_results = 8 }) {
-  const gap = missing(query, rows);
-  let hits = gap?.only && !name ? [] : find(rows, query, limits.length).map((i) => limits[i]);
-  if (name) { const p = program(name); hits = hits.filter((l) => l.program === p.id); if (!hits.length) hits = limits.filter((l) => l.program === p.id); }
+  const got = look(rows, query, limits.length), p = name === undefined ? null : program(name);
+  let hits = got.found.map((i) => limits[i]);
+  if (p) {
+    if (!hits.some((l) => l.program === p.id)) hits = find(rows, query, limits.length).map((i) => limits[i]);
+    hits = hits.filter((l) => l.program === p.id);
+    if (!hits.length) return { text: `Nothing about "${short(query)}" was measured for ${p.name}. What was measured:\n\n${list(p.id).text}`, data: { limits: [] } };
+  }
   if (silent_only) hits = hits.filter((l) => l.silent);
   hits = hits.slice(0, Math.min(Math.max(1, max_results), 50));
-  const size = COOKIE_FITS.test(query) ? `To see if a cookie or token of a certain size gets through every step, ${agent ? 'use check_stack with "what": "cookie" or "token"' : "use for example: real-limits stack cookie chromium nginx node 4000"}.` : null;
-  const first = [gap?.text, size].filter(Boolean);
-  if (!hits.length) return { text: gap?.text ?? `Nothing found for "${query}". Try the program's name, or one word from the error message.`, data: { ...(gap ? { not_in_this_data: gap.text } : {}), limits: [] } };
-  return { text: [...first, ...hits.map((l, i) => (i < 3 ? full(l) : line(l))), ...(agent ? [ASK] : [])].join("\n\n"), data: { ...(gap ? { not_in_this_data: gap.text } : {}), limits: hits.map(slim) } };
+  const size = COOKIE_FITS.test(short(query, 4000)) ? `To see if a cookie or token of a certain size gets through every step, ${agent ? 'use check_stack with "what": "cookie" or "token"' : "use for example: real-limits stack cookie chromium nginx node 4000"}.` : null;
+  const versions = p?.version ? { [p.id]: p.version } : versionsIn(query), tried = (l) => l.results.some((r) => matches(r.version, versions[l.program]));
+  const old = [...new Set(hits.slice(0, 3).filter((l) => versions[l.program] && !tried(l)).map((l) => `${l.program_name} ${versions[l.program]} was not tested. The numbers below are for ${l.results.map((r) => r.version).join(", ")}.`))];
+  const says = p ? null : got.says, data = { ...(says ? { [got.missing ? "not_in_this_data" : "about_this_answer"]: says } : {}), limits: hits.map(slim) };
+  if (!hits.length) return { text: says ?? (silent_only && got.found.length ? `No limit for "${short(query)}" fails without an error.` : `Nothing found for "${short(query)}". Try the program's name, or one word from the error message.`), data };
+  return { text: [says, ...old, size, ...hits.map((l, i) => (i < 3 ? full(l, versions[l.program]) : line(l, versions[l.program]))), ...(agent ? [ASK] : [])].filter(Boolean).join("\n\n"), data };
 }
+
+const short = (t, most = 200) => { const x = String(t).trim(); return x.length > most ? `${x.slice(0, most)}…` : x; };
 
 function list(name) {
   const p = program(name), own = limits.filter((l) => l.program === p.id);
@@ -139,7 +161,7 @@ function stack({ programs: names, what, value }) {
   if (!steps.length) throw new Error(unknown[0].why);
   const known = steps.filter((s) => s.l && s.r.max !== null).sort((a, b) => a.r.max - b.r.max);
   const parser = (s) => what === "upload" && PARSERS.map((k) => byId.get(`${s.id}.${k}`)).find((l) => l && l.max !== null);
-  const lines = steps.map((s) => (s.l ? `- ${line(s.l, s.r.version)}${value > s.r.max && s.r.past_it?.further_on ? ` Further past it: ${s.r.past_it.further_on}` : ""}${s.asked && !matches(s.r.version, s.asked) ? ` (Version ${s.asked} was not tested.)` : ""}` : `- ${s.name}: not measured for "${what}"${parser(s) ? `, but its limit for a JSON body is ${say(parser(s).max)} bytes (${parser(s).id}). That one counts if the upload is sent as JSON, for example in base64` : ""}`));
+  const lines = steps.map((s) => (s.l ? `- ${line(s.l, s.r.version)}${value > s.r.max && s.r.past_it?.further_on ? ` Further past it: ${s.r.past_it.further_on}` : ""}${s.asked && !matches(s.r.version, s.asked) ? ` (Version ${s.asked} was not tested.)` : ""}${["wait", "all_headers"].includes(what) && s.l.note ? ` ${s.l.note}` : ""}` : `- ${s.name}: not measured for "${what}"${parser(s) ? `, but its limit for a JSON body is ${say(parser(s).max)} bytes (${parser(s).id}). That one counts if the upload is sent as JSON, for example in base64` : ""}`));
   for (const u of unknown) lines.push(`- ${u.name}: ${missing(u.name)?.text ?? u.why}`);
   const weakest = known[0], blank = [...steps.filter((s) => !s.l).map((s) => s.name), ...unknown.map((u) => u.name)];
   let head = weakest ? `First to give up: ${weakest.name} ${weakest.r.version}, at ${say(weakest.r.max)}${unit(weakest.l, weakest.r.max)}.` : "No limit found in any of these.";

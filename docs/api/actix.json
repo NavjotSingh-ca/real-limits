@@ -49,7 +49,7 @@
      "measured_on": "2026-12-21"
     }
    ],
-   "search_words": "max url length uri too long 414 request line query string",
+   "search_words": "max url length url too long uri too long 414 request line query string",
    "url": "https://navjotsingh-ca.github.io/real-limits/actix/#url-length",
    "summary": "Actix Web (Rust) 4.24.2: longest URL: 65,534 characters (64 KB). Past that: HTTP 400."
   },
@@ -180,7 +180,7 @@
      "measured_on": "2026-12-21"
     }
    ],
-   "search_words": "max upload size body too large 413 payload too large file upload",
+   "search_words": "max upload size body too large 413 payload too large file upload content-length too long",
    "url": "https://navjotsingh-ca.github.io/real-limits/actix/#body-size",
    "summary": "Actix Web (Rust) 4.24.2: largest request body: 262,144 bytes (256 KB). Past that: HTTP 413 Payload reached size limit."
   },
@@ -210,7 +210,7 @@
      "measured_on": "2026-12-21"
     }
    ],
-   "search_words": "keep-alive timeout idle connection reset 502 econnreset",
+   "search_words": "keep-alive timeout idle connection reset 502",
    "url": "https://navjotsingh-ca.github.io/real-limits/actix/#keepalive-idle",
    "summary": "Actix Web (Rust) 4.24.2: idle time before a connection is closed: about 5 seconds. Past that: The connection is closed."
   },

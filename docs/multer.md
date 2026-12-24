@@ -31,3 +31,4 @@ Past that: HTTP 500 Error: Malformed part header.
 **No limit found up to 134,217,728 bytes** in version 2.5.0.
 
 - Counted: Bytes in one uploaded file.
+- Note: Multer has no limit for files until you set limits.fileSize, so anyone can send huge ones. The error "File too large" (LIMIT_FILE_SIZE) means that the app has set one.

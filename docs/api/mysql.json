@@ -57,7 +57,7 @@
      "measured_on": "2026-12-21"
     }
    ],
-   "search_words": "identifier name too long truncated cut off 63 bytes shortened column index table",
+   "search_words": "identifier name too long truncated cut off 63 bytes shortened column index table ERROR 1059 42000 identifier name is too long",
    "url": "https://navjotsingh-ca.github.io/real-limits/mysql/#identifier-length",
    "summary": "MySQL 9.7.4: longest table or column name: 64 characters. Past that: Identifier name 'aaa…' is too long."
   },
@@ -99,7 +99,7 @@
      "measured_on": "2026-12-21"
     }
    ],
-   "search_words": "too many columns",
+   "search_words": "too many columns ERROR 1117",
    "url": "https://navjotsingh-ca.github.io/real-limits/mysql/#columns-per-table",
    "summary": "MySQL 9.7.4: columns in a table: 1,017 columns. Past that: Too many columns."
   },
@@ -404,7 +404,7 @@
      "measured_on": "2026-12-21"
     }
    ],
-   "search_words": "specified key was too long max key length is 3072 bytes 767 191",
+   "search_words": "specified key was too long max key length is 3072 bytes 767 191 ERROR 1071 42000",
    "url": "https://navjotsingh-ca.github.io/real-limits/mysql/#indexed-varchar-utf8mb4",
    "summary": "MySQL 9.7.4: largest indexed VARCHAR(n) in utf8mb4: 768 characters. Past that: Specified key was too long; max key length is 3072 bytes."
   },
@@ -445,7 +445,7 @@
      "measured_on": "2026-12-21"
     }
    ],
-   "search_words": "data too long for column text 64kb",
+   "search_words": "data too long for column text 64kb ERROR 1406 22001",
    "url": "https://navjotsingh-ca.github.io/real-limits/mysql/#text-column-size",
    "summary": "MySQL 9.7.4: TEXT column size: 65,535 bytes (64 KB). Past that: Data too long for column 'x' at row 1."
   },
@@ -486,7 +486,7 @@
      "measured_on": "2026-12-21"
     }
    ],
-   "search_words": "too many keys specified max 64",
+   "search_words": "too many keys specified max 64 ERROR 1069 42000",
    "url": "https://navjotsingh-ca.github.io/real-limits/mysql/#indexes-per-table",
    "summary": "MySQL 9.7.4: indexes per table: 64 indexes. Past that: Too many keys specified; max 64 keys allowed."
   },
@@ -527,7 +527,7 @@
      "measured_on": "2026-12-21"
     }
    ],
-   "search_words": "too many tables join limit 61 64",
+   "search_words": "too many tables join limit 61 64 ERROR 1116",
    "url": "https://navjotsingh-ca.github.io/real-limits/mysql/#tables-per-join",
    "summary": "MySQL 9.7.4: tables in a join: 61 tables. Past that: Too many tables; MySQL can only use 61 tables in a join."
   },
@@ -625,7 +625,7 @@
      "measured_on": "2026-12-21"
     }
    ],
-   "search_words": "max_allowed_packet packet too large query too long MySQL server has gone away packet bigger than max_allowed_packet",
+   "search_words": "max_allowed_packet packet too large query too long ERROR 2006 HY000 MySQL server has gone away lost connection to MySQL server during query packet bigger than max_allowed_packet",
    "url": "https://navjotsingh-ca.github.io/real-limits/mysql/#query-size",
    "summary": "MySQL 9.7.4: largest SQL statement: 67,108,862 bytes (64 MB). Past that: Got a packet bigger than 'max_allowed_packet' bytes."
   },
@@ -830,7 +830,7 @@
      "measured_on": "2026-12-21"
     }
    ],
-   "search_words": "prepared statement contains too many placeholders bulk insert",
+   "search_words": "prepared statement contains too many placeholders bulk insert ERROR 1390",
    "url": "https://navjotsingh-ca.github.io/real-limits/mysql/#prepared-placeholders",
    "summary": "MySQL 9.7.4: placeholders in a prepared statement: 65,535 parameters. Past that: Prepared statement contains too many placeholders."
   },

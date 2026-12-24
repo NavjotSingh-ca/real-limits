@@ -63,7 +63,7 @@
      "measured_on": "2026-12-21"
     }
    ],
-   "search_words": "cookie size limit 4096 4kb cookie not saved",
+   "search_words": "cookie size limit 4096 4kb cookie not saved not set ignored rejected jwt in cookie",
    "url": "https://navjotsingh-ca.github.io/real-limits/chromium/#cookie-size",
    "summary": "Chromium 161.0.8219.4: largest cookie: 4,096 characters. Past that: No error. The cookie was not saved."
   },
@@ -158,7 +158,7 @@
      "verdict": "matches"
     }
    ],
-   "search_words": "max cookies per domain cookies disappear logged out",
+   "search_words": "max cookies per domain cookies disappear logged out lost after login",
    "url": "https://navjotsingh-ca.github.io/real-limits/chromium/#cookies-per-site",
    "summary": "Chromium 161.0.8219.4: cookies per site: 180 cookies. Past that: No error. Only 150 of 181 cookies were kept."
   },
@@ -931,7 +931,7 @@
      "measured_on": "2026-12-21"
     }
    ],
-   "search_words": "max element height virtual scroll list too tall 33554428",
+   "search_words": "max element height div height virtual scroll list too tall 33554428",
    "url": "https://navjotsingh-ca.github.io/real-limits/chromium/#element-height-px",
    "summary": "Chromium 161.0.8219.4: tallest element: 33,554,428 pixels. Past that: No error. Anything taller is drawn at this height."
   },
@@ -1011,7 +1011,7 @@
      "measured_on": "2026-12-21"
     }
    ],
-   "search_words": "canvas max width blank",
+   "search_words": "canvas max width blank toblob todataurl returns null",
    "url": "https://navjotsingh-ca.github.io/real-limits/chromium/#canvas-width",
    "summary": "Chromium 161.0.8219.4: widest canvas: 65,535 pixels. Past that: No error. The canvas stays blank."
   },
@@ -1051,7 +1051,7 @@
      "measured_on": "2026-12-21"
     }
    ],
-   "search_words": "canvas max height blank",
+   "search_words": "canvas max height blank toblob todataurl returns null",
    "url": "https://navjotsingh-ca.github.io/real-limits/chromium/#canvas-height",
    "summary": "Chromium 161.0.8219.4: tallest canvas: 65,535 pixels. Past that: No error. The canvas stays blank."
   },
@@ -1091,7 +1091,7 @@
      "measured_on": "2026-12-21"
     }
    ],
-   "search_words": "canvas max area 16384 blank export",
+   "search_words": "canvas max size area 16384 blank export toblob todataurl returns null",
    "url": "https://navjotsingh-ca.github.io/real-limits/chromium/#canvas-square-side",
    "summary": "Chromium 161.0.8219.4: largest square canvas: 16,384 pixels. Past that: No error. The canvas stays blank."
   },
@@ -1132,7 +1132,7 @@
      "measured_on": "2026-12-21"
     }
    ],
-   "search_words": "settimeout fires immediately 2147483647 32-bit overflow 24.8 days",
+   "search_words": "settimeout fires immediately 2147483647 32-bit overflow 24.8 days timeoutoverflowwarning does not fit into a 32-bit signed integer",
    "url": "https://navjotsingh-ca.github.io/real-limits/chromium/#settimeout-delay-ms",
    "summary": "Chromium 161.0.8219.4: longest setTimeout() delay: 2,147,483,647 milliseconds (about 24.8 days). Past that: No error. It fires immediately."
   },
@@ -1292,7 +1292,7 @@
      "measured_on": "2026-12-21"
     }
    ],
-   "search_words": "maximum bigint size exceeded",
+   "search_words": "maximum bigint size exceeded max bigint size",
    "url": "https://navjotsingh-ca.github.io/real-limits/chromium/#bigint-bits",
    "summary": "Chromium 161.0.8219.4: largest BigInt: 1,073,741,760 bits. Past that: RangeError: Maximum BigInt size exceeded."
   },

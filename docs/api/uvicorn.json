@@ -46,7 +46,7 @@
      "measured_on": "2026-12-21"
     }
    ],
-   "search_words": "max url length uri too long 414 request line query string",
+   "search_words": "max url length url too long uri too long 414 request line query string",
    "url": "https://navjotsingh-ca.github.io/real-limits/uvicorn/#url-length",
    "summary": "Uvicorn 0.58.0: longest URL: 65,535 characters (64 KB). Past that: HTTP 400 Invalid HTTP request received."
   },
@@ -154,7 +154,7 @@
      "measured_on": "2026-12-21"
     }
    ],
-   "search_words": "max upload size body too large 413 payload too large file upload",
+   "search_words": "max upload size body too large 413 payload too large file upload content-length too long",
    "url": "https://navjotsingh-ca.github.io/real-limits/uvicorn/#body-size",
    "summary": "Uvicorn 0.58.0: no limit found for \"largest request body\", tested up to 2,147,483,648 bytes."
   },
@@ -185,7 +185,7 @@
      "measured_on": "2026-12-21"
     }
    ],
-   "search_words": "keep-alive timeout idle connection reset 502 econnreset",
+   "search_words": "keep-alive timeout idle connection reset 502",
    "url": "https://navjotsingh-ca.github.io/real-limits/uvicorn/#keepalive-idle",
    "summary": "Uvicorn 0.58.0: idle time before a connection is closed: about 5 seconds. Past that: The connection is closed."
   },

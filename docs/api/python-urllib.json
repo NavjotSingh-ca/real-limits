@@ -177,7 +177,7 @@
      "measured_on": "2026-12-21"
     }
    ],
-   "search_words": "default timeout request hangs forever",
+   "search_words": "default timeout request hangs forever operation timed out",
    "url": "https://navjotsingh-ca.github.io/real-limits/python-urllib/#wait-for-response",
    "summary": "urllib (Python) 3.15.3: no limit found for \"wait for a response\", tested up to 400 seconds."
   }

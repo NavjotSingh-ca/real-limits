@@ -83,7 +83,7 @@
      "measured_on": "2026-12-21"
     }
    ],
-   "search_words": "too many form fields max_input_vars Too many fields. Maximum number of fields is 1000",
+   "search_words": "too many form fields missing Too many fields. Maximum number of fields is 1000",
    "url": "https://navjotsingh-ca.github.io/real-limits/fastapi/#form-fields",
    "summary": "FastAPI / Starlette 0.168.4: form fields: 1,000 fields. Past that: HTTP 400 {\"detail\":\"Too many fields. Maximum number of fields is 1000.\"}."
   },
@@ -93,7 +93,7 @@
    "program_name": "FastAPI / Starlette",
    "group": "framework",
    "limit": "form-files",
-   "title": "Files per upload",
+   "title": "Files in one form",
    "counts": "Files in one multipart form.",
    "unit": "files",
    "version": "0.168.4",
@@ -122,7 +122,7 @@
    ],
    "search_words": "too many files upload multiple files Too many files. Maximum number of files is 1000",
    "url": "https://navjotsingh-ca.github.io/real-limits/fastapi/#form-files",
-   "summary": "FastAPI / Starlette 0.168.4: files per upload: 1,000 files. Past that: HTTP 400 {\"detail\":\"Too many files. Maximum number of files is 1000.\"}."
+   "summary": "FastAPI / Starlette 0.168.4: files in one form: 1,000 files. Past that: HTTP 400 {\"detail\":\"Too many files. Maximum number of files is 1000.\"}."
   },
   {
    "id": "fastapi.form-text-field-size",

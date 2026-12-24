@@ -48,7 +48,7 @@
      "measured_on": "2026-12-21"
     }
    ],
-   "search_words": "max url length uri too long 414 request line query string",
+   "search_words": "max url length url too long uri too long 414 request line query string",
    "url": "https://navjotsingh-ca.github.io/real-limits/php-builtin/#url-length",
    "summary": "PHP built-in server (php -S) 8.6.1: longest URL: 81,886 characters (about 80 KB). Past that: The connection is dropped with no answer."
   },
@@ -169,7 +169,7 @@
      "measured_on": "2026-12-21"
     }
    ],
-   "search_words": "max upload size body too large 413 payload too large file upload",
+   "search_words": "max upload size body too large 413 payload too large file upload content-length too long",
    "url": "https://navjotsingh-ca.github.io/real-limits/php-builtin/#body-size",
    "summary": "PHP built-in server (php -S) 8.6.1: largest request body: 8,388,608 bytes (8 MB). Past that: HTTP 413 Request Entity Too Large."
   },
@@ -199,7 +199,7 @@
      "measured_on": "2026-12-21"
     }
    ],
-   "search_words": "keep-alive timeout idle connection reset 502 econnreset",
+   "search_words": "keep-alive timeout idle connection reset 502",
    "url": "https://navjotsingh-ca.github.io/real-limits/php-builtin/#keepalive-idle",
    "summary": "PHP built-in server (php -S) 8.6.1: idle time before a connection is closed: less than 1 second. Past that: The connection is closed."
   },

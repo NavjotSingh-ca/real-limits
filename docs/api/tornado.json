@@ -53,7 +53,7 @@
      "measured_on": "2026-12-21"
     }
    ],
-   "search_words": "max url length uri too long 414 request line query string",
+   "search_words": "max url length url too long uri too long 414 request line query string",
    "url": "https://navjotsingh-ca.github.io/real-limits/tornado/#url-length",
    "summary": "Tornado 6.6.2: longest URL: 65,502 characters (about 64 KB). Past that: The connection is dropped with no answer."
   },
@@ -188,7 +188,7 @@
      "measured_on": "2026-12-21"
     }
    ],
-   "search_words": "max upload size body too large 413 payload too large file upload",
+   "search_words": "max upload size body too large 413 payload too large file upload content-length too long",
    "url": "https://navjotsingh-ca.github.io/real-limits/tornado/#body-size",
    "summary": "Tornado 6.6.2: largest request body: 104,857,600 bytes (100 MB). Past that: HTTP 400."
   },
@@ -215,7 +215,7 @@
      "measured_on": "2026-12-21"
     }
    ],
-   "search_words": "keep-alive timeout idle connection reset 502 econnreset",
+   "search_words": "keep-alive timeout idle connection reset 502",
    "url": "https://navjotsingh-ca.github.io/real-limits/tornado/#keepalive-idle",
    "summary": "Tornado 6.6.2: no limit found for \"idle time before a connection is closed\", tested up to 400 seconds."
   },
